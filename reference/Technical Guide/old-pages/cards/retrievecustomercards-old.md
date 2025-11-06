@@ -22,8 +22,8 @@ This API lets you retrieve the Cards details saved by the customers. Details can
 <br />
 
 > 📘 Request Header
-> 
-> Add "Authorization": "Bearer {Token}" to the request header.
+>
+> Add "Authorization": "Bearer \{Token}" to the request header.
 
 ## Request Model
 

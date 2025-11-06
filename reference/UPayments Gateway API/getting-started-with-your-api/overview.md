@@ -33,11 +33,11 @@ As a **licensed financial services provider regulated by the Central Bank of Kuw
 
 UInterface supports a broad range of local and international payment options, including:
 
-- **KNET** (Kuwait debit cards)  
-- **Credit Cards** (Visa, Mastercard, etc.)  
-- **Apple Pay**  
-- **Google Pay**  
-- **Samsung Pay**
+* **KNET** (Kuwait debit cards)  
+* **Credit Cards** (Visa, Mastercard, etc.)  
+* **Apple Pay**  
+* **Google Pay**  
+* **Samsung Pay**
 
 Your customers can pay the way they prefer—with confidence and ease.
 
@@ -49,26 +49,28 @@ Integrating payment functionality is more than just capturing money—it's about
 
 ### 1. Initiation
 
-- Your customer starts the payment journey and selects a payment method.
-- You call the [Add Charge](https://developers.upayments.com/reference/addcharge) endpoint to create a payment request.
+* Your customer starts the payment journey and selects a payment method.
+* You call the [Add Charge](https://developers.upayments.com/reference/addcharge) endpoint to create a payment request.
 
 ### 2. Processing
 
-**a. Encryption & Transmission**  
+**a. Encryption & Transmission**\
 Payment details are securely encrypted and transmitted to our gateway for processing.
 
 **b. Authorization Flow**  
 
-- The acquiring bank routes the request through the card network.
-- The issuing bank verifies the account and either approves or declines the transaction.
-- This response flows back through the network to you.
+* The acquiring bank routes the request through the card network.
+* The issuing bank verifies the account and either approves or declines the transaction.
+* This response flows back through the network to you.
 
 ### 3. Transaction Response
 
-- If the transaction is successful, your customer is redirected to the `returnUrl` you provided.
-- If the transaction fails, is canceled, or remains pending, the customer is redirected to your `cancelUrl`.
+* If the transaction is successful, your customer is redirected to the `returnUrl` you provided.
+* If the transaction fails, is canceled, or remains pending, the customer is redirected to your `cancelUrl`.
 
-> 💡 **Tip:** For the most reliable updates, implement a [Webhook](https://developers.upayments.com/reference/webhook) to receive real-time server-to-server payment status notifications.
+<Callout icon="💡" theme="default">
+  ### **Tip:** For the most reliable updates, implement a [Webhook](https://developers.upayments.com/reference/webhook) to receive real-time server-to-server payment status notifications.
+</Callout>
 
 ### 4. Verifying Status
 
@@ -82,21 +84,21 @@ UInterfaceV2 goes beyond basic payments, offering tools that help you manage pos
 
 ## 💸 Refunds & Settlements
 
-- Use the [Refund](https://developers.upayments.com/reference/refund) endpoint to issue full or partial refunds.
-- Funds are typically settled to your merchant bank account by the **next business day**.
+* Use the [Refund](https://developers.upayments.com/reference/refund) endpoint to issue full or partial refunds.
+* Funds are typically settled to your merchant bank account by the **next business day**.
 
 ## 🔐 Card Tokenization & Saved Cards
 
 Allow returning customers to check out faster with saved payment methods:
 
-- [Create Customer Token](https://developers.upayments.com/reference/createcustomeruniquetoken)
-- [Add Card to Token](https://developers.upayments.com/reference/createtokenfromcard)
-- [Retrieve Saved Cards](https://developers.upayments.com/reference/retrievecustomercards)
+* [Create Customer Token](https://developers.upayments.com/reference/createcustomeruniquetoken)
+* [Add Card to Token](https://developers.upayments.com/reference/createtokenfromcard)
+* [Retrieve Saved Cards](https://developers.upayments.com/reference/retrievecustomercards)
 
 ## 🧾 More API Capabilities
 
-- **[Multi-merchant API](https://developers.upayments.com/reference/multi-vendor-api)** — Perfect for marketplaces and platforms managing multiple merchants.
-- **[Create Invoice or Payment Link](https://developers.upayments.com/reference/create-invoice)** — Easily generate one-time payment links.
+* **[Multi-merchant API](https://developers.upayments.com/reference/multi-vendor-api)** — Perfect for marketplaces and platforms managing multiple merchants.
+* **[Create Invoice or Payment Link](https://developers.upayments.com/reference/create-invoice)** — Easily generate one-time payment links.
 
 ***
 
@@ -104,15 +106,15 @@ Allow returning customers to check out faster with saved payment methods:
 
 ### 🚧 Test Environment
 
-Set up and explore our sandbox environment:  
+Set up and explore our sandbox environment:\
 👉 [Test Environment Checklist](https://developers.upayments.com/reference/test-environment-details)
 
 ### 🚀 Production Access
 
 To access your production API token:
 
-- Contact us at [support@upayments.com](mailto:support@upayments.com) or call +965 1809888
-- Or retrieve it from your Merchant Dashboard:
+* Contact us at [support@upayments.com](mailto:support@upayments.com) or call +965 1809888
+* Or retrieve it from your Merchant Dashboard:
 
   1. [Login](https://my.upayments.com/auth/login) to your UPayments account  
   2. Go to the **Payment Gateway** section  
@@ -122,4 +124,4 @@ To access your production API token:
 
 <br />
 
-> 📘 [block:image]{"images":[{"image":["https://files.readme.io/3f25fed082fffd1c486c4fce49c6cd1b93cba429c60f780a250f79521a5264de-my.upayments.com_api-service_plans.png","",""],"align":"center"}]}[/block]
+> 📘

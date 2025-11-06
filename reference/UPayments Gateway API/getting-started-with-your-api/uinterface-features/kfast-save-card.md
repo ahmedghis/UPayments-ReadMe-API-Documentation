@@ -17,20 +17,20 @@ next:
 This feature enables a **faster, more convenient, and secure** payment experience for returning customers.
 
 > 📘 **Note**
-> 
+>
 > Cards saved via KFAST are securely managed by **KNET**, not UPayments.
 
 ***
 
 ## 🔑 Key Benefits of KFAST
 
-- **Faster Checkout**  
+* **Faster Checkout**\
   Returning customers can complete transactions without re-entering card details.
 
-- **Enhanced Security**  
+* **Enhanced Security**\
   Card information is stored and handled exclusively on KNET’s secure infrastructure.
 
-- **Wide Acceptance**  
+* **Wide Acceptance**\
   KFAST is supported by a large number of merchants across **Kuwait**, both online and offline.
 
 ***
@@ -39,10 +39,10 @@ This feature enables a **faster, more convenient, and secure** payment experienc
 
 Follow these simple steps to implement the KFAST Save Card feature in your integration:
 
-1. **Create a customer token**  
+1. **Create a customer token**\
    Use the [Create Customer Unique Token](https://developers.upayments.com/reference/createcustomeruniquetoken) endpoint.
 
-2. **Pass the token during checkout**  
+2. **Pass the token during checkout**\
    Provide the `customeruniquetoken` in the [Add Charge](https://developers.upayments.com/reference/addcharge) API request.
 
 KNET will handle the secure storage of card data. You can later **fetch saved card details** using the same `customeruniquetoken`.
@@ -50,7 +50,7 @@ KNET will handle the secure storage of card data. You can later **fetch saved ca
 > ✅ **Works with both Whitelabel and Non-Whitelabel integrations**
 
 > 🚧 **Important**
-> 
+>
 > The **KFAST feature is not available in sandbox mode**. Testing must be done in a live environment.
 
 ***

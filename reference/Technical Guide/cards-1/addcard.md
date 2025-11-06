@@ -49,5 +49,5 @@ The request is a POST request with the following parameters:
 ```
 
 > 📘 Try it now by editing the Body Params section
-> 
+>
 > Change values and click "Try It!" in the editor

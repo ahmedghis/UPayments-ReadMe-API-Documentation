@@ -49,27 +49,27 @@ Enable fast card saving through **KFAST**, a KNET-affiliated gateway. Customers 
 
 UInterface offers flexible integration modes:
 
-- **Whitelabel**: Payments are processed within your branded experience.
-- **Non-Whitelabel**: Redirect customers to UPayments-hosted checkout.
+* **Whitelabel**: Payments are processed within your branded experience.
+* **Non-Whitelabel**: Redirect customers to UPayments-hosted checkout.
 
 Both modes support a wide range of payment methods:
 
-- **KNET**
-- **Credit Cards**
-- **Apple Pay**
-- **Google Pay**
-- **Samsung Pay**
+* **KNET**
+* **Credit Cards**
+* **Apple Pay**
+* **Google Pay**
+* **Samsung Pay**
 
 ### 🔌 Ready-Made Plugins
 
 Speed up integration using our prebuilt plugins for major platforms and frameworks:
 
-- Shopify
-- WooCommerce
-- Magento
-- Odoo
-- Open Cart
-- CS-Cart
+* Shopify
+* WooCommerce
+* Magento
+* Odoo
+* Open Cart
+* CS-Cart
 
 ### 🔒 PCI-DSS Level 1 Compliance
 
@@ -91,9 +91,9 @@ Customize the UInterface payment page with your logo and branding via the Mercha
 
 Perfect for marketplaces and platform apps, the **Multi-merchant API** enables a parent merchant to:
 
-- Facilitate transactions for sub-merchants  
-- Apply commissions automatically  
-- Simplify payout management
+* Facilitate transactions for sub-merchants  
+* Apply commissions automatically  
+* Simplify payout management
 
 Streamlined, scalable, and purpose-built for platforms.
 
@@ -101,9 +101,9 @@ Streamlined, scalable, and purpose-built for platforms.
 
 Give customers more ways to pay:
 
-- **Local Networks**: KNET
-- **Cards**: Mastercard, Visa
-- **Digital Wallets**: Apple Pay, Samsung Pay, Google Pay
+* **Local Networks**: KNET
+* **Cards**: Mastercard, Visa
+* **Digital Wallets**: Apple Pay, Samsung Pay, Google Pay
 
 > Merchants can enable or disable payment methods dynamically from the Merchant Dashboard—**no API changes required**.
 

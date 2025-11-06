@@ -14,5 +14,5 @@ The UPayments IOS SDK is a versatile SDK designed to simplify the integration of
 
 ## UInterface IOS SDK Example app
 
-- [Github Link](https://github.com/upaymentskwt/uInterface-iOS)
-- [Cocopods](https://cocoapods.org/pods/uInterfaceSDK)
+* [Github Link](https://github.com/upaymentskwt/uInterface-iOS)
+* [Cocopods](https://cocoapods.org/pods/uInterfaceSDK)

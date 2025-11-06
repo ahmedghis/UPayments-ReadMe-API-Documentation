@@ -20,9 +20,9 @@ This feature lets you **dynamically manage which payment options are enabled** f
 
 ## 🎛 Why Use It?
 
-- Show only relevant payment methods based on service, customer, or location  
-- Instantly enable or disable payment methods without changing API calls  
-- Enhance user experience by offering streamlined, context-appropriate options
+* Show only relevant payment methods based on service, customer, or location  
+* Instantly enable or disable payment methods without changing API calls  
+* Enhance user experience by offering streamlined, context-appropriate options
 
 ***
 
@@ -30,11 +30,11 @@ This feature lets you **dynamically manage which payment options are enabled** f
 
 UInterfaceV2 supports the following digital payment options:
 
-- **KNET** (Kuwait debit cards)  
-- **Credit Cards** (Visa, Mastercard, etc.)  
-- **Apple Pay**  
-- **Google Pay**  
-- **Samsung Pay**
+* **KNET** (Kuwait debit cards)  
+* **Credit Cards** (Visa, Mastercard, etc.)  
+* **Apple Pay**  
+* **Google Pay**  
+* **Samsung Pay**
 
 ***
 

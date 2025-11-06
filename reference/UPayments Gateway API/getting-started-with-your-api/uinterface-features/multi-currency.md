@@ -26,7 +26,7 @@ UInterfaceV2 currently supports the following ISO currency codes:
 KWD, SAR, USD, BHD, EUR, OMR, QAR, AED, INR, GBP
 ```
 
-📩 Need multi-currency enabled?  
+📩 Need multi-currency enabled?\
 Contact [support@upayments.com](mailto:support@upayments.com) to activate this feature for your account.
 
 ## 💡 Example: Multi-Currency Charge Request

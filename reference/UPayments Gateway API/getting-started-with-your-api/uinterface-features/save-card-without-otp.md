@@ -14,5 +14,5 @@ metadata:
 next:
   description: ''
 ---
-- You can save your customers' card details for future use without needing an additional One-Time Password (OTP) verification for subsequent transactions. 
-- This feature enhances the checkout experience, particularly for returning customers, by streamlining the payment process and potentially increasing transaction speed.
+* You can save your customers' card details for future use without needing an additional One-Time Password (OTP) verification for subsequent transactions. 
+* This feature enhances the checkout experience, particularly for returning customers, by streamlining the payment process and potentially increasing transaction speed.

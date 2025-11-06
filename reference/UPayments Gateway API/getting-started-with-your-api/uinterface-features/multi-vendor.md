@@ -25,10 +25,10 @@ This functionality allows you to process a single transaction and allocate funds
 
 UPay’s Multi-Merchant capability enables platforms to:
 
-- **Process one charge request for multiple sub-merchants**
-- **Split funds across vendors within a single transaction**
-- **Assign dynamic fees per sub-merchant based on payment method**
-- **Simplify settlement and reconciliation**
+* **Process one charge request for multiple sub-merchants**
+* **Split funds across vendors within a single transaction**
+* **Assign dynamic fees per sub-merchant based on payment method**
+* **Simplify settlement and reconciliation**
 
 Whether you're managing a marketplace, food delivery app, or service platform, this API helps you route funds accurately and automatically—without manually managing individual transactions.
 
@@ -36,11 +36,11 @@ Whether you're managing a marketplace, food delivery app, or service platform, t
 
 ## 🎯 Key Benefits
 
-- **One API call** to handle many merchants  
-- **Custom payouts and fees** per sub-merchant  
-- Supports **KNET**, **Visa**, **Mastercard**, **Apple Pay**, **Samsung Pay**, **Google Pay**  
-- Faster settlement and reconciliation  
-- Fully compliant with Kuwait’s payment regulations  
+* **One API call** to handle many merchants  
+* **Custom payouts and fees** per sub-merchant  
+* Supports **KNET**, **Visa**, **Mastercard**, **Apple Pay**, **Samsung Pay**, **Google Pay**  
+* Faster settlement and reconciliation  
+* Fully compliant with Kuwait’s payment regulations  
 
 ***
 
@@ -50,9 +50,9 @@ To enable multi-merchant functionality, include the `"ExtraMerchantsData"` array
 
 Example use cases:
 
-- Allocate KD 50 to Vendor A and KD 25 to Vendor B  
-- Charge a 2% processing fee from Vendor C for Visa transactions  
-- Route all Apple Pay payments to Vendor D, minus a flat KD 1 fee  
+* Allocate KD 50 to Vendor A and KD 25 to Vendor B  
+* Charge a 2% processing fee from Vendor C for Visa transactions  
+* Route all Apple Pay payments to Vendor D, minus a flat KD 1 fee  
 
 ***
 
@@ -61,11 +61,11 @@ Example use cases:
 Before using the Multi-Merchant API:
 
 1. **Verify Your UPay Account**  
-   - Make sure your business profile in the **"My Account"** section is complete and verified.  
-   - Verification is required to facilitate secure fund settlements.
+   * Make sure your business profile in the **"My Account"** section is complete and verified.  
+   * Verification is required to facilitate secure fund settlements.
 
 2. **Activate the Feature**  
-   - Contact [support@upayments.com](mailto:support@upayments.com) to enable Multi-Merchant access on your account.
+   * Contact [support@upayments.com](mailto:support@upayments.com) to enable Multi-Merchant access on your account.
 
 ***
 
@@ -103,6 +103,6 @@ Send the full charge request to the UInterfaceV2 endpoint as you normally would�
 
 Once processed, each sub-merchant receives their allocated share. Fees are automatically deducted and deposited accordingly.
 
-📞 Need Help?  
-If you have questions about onboarding, formatting requests, or managing multi-merchant settlements, our support team is here to assist you:  
+📞 Need Help?\
+If you have questions about onboarding, formatting requests, or managing multi-merchant settlements, our support team is here to assist you:\
 📩 [support@upayments.com](mailto:support@upayments.com)

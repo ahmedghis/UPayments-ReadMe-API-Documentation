@@ -32,7 +32,7 @@ You can also reach us directly by phone or via our official WhatsApp channel for
 
 Feel free to book a slot on our calendar to share your screen and discuss your technical issue:
 
-**Meeting link: **[Book a meeting](https://calendly.com/ahmed-ghis-upayments/connect_with_upayments_api_support)
+**Meeting link:**[Book a meeting](https://calendly.com/ahmed-ghis-upayments/connect_with_upayments_api_support)
 
 <br />
 

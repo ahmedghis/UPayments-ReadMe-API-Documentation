@@ -15,20 +15,20 @@ next:
 ---
 ## Overview
 
-KNET refunds are done within 4 hours of refund initiation  
+KNET refunds are done within 4 hours of refund initiation\
 CC refunds are done within 2-3 business days.
 
-Refunds can be deleted (cancelled) if they have are initiated and not "refunded".  
+Refunds can be deleted (cancelled) if they have are initiated and not "refunded".\
 Once refunded, the refund request cannot be cancelled
 
-Refunds are possible only if there is sufficient 'Balance' in your UPayments account  
-If 'Balance' is insufficient in your UPay account, you can top-up your balance in order to process the refunds successfully  
-Top-up amount will be used for refund purposes only and remaining amount, if any, will be returned to the account within next Deposit cycle.  
+Refunds are possible only if there is sufficient 'Balance' in your UPayments account\
+If 'Balance' is insufficient in your UPay account, you can top-up your balance in order to process the refunds successfully\
+Top-up amount will be used for refund purposes only and remaining amount, if any, will be returned to the account within next Deposit cycle.\
 The refund will automatically reach your customer's account within 1 working day for K-NET transactions and up to 10 working da
 
 > 📘 Request Header
-> 
-> Add "Authorization": "Bearer {Token}" to the request header.
+>
+> Add "Authorization": "Bearer \{Token}" to the request header.
 
 # Request Model
 

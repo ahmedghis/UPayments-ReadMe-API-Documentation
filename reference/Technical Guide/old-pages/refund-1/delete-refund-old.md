@@ -19,12 +19,12 @@ Once the refund request is refunded, it cannot be cancelled.
 
 Refunds can be deleted or cancelled if they are 'initiated' and not "refunded".
 
-KNET refunds are done within 4 hours of refund initiation  
+KNET refunds are done within 4 hours of refund initiation\
 CC refunds are done within 2-3 business days.
 
 > 📘 Request Header
-> 
-> Add "Authorization": "Bearer {Token}" to the request header.
+>
+> Add "Authorization": "Bearer \{Token}" to the request header.
 
 # Request Model
 

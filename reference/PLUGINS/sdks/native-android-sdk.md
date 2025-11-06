@@ -14,5 +14,5 @@ The UPayments Android SDK is a versatile SDK designed to simplify the integratio
 
 ## UInterface Android SDK Example app
 
-- [Github Link](https://github.com/upaymentskwt/uInterface-android)
-- [Maven Link](https://mvnrepository.com/artifact/com.upayments/upaymentsdk)
+* [Github Link](https://github.com/upaymentskwt/uInterface-android)
+* [Maven Link](https://mvnrepository.com/artifact/com.upayments/upaymentsdk)

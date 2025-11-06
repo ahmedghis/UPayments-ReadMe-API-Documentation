@@ -15,14 +15,14 @@ next:
 This API can be used to fetch the currency rate in KWD for the list of other currencies. Using the get-currency-rate-list API, you can get KWD rate for the currency you want to process.
 
 > 📘 Request Header
-> 
-> Add "Authorization": "Bearer {Token}" to the request header.
+>
+> Add "Authorization": "Bearer \{Token}" to the request header.
 
 **Example**
 
-Test - <https://sandboxapi.upayments.com/api/v1/get-currency-rate-list>
+Test - [https://sandboxapi.upayments.com/api/v1/get-currency-rate-list](https://sandboxapi.upayments.com/api/v1/get-currency-rate-list)
 
-Live - <https://uapi.upayments.com/api/v1/get-currency-rate-list>
+Live - [https://uapi.upayments.com/api/v1/get-currency-rate-list](https://uapi.upayments.com/api/v1/get-currency-rate-list)
 
 ```text Response
 {  

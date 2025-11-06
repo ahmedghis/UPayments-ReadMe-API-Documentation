@@ -25,14 +25,16 @@ The **Non-Whitelabeled API** allows merchants to redirect customers to a payment
 
 ### ✅ Key Advantages
 
-- **No frontend integration required**  
-- **Auto-updates with new payment methods and features**—no API changes needed  
-- Fully branded UPayments-hosted interface  
-- Faster time-to-market
+* **No frontend integration required**  
+* **Auto-updates with new payment methods and features**—no API changes needed  
+* Fully branded UPayments-hosted interface  
+* Faster time-to-market
 
-> 💡 To enable or manage payment methods, refer to the
-> 
-> [Enable Payment Methods](https://developers.upayments.com/reference/enable-payment-methods) guide.
+<Callout icon="💡" theme="default">
+  ### To enable or manage payment methods, refer to the
+
+  [Enable Payment Methods](https://developers.upayments.com/reference/enable-payment-methods) guide.
+</Callout>
 
 ![Non-Whitelabel Example](https://files.readme.io/a73fe3f-image.png)
 
@@ -42,11 +44,11 @@ The **Non-Whitelabeled API** allows merchants to redirect customers to a payment
 
 ### 📘 Useful Info for Non-Whitelabeled API Users
 
-- The `track_id` is generated **only when the customer selects a payment method**.
-- You can retrieve the `track_id` via:
-  - [Webhook](https://developers.upayments.com/reference/webhook) notifications  
-  - The `returnUrl` or `cancelUrl` redirects  
-- Even if the payment is interrupted (e.g., browser closed, connection lost), **you will still receive a webhook** from MPGS or the KNET portal with the final payment result.
+* The `track_id` is generated **only when the customer selects a payment method**.
+* You can retrieve the `track_id` via:
+  * [Webhook](https://developers.upayments.com/reference/webhook) notifications  
+  * The `returnUrl` or `cancelUrl` redirects  
+* Even if the payment is interrupted (e.g., browser closed, connection lost), **you will still receive a webhook** from MPGS or the KNET portal with the final payment result.
 
 ***
 
@@ -54,16 +56,18 @@ The **Non-Whitelabeled API** allows merchants to redirect customers to a payment
 
 The **Whitelabeled API** gives you full control over the checkout experience. Payment options are displayed directly on your own page, allowing you to:
 
-- Host and style your own payment UI  
-- Minimize redirections  
-- Provide a smoother, fully branded experience  
-- Dynamically show/hide available payment methods
+* Host and style your own payment UI  
+* Minimize redirections  
+* Provide a smoother, fully branded experience  
+* Dynamically show/hide available payment methods
 
 You’ll need to configure each method (KNET, Credit Card, Apple Pay, etc.) within your app or site manually.
 
-> 🔧 **Required Parameter**
-> 
-> When using Whitelabel mode, the `paymentGateway.src` parameter is **mandatory** in your request to [Create Payment](https://developers.upayments.com/reference/addcharge).
+<Callout icon="🔧" theme="default">
+  ### **Required Parameter**
+
+  When using Whitelabel mode, the `paymentGateway.src` parameter is **mandatory** in your request to [Create Payment](https://developers.upayments.com/reference/addcharge).
+</Callout>
 
 ![Whitelabel UI Preview](https://files.readme.io/93178e2-image.png)
 
@@ -73,7 +77,7 @@ You’ll need to configure each method (KNET, Credit Card, Apple Pay, etc.) with
 
 ## ⚙️ Reflecting Payment Method Availability
 
-If you've disabled certain payment options via the UPay Dashboard, your custom checkout must reflect those changes. Use the  
+If you've disabled certain payment options via the UPay Dashboard, your custom checkout must reflect those changes. Use the\
 [Payment Button Availability Status](https://developers.upayments.com/reference/paymentbuttonavailabilitystatus) endpoint to keep your UI in sync with your configured methods.
 
 ***

@@ -15,15 +15,15 @@ next:
 ---
 # Overview
 
-This API is designed for checking the refund status of a transaction based on the order_id received after successful payment. 
+This API is designed for checking the refund status of a transaction based on the order\_id received after successful payment. 
 
 > 📘 Request Header
-> 
-> Add "Authorization": "Bearer {Token}" to the request header.
+>
+> Add "Authorization": "Bearer \{Token}" to the request header.
 
 ## Request
 
-You have to pass the **order_id** which received a response from the [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) API or from [Webhook](https://developers.upayments.com/reference/webhook)
+You have to pass the **order\_id** which received a response from the [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) API or from [Webhook](https://developers.upayments.com/reference/webhook)
 
 ## Response Model
 

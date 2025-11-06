@@ -12,12 +12,12 @@ next:
 ---
 # Installing Shopify App
 
-1. Click this installment link directly <https://accounts.shopify.com/store-login?no_redirect=true&redirect=%2Fadmin%2Fsettings%2Fpayments%2Falternative-providers%2F65961985>  
+1. Click this installment link directly [https://accounts.shopify.com/store-login?no\_redirect=true\&redirect=%2Fadmin%2Fsettings%2Fpayments%2Falternative-providers%2F65961985](https://accounts.shopify.com/store-login?no_redirect=true\&redirect=%2Fadmin%2Fsettings%2Fpayments%2Falternative-providers%2F65961985)\
    and then go to **step no. 4**
 
    **OR**
 
-   UPayments Shopify Plugin publicly listed on Shopify's Payment Providers. You can search for us by going to **Shopify Admin** > **Settings **> **Payments ** > **Add Payment Method** > **Search by Provider** 
+   UPayments Shopify Plugin publicly listed on Shopify's Payment Providers. You can search for us by going to **Shopify Admin** > **Settings** > **Payments** > **Add Payment Method** > **Search by Provider** 
 
    ![](https://files.readme.io/51c1c3bfdf05ce9c4610ef6caa7bdd8b533ff779e85e87fd1f6ade4890516007-image.png)
 2. You can find our plugin from the [Shopify App](https://apps.shopify.com/upayments-1) link 
@@ -27,60 +27,15 @@ next:
 6. Add your Store link
 7. You will see a screen asking you to approve the permissions that the app requires. Review these permissions & Click “Install app” to proceed.
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/7e3915c6aec9417004bbc7a635b0026dd5dbede28ab08e943216c57e9078a8ee-image.png",
-        null,
-        ""
-      ],
-      "align": "center",
-      "sizing": "80% "
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="80% " src="https://files.readme.io/7e3915c6aec9417004bbc7a635b0026dd5dbede28ab08e943216c57e9078a8ee-image.png" />
 
 5. Your UPayments app will be installed successfully
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/6083314564c8e7610a6fa8faa57eb3cc327d1e61cd6280cb42c5df0a92437ce3-image.png",
-        null,
-        ""
-      ],
-      "align": "center",
-      "sizing": "80% "
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="80% " src="https://files.readme.io/6083314564c8e7610a6fa8faa57eb3cc327d1e61cd6280cb42c5df0a92437ce3-image.png" />
 
 6. Activate your plugin.
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/ba34e238ea8e8efb38b1b0ff07cc25cd0b28feff65e33df16a50acf0a55e3f3d-image.png",
-        null,
-        ""
-      ],
-      "align": "center",
-      "sizing": "75% "
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="75% " src="https://files.readme.io/ba34e238ea8e8efb38b1b0ff07cc25cd0b28feff65e33df16a50acf0a55e3f3d-image.png" />
 
 <br />
 
@@ -95,22 +50,7 @@ next:
 
 <br />
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/d4b3a2098571b7e37941b948b1d47bd943d85db98d97ed3a2c27d8dd556c1d0a-image.png",
-        null,
-        ""
-      ],
-      "align": "center",
-      "sizing": "60% "
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="60% " src="https://files.readme.io/d4b3a2098571b7e37941b948b1d47bd943d85db98d97ed3a2c27d8dd556c1d0a-image.png" />
 
 2. Go to your Shopify store, 
 3. Add a product to the cart, 
@@ -119,40 +59,25 @@ next:
 6. Click 'Pay now'
 7. You will be redirected to UPayments Payment Page
 8. Choose the desired payment method (KNET & CC are the payment methods that are available in Test mode)
-9. Test Card details for KNET & Credit Card can be found in <https://developers.upayments.com/reference/test-cards>
+9. Test Card details for KNET & Credit Card can be found in [https://developers.upayments.com/reference/test-cards](https://developers.upayments.com/reference/test-cards)
 10. Complete payment
 
 <br />
 
 > 🚧 Important Note
-> 
-> - Please contact [support@upayments.com](mailto:support@upayments.com) to enable the Shopify feature for your account.
-> - This Shopify plugin works for Non whitelabeled API users only
+>
+> * Please contact [support@upayments.com](mailto:support@upayments.com) to enable the Shopify feature for your account.
+> * This Shopify plugin works for Non whitelabeled API users only
 
 ## Configure for Real Payments
 
 1. Once Shopify feature is enabled from UPayments, go to Shopify Admin > Settings > Payments > UPayments 
 2. Click on 'More actions' dropdown > **Manage**
 
-   [block:image]{"images":[{"image":["https://files.readme.io/38e5ffd3c7639f1db6a044ea2674e2faa04db91bc3dd8aca5094d5e2cefcb1a5-image.png",null,""],"align":"center","sizing":"80% "}]}[/block]
+   <Image align="center" width="80% " src="https://files.readme.io/38e5ffd3c7639f1db6a044ea2674e2faa04db91bc3dd8aca5094d5e2cefcb1a5-image.png" />
 3. Enter your **Production API Key** and click**Submit**
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/f09e6ad7038827b1b7603667e0960921da0bce96e1231e934ccfd455af7867dc-image.png",
-        null,
-        ""
-      ],
-      "align": "center",
-      "sizing": "50% "
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="50% " src="https://files.readme.io/f09e6ad7038827b1b7603667e0960921da0bce96e1231e934ccfd455af7867dc-image.png" />
 
 <br />
 

@@ -20,8 +20,8 @@ This API is designed for checking the status of a previously generated transacti
 `track_id` can be fetched from the `returnUrl`, `cancelUrl`, [notificationUrl](https://developers.upayments.com/reference/webhook)
 
 > 📘 Request Header
-> 
-> Add "Authorization": "Bearer {Token}" to the request header.
+>
+> Add "Authorization": "Bearer \{Token}" to the request header.
 
 # Checking Payment Status for 'create-invoice' API
 

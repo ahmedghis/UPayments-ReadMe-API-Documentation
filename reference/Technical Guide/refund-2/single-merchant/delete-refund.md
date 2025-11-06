@@ -14,7 +14,7 @@ next:
   description: ''
 ---
 > ❗️ Refunds can be deleted (cancelled) if they are 'initiated' and not "refunded".
-> 
+>
 > Once the refund request is refunded, it cannot be deleted (cancelled).
 
 The request is a POST request with the following parameters:

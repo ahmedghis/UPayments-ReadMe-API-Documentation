@@ -22,8 +22,8 @@ To save a user's card details, you should include a unique numeric value in the 
 Users will be able to see their saved cards within the system and select them for future transactions. If there are no saved cards for the requested customer with the current merchant, the system will save the details for future transactions. By following this process, you can ensure that user card details are stored securely and easily accessible for future transactions.
 
 > 📘 Request Header
-> 
-> Add "Authorization": "Bearer {Token}" to the request header.
+>
+> Add "Authorization": "Bearer \{Token}" to the request header.
 
 ## Request Model
 

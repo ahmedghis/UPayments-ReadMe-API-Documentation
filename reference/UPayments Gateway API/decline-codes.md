@@ -13,271 +13,1138 @@ metadata:
 next:
   description: ''
 ---
-[block:parameters]
-{
-  "data": {
-    "h-0": "Code",
-    "h-1": "Response Text",
-    "h-2": "Result",
-    "h-3": "Explanation",
-    "0-0": "00",
-    "0-1": "Transaction Approved",
-    "0-2": "Successful",
-    "0-3": "The transaction was successful.",
-    "1-0": "01",
-    "1-1": "Refer to Issuer",
-    "1-2": "Refer to Issuer",
-    "1-3": "Refer to Issuer\tFail\tThe customer’s bank (Card Issuer) has indicated there is a problem with the credit card number. The customer should contact their bank. The customer should use an alternate credit card.",
-    "2-0": "02",
-    "2-1": "Refer to Issuer, special",
-    "2-2": "Fail",
-    "2-3": "The customer’s bank (Card Issuer) has indicated there is a problem with the credit card number. The customer should contact their bank. The customer should use an alternate credit card.",
-    "3-0": "03",
-    "3-1": "No Merchant",
-    "3-2": "Fail",
-    "3-3": "The Merchant ID is invalid, you should contact your Bank and ensure you have provided the correct Merchant Account Number.",
-    "4-0": "04",
-    "4-1": "Pick Up Card",
-    "4-2": "Fail",
-    "4-3": "Pick Up Card\tFail\tThe customer’s bank (Card Issuer) has declined the transaction and requested that your customer’s credit card be retained. (card reported lost or stolen). The customer should use an alternate credit card.",
-    "5-0": "05",
-    "5-1": "Do Not Honour",
-    "5-2": "Fail",
-    "5-3": "The customer’s bank has declined the transaction as the credit card number has failed a security check, or the funds have been frozen or depleted.  \nThe customer should use an alternate credit card.",
-    "6-0": "06",
-    "6-1": "Error",
-    "6-2": "Fail",
-    "6-3": "The customer’s bank (Card Issuer) has declined the transaction as there is a problem with the credit card number. The customer should contact their  \nbank. The customer should use an alternate credit card.",
-    "7-0": "07",
-    "7-1": "Pick Up Card, Special",
-    "7-2": "Fail",
-    "7-3": "The customer’s bank (Card Issuer) has declined the transaction and requested that your customer’s credit card be retained. (card reported lost or stolen) The customer should use an alternate credit card.",
-    "8-0": "08",
-    "8-1": "Honor With Identification",
-    "8-2": "Successful",
-    "8-3": "The transaction was successful. Some Banks use this code instead of ‘00’.",
-    "9-0": "09",
-    "9-1": "Request In Progress",
-    "9-2": "Fail",
-    "9-3": "The customer’s bank (Card Issuer) has indicated there is a problem with the credit card number. The customer should contact their bank. The customer should use an alternate credit card.",
-    "10-0": "10",
-    "10-1": "Approved For Partial Amount",
-    "10-2": "Successful",
-    "10-3": "The transaction was successful.",
-    "11-0": "11",
-    "11-1": "Approved, VIP",
-    "11-2": "Successful",
-    "11-3": "The transaction was successful. (This code is not used in Australia.)",
-    "12-0": "12",
-    "12-1": "Invalid Transaction",
-    "12-2": "Fail",
-    "12-3": "The customer’s bank (Card Issuer) has declined the transaction because of an invalid format or field. Check the transaction information and try processing the transaction again.",
-    "13-0": "13",
-    "13-1": "Invalid Amount",
-    "13-2": "Fail",
-    "13-3": "An invalid character (e.g. a dollar sign or a space) may be being passed to the gateway. Check your website’s code.",
-    "14-0": "14",
-    "14-1": "Invalid Card Number",
-    "14-2": "Fail",
-    "14-3": "The customer’s bank (Card Issuer) has declined the transaction as the Credit Card number does not exist. Check the credit card information and try processing the transaction again.",
-    "15-0": "15",
-    "15-1": "No Issuer",
-    "15-2": "Fail",
-    "15-3": "The customer’s bank (Card Issuer) does not exist. Check the credit card  \ninformation and try processing the transaction again.",
-    "16-0": "16",
-    "16-1": "Approved, Update Track 3",
-    "16-2": "Successful",
-    "16-3": "The transaction was successful.",
-    "17-0": "19",
-    "17-1": "Re-enter Last Transaction",
-    "17-2": "Fail",
-    "17-3": "The transaction has not been processed and the customer should attempt to process the transaction again.",
-    "18-0": "21",
-    "18-1": "No Action Taken",
-    "18-2": "Fail",
-    "18-3": "The customer’s bank (Card Issuer) has indicated there is a problem with the credit card number. The customer should contact their bank. The customer should use an alternate credit card.",
-    "19-0": "22",
-    "19-1": "Suspected Malfunction",
-    "19-2": "Fail",
-    "19-3": "The customer’s bank (Card Issuer) cannot be contacted during the transaction. The customer should check the credit card information and try processing the transaction again.",
-    "20-0": "23",
-    "20-1": "Unacceptable Transaction Fee",
-    "20-2": "Fail",
-    "20-3": "An unspecified error has occurred.",
-    "21-0": "25",
-    "21-1": "Unable to Locate Record On File",
-    "21-2": "Fail",
-    "21-3": "The customer’s bank (Card Issuer) does not recognise the credit card details. The customer should check the credit card information and try processing the transaction again.",
-    "22-0": "30",
-    "22-1": "Format Error",
-    "22-2": "Fail",
-    "22-3": "The customer’s bank (Card Issuer) does not recognise the transaction details. The customer should check the transaction information and try processing the transaction again. Usually due to an incorrect TID.",
-    "23-0": "31",
-    "23-1": "Bank Not Supported By Switch",
-    "23-2": "Fail",
-    "23-3": "The customer’s bank (Card Issuer) has declined the transaction as it does not allow transactions originating through mail /telephone, fax, email or Internet orders. This error is associated customers attempting to use a Discover Card. The customer should use an alternate credit card.",
-    "24-0": "33",
-    "24-1": "Expired Card, Capture",
-    "24-2": "Fail",
-    "24-3": "The customer’s bank (Card Issuer) has declined the transaction as Credit Card has expired or the date is incorrect. Check the expiry date in the transaction and try processing the transaction again.",
-    "25-0": "34",
-    "25-1": "Suspected Fraud, Retain Card",
-    "25-2": "Fail",
-    "25-3": "The customer’s bank (Card Issuer) has declined the transaction as there is a suspected fraud on this Credit Card number.",
-    "26-0": "35",
-    "26-1": "Card Acceptor, Contact Acquirer, Retain Card",
-    "26-2": "Fail",
-    "26-3": "The customer’s bank (Card Issuer) has declined the transaction and requested that the customer’s credit card be retained (card reported lost or stolen). The customer should use an alternate credit card.",
-    "27-0": "36",
-    "27-1": "Restricted Card, Retain Card",
-    "27-2": "Fail",
-    "27-3": "The customer’s bank (Card Issuer) has declined the transaction and requested that the customer’s credit card be retained. (card reported lost or stolen) The customer should use an alternate credit card.",
-    "28-0": "37",
-    "28-1": "Contact Acquirer Security Department, Retain Card",
-    "28-2": "Fail",
-    "28-3": "The customer’s bank (Card Issuer) has declined the transaction and requested that your customer’s credit card be retained. (card reported lost or stolen) The customer should use an alternate credit card.",
-    "29-0": "38",
-    "29-1": "PIN Tries Exceeded, Capture",
-    "29-2": "Fail",
-    "29-3": "The customer’s bank (Card Issuer) has declined the transaction as the customer has entered the incorrect PIN three times. The customer’s bank (Card Issuer) has requested you retain the credit card. The customer should use an alternate credit card and contact their bank.",
-    "30-0": "39",
-    "30-1": "No Credit Account",
-    "30-2": "Fail",
-    "30-3": "The customer’s bank has declined the transaction as the Credit Card number used is not a credit account. The customer should use an alternate credit  \ncard.",
-    "31-0": "40",
-    "31-1": "Function Not Supported",
-    "31-2": "Fail",
-    "31-3": "The customer’s bank (Card Issuer) has declined the transaction as it does not allow this type of transaction. The customer should use an alternate credit  \ncard.",
-    "32-0": "41",
-    "32-1": "Lost Card",
-    "32-2": "Fail",
-    "32-3": "The customer’s bank (Card Issuer) has declined the transaction as the card has been reported lost. The customer should use an alternate credit card.",
-    "33-0": "42",
-    "33-1": "No Universal Account",
-    "33-2": "Fail",
-    "33-3": "The customer’s bank (Card Issuer) has declined the transaction as the account type selected is not valid for this credit card number. The customer should use an alternate credit card.",
-    "34-0": "43",
-    "34-1": "Stolen Card",
-    "34-2": "Fail",
-    "34-3": "The customer’s bank (Card Issuer) has declined the transaction as the card has been reported stolen. The customer should use an alternate credit  \ncard.",
-    "35-0": "44",
-    "35-1": "No Investment Account",
-    "35-2": "Fail",
-    "35-3": "The customer’s bank (Card Issuer) has declined the transaction as the account type selected is not valid for this credit card number. The customer should use an alternate credit card.",
-    "36-0": "51",
-    "36-1": "Insufficient Funds",
-    "36-2": "Fail",
-    "36-3": "The customer’s bank (Card Issuer) has declined the transaction as the credit card does not have sufficient funds. The customer should use an alternate credit card.",
-    "37-0": "52",
-    "37-1": "No Cheque Account",
-    "37-2": "Fail",
-    "37-3": "The customer’s bank (Card Issuer) has declined the transaction as the credit card number is associated to a cheque account that does not exist. The customer should use an alternate credit card.",
-    "38-0": "53",
-    "38-1": "No Savings Account",
-    "38-2": "Fail",
-    "38-3": "The customer’s bank (Card Issuer) has declined the transaction as the credit card number is associated to a savings account that does not exist. The customer should use an alternate credit card.",
-    "39-0": "54",
-    "39-1": "Expired Card",
-    "39-2": "Fail",
-    "39-3": "The customer’s bank (Card Issuer) has declined the transaction as the credit card appears to have expired. The customer should check the expiry date  \nentered and try again, or use an alternate credit card.",
-    "40-0": "55",
-    "40-1": "Incorrect PIN",
-    "40-2": "Fail",
-    "40-3": "The customer’s bank (Card Issuer) has declined the transaction as the customer has entered an incorrect PIN. The customer should re-enter their PIN, otherwise use an alternate credit card.",
-    "41-0": "56",
-    "41-1": "No Card Record",
-    "41-2": "Fail",
-    "41-3": "The Customer’s bank has declined the transaction as the credit card number does not exist. The customer should use an alternate credit card.",
-    "42-0": "57",
-    "42-1": "Function Not Permitted to Cardholder",
-    "42-2": "Fail",
-    "42-3": "The Customer’s bank has declined the transaction as this credit card cannot be used for this type of transaction. The customer should use an alternate  \ncredit card.",
-    "43-0": "58",
-    "43-1": "Function Not Permitted to Terminal",
-    "43-2": "Fail",
-    "43-3": "The Customer’s bank has declined the transaction as this credit card cannot be used for this type of transaction. This may be associated with a test credit card number. The customer should use an alternate credit card.",
-    "44-0": "59",
-    "44-1": "Suspected Fraud",
-    "44-2": "Fail",
-    "44-3": "The customer’s bank has declined this transaction as the credit card appears to be fraudulent.",
-    "45-0": "60",
-    "45-1": "Acceptor Contact Acquirer",
-    "45-2": "Fail",
-    "45-3": "The customer’s bank (card issuer) has declined the transaction. The customer should contact their bank and retry the transaction.",
-    "46-0": "61",
-    "46-1": "Exceeds Withdrawal Limit",
-    "46-2": "Fail",
-    "46-3": "The customer’s bank has declined the transaction as it will exceed the customer’s card limit. The customer should use an alternate credit card.",
-    "47-0": "62",
-    "47-1": "Restricted Card",
-    "47-2": "Fail",
-    "47-3": "The customer’s bank has declined the transaction as the credit card has some restrictions. The customer should use an alternate credit card.",
-    "48-0": "63",
-    "48-1": "Security Violation",
-    "48-2": "Fail",
-    "48-3": "The customer’s bank has declined the transaction. The customer should use an alternate credit card.",
-    "49-0": "64",
-    "49-1": "Original Amount Incorrect",
-    "49-2": "Fail",
-    "49-3": "The customer’s bank has declined the transaction due to the amount attempting to be processed. The customer should check the transaction amount and try again.",
-    "50-0": "65",
-    "50-1": "Exceeds withdrawal",
-    "50-2": "Fail",
-    "50-3": "The customer’s bank has declined the transaction as the customer has exceeded the withdrawal frequency limit. The customer should use an alternate credit card.",
-    "51-0": "66",
-    "51-1": "Acceptor Contact Acquirer, Security",
-    "51-2": "Fail",
-    "51-3": "The customer’s bank has declined the transaction and request the Merchant to contact the bank. The customer should use an alternate credit card.",
-    "52-0": "67",
-    "52-1": "Capture Card",
-    "52-2": "Fail",
-    "52-3": "The customer’s bank has declined the transaction as the card is suspected to be counterfeit. The customer’s bank (Card Issuer) has requested that your customer’s credit card be retained. The customer should use an alternate credit card.",
-    "53-0": "75",
-    "53-1": "PIN Tries Exceeded",
-    "53-2": "Fail",
-    "53-3": "The customer’s bank has declined the transaction as the customer has entered the incorrect PIN more than three times. The customer should use an alternate credit card.",
-    "54-0": "82",
-    "54-1": "CVV Validation Error",
-    "54-2": "Fail",
-    "54-3": "The customer’s bank has declined the transaction as the CVV is incorrect. The customer should check the CVV details and try again. If not successful, the customer should use an alternate credit card.",
-    "55-0": "90",
-    "55-1": "Cutoff In Progress",
-    "55-2": "Fail",
-    "55-3": "The customer’s bank is temporarily not able to process this customer’s credit card. The customer should attempt to process this transaction again.",
-    "56-0": "91",
-    "56-1": "Card Issuer Unavailable",
-    "56-2": "Fail",
-    "56-3": "The customer’s bank is unable to be contacted to authorise the transaction. The customer should attempt to process this transaction again.",
-    "57-0": "92",
-    "57-1": "Unable To Route Transaction",
-    "57-2": "Fail",
-    "57-3": "The customer’s bank cannot be found for routing. This response code is often returned when the customer is using a test credit card number. The customer should attempt to process this transaction again.",
-    "58-0": "93",
-    "58-1": "Cannot Complete, Violation Of The Law",
-    "58-2": "Fail",
-    "58-3": "The customer’s bank has declined the transaction and request the customer to contact their bank. The customer should use an alternate credit card.",
-    "59-0": "94",
-    "59-1": "Duplicate Transaction",
-    "59-2": "Fail",
-    "59-3": "The customer’s bank has declined the transaction as this  \ntransaction appears to be a duplicate transmission. No action required.",
-    "60-0": "96",
-    "60-1": "System Error",
-    "60-2": "Fail",
-    "60-3": "The customer’s bank was not able to process the transaction. The customer should attempt to process this transaction again."
-  },
-  "cols": 4,
-  "rows": 61,
-  "align": [
-    "left",
-    "left",
-    "left",
-    "left"
-  ]
-}
-[/block]
+<Table align={["left","left","left","left"]}>
+  <thead>
+    <tr>
+      <th style={{ textAlign: "left" }}>
+        Code
+      </th>
 
+      <th style={{ textAlign: "left" }}>
+        Response Text
+      </th>
 
-## **Error Handling **
+      <th style={{ textAlign: "left" }}>
+        Result
+      </th>
+
+      <th style={{ textAlign: "left" }}>
+        Explanation
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        00
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Transaction Approved
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Successful
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The transaction was successful.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        01
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Refer to Issuer
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Refer to Issuer
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Refer to Issuer	Fail	The customer’s bank (Card Issuer) has indicated there is a problem with the credit card number. The customer should contact their bank. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        02
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Refer to Issuer, special
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has indicated there is a problem with the credit card number. The customer should contact their bank. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        03
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        No Merchant
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The Merchant ID is invalid, you should contact your Bank and ensure you have provided the correct Merchant Account Number.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        04
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Pick Up Card
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Pick Up Card	Fail	The customer’s bank (Card Issuer) has declined the transaction and requested that your customer’s credit card be retained. (card reported lost or stolen). The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        05
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Do Not Honour
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank has declined the transaction as the credit card number has failed a security check, or the funds have been frozen or depleted.\
+        The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        06
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Error
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction as there is a problem with the credit card number. The customer should contact their\
+        bank. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        07
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Pick Up Card, Special
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction and requested that your customer’s credit card be retained. (card reported lost or stolen) The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        08
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Honor With Identification
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Successful
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The transaction was successful. Some Banks use this code instead of ‘00’.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        09
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Request In Progress
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has indicated there is a problem with the credit card number. The customer should contact their bank. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        10
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Approved For Partial Amount
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Successful
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The transaction was successful.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        11
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Approved, VIP
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Successful
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The transaction was successful. (This code is not used in Australia.)
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        12
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Invalid Transaction
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction because of an invalid format or field. Check the transaction information and try processing the transaction again.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        13
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Invalid Amount
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        An invalid character (e.g. a dollar sign or a space) may be being passed to the gateway. Check your website’s code.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        14
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Invalid Card Number
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction as the Credit Card number does not exist. Check the credit card information and try processing the transaction again.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        15
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        No Issuer
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) does not exist. Check the credit card\
+        information and try processing the transaction again.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        16
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Approved, Update Track 3
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Successful
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The transaction was successful.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        19
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Re-enter Last Transaction
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The transaction has not been processed and the customer should attempt to process the transaction again.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        21
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        No Action Taken
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has indicated there is a problem with the credit card number. The customer should contact their bank. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        22
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Suspected Malfunction
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) cannot be contacted during the transaction. The customer should check the credit card information and try processing the transaction again.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        23
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Unacceptable Transaction Fee
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        An unspecified error has occurred.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        25
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Unable to Locate Record On File
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) does not recognise the credit card details. The customer should check the credit card information and try processing the transaction again.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        30
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Format Error
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) does not recognise the transaction details. The customer should check the transaction information and try processing the transaction again. Usually due to an incorrect TID.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        31
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Bank Not Supported By Switch
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction as it does not allow transactions originating through mail /telephone, fax, email or Internet orders. This error is associated customers attempting to use a Discover Card. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        33
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Expired Card, Capture
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction as Credit Card has expired or the date is incorrect. Check the expiry date in the transaction and try processing the transaction again.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        34
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Suspected Fraud, Retain Card
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction as there is a suspected fraud on this Credit Card number.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        35
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Card Acceptor, Contact Acquirer, Retain Card
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction and requested that the customer’s credit card be retained (card reported lost or stolen). The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        36
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Restricted Card, Retain Card
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction and requested that the customer’s credit card be retained. (card reported lost or stolen) The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        37
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Contact Acquirer Security Department, Retain Card
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction and requested that your customer’s credit card be retained. (card reported lost or stolen) The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        38
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        PIN Tries Exceeded, Capture
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction as the customer has entered the incorrect PIN three times. The customer’s bank (Card Issuer) has requested you retain the credit card. The customer should use an alternate credit card and contact their bank.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        39
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        No Credit Account
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank has declined the transaction as the Credit Card number used is not a credit account. The customer should use an alternate credit\
+        card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        40
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Function Not Supported
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction as it does not allow this type of transaction. The customer should use an alternate credit\
+        card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        41
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Lost Card
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction as the card has been reported lost. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        42
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        No Universal Account
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction as the account type selected is not valid for this credit card number. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        43
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Stolen Card
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction as the card has been reported stolen. The customer should use an alternate credit\
+        card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        44
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        No Investment Account
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction as the account type selected is not valid for this credit card number. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        51
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Insufficient Funds
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction as the credit card does not have sufficient funds. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        52
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        No Cheque Account
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction as the credit card number is associated to a cheque account that does not exist. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        53
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        No Savings Account
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction as the credit card number is associated to a savings account that does not exist. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        54
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Expired Card
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction as the credit card appears to have expired. The customer should check the expiry date\
+        entered and try again, or use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        55
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Incorrect PIN
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (Card Issuer) has declined the transaction as the customer has entered an incorrect PIN. The customer should re-enter their PIN, otherwise use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        56
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        No Card Record
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The Customer’s bank has declined the transaction as the credit card number does not exist. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        57
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Function Not Permitted to Cardholder
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The Customer’s bank has declined the transaction as this credit card cannot be used for this type of transaction. The customer should use an alternate\
+        credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        58
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Function Not Permitted to Terminal
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The Customer’s bank has declined the transaction as this credit card cannot be used for this type of transaction. This may be associated with a test credit card number. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        59
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Suspected Fraud
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank has declined this transaction as the credit card appears to be fraudulent.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        60
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Acceptor Contact Acquirer
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank (card issuer) has declined the transaction. The customer should contact their bank and retry the transaction.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        61
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Exceeds Withdrawal Limit
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank has declined the transaction as it will exceed the customer’s card limit. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        62
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Restricted Card
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank has declined the transaction as the credit card has some restrictions. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        63
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Security Violation
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank has declined the transaction. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        64
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Original Amount Incorrect
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank has declined the transaction due to the amount attempting to be processed. The customer should check the transaction amount and try again.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        65
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Exceeds withdrawal
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank has declined the transaction as the customer has exceeded the withdrawal frequency limit. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        66
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Acceptor Contact Acquirer, Security
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank has declined the transaction and request the Merchant to contact the bank. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        67
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Capture Card
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank has declined the transaction as the card is suspected to be counterfeit. The customer’s bank (Card Issuer) has requested that your customer’s credit card be retained. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        75
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        PIN Tries Exceeded
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank has declined the transaction as the customer has entered the incorrect PIN more than three times. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        82
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        CVV Validation Error
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank has declined the transaction as the CVV is incorrect. The customer should check the CVV details and try again. If not successful, the customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        90
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Cutoff In Progress
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank is temporarily not able to process this customer’s credit card. The customer should attempt to process this transaction again.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        91
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Card Issuer Unavailable
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank is unable to be contacted to authorise the transaction. The customer should attempt to process this transaction again.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        92
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Unable To Route Transaction
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank cannot be found for routing. This response code is often returned when the customer is using a test credit card number. The customer should attempt to process this transaction again.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        93
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Cannot Complete, Violation Of The Law
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank has declined the transaction and request the customer to contact their bank. The customer should use an alternate credit card.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        94
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Duplicate Transaction
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank has declined the transaction as this\
+        transaction appears to be a duplicate transmission. No action required.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        96
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        System Error
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The customer’s bank was not able to process the transaction. The customer should attempt to process this transaction again.
+      </td>
+    </tr>
+  </tbody>
+</Table>
+
+## **Error Handling**
 
 Common errors faced while creating a payment request or while initiating the transaction. 
 

@@ -436,7 +436,7 @@ next:
 ```
 
 > 🚧 Enabling White Label Feature
-> 
+>
 > Contact your UPayments Account Manager or [support@upayments.com](mailto:support@upayments.com) to enable the white label feature
 
 ***

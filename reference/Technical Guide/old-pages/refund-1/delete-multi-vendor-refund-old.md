@@ -18,8 +18,8 @@ next:
 Overview Description
 
 > 📘 Request Header
-> 
-> Add "Authorization": "Bearer {Token}" to the request header.
+>
+> Add "Authorization": "Bearer \{Token}" to the request header.
 
 # Request Model
 

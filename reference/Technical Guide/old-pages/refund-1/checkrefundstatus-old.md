@@ -18,8 +18,8 @@ next:
 This API is designed for checking the specific refund status of a transaction based on the orderId received after successfully creating a refund. 
 
 > 📘 Request Header
-> 
-> Add "Authorization": "Bearer {Token}" to the request header.
+>
+> Add "Authorization": "Bearer \{Token}" to the request header.
 
 ## Request
 

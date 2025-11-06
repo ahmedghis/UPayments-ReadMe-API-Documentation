@@ -25,42 +25,13 @@ Plug‑and‑play API gateway dramatically shortens time‑to‑market because m
 
 ### WooCommerce
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/a6eb18f-1-Upayments-plugin-list.png",
-        null,
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/a6eb18f-1-Upayments-plugin-list.png" />
 
 ***
 
 ### Shopify
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/e5776444a5b3a409983d1e221856405a768cef38a7d7436b8d3ad828e8cb5a08-image.png",
-        null,
-        ""
-      ],
-      "align": "center",
-      "sizing": "100% "
-    }
-  ]
-}
-[/block]
-
+<Image align="center" width="100% " src="https://files.readme.io/e5776444a5b3a409983d1e221856405a768cef38a7d7436b8d3ad828e8cb5a08-image.png" />
 
 ***
 
@@ -72,22 +43,7 @@ Plug‑and‑play API gateway dramatically shortens time‑to‑market because m
 
 ### Opencart
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/85e6850-image.png",
-        null,
-        ""
-      ],
-      "align": "center",
-      "border": true
-    }
-  ]
-}
-[/block]
-
+<Image align="center" className="border" border={true} src="https://files.readme.io/85e6850-image.png" />
 
 ***
 
@@ -99,18 +55,4 @@ Plug‑and‑play API gateway dramatically shortens time‑to‑market because m
 
 ### Odoo
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/b48124bf45bf9d01cfa63ed8d87e0057fddad6a88bc407cdc606c8369f9f4b07-image.png",
-        null,
-        ""
-      ],
-      "align": "center",
-      "sizing": "60% "
-    }
-  ]
-}
-[/block]
+<Image align="center" width="60% " src="https://files.readme.io/b48124bf45bf9d01cfa63ed8d87e0057fddad6a88bc407cdc606c8369f9f4b07-image.png" />

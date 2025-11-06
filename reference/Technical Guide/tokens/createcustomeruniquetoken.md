@@ -15,7 +15,7 @@ next:
 ---
 ## Request Model
 
-The request is a POST request with the following parameters: 	
+The request is a POST request with the following parameters: &#x9;
 
 | Input Parameter     | Type               | Length                      | Description                           |
 | :------------------ | :----------------- | :-------------------------- | :------------------------------------ |
@@ -44,5 +44,5 @@ Customer unique token created successfully
 ```
 
 > 📘 Try it now by editing the Body Params section
-> 
+>
 > Change values and click "Try It!" in the editor

@@ -139,7 +139,7 @@ next:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        The customer’s bank has declined the transaction as the credit card number has failed a security check, or the funds have been frozen or depleted.\
+        The customer’s bank has declined the transaction as the credit card number has failed a security check, or the funds have been frozen or depleted.  
         The customer should use an alternate credit card.
       </td>
     </tr>
@@ -158,7 +158,7 @@ next:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        The customer’s bank (Card Issuer) has declined the transaction as there is a problem with the credit card number. The customer should contact their\
+        The customer’s bank (Card Issuer) has declined the transaction as there is a problem with the credit card number. The customer should contact their  
         bank. The customer should use an alternate credit card.
       </td>
     </tr>
@@ -321,7 +321,7 @@ next:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        The customer’s bank (Card Issuer) does not exist. Check the credit card\
+        The customer’s bank (Card Issuer) does not exist. Check the credit card  
         information and try processing the transaction again.
       </td>
     </tr>
@@ -592,7 +592,7 @@ next:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        The customer’s bank has declined the transaction as the Credit Card number used is not a credit account. The customer should use an alternate credit\
+        The customer’s bank has declined the transaction as the Credit Card number used is not a credit account. The customer should use an alternate credit  
         card.
       </td>
     </tr>
@@ -611,7 +611,7 @@ next:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        The customer’s bank (Card Issuer) has declined the transaction as it does not allow this type of transaction. The customer should use an alternate credit\
+        The customer’s bank (Card Issuer) has declined the transaction as it does not allow this type of transaction. The customer should use an alternate credit  
         card.
       </td>
     </tr>
@@ -666,7 +666,7 @@ next:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        The customer’s bank (Card Issuer) has declined the transaction as the card has been reported stolen. The customer should use an alternate credit\
+        The customer’s bank (Card Issuer) has declined the transaction as the card has been reported stolen. The customer should use an alternate credit  
         card.
       </td>
     </tr>
@@ -757,7 +757,7 @@ next:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        The customer’s bank (Card Issuer) has declined the transaction as the credit card appears to have expired. The customer should check the expiry date\
+        The customer’s bank (Card Issuer) has declined the transaction as the credit card appears to have expired. The customer should check the expiry date  
         entered and try again, or use an alternate credit card.
       </td>
     </tr>
@@ -812,7 +812,7 @@ next:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        The Customer’s bank has declined the transaction as this credit card cannot be used for this type of transaction. The customer should use an alternate\
+        The Customer’s bank has declined the transaction as this credit card cannot be used for this type of transaction. The customer should use an alternate  
         credit card.
       </td>
     </tr>
@@ -1119,7 +1119,7 @@ next:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        The customer’s bank has declined the transaction as this\
+        The customer’s bank has declined the transaction as this  
         transaction appears to be a duplicate transmission. No action required.
       </td>
     </tr>
@@ -1146,7 +1146,7 @@ next:
 
 ## **Error Handling**
 
-Common errors faced while creating a payment request or while initiating the transaction. 
+Common errors faced while creating a payment request or while initiating the transaction.
 
 | Response Text                                                     | Explanation                                                                                                                                                                                                                                          |
 | :---------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1155,3 +1155,48 @@ Common errors faced while creating a payment request or while initiating the tra
 | Unauthorized access                                               | Pass the correct API Key (Bearer Token) provided for your Production environment or Sandbox environment                                                                                                                                              |
 | You are not white label user. To enable please contact to support | Contact your UPayments Account Manager to enable Whitelabeled API feature                                                                                                                                                                            |
 | Transaction not found                                             | Incorrrect `track_id `was passed while trying to fetch payment status                                                                                                                                                                                |
+
+<br />
+
+## **Payment Restrictions**
+
+Due to regulatory and risk factors, UPayments imposes payment restrictions based on the cardholder's country and the issuing bank's location.
+
+**🌍 Restricted Cardholder Countries**
+
+Transactions originating from cardholders in the following countries will be explicitly blocked at the point of initiation:
+
+* Afghanistan
+* Bangladesh
+* Belarus
+* Bolivia
+* Brazil
+* Chile
+* China
+* Colombia
+* Czech Republic
+* Hong Kong
+* Indonesia
+* Iran
+* Jordan
+* Korea
+* Poland
+* Russia
+* Seychelles
+* Thailand
+* Venezuela
+* Vietnam
+* Yemen
+
+<br />
+
+**🏦 Restricted Issuing Bank Locations**
+
+Payments will be blocked if the location of the bank issuing the payment card is in Europe or North America.
+
+| Region        | Affected (Bank Location)                                                                    |
+| :------------ | :------------------------------------------------------------------------------------------ |
+| Europe        | All countries within the European continent.                                                |
+| North America | All countries within the North American continent (including the US, Canada, Mexico, etc.). |
+
+<br />

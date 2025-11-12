@@ -1199,8 +1199,8 @@ Payments will be blocked if the location of the bank issuing the payment card is
 | Europe        | All countries within the European continent.                                                |
 | North America | All countries within the North American continent (including the US, Canada, Mexico, etc.). |
 
-<Callout icon="📘">
-  **Developer Note: **Implement a client-side block where possible to prevent transactions from these regions from reaching the API, reducing unnecessary decline rates.
+<Callout icon="📘" theme="info">
+  **Developer Note:** Implement a client-side block where possible to prevent transactions from these regions from reaching the API, reducing unnecessary decline rates.
 </Callout>
 
 <br />

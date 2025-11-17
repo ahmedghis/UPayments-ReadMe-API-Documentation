@@ -2,7 +2,7 @@
 title: Get Multi-merchant Refund Status
 excerpt: >-
   This API is designed for checking the refund status of a transaction based on
-  the order_id received after successful payment.
+  the order_id received after Refund request..
 api:
   file: sandbox-api-base-url.json
   operationId: checkrefundstatus

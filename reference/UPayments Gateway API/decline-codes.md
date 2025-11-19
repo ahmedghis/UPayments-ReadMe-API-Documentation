@@ -1194,10 +1194,10 @@ Transactions originating from cardholders in the following countries will be exp
 
 Payments will be blocked if the location of the bank issuing the payment card is in Europe or North America.
 
-| Region        | Affected (Bank Location)                                                                    |
-| :------------ | :------------------------------------------------------------------------------------------ |
-| Europe        | All countries within the European continent.                                                |
-| North America | All countries within the North American continent (including the US, Canada, Mexico, etc.). |
+| Region        | Affected (Bank Location)                                                              |
+| :------------ | :------------------------------------------------------------------------------------ |
+| Europe        | All countries within the European continent.                                          |
+| North America | All countries within the North American continent (including the US, Canada, Mexico). |
 
 <Callout icon="📘" theme="info">
   **Developer Note:** Implement a client-side block where possible to prevent transactions from these regions from reaching the API, reducing unnecessary decline rates.

@@ -1854,6 +1854,18 @@
         },
         "parameters": []
       }
+    },
+    "/new-endpoint-2": {
+      "get": {
+        "description": "",
+        "operationId": "get_new-endpoint-2",
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "parameters": []
+      }
     }
   },
   "x-readme": {

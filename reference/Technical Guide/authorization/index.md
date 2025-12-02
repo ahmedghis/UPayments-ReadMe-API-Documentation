@@ -58,3 +58,13 @@ The following objects are used across one or more API requests.
 | :-------------- | :----- | :--------- | :------------------------------------------------------------------------------------------------------------------- |
 | src             | String | 10         | Specifies the payment source (e.g., knet, "cc" for credit card, samsung-pay, apple-pay, apple-pay-knet, google-pay). |
 
+<br />
+
+### Customer Model
+
+| Input Parameter | Type   | Max Length | Description                                           |
+| :-------------- | :----- | :--------- | :---------------------------------------------------- |
+| uniqueId        | String | 100        | Unique identifier for the customer.                   |
+| name            | String | 100        | Customer's full name.                                 |
+| email           | String | 100        | Customer's email address.                             |
+| mobile          | String | 20         | Customer's mobile number, including the country code. |

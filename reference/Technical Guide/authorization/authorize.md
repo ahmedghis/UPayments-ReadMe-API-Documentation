@@ -18,17 +18,17 @@ metadata:
 
 The request is a POST request with the following parameters:
 
-| Input Parameter | Type                          | Length | Description                                                            |
-| :-------------- | :---------------------------- | :----- | :--------------------------------------------------------------------- |
-| products        | Array of Products             | -      | Details of the items being purchased.                                  |
-| order           | Object (Order Model)          | -      | Order details including amount and currency for authorization.         |
-| paymentGateway  | Object (PaymentGateway Model) | -      | Payment gateway configuration.                                         |
-| language        | String                        | 5      | Preferred language for the payment page (e.g., "en").                  |
-| reference.id    | String                        | 50     | Unique reference ID for the specific authorization request.            |
-| customer        | Object (Customer Model)       | -      | Customer contact and identifier information.                           |
-| returnUrl       | String (URL)                  | 255    | URL to redirect to upon successful payment completion.                 |
-| cancelUrl       | String (URL)                  | 255    | URL to redirect to if the customer cancels the payment.                |
-| notificationUrl | String (URL)                  | 255    | Merchant endpoint for receiving asynchronous status updates (webhook). |
+| Input Parameter | Type                                                                                                                                                                                                             | Length | Description                                                            |
+| :-------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----- | :--------------------------------------------------------------------- |
+| products        | <Anchor label="Array of Products (Product Model)" target="_blank" href="https://developers.upayments.com/reference/authorization#product-model-used-in-authorize-api">Array of Products (Product Model)</Anchor> | -      | Details of the items being purchased.                                  |
+| order           | <Anchor label="Object (Order Model)" target="_blank" href="https://developers.upayments.com/reference/authorization#order-model-used-in-all-apis">Object (Order Model)</Anchor>                                  | -      | Order details including amount and currency for authorization.         |
+| paymentGateway  | <Anchor label="Object (PaymentGateway Model)" target="_blank" href="https://developers.upayments.com/reference/authorization#payment-gateway-model-used-in-all-apis">Object (PaymentGateway Model)</Anchor>      | -      | Payment gateway configuration.                                         |
+| language        | String                                                                                                                                                                                                           | 5      | Preferred language for the payment page (e.g., "en").                  |
+| reference.id    | String                                                                                                                                                                                                           | 50     | Unique reference ID for the specific authorization request.            |
+| customer        | [Object (Customer Model)](https://developers.upayments.com/reference/authorize#customer-model)                                                                                                                   | -      | Customer contact and identifier information.                           |
+| returnUrl       | String (URL)                                                                                                                                                                                                     | 255    | URL to redirect to upon successful payment completion.                 |
+| cancelUrl       | String (URL)                                                                                                                                                                                                     | 255    | URL to redirect to if the customer cancels the payment.                |
+| notificationUrl | String (URL)                                                                                                                                                                                                     | 255    | Merchant endpoint for receiving asynchronous status updates (webhook). |
 
 <br />
 

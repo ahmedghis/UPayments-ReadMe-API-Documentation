@@ -436,8 +436,22 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "Result": {
-                    "value": "{\n    \"status\": true,\n    \"message\": \"Refund invoice generated successfully\",\n    \"data\": {\n        \"orderId\": \"64Jw0r3REb9bf8387beea04c368be502649d3fcbc89bf8396c78ea404cbe376e3ec6c9c577\",\n        \"refundOrderId\": \"9bf8396c78ea404cbe376e3ec6c9c577\",\n        \"refundArn\": \"9bf8387bd32d45dda56f6c1c009eca4f\"\n    }\n}"
+                  "Created": {
+                    "summary": "Created",
+                    "value": {
+                      "status": true,
+                      "message": "Refund approval request created successfully",
+                      "data": {
+                        "orderId": "019a6d41a380ac23b432eed0b632e056",
+                        "refundOrderId": "019a6d41a380ac23b432eed0b632e056",
+                        "refundArn": "019a6d41a380ac23b432eed0b632e057v2",
+                        "refunRequestId": "REQ019a6d41a380ac23b432eed0b632e056"
+                      }
+                    }
+                  },
+                  "Created 1": {
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Refund invoice generated successfully\",\n    \"data\": {\n        \"orderId\": \"64Jw0r3REb9bf8387beea04c368be502649d3fcbc89bf8396c78ea404cbe376e3ec6c9c577\",\n        \"refundOrderId\": \"9bf8396c78ea404cbe376e3ec6c9c577\",\n        \"refundArn\": \"9bf8387bd32d45dda56f6c1c009eca4f\"\n    }\n}",
+                    "summary": "Created 1"
                   }
                 },
                 "schema": {

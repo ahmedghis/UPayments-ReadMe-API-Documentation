@@ -1,5 +1,5 @@
 ---
-title: get
+title: Capture
 api:
   file: sandbox-api-base-url.json
   operationId: get_new-endpoint-1

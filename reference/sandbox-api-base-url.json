@@ -696,7 +696,7 @@
         "operationId": "checkpaymentstatus",
         "parameters": [
           {
-            "name": "order_id",
+            "name": "track_id",
             "in": "path",
             "schema": {
               "type": "string",
@@ -1864,12 +1864,7 @@
             "description": ""
           }
         },
-        "parameters": [],
-        "security": [
-          {
-            "sec0": []
-          }
-        ]
+        "parameters": []
       }
     }
   },

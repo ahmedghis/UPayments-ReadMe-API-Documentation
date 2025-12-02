@@ -49,13 +49,30 @@ Customer unique token created successfully
 | data.link       | String (URL) | 100        | The payment URL to which the customer must be redirected to complete the authorization.                  |
 | data.trackId    | String       | 20         | A unique tracking ID for the authorization session.                                                      |
 
-```json Response
+```json Success Response
 {
     "status": true,
-    "message": "Payment link generated successfully",
+    "message": "Data received successfully",
     "data": {
-        "link": "https://dev-apiv2.upayments.com/merchant/?session_id=20250815013010856737489181515769970363960300194",
-        "trackId": "019a338a6f59089a392ac76862130dbf"
+        "payMit": {
+            "result": "SUCCESS",
+            "order": {
+                "status": "VOID"
+            }
+        },
+        "updateSessionTokenMitData": null,
+        "transactionData": {
+            "redirect_url": "https://upayments.com/en/?payment_id=7618068836316276204807&result=REVERSED&post_date=&tran_id=&ref=019a33decb4ac93ebd92b531c60ecb8e&track_id=019a33de7a051a6979fd488dfc3da0ea&auth=&order_id=019a33decb47ff29650c2370edf59407&requested_order_id=202210101255255144669&refund_order_id=019a33decb47ff29650c2370edf59407&payment_type=card&invoice_id=19124092&transaction_date=2025-10-30 09:10:48&receipt_id=019a33decb47ff29650c2370edf59407"
+        }
     }
 }
 ```
+```json Forbidden Response
+{
+    "status": false,
+    "message": "Transaction is partially captured. We can not proceed for VOID",
+    "data": []
+}
+```
+
+<br />

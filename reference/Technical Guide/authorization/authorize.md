@@ -87,16 +87,22 @@ The request is a POST request with the following parameters:
 
 Customer unique token created successfully
 
-```json
+### Response Model
+
+| Input Parameter | Type         | Max Length | Description                                                                                              |
+| :-------------- | :----------- | :--------- | :------------------------------------------------------------------------------------------------------- |
+| status          | String       | 100        | `true `if the request was successfully processed (not necessarily authorized, but a link was generated). |
+| message         | String       | 100        | A descriptive message regarding the operation.                                                           |
+| data.link       | String (URL) | 100        | The payment URL to which the customer must be redirected to complete the authorization.                  |
+| data.trackId    | String       | 20         | A unique tracking ID for the authorization session.                                                      |
+
+```json Response
 {
-  "status": true,
-  "message": "Customer unique token created successfully",
-  "data": {
-    "customerUniqueToken": 9904917379121
-  }
+    "status": true,
+    "message": "Payment link generated successfully",
+    "data": {
+        "link": "https://dev-apiv2.upayments.com/merchant/?session_id=20250815013010856737489181515769970363960300194",
+        "trackId": "019a338a6f59089a392ac76862130dbf"
+    }
 }
 ```
-
-> 📘 Try it now by editing the Body Params section
->
-> Change values and click "Try It!" in the editor

@@ -1,0 +1,4 @@
+---
+title: /authorize
+hidden: false
+---

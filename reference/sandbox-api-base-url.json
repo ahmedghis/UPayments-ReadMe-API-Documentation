@@ -1856,7 +1856,7 @@
       }
     },
     "/authorize": {
-      "get": {
+      "post": {
         "description": "",
         "operationId": "get_new-endpoint-2",
         "responses": {
@@ -1864,7 +1864,29 @@
             "description": ""
           }
         },
-        "parameters": []
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "products": {
+                    "type": "array",
+                    "items": {
+                      "properties": {},
+                      "type": "object"
+                    },
+                    "description": "{             \"name\": \"Logitech K380\",             \"description\": \"Logitech K380 \\/ Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",             \"price\": 0.005,             \"quantity\": 1         }"
+                  }
+                },
+                "required": [
+                  "products"
+                ]
+              }
+            }
+          }
+        }
       }
     }
   },

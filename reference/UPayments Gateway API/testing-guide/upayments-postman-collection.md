@@ -36,5 +36,4 @@ Please watch the following video and follow the steps:
 
 <PostmanRunButton 
   collectionId="23496445-03a24396-5b76-49c6-8104-07ee8d94cb81" 
-  collectionUrl="https://www.postman.com/upayments/uinterface-api/collection/23496445-03a24396-5b76-49c6-8104-07ee8d94cb81"
-/>
+  collectionUrl="https://www.postman.com/upayments/uinterface-api/collection/23496445-03a24396-5b76-49c6-8104-07ee8d94cb81"/>

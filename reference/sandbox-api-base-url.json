@@ -24,6 +24,161 @@
     }
   ],
   "paths": {
+    "/create-customer-unique-token": {
+      "post": {
+        "summary": "Create Customer Unique Token",
+        "description": "Users can create customer unique token for saving Credit/Debit cards",
+        "operationId": "createcustomeruniquetoken",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "Bearer jtest123"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "customerUniqueToken": {
+                    "type": "string",
+                    "description": "Insert your own Customer Unique Token",
+                    "default": "9904917379121"
+                  }
+                }
+              },
+              "examples": {
+                "Request": {
+                  "value": {
+                    "customerUniqueToken": "9904917379121"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Customer unique token created successfully\",\n    \"data\": {\n        \"customerUniqueToken\": 9904917379121\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": true,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Customer unique token created successfully"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "customerUniqueToken": {
+                          "type": "integer",
+                          "example": 9904917379121,
+                          "default": 0
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n  \"message\": \"Unauthorized\"\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n  \"message\": \"Not a valid API request\"\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Not a valid API request"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "422",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"message\": \"Customer unique token already exist\",\n    \"errors\": {\n        \"customerUniqueToken\": [\n            \"Customer unique token already exist\"\n        ]\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Customer unique token already exist"
+                    },
+                    "errors": {
+                      "type": "object",
+                      "properties": {
+                        "customerUniqueToken": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "example": "Customer unique token already exist"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": []
+      }
+    },
     "/add-card": {
       "post": {
         "summary": "Add Card",
@@ -1702,18 +1857,6 @@
         "parameters": []
       }
     },
-    "/new-endpoint-1": {
-      "get": {
-        "description": "",
-        "operationId": "get_new-endpoint-1",
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "parameters": []
-      }
-    },
     "/authorize": {
       "get": {
         "description": "",
@@ -1726,159 +1869,16 @@
         "parameters": []
       }
     },
-    "/create-customer-unique-token": {
-      "post": {
-        "summary": "Create Customer Unique Token",
-        "description": "Users can create customer unique token for saving Credit/Debit cards",
-        "operationId": "createcustomeruniquetoken",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "schema": {
-              "type": "string",
-              "default": "Bearer jtest123"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "customerUniqueToken": {
-                    "type": "string",
-                    "description": "Insert your own Customer Unique Token",
-                    "default": "9904917379121"
-                  }
-                }
-              },
-              "examples": {
-                "Request": {
-                  "value": {
-                    "customerUniqueToken": "9904917379121"
-                  }
-                }
-              }
-            }
-          }
-        },
+    "/charge": {
+      "get": {
+        "description": "",
+        "operationId": "get_new-endpoint-1",
         "responses": {
-          "201": {
-            "description": "201",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": "{\n    \"status\": true,\n    \"message\": \"Customer unique token created successfully\",\n    \"data\": {\n        \"customerUniqueToken\": 9904917379121\n    }\n}"
-                  }
-                },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "boolean",
-                      "example": true,
-                      "default": true
-                    },
-                    "message": {
-                      "type": "string",
-                      "example": "Customer unique token created successfully"
-                    },
-                    "data": {
-                      "type": "object",
-                      "properties": {
-                        "customerUniqueToken": {
-                          "type": "integer",
-                          "example": 9904917379121,
-                          "default": 0
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "401",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": "{\n  \"message\": \"Unauthorized\"\n}"
-                  }
-                },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string",
-                      "example": "Unauthorized"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "403",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": "{\n  \"message\": \"Not a valid API request\"\n}"
-                  }
-                },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string",
-                      "example": "Not a valid API request"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "422",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": "{\n    \"message\": \"Customer unique token already exist\",\n    \"errors\": {\n        \"customerUniqueToken\": [\n            \"Customer unique token already exist\"\n        ]\n    }\n}"
-                  }
-                },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string",
-                      "example": "Customer unique token already exist"
-                    },
-                    "errors": {
-                      "type": "object",
-                      "properties": {
-                        "customerUniqueToken": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "example": "Customer unique token already exist"
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
+          "200": {
+            "description": ""
           }
         },
-        "deprecated": false,
-        "security": []
+        "parameters": []
       }
     }
   },

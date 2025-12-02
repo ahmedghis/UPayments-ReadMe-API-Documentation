@@ -18,10 +18,15 @@ metadata:
 
 The request is a POST request with the following parameters:
 
-| Input Parameter | Type                 | Length | Description                                                    |
-| :-------------- | :------------------- | :----- | :------------------------------------------------------------- |
-| products        | Array of Products    | -      | Details of the items being purchased.                          |
-| order           | Object (Order Model) | -      | Order details including amount and currency for authorization. |
+| Input Parameter | Type                          | Length | Description                                                    |
+| :-------------- | :---------------------------- | :----- | :------------------------------------------------------------- |
+| products        | Array of Products             | -      | Details of the items being purchased.                          |
+| order           | Object (Order Model)          | -      | Order details including amount and currency for authorization. |
+| paymentGateway  | Object (PaymentGateway Model) | -      | Payment gateway configuration.                                 |
+| language        | String                        | 5      | Preferred language for the payment page (e.g., "en").          |
+| reference.id    | String                        | 50     | Unique reference ID for the specific authorization request.    |
+| customer        | Object (Customer Model)       | -      | Customer contact and identifier information.                   |
+|                 |                               |        |                                                                |
 
 ```json Create Token Request
 {

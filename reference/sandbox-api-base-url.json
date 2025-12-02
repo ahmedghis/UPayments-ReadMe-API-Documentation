@@ -1845,18 +1845,7 @@
         "security": []
       }
     },
-    "/authorize": {
-      "get": {
-        "description": "",
-        "operationId": "get_new-endpoint-2",
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "parameters": []
-      }
-    },
+    "/authorize": {},
     "/charge": {
       "get": {
         "description": "",

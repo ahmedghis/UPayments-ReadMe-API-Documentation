@@ -26,6 +26,8 @@ The request is a POST request with the following parameters:
 | language        | String                        | 5      | Preferred language for the payment page (e.g., "en").          |
 | reference.id    | String                        | 50     | Unique reference ID for the specific authorization request.    |
 | customer        | Object (Customer Model)       | -      | Customer contact and identifier information.                   |
+| returnUrl       | String (URL)                  | 255    | URL to redirect to upon successful payment completion.         |
+| cancelUrl       | String (URL)                  | 255    | URL to redirect to if the customer cancels the payment.        |
 |                 |                               |        |                                                                |
 
 ```json Create Token Request

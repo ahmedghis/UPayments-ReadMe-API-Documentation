@@ -1845,18 +1845,6 @@
         "security": []
       }
     },
-    "/new-endpoint": {
-      "get": {
-        "description": "",
-        "operationId": "get_new-endpoint",
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "parameters": []
-      }
-    },
     "/authorize": {
       "get": {
         "description": "",
@@ -1873,6 +1861,18 @@
       "get": {
         "description": "",
         "operationId": "get_new-endpoint-1",
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/void": {
+      "get": {
+        "description": "",
+        "operationId": "get_new-endpoint",
         "responses": {
           "200": {
             "description": ""

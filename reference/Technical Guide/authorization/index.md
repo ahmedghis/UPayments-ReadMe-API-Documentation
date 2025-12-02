@@ -10,6 +10,11 @@ deprecated: false
 hidden: true
 metadata:
   robots: index
+next:
+  pages:
+    - slug: authorize
+      title: Authorize
+      type: endpoint
 ---
 ## Shared Request Data Models
 

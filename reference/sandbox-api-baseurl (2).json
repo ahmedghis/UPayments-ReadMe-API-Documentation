@@ -1,0 +1,1974 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "sandbox-api-base-urlV2.1",
+    "version": "2.1"
+  },
+  "servers": [
+    {
+      "url": "https://sandboxapi.upayments.com/api/v1/"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/create-customer-unique-token": {
+      "post": {
+        "summary": "Create Customer Unique Token",
+        "description": "Users can create customer unique token for saving Credit/Debit cards",
+        "operationId": "createcustomeruniquetoken",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "Bearer jtest123"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "customerUniqueToken": {
+                    "type": "string",
+                    "description": "Insert your own Customer Unique Token",
+                    "default": "9904917379121"
+                  }
+                }
+              },
+              "examples": {
+                "Request": {
+                  "value": {
+                    "customerUniqueToken": "9904917379121"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Customer unique token created successfully\",\n    \"data\": {\n        \"customerUniqueToken\": 9904917379121\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": true,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Customer unique token created successfully"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "customerUniqueToken": {
+                          "type": "integer",
+                          "example": 9904917379121,
+                          "default": 0
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n  \"message\": \"Unauthorized\"\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n  \"message\": \"Not a valid API request\"\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Not a valid API request"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "422",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"message\": \"Customer unique token already exist\",\n    \"errors\": {\n        \"customerUniqueToken\": [\n            \"Customer unique token already exist\"\n        ]\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Customer unique token already exist"
+                    },
+                    "errors": {
+                      "type": "object",
+                      "properties": {
+                        "customerUniqueToken": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "example": "Customer unique token already exist"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": []
+      }
+    },
+    "/add-card": {
+      "post": {
+        "summary": "Add Card",
+        "description": "User card details are stored securely and easily accessible for future transactions.",
+        "operationId": "addcard",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "Bearer jtest123"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "customerUniqueToken": {
+                    "type": "string",
+                    "description": "Insert your own Customer Unique Token",
+                    "default": "9904917379121"
+                  },
+                  "returnUrl": {
+                    "type": "string",
+                    "description": "Pass the redirect URL here",
+                    "default": "https://webhook.site/d7c6e1c8-b98b-4f77-8b51-b487540df336"
+                  }
+                }
+              },
+              "examples": {
+                "Request Example": {
+                  "value": {
+                    "customerUniqueToken": "8866268287",
+                    "returnUrl": "https://upayments.com/en/"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Data received successfully\",\n    \"data\": {\n        \"link\": \"https://sandbox.upayments.com/my-cards?session_id=0667021n1210651V22U2FHj75672416644M754i1254kC2\"\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": true,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Data received successfully"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "link": {
+                          "type": "string",
+                          "example": "https://sandbox.upayments.com/my-cards?session_id=0667021n1210651V22U2FHj75672416644M754i1254kC2"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": []
+      }
+    },
+    "/retrieve-customer-cards": {
+      "post": {
+        "summary": "Retrieve Cards",
+        "description": "Retrieve customer's cards from token",
+        "operationId": "retrievecustomercards",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "Bearer jtest123"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "customerUniqueToken": {
+                    "type": "string",
+                    "description": "Insert your own Customer Unique Token",
+                    "default": "9904917379121"
+                  }
+                }
+              },
+              "examples": {
+                "Request Example": {
+                  "value": {
+                    "customerUniqueToken": "9904917379121"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Card received successfully\",\n    \"data\": {\n        \"customerCards\": [\n            {\n                \"brand\": \"MASTERCARD\",\n                \"number\": \"512345xxxxxx0008\",\n                \"scheme\": \"MASTERCARD\",\n                \"token\": \"9707735648585576\"\n            },\n            {\n                \"brand\": \"MASTERCARD\",\n                \"number\": \"512345xxxxxx2513\",\n                \"scheme\": \"MASTERCARD\",\n                \"token\": \"9851918838414013\"\n            }\n        ]\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": true,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Card received successfully"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "customerCards": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "brand": {
+                                "type": "string",
+                                "example": "MASTERCARD"
+                              },
+                              "number": {
+                                "type": "string",
+                                "example": "512345xxxxxx0008"
+                              },
+                              "scheme": {
+                                "type": "string",
+                                "example": "MASTERCARD"
+                              },
+                              "token": {
+                                "type": "string",
+                                "example": "9707735648585576"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": []
+      }
+    },
+    "/create-refund": {
+      "post": {
+        "summary": "Create Refund",
+        "description": "Single refund from order id",
+        "operationId": "refund",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "Bearer jtest123"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "orderId": {
+                    "type": "string",
+                    "default": "202210101255255144669"
+                  },
+                  "totalPrice": {
+                    "type": "string",
+                    "default": "1"
+                  },
+                  "customerFirstName": {
+                    "type": "string",
+                    "default": "Refund"
+                  },
+                  "customerEmail": {
+                    "type": "string",
+                    "default": "refund@upayment.com"
+                  },
+                  "customerMobileNumber": {
+                    "type": "string",
+                    "default": "+96512345678"
+                  },
+                  "reference": {
+                    "type": "string",
+                    "default": "11223344"
+                  },
+                  "notifyUrl": {
+                    "type": "string",
+                    "default": "https://webhook.site/b2098235-3dc0-4ec2-b8dd-52983c51cae9"
+                  }
+                }
+              },
+              "examples": {
+                "Request Example": {
+                  "value": {
+                    "orderId": "202210101255255144669",
+                    "totalPrice": 1,
+                    "customerFirstName": "Refund",
+                    "customerEmail": "refund@upayment.com",
+                    "customerMobileNumber": "+96512345678",
+                    "reference": "11223344",
+                    "notifyUrl": "https://webhook.site/b2098235-3dc0-4ec2-b8dd-52983c51cae9"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Refund invoice generated successfully\",\n    \"data\": {\n        \"orderId\": \"64Jw0r3REb9bf8387beea04c368be502649d3fcbc89bf8396c78ea404cbe376e3ec6c9c577\",\n        \"refundOrderId\": \"9bf8396c78ea404cbe376e3ec6c9c577\",\n        \"refundArn\": \"9bf8387bd32d45dda56f6c1c009eca4f\"\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": true,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Refund invoice generated successfully"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "orderId": {
+                          "type": "string",
+                          "example": "64Jw0r3REb9bf8387beea04c368be502649d3fcbc89bf8396c78ea404cbe376e3ec6c9c577"
+                        },
+                        "refundOrderId": {
+                          "type": "string",
+                          "example": "9bf8396c78ea404cbe376e3ec6c9c577"
+                        },
+                        "refundArn": {
+                          "type": "string",
+                          "example": "9bf8387bd32d45dda56f6c1c009eca4f"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": []
+      }
+    },
+    "/delete-refund": {
+      "get": {
+        "summary": "Delete Refund (Cancel Refund)",
+        "description": "Single Delete Refund (Cancel Refund) by order id",
+        "operationId": "delete-refund",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "Bearer jtest123"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "orderId": {
+                    "type": "string",
+                    "default": "202210101255255144669"
+                  },
+                  "refundOrderId": {
+                    "type": "string",
+                    "default": "9bf8396c78ea404cbe376e3ec6c9c577"
+                  }
+                }
+              },
+              "examples": {
+                "Request Example": {
+                  "value": {
+                    "orderId": "202210101255255144669",
+                    "refundOrderId": "9bf8396c78ea404cbe376e3ec6c9c577"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Refund Invoice is deleted\",\n    \"data\": {\n        \"order_id\": \"k4eJmnNR8pME3OdxVO6m202210101255255144669168767109617317875056497d138ae43fpQ7MVOgvFkaeLckgydR7zPdt6vNiVpNa\",\n        \"refund_order_id\": \"pQ7MVOgvFkaeLckgydR7zPdt6vNiVpNa\"\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": true,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Refund Invoice is deleted"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "order_id": {
+                          "type": "string",
+                          "example": "k4eJmnNR8pME3OdxVO6m202210101255255144669168767109617317875056497d138ae43fpQ7MVOgvFkaeLckgydR7zPdt6vNiVpNa"
+                        },
+                        "refund_order_id": {
+                          "type": "string",
+                          "example": "pQ7MVOgvFkaeLckgydR7zPdt6vNiVpNa"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": []
+      }
+    },
+    "/delete-multivendor-refund": {
+      "post": {
+        "summary": "Delete Refund",
+        "description": "",
+        "operationId": "delete-multi-merchant-refund",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "bearer jtest123"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "orderId": {
+                    "type": "string",
+                    "default": "Zl1a64XJx3mv1GZnrG2l1670058921116463366638b13a9ef214rjSUPbzflGBK955Z6dh45W2ptuOyqkVd"
+                  },
+                  "refundOrderId": {
+                    "type": "string",
+                    "default": "rjSUPbzflGBK955Z6dh45W2ptuOyqkVd"
+                  },
+                  "generatedInvoiceId": {
+                    "type": "string",
+                    "default": "WVIwcXlvQndhcQ=="
+                  }
+                }
+              },
+              "examples": {
+                "Request Example": {
+                  "value": {
+                    "orderId": "Zl1a64XJx3mv1GZnrG2l1670058921116463366638b13a9ef214rjSUPbzflGBK955Z6dh45W2ptuOyqkVd",
+                    "refundOrderId": "rjSUPbzflGBK955Z6dh45W2ptuOyqkVd",
+                    "generatedInvoiceId": "WVIwcXlvQndhcQ=="
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Refund invoice delete successfully\",\n    \"data\": {\n        \"order_id\": \"k4eJmnNR8pME3OdxVO6m20221010125525514466916880191941658236257649d20fa014b0HGHHDwCEVkIzdHmYmvbE1zg3SEytjmWS\",\n        \"refund_order_id\": \"HGHHDwCEVkIzdHmYmvbE1zg3SEytjmWS\"\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": true,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Refund invoice delete successfully"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "order_id": {
+                          "type": "string",
+                          "example": "k4eJmnNR8pME3OdxVO6m20221010125525514466916880191941658236257649d20fa014b0HGHHDwCEVkIzdHmYmvbE1zg3SEytjmWS"
+                        },
+                        "refund_order_id": {
+                          "type": "string",
+                          "example": "HGHHDwCEVkIzdHmYmvbE1zg3SEytjmWS"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": []
+      }
+    },
+    "/get-payment-status/{track_id}": {
+      "get": {
+        "summary": "Get Payment Status",
+        "description": "",
+        "operationId": "checkpaymentstatus",
+        "parameters": [
+          {
+            "name": "track_id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "default": "9bf8387bd32d45dda56f6c1c009eca4f"
+            },
+            "required": true
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "Bearer e66a94d579cf75fba327ff716ad68c53aae11528"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Response received successfully\",\n    \"data\": {\n        \"transaction\": {\n            \"order_id\": \"9bf8387beea04c368be502649d3fcbc8\",\n            \"refund_order_id\": \"9bf8387beea04c368be502649d3fcbc8\",\n            \"payment_id\": \"100412610000005799\",\n            \"result\": \"CAPTURED\",\n            \"payment_type\": \"knet\",\n            \"track_id\": \"9bf8387bd32d45dda56f6c1c009eca4f\",\n            \"transaction_date\": \"2024-05-05 13:14:01\",\n            \"is_save_card\": false,\n            \"from_plugin\": false,\n            \"product_details\": \"{\\\"title\\\":[\\\"Logitech K380\\\",\\\"Logitech M171 Wireless Optical Mouse\\\"],\\\"name\\\":[\\\"Logitech K380 \\\\/ Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\\\",\\\"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\\\"],\\\"price\\\":[10,10],\\\"qty\\\":[1,1],\\\"more_details\\\":\\\"\\\"}\",\n            \"reference\": \"202210101202210101\",\n            \"total_paid_non_kwd\": \"20.000\",\n            \"total_price\": \"20.000\",\n            \"currency_type\": \"KWD\",\n            \"status\": \"done\",\n            \"session_id\": \"de561c446f23ff03884dde2c81707219\",\n            \"error_url\": \"https://error.com\",\n            \"success_url\": \"https://upayments.com/en/\",\n            \"redirect_url\": \"https://upayments.com/en/?payment_id=100412610000005799&result=CAPTURED&post_date=&tran_id=&ref=&track_id=9bf8387bd32d45dda56f6c1c009eca4f&auth=&order_id=9bf8387beea04c368be502649d3fcbc8&requested_order_id=202210101255255144669&refund_order_id=9bf8387beea04c368be502649d3fcbc8&payment_type=knet&invoice_id=5973181&transaction_date=2024-05-05 01:05:14&receipt_id=9bf8387beea04c368be502649d3fcbc8&trn_udf=User define data\",\n            \"notify_url\": \"https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216\",\n            \"notify_url_called\": true,\n            \"notify_url_response\": \"{\\\"success\\\":true,\\\"message\\\":\\\"Success\\\",\\\"data\\\":null}\",\n            \"whitelabled\": true,\n            \"customer_id\": 2962509,\n            \"customer_unique_id\": \"2129879kjbljg767881\",\n            \"merchant_requested_order_id\": \"202210101255255144669\",\n            \"extra_merchants_data\": null,\n            \"is_paid_from_knet\": true,\n            \"is_paid_from_cc\": false,\n            \"is_from_nbk\": false,\n            \"customer_extra_data\": \"User define data\",\n            \"created_at\": \"2024-05-05 13:14:01\"\n        }\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": true,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Response received successfully"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "transaction": {
+                          "type": "object",
+                          "properties": {
+                            "order_id": {
+                              "type": "string",
+                              "example": "9bf8387beea04c368be502649d3fcbc8"
+                            },
+                            "refund_order_id": {
+                              "type": "string",
+                              "example": "9bf8387beea04c368be502649d3fcbc8"
+                            },
+                            "payment_id": {
+                              "type": "string",
+                              "example": "100412610000005799"
+                            },
+                            "result": {
+                              "type": "string",
+                              "example": "CAPTURED"
+                            },
+                            "payment_type": {
+                              "type": "string",
+                              "example": "knet"
+                            },
+                            "track_id": {
+                              "type": "string",
+                              "example": "9bf8387bd32d45dda56f6c1c009eca4f"
+                            },
+                            "transaction_date": {
+                              "type": "string",
+                              "example": "2024-05-05 13:14:01"
+                            },
+                            "is_save_card": {
+                              "type": "boolean",
+                              "example": false,
+                              "default": true
+                            },
+                            "from_plugin": {
+                              "type": "boolean",
+                              "example": false,
+                              "default": true
+                            },
+                            "product_details": {
+                              "type": "string",
+                              "example": "{\"title\":[\"Logitech K380\",\"Logitech M171 Wireless Optical Mouse\"],\"name\":[\"Logitech K380 \\/ Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\"],\"price\":[10,10],\"qty\":[1,1],\"more_details\":\"\"}"
+                            },
+                            "reference": {
+                              "type": "string",
+                              "example": "202210101202210101"
+                            },
+                            "total_paid_non_kwd": {
+                              "type": "string",
+                              "example": "20.000"
+                            },
+                            "total_price": {
+                              "type": "string",
+                              "example": "20.000"
+                            },
+                            "currency_type": {
+                              "type": "string",
+                              "example": "KWD"
+                            },
+                            "status": {
+                              "type": "string",
+                              "example": "done"
+                            },
+                            "session_id": {
+                              "type": "string",
+                              "example": "de561c446f23ff03884dde2c81707219"
+                            },
+                            "error_url": {
+                              "type": "string",
+                              "example": "https://error.com"
+                            },
+                            "success_url": {
+                              "type": "string",
+                              "example": "https://upayments.com/en/"
+                            },
+                            "redirect_url": {
+                              "type": "string",
+                              "example": "https://upayments.com/en/?payment_id=100412610000005799&result=CAPTURED&post_date=&tran_id=&ref=&track_id=9bf8387bd32d45dda56f6c1c009eca4f&auth=&order_id=9bf8387beea04c368be502649d3fcbc8&requested_order_id=202210101255255144669&refund_order_id=9bf8387beea04c368be502649d3fcbc8&payment_type=knet&invoice_id=5973181&transaction_date=2024-05-05 01:05:14&receipt_id=9bf8387beea04c368be502649d3fcbc8&trn_udf=User define data"
+                            },
+                            "notify_url": {
+                              "type": "string",
+                              "example": "https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216"
+                            },
+                            "notify_url_called": {
+                              "type": "boolean",
+                              "example": true,
+                              "default": true
+                            },
+                            "notify_url_response": {
+                              "type": "string",
+                              "example": "{\"success\":true,\"message\":\"Success\",\"data\":null}"
+                            },
+                            "whitelabled": {
+                              "type": "boolean",
+                              "example": true,
+                              "default": true
+                            },
+                            "customer_id": {
+                              "type": "integer",
+                              "example": 2962509,
+                              "default": 0
+                            },
+                            "customer_unique_id": {
+                              "type": "string",
+                              "example": "2129879kjbljg767881"
+                            },
+                            "merchant_requested_order_id": {
+                              "type": "string",
+                              "example": "202210101255255144669"
+                            },
+                            "extra_merchants_data": {},
+                            "is_paid_from_knet": {
+                              "type": "boolean",
+                              "example": true,
+                              "default": true
+                            },
+                            "is_paid_from_cc": {
+                              "type": "boolean",
+                              "example": false,
+                              "default": true
+                            },
+                            "is_from_nbk": {
+                              "type": "boolean",
+                              "example": false,
+                              "default": true
+                            },
+                            "customer_extra_data": {
+                              "type": "string",
+                              "example": "User define data"
+                            },
+                            "created_at": {
+                              "type": "string",
+                              "example": "2024-05-05 13:14:01"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n  \"status\": false,\n  \"message\": \"Transaction not found\",\n  \"data\": []\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": false,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Transaction not found"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": [],
+        "x-readme": {
+          "code-samples": [
+            {
+              "language": "text",
+              "code": "https://sandboxapi.upayments.com/api/v1/get-payment-status/9bf8387bd32d45dda56f6c1c009eca4f"
+            }
+          ],
+          "samples-languages": [
+            "text"
+          ]
+        }
+      }
+    },
+    "/check-refund/{order_id}": {
+      "get": {
+        "summary": "Get Single Refund Status",
+        "description": "This API is designed for checking the specific refund status of a transaction based on the orderId received after successfully creating a refund.",
+        "operationId": "checkrefund",
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "default": "9c7cf29bc74e46feabbff746da2eae57v2"
+            },
+            "required": true
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "Bearer e66a94d579cf75fba327ff716ad68c53aae11528"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Response received successfully\",\n    \"data\": {\n        \"is_refunded\": true,\n        \"refunded_date\": \"2024-06-11 17:16:51\"\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": true,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Response received successfully"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "is_refunded": {
+                          "type": "boolean",
+                          "example": true,
+                          "default": true
+                        },
+                        "refunded_date": {
+                          "type": "string",
+                          "example": "2024-06-11 17:16:51"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n  \"status\": false,\n  \"message\": \"Transaction not found\",\n  \"data\": []\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": false,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Transaction not found"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": [],
+        "x-readme": {
+          "code-samples": [
+            {
+              "language": "text",
+              "code": "https://apiv2api.upayments.com/api/v1/check-refund/9c7cf29bc74e46feabbff746da2eae57v2"
+            }
+          ],
+          "samples-languages": [
+            "text"
+          ]
+        }
+      }
+    },
+    "/check-refund-status/{order_id}": {
+      "get": {
+        "summary": "Get Multi-merchant Refund Status",
+        "description": "This API is designed for checking the refund status of a transaction based on the order_id received after successful payment.",
+        "operationId": "checkrefundstatus",
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "default": "k4eJmnNR8p9c7cf29bc74e46feabbff746da2eae57v29c7cf354d55441108e82c3fc8c879656"
+            },
+            "required": true
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "Bearer e66a94d579cf75fba327ff716ad68c53aae11528"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"status\": true,\n    \"message\": \"success\",\n    \"data\": {\n        \"orderId\": \"202309470620061311821887650932\",\n        \"isMultivendorRefund\": true,\n        \"refundPayload\": [\n            {\n                \"refundRequestId\": \"b2JxTEcyeDhEaw==\",\n                \"ibanNumber\": \"KW91KFHO0000000000051010173254\",\n                \"totalPaid\": \"10.000\",\n                \"refundedAmount\": 0,\n                \"remainingLimit\": 10,\n                \"amountToRefund\": 0,\n                \"merchantType\": \"vendor\"\n            },\n            {\n                \"refundRequestId\": \"TWw1THI1YjhLcQ==\",\n                \"ibanNumber\": \"KW31NBOK0000000000002010177457\",\n                \"totalPaid\": \"10.000\",\n                \"refundedAmount\": 0,\n                \"remainingLimit\": 10,\n                \"amountToRefund\": 0,\n                \"merchantType\": \"vendor\"\n            }\n        ],\n        \"multivendor_refund_end_point\": \"http://127.0.0.1:8000/api/v1/create-multivendor-refund\"\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": true,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "orderId": {
+                          "type": "string",
+                          "example": "202309470620061311821887650932"
+                        },
+                        "isMultivendorRefund": {
+                          "type": "boolean",
+                          "example": true,
+                          "default": true
+                        },
+                        "refundPayload": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "refundRequestId": {
+                                "type": "string",
+                                "example": "b2JxTEcyeDhEaw=="
+                              },
+                              "ibanNumber": {
+                                "type": "string",
+                                "example": "KW91KFHO0000000000051010173254"
+                              },
+                              "totalPaid": {
+                                "type": "string",
+                                "example": "10.000"
+                              },
+                              "refundedAmount": {
+                                "type": "integer",
+                                "example": 0,
+                                "default": 0
+                              },
+                              "remainingLimit": {
+                                "type": "integer",
+                                "example": 10,
+                                "default": 0
+                              },
+                              "amountToRefund": {
+                                "type": "integer",
+                                "example": 0,
+                                "default": 0
+                              },
+                              "merchantType": {
+                                "type": "string",
+                                "example": "vendor"
+                              }
+                            }
+                          }
+                        },
+                        "multivendor_refund_end_point": {
+                          "type": "string",
+                          "example": "http://127.0.0.1:8000/api/v1/create-multivendor-refund"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n  \"status\": false,\n  \"message\": \"Refund not found\",\n  \"data\": []\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": false,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Refund not found"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": [],
+        "x-readme": {
+          "code-samples": [
+            {
+              "language": "text",
+              "code": "https://sandboxapi.upayments.com/api/v1/check-refund-status/k4eJmnNR8p9c7cf29bc74e46feabbff746da2eae57v29c7cf354d55441108e82c3fc8c879656"
+            }
+          ],
+          "samples-languages": [
+            "text"
+          ]
+        }
+      }
+    },
+    "/check-payment-button-status": {
+      "get": {
+        "summary": "Check Payment Button Availability",
+        "description": "The rate-limited Check Payment Button Availability endpoint provides whitelabel API users with the current status of all enabled payment options.",
+        "operationId": "paymentbuttonavailabilitystatus",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "Bearer jtest123"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Data received successfully\",\n    \"data\": {\n        \"payButtons\": {\n            \"knet\": true,\n            \"credit_card\": true,\n            \"samsung_pay\": true,\n              \"apple_pay\": true,\n\t\t\t        \"apple_pay_knet\": true,\n            \"amex\": false,\n            \"google_pay\": true\n        },\n        \"isWhiteLabel\": true\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": true,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Data received successfully"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "payButtons": {
+                          "type": "object",
+                          "properties": {
+                            "knet": {
+                              "type": "boolean",
+                              "example": true,
+                              "default": true
+                            },
+                            "credit_card": {
+                              "type": "boolean",
+                              "example": true,
+                              "default": true
+                            },
+                            "samsung_pay": {
+                              "type": "boolean",
+                              "example": true,
+                              "default": true
+                            },
+                            "apple_pay": {
+                              "type": "boolean",
+                              "example": true,
+                              "default": true
+                            },
+                            "apple_pay_knet": {
+                              "type": "boolean",
+                              "example": true,
+                              "default": true
+                            },
+                            "amex": {
+                              "type": "boolean",
+                              "example": false,
+                              "default": true
+                            },
+                            "google_pay": {
+                              "type": "boolean",
+                              "example": true,
+                              "default": true
+                            }
+                          }
+                        },
+                        "isWhiteLabel": {
+                          "type": "boolean",
+                          "example": true,
+                          "default": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": [],
+        "x-readme": {
+          "code-samples": [
+            {
+              "language": "text",
+              "code": "https://sandboxapi.upayments.com/api/v1/check-payment-button-status"
+            }
+          ],
+          "samples-languages": [
+            "text"
+          ]
+        }
+      }
+    },
+    "/get-deposit-status/{track_id}": {
+      "get": {
+        "summary": "Get Deposit Status",
+        "description": "This API allows you to retrieve the deposit status of a transaction using the trackId obtained from a successful payment.",
+        "operationId": "checkdepositstatus",
+        "parameters": [
+          {
+            "name": "track_id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "default": "SESSION0002797232346L37730634L2"
+            },
+            "required": true
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "Bearer oxxnDz0ES48qyaT96f8VG6YYyFr0krk2akJI7LH5"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Response received successfully\",\n    \"data\": {\n        \"transaction\": {\n            \"deposited\": true,\n            \"deposited_date\": \"2022-03-29 13:25:22\",\n            \"invoice_url\": \"https://dev-uinvoice.upayments.com/gLOvgAjE8j\"\n        }\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": true,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Response received successfully"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "transaction": {
+                          "type": "object",
+                          "properties": {
+                            "deposited": {
+                              "type": "boolean",
+                              "example": true,
+                              "default": true
+                            },
+                            "deposited_date": {
+                              "type": "string",
+                              "example": "2022-03-29 13:25:22"
+                            },
+                            "invoice_url": {
+                              "type": "string",
+                              "example": "https://dev-uinvoice.upayments.com/gLOvgAjE8j"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n  \"status\": false,\n  \"message\": \"Transaction not found\",\n  \"data\": []\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": false,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Transaction not found"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": []
+      }
+    },
+    "/get-currency-rate-list": {
+      "get": {
+        "summary": "Currency Rate List",
+        "description": "This API can be used to fetch the currency rate in KWD for the list of other currencies. Using the get-currency-rate-list API, you can get KWD rate for the currency you want to process.",
+        "operationId": "currency-rate-list",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "Bearer jtest123"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Data received successfully\",\n    \"data\": {\n        \"currencyList\": [\n            {\n                \"currency\": \"KWD\",\n                \"kwd_rate\": \"1.000\"\n            },\n            {\n                \"currency\": \"SAR\",\n                \"kwd_rate\": \"0.083\"\n            },\n            {\n                \"currency\": \"AED\",\n                \"kwd_rate\": \"0.084\"\n            },\n            {\n                \"currency\": \"QAR\",\n                \"kwd_rate\": \"0.084\"\n            },\n            {\n                \"currency\": \"OMR\",\n                \"kwd_rate\": \"0.806\"\n            },\n            {\n                \"currency\": \"BHD\",\n                \"kwd_rate\": \"0.823\"\n            },\n            {\n                \"currency\": \"USD\",\n                \"kwd_rate\": \"0.310\"\n            },\n            {\n                \"currency\": \"EUR\",\n                \"kwd_rate\": \"0.301\"\n            }\n        ]\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": true,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Data received successfully"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "currencyList": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "currency": {
+                                "type": "string",
+                                "example": "KWD"
+                              },
+                              "kwd_rate": {
+                                "type": "string",
+                                "example": "1.000"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": []
+      }
+    },
+    "/reports/sales": {
+      "get": {
+        "summary": "Sales Report",
+        "description": "Retrieve detailed sales data and related store activity. This API allows merchants to integrate their ERP or inventory systems (e.g., SAP, Oracle, etc.) for automated reporting, reconciliation, and operational processing.",
+        "operationId": "sales-report",
+        "parameters": [
+          {
+            "name": "fromDate",
+            "in": "query",
+            "description": "Start date of the report (YYYY-MM-DD).",
+            "schema": {
+              "type": "string",
+              "default": "2024-08-31"
+            }
+          },
+          {
+            "name": "toDate",
+            "in": "query",
+            "description": "End date of the report (YYYY-MM-DD).",
+            "schema": {
+              "type": "string",
+              "default": "2025-08-31"
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "description": "Search term applied to invoice_code, mobile_number, first_name, last_name, or email.",
+            "schema": {
+              "type": "string",
+              "default": "test"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number for pagination (default: 1).",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "perPage",
+            "in": "query",
+            "description": "Number of records per page (default: 10).",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "Bearer jtest123"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Response received successfully\",\n    \"data\": {\n        \"pagination\": {\n            \"current_page\": 1,\n            \"last_page\": 1,\n            \"per_page\": 10,\n            \"from\": 1,\n            \"to\": 5,\n            \"total\": 5,\n            \"path\": \"http://apiv2api.upayments.com/api/v1/reports/sales\",\n            \"links\": [\n                {\n                    \"url\": null,\n                    \"label\": \"&laquo; Previous\",\n                    \"active\": false\n                },\n                {\n                    \"url\": \"http://apiv2api.upayments.com/api/v1/reports/sales?page=1\",\n                    \"label\": \"1\",\n                    \"active\": true\n                },\n                {\n                    \"url\": null,\n                    \"label\": \"Next &raquo;\",\n                    \"active\": false\n                }\n            ]\n        },\n        \"report\": [\n            {\n                \"order_id\": \"0198f00c2966e30a7c7f33edc6ec4370\",\n                \"track_id\": \"0198f00c2966e30a7c7f33edc6ec436fv2\",\n                \"transaction_id\": \"fcb601cd-f9b4-4e19-9ab8-002be06d8a9e\",\n                \"date\": \"2025-08-28T09:39:45.000000Z\",\n                \"customer\": {\n                    \"name\": \"Prajna Rai \",\n                    \"mobile\": \"+96566336537\",\n                    \"email\": \"prajna.rai@upayments.com\"\n                },\n                \"products\": [\n                    {\n                        \"name\": \"Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    },\n                    {\n                        \"name\": \"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    }\n                ],\n                \"address\": {\n                    \"country\": null,\n                    \"area\": null,\n                    \"block\": null,\n                    \"street\": null,\n                    \"building\": null,\n                    \"floor\": null,\n                    \"apartment\": null,\n                    \"notes\": null\n                },\n                \"sub_total\": \"0.010\",\n                \"delivery_charges\": \"0.000\",\n                \"discount\": \"0.000\",\n                \"discount_code\": null,\n                \"discount_code_amount\": \"0.000\",\n                \"grand_total\": \"0.010\",\n                \"currency\": \"KWD\",\n                \"amount_paid\": \"0.010\",\n                \"refunded_amount\": null,\n                \"charges\": \"0.000\",\n                \"deposited\": 0,\n                \"deposited_date\": null\n            },\n            {\n                \"order_id\": \"0198ef7a634de02b850c11a6fc61e8ce\",\n                \"track_id\": \"0198ef7a634de02b850c11a6fc61e8cdv2\",\n                \"transaction_id\": \"41680324-3123-4c62-8235-c1da46e1ca4b\",\n                \"date\": \"2025-08-28T07:00:32.000000Z\",\n                \"customer\": {\n                    \"name\": \"Prajna Rai \",\n                    \"mobile\": \"+96566336537\",\n                    \"email\": \"prajna.rai@upayments.com\"\n                },\n                \"products\": [\n                    {\n                        \"name\": \"Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    },\n                    {\n                        \"name\": \"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    }\n                ],\n                \"address\": {\n                    \"country\": null,\n                    \"area\": null,\n                    \"block\": null,\n                    \"street\": null,\n                    \"building\": null,\n                    \"floor\": null,\n                    \"apartment\": null,\n                    \"notes\": null\n                },\n                \"sub_total\": \"0.100\",\n                \"delivery_charges\": \"0.000\",\n                \"discount\": \"0.000\",\n                \"discount_code\": null,\n                \"discount_code_amount\": \"0.000\",\n                \"grand_total\": \"0.100\",\n                \"currency\": \"KWD\",\n                \"amount_paid\": \"0.100\",\n                \"refunded_amount\": null,\n                \"charges\": \"0.003\",\n                \"deposited\": 0,\n                \"deposited_date\": null\n            },\n            {\n                \"order_id\": \"0198ef715fd5b8a500b6e5c430139dbe\",\n                \"track_id\": \"0198ef715fd5b8a500b6e5c430139dbfv2\",\n                \"transaction_id\": \"4a3cf449-f987-4b15-92ae-df4e8c1f2e6b\",\n                \"date\": \"2025-08-28T06:50:41.000000Z\",\n                \"customer\": {\n                    \"name\": \"Prajna Rai \",\n                    \"mobile\": \"+96566336537\",\n                    \"email\": \"prajna.rai@upayments.com\"\n                },\n                \"products\": [\n                    {\n                        \"name\": \"Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    },\n                    {\n                        \"name\": \"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    }\n                ],\n                \"address\": {\n                    \"country\": null,\n                    \"area\": null,\n                    \"block\": null,\n                    \"street\": null,\n                    \"building\": null,\n                    \"floor\": null,\n                    \"apartment\": null,\n                    \"notes\": null\n                },\n                \"sub_total\": \"0.100\",\n                \"delivery_charges\": \"0.000\",\n                \"discount\": \"0.000\",\n                \"discount_code\": null,\n                \"discount_code_amount\": \"0.000\",\n                \"grand_total\": \"0.100\",\n                \"currency\": \"KWD\",\n                \"amount_paid\": \"0.100\",\n                \"refunded_amount\": null,\n                \"charges\": \"0.003\",\n                \"deposited\": 0,\n                \"deposited_date\": null\n            },\n            {\n                \"order_id\": \"0198ef6fc0e83f8efcf0a1084c3645b0\",\n                \"track_id\": \"0198ef6fc0e83f8efcf0a1084c3645b1v2\",\n                \"transaction_id\": \"524028003353418\",\n                \"date\": \"2025-08-28T06:48:55.000000Z\",\n                \"customer\": {\n                    \"name\": \"Prajna Rai \",\n                    \"mobile\": \"+96566336537\",\n                    \"email\": \"prajna.rai@upayments.com\"\n                },\n                \"products\": [\n                    {\n                        \"name\": \"Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    },\n                    {\n                        \"name\": \"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    }\n                ],\n                \"address\": {\n                    \"country\": null,\n                    \"area\": null,\n                    \"block\": null,\n                    \"street\": null,\n                    \"building\": null,\n                    \"floor\": null,\n                    \"apartment\": null,\n                    \"notes\": null\n                },\n                \"sub_total\": \"0.100\",\n                \"delivery_charges\": \"0.000\",\n                \"discount\": \"0.000\",\n                \"discount_code\": null,\n                \"discount_code_amount\": \"0.000\",\n                \"grand_total\": \"0.100\",\n                \"currency\": \"KWD\",\n                \"amount_paid\": \"0.100\",\n                \"refunded_amount\": null,\n                \"charges\": \"0.201\",\n                \"deposited\": 0,\n                \"deposited_date\": null\n            },\n            {\n                \"order_id\": \"01989e1b637d11edd6f6d385d81b7275\",\n                \"track_id\": \"01989e022ffae69d21f9347b65497501\",\n                \"transaction_id\": \"57bd68c6-6e1e-4ac7-8ff3-f4024218e2a8\",\n                \"date\": \"2025-08-12T11:47:31.000000Z\",\n                \"customer\": {\n                    \"name\": \"Prajna \",\n                    \"mobile\": \"+96566336537\",\n                    \"email\": \"prajna.rai@upayments.com\"\n                },\n                \"products\": [\n                    {\n                        \"name\": \"Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    },\n                    {\n                        \"name\": \"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    }\n                ],\n                \"address\": {\n                    \"country\": null,\n                    \"area\": null,\n                    \"block\": null,\n                    \"street\": null,\n                    \"building\": null,\n                    \"floor\": null,\n                    \"apartment\": null,\n                    \"notes\": null\n                },\n                \"sub_total\": \"0.100\",\n                \"delivery_charges\": \"0.000\",\n                \"discount\": \"0.000\",\n                \"discount_code\": null,\n                \"discount_code_amount\": \"0.000\",\n                \"grand_total\": \"0.100\",\n                \"currency\": \"KWD\",\n                \"amount_paid\": \"0.100\",\n                \"refunded_amount\": null,\n                \"charges\": \"0.003\",\n                \"deposited\": 0,\n                \"deposited_date\": null\n            }\n        ]\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": true,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Response received successfully"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "pagination": {
+                          "type": "object",
+                          "properties": {
+                            "current_page": {
+                              "type": "integer",
+                              "example": 1,
+                              "default": 0
+                            },
+                            "last_page": {
+                              "type": "integer",
+                              "example": 1,
+                              "default": 0
+                            },
+                            "per_page": {
+                              "type": "integer",
+                              "example": 10,
+                              "default": 0
+                            },
+                            "from": {
+                              "type": "integer",
+                              "example": 1,
+                              "default": 0
+                            },
+                            "to": {
+                              "type": "integer",
+                              "example": 5,
+                              "default": 0
+                            },
+                            "total": {
+                              "type": "integer",
+                              "example": 5,
+                              "default": 0
+                            },
+                            "path": {
+                              "type": "string",
+                              "example": "http://apiv2api.upayments.com/api/v1/reports/sales"
+                            },
+                            "links": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "url": {},
+                                  "label": {
+                                    "type": "string",
+                                    "example": "&laquo; Previous"
+                                  },
+                                  "active": {
+                                    "type": "boolean",
+                                    "example": false,
+                                    "default": true
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "report": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "order_id": {
+                                "type": "string",
+                                "example": "0198f00c2966e30a7c7f33edc6ec4370"
+                              },
+                              "track_id": {
+                                "type": "string",
+                                "example": "0198f00c2966e30a7c7f33edc6ec436fv2"
+                              },
+                              "transaction_id": {
+                                "type": "string",
+                                "example": "fcb601cd-f9b4-4e19-9ab8-002be06d8a9e"
+                              },
+                              "date": {
+                                "type": "string",
+                                "example": "2025-08-28T09:39:45.000000Z"
+                              },
+                              "customer": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "example": "Prajna Rai "
+                                  },
+                                  "mobile": {
+                                    "type": "string",
+                                    "example": "+96566336537"
+                                  },
+                                  "email": {
+                                    "type": "string",
+                                    "example": "prajna.rai@upayments.com"
+                                  }
+                                }
+                              },
+                              "products": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "example": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar"
+                                    },
+                                    "sku": {
+                                      "type": "string",
+                                      "example": ""
+                                    },
+                                    "quantity": {
+                                      "type": "integer",
+                                      "example": 1,
+                                      "default": 0
+                                    },
+                                    "price": {
+                                      "type": "integer",
+                                      "example": 10,
+                                      "default": 0
+                                    },
+                                    "total": {
+                                      "type": "string",
+                                      "example": "10.000"
+                                    },
+                                    "variants": {},
+                                    "tags": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {}
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "address": {
+                                "type": "object",
+                                "properties": {
+                                  "country": {},
+                                  "area": {},
+                                  "block": {},
+                                  "street": {},
+                                  "building": {},
+                                  "floor": {},
+                                  "apartment": {},
+                                  "notes": {}
+                                }
+                              },
+                              "sub_total": {
+                                "type": "string",
+                                "example": "0.010"
+                              },
+                              "delivery_charges": {
+                                "type": "string",
+                                "example": "0.000"
+                              },
+                              "discount": {
+                                "type": "string",
+                                "example": "0.000"
+                              },
+                              "discount_code": {},
+                              "discount_code_amount": {
+                                "type": "string",
+                                "example": "0.000"
+                              },
+                              "grand_total": {
+                                "type": "string",
+                                "example": "0.010"
+                              },
+                              "currency": {
+                                "type": "string",
+                                "example": "KWD"
+                              },
+                              "amount_paid": {
+                                "type": "string",
+                                "example": "0.010"
+                              },
+                              "refunded_amount": {},
+                              "charges": {
+                                "type": "string",
+                                "example": "0.000"
+                              },
+                              "deposited": {
+                                "type": "integer",
+                                "example": 0,
+                                "default": 0
+                              },
+                              "deposited_date": {}
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n    \"status\": false,\n    \"message\": \"Not Found\",\n    \"errors\": [\n        \"Not Found\"\n    ],\n    \"data\": []\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": false,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Not Found"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "example": "Not Found"
+                      }
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "405",
+            "content": {
+              "text/plain": {
+                "examples": {
+                  "Result": {
+                    "value": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"robots\" content=\"noindex,nofollow,noarchive\" />\n    <title>An Error Occurred: Method Not Allowed</title>\n    <link rel=\"icon\"\n        href=\"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>❌</text></svg>\" />\n    <style>\n        body {\n            background-color: #fff;\n            color: #222;\n            font: 16px/1.5 -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;\n            margin: 0;\n        }\n\n        .container {\n            margin: 30px;\n            max-width: 600px;\n        }\n\n        h1 {\n            color: #dc3545;\n            font-size: 24px;\n        }\n\n        h2 {\n            font-size: 18px;\n        }\n    </style>\n</head>\n\n<body>\n    <div class=\"container\">\n        <h1>Oops! An Error Occurred</h1>\n        <h2>The server returned a \"405 Method Not Allowed\".</h2>\n\n        <p>\n            Something is broken. Please let us know what you were doing when this error occurred.\n            We will fix it as soon as possible. Sorry for any inconvenience caused.\n        </p>\n    </div>\n</body>\n\n</html>"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": []
+      }
+    },
+    "/authorize": {
+      "post": {
+        "summary": "Authorize a payment transaction",
+        "operationId": "post_authorize",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "products": [
+                    {
+                      "name": "Logitech K380",
+                      "description": "Easy-Switch for Up to 3 Devices, Slim Bluetooth Tablet Keyboard",
+                      "price": 0.005,
+                      "quantity": 1
+                    },
+                    {
+                      "name": "Logitech M171 Wireless Optical Mouse",
+                      "description": "2.4GHz Wireless, Blue Grey",
+                      "price": 0.005,
+                      "quantity": 1
+                    }
+                  ],
+                  "order": {
+                    "id": "202210101255255144669",
+                    "reference": "11111991",
+                    "description": "Purchase order received for Logitech K380 Keyboard",
+                    "currency": "KWD",
+                    "amount": 65
+                  },
+                  "paymentGateway": {
+                    "src": "cc"
+                  },
+                  "language": "en",
+                  "reference": {
+                    "id": "202210101202210101"
+                  },
+                  "customer": {
+                    "uniqueId": "2129879kjbljg767881",
+                    "name": "Prajna Rai",
+                    "email": "prajna.rai@upayments.com",
+                    "mobile": "+96566336537"
+                  },
+                  "returnUrl": "https://upayments.com/en/",
+                  "cancelUrl": "https://error.com",
+                  "notificationUrl": "https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216"
+                },
+                "properties": {
+                  "products": {
+                    "type": "array",
+                    "description": "Array of products"
+                  },
+                  "order": {
+                    "type": "object",
+                    "description": "Schema for order"
+                  },
+                  "paymentGateway": {
+                    "type": "object",
+                    "description": "Schema for paymentGateway"
+                  },
+                  "language": {
+                    "type": "string",
+                    "example": "en"
+                  },
+                  "reference": {
+                    "type": "object",
+                    "description": "Schema for reference"
+                  },
+                  "customer": {
+                    "type": "object",
+                    "description": "Schema for customer"
+                  },
+                  "returnUrl": {
+                    "type": "string",
+                    "example": "https://upayments.com/en/"
+                  },
+                  "cancelUrl": {
+                    "type": "string",
+                    "example": "https://error.com"
+                  },
+                  "notificationUrl": {
+                    "type": "string",
+                    "example": "https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful authorization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "example": {
+                    "status": true,
+                    "message": "Payment link generated successfully",
+                    "data": {
+                      "link": "https://dev-apiv2.upayments.com/merchant/?session_id=20250815013010856737489181515769970363960300194",
+                      "trackId": "019a338a6f59089a392ac76862130dbf"
+                    }
+                  },
+                  "properties": {
+                    "status": {
+                      "type": "number",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Payment link generated successfully"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Schema for data"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-readme": {
+    "headers": [
+      {
+        "key": "accept",
+        "value": "application/json"
+      }
+    ],
+    "explorer-enabled": true,
+    "proxy-enabled": true
+  },
+  "x-readme-fauxas": true
+}

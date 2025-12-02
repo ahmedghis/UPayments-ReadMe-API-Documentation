@@ -12,3 +12,17 @@
 - get-payment-statustrack_id-1
 - reportssales-1
 - retrieve-customer-cards-1
+- add-card-2
+- authorize-2
+- check-payment-button-status-2
+- check-refund-statusorder_id-2
+- check-refundorder_id-2
+- create-customer-unique-token-3
+- create-refund-2
+- delete-multivendor-refund-2
+- delete-refund-4
+- get-currency-rate-list-2
+- get-deposit-statustrack_id-2
+- get-payment-statustrack_id-2
+- reportssales-2
+- retrieve-customer-cards-2

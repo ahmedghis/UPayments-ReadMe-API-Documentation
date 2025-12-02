@@ -32,15 +32,6 @@ The request is a POST request with the following parameters:
 
 <br />
 
-### Customer Model
-
-| Input Parameter | Type   | Max Length | Description                                           |
-| :-------------- | :----- | :--------- | :---------------------------------------------------- |
-| uniqueId        | String | 100        | Unique identifier for the customer.                   |
-| name            | String | 100        | Customer's full name.                                 |
-| email           | String | 100        | Customer's email address.                             |
-| mobile          | String | 20         | Customer's mobile number, including the country code. |
-
 ```json Body Request
 {
     "products": [

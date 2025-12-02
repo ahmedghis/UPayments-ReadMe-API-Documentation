@@ -1864,7 +1864,12 @@
             "description": ""
           }
         },
-        "parameters": []
+        "parameters": [],
+        "security": [
+          {
+            "sec0": []
+          }
+        ]
       }
     }
   },

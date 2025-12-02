@@ -1,5 +1,6 @@
 ---
 title: get
+excerpt: a
 api:
   file: sandbox-api-base-url.json
   operationId: get_new-endpoint-2

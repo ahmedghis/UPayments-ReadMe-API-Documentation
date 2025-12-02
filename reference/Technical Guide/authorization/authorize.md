@@ -1,5 +1,9 @@
 ---
 title: Authorize
+excerpt: >-
+  The /authorize API is used to reserve a specified amount of funds on the
+  customer's payment method. It returns a payment link for the customer to
+  complete the card details and confirms the authorization request.
 api:
   file: sandbox-api-base-urlV2.2.json
   operationId: post_authorize
@@ -14,9 +18,10 @@ metadata:
 
 The request is a POST request with the following parameters:
 
-| Input Parameter     | Type               | Length                      | Description                           |
-| :------------------ | :----------------- | :-------------------------- | :------------------------------------ |
-| customerUniqueToken | integer, mandatory | 8 (minimum) to 18 (maximum) | Pass the customer's unique token here |
+| Input Parameter | Type                 | Length | Description                                                    |
+| :-------------- | :------------------- | :----- | :------------------------------------------------------------- |
+| products        | Array of Products    | -      | Details of the items being purchased.                          |
+| order           | Object (Order Model) | -      | Order details including amount and currency for authorization. |
 
 ```json Create Token Request
 {

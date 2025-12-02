@@ -46,20 +46,29 @@ Customer unique token created successfully
 
 ### Response Model
 
-| Input Parameter | Type         | Max Length | Description                                                                                              |
-| :-------------- | :----------- | :--------- | :------------------------------------------------------------------------------------------------------- |
-| status          | String       | 100        | `true `if the request was successfully processed (not necessarily authorized, but a link was generated). |
-| message         | String       | 100        | A descriptive message regarding the operation.                                                           |
-| data.link       | String (URL) | 100        | The payment URL to which the customer must be redirected to complete the authorization.                  |
-| data.trackId    | String       | 20         | A unique tracking ID for the authorization session.                                                      |
+| Input Parameter                   | Type         | Max Length | Description                                                                    |
+| :-------------------------------- | :----------- | :--------- | :----------------------------------------------------------------------------- |
+| status                            | Boolean      | 100        | `true `if the capture request was successfully processed.                      |
+| message                           | String       | 100        | A descriptive message regarding the operation.                                 |
+| data.payMit.result                | String       | 100        | The result status from the payment gateway (e.g., "SUCCESS").                  |
+| data.payMit.order.status          | String       | 20         | The new status of the order (e.g., "CAPTURED").                                |
+| data.transactionData.redirect_url | String (URL) |            | Full URL containing all transaction details for logging/notification purposes. |
 
 ```json Response
 {
     "status": true,
-    "message": "Payment link generated successfully",
+    "message": "Data received successfully",
     "data": {
-        "link": "https://dev-apiv2.upayments.com/merchant/?session_id=20250815013010856737489181515769970363960300194",
-        "trackId": "019a338a6f59089a392ac76862130dbf"
+        "payMit": {
+            "result": "SUCCESS",
+            "order": {
+                "status": "CAPTURED"
+            }
+        },
+        "updateSessionTokenMitData": null,
+        "transactionData": {
+            "redirect_url": "https://upayments.com/en/?payment_id=&result=CAPTURED&post_date=&tran_id=016153570198200&ref=019a302bcd9e55ce7c3208e055ee9005&track_id=019a302add7303c3eeaa45a85772eab6&auth=iWGzjmc7noq9dPYNRqP0&order_id=019a302bcd9c14455bdbccb285bbba96&requested_order_id=202210101255255144669&refund_order_id=019a302bcd9c14455bdbccb285bbba96&payment_type=card&invoice_id=19124080&transaction_date=2025-10-30 08:10:09&receipt_id=019a302bcd9c14455bdbccb285bbba96"
+        }
     }
 }
 ```

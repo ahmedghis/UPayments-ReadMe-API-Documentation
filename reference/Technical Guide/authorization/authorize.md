@@ -30,6 +30,17 @@ The request is a POST request with the following parameters:
 | cancelUrl       | String (URL)                  | 255    | URL to redirect to if the customer cancels the payment.                |
 | notificationUrl | String (URL)                  | 255    | Merchant endpoint for receiving asynchronous status updates (webhook). |
 
+<br />
+
+### Customer Model
+
+| Input Parameter | Type   | Max Length | Description                                           |
+| :-------------- | :----- | :--------- | :---------------------------------------------------- |
+| uniqueId        | String | 100        | Unique identifier for the customer.                   |
+| name            | String | 100        | Customer's full name.                                 |
+| email           | String | 100        | Customer's email address.                             |
+| mobile          | String | 20         | Customer's mobile number, including the country code. |
+
 ```json Create Token Request
 {
     "customerUniqueToken":9904917379121

@@ -40,7 +40,7 @@ The request is a POST request with the following parameters:
 | message                           | String       | 100        | A descriptive message regarding the operation.                                 |
 | data.payMit.result                | String       | 100        | The result status from the payment gateway (e.g., "SUCCESS").                  |
 | data.payMit.order.status          | String       | 20         | The new status of the order (e.g., "VOID").                                    |
-| data.transactionData.redirect_url | String (URL) |            | Full URL containing all transaction details for logging/notification purposes. |
+| data.transactionData.redirect_url | String (URL) | 255        | Full URL containing all transaction details for logging/notification purposes. |
 
 ```json Success Response
 {

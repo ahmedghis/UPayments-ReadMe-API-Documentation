@@ -1832,7 +1832,18 @@
         "security": []
       }
     },
-    "/authorize": {}
+    "/authorize": {
+      "post": {
+        "description": "",
+        "operationId": "post_authorize",
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "parameters": []
+      }
+    }
   },
   "x-readme": {
     "headers": [

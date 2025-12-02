@@ -1,0 +1,14 @@
+- add-card-3
+- authorize-3
+- check-payment-button-status-3
+- check-refund-statusorder_id-3
+- check-refundorder_id-3
+- create-customer-unique-token-4
+- create-refund-3
+- delete-multivendor-refund-3
+- delete-refund-3
+- get-currency-rate-list-3
+- get-deposit-statustrack_id-3
+- get-payment-statustrack_id-3
+- reportssales-3
+- retrieve-customer-cards-3

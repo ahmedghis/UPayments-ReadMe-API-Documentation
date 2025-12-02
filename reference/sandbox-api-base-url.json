@@ -1869,7 +1869,7 @@
         "parameters": []
       }
     },
-    "/new-endpoint-2": {
+    "/authorize": {
       "get": {
         "description": "",
         "operationId": "get_new-endpoint-2",

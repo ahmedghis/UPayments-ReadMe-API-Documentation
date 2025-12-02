@@ -54,7 +54,7 @@ Customer unique token created successfully
 | data.payMit.order.status          | String       | 20         | The new status of the order (e.g., "CAPTURED").                                |
 | data.transactionData.redirect_url | String (URL) |            | Full URL containing all transaction details for logging/notification purposes. |
 
-```json Response
+```json Success Response
 {
     "status": true,
     "message": "Data received successfully",
@@ -70,5 +70,12 @@ Customer unique token created successfully
             "redirect_url": "https://upayments.com/en/?payment_id=&result=CAPTURED&post_date=&tran_id=016153570198200&ref=019a302bcd9e55ce7c3208e055ee9005&track_id=019a302add7303c3eeaa45a85772eab6&auth=iWGzjmc7noq9dPYNRqP0&order_id=019a302bcd9c14455bdbccb285bbba96&requested_order_id=202210101255255144669&refund_order_id=019a302bcd9c14455bdbccb285bbba96&payment_type=card&invoice_id=19124080&transaction_date=2025-10-30 08:10:09&receipt_id=019a302bcd9c14455bdbccb285bbba96"
         }
     }
+}
+```
+```Text Forbidden Response
+{
+    "status": false,
+    "message": "Total authorized amount already captured",
+    "data": []
 }
 ```

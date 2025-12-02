@@ -1,5 +1,5 @@
 ---
-title: get
+title: Authorize
 excerpt: a
 api:
   file: sandbox-api-base-url.json

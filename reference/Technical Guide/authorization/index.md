@@ -11,3 +11,17 @@ hidden: true
 metadata:
   robots: index
 ---
+## Shared Request Data Models
+
+The following objects are used across one or more API requests.
+
+### Product Model (Used in Authorize API)
+
+| Input Parameter | Type    | Max Length | Description                               |
+| :-------------- | :------ | :--------- | :---------------------------------------- |
+| name            | String  | 100        | Name of the product or service.           |
+| description     | String  | 255        | Detailed description of the product/item. |
+| price           | Decimal | -          | Unit price of the product.                |
+| quantity        | Integer | -          | Number of units purchased.                |
+
+<br />

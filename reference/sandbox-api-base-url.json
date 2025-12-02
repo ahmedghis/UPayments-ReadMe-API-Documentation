@@ -11,15 +11,16 @@
   ],
   "components": {
     "securitySchemes": {
-      "sec0": {
+      "bearerAuth": {
         "type": "http",
-        "scheme": "basic"
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
       }
     }
   },
   "security": [
     {
-      "sec0": []
+      "bearerAuth": []
     }
   ],
   "paths": {
@@ -1855,8 +1856,8 @@
         "parameters": []
       }
     },
-    "/authorize": {
-      "post": {
+    "/new-endpoint-2": {
+      "get": {
         "description": "",
         "operationId": "get_new-endpoint-2",
         "responses": {
@@ -1864,161 +1865,7 @@
             "description": ""
           }
         },
-        "parameters": [],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "products": {
-                    "type": "array",
-                    "items": {
-                      "properties": {
-                        "name": {
-                          "type": "string",
-                          "default": "Logitech K380"
-                        },
-                        "description": {
-                          "type": "string",
-                          "default": "Easy-Switch for Up to 3 Devices, Slim Bluetooth Tablet Keyboard"
-                        },
-                        "price": {
-                          "type": "number",
-                          "format": "float",
-                          "default": "10"
-                        },
-                        "quantity": {
-                          "type": "integer",
-                          "default": "1"
-                        }
-                      },
-                      "type": "object",
-                      "required": [
-                        "name",
-                        "description",
-                        "price",
-                        "quantity"
-                      ]
-                    }
-                  },
-                  "order": {
-                    "type": "object",
-                    "properties": {
-                      "id": {
-                        "type": "string",
-                        "default": "202210101255255144669"
-                      },
-                      "reference": {
-                        "type": "string",
-                        "default": "11111991"
-                      },
-                      "description": {
-                        "type": "string",
-                        "default": "Purchase order received for Logitech K380 Keyboard"
-                      },
-                      "currency": {
-                        "type": "string",
-                        "default": "KWD"
-                      },
-                      "amount": {
-                        "type": "string",
-                        "default": "65"
-                      }
-                    },
-                    "required": [
-                      "id",
-                      "reference",
-                      "description",
-                      "currency",
-                      "amount"
-                    ]
-                  },
-                  "paymentGateway": {
-                    "type": "object",
-                    "properties": {
-                      "src": {
-                        "type": "string",
-                        "default": "cc"
-                      }
-                    },
-                    "required": [
-                      "src"
-                    ]
-                  },
-                  "language": {
-                    "type": "string",
-                    "default": "en"
-                  },
-                  "reference": {
-                    "type": "object",
-                    "properties": {
-                      "id": {
-                        "type": "string",
-                        "default": "202210101202210101"
-                      }
-                    }
-                  },
-                  "customer": {
-                    "type": "object",
-                    "properties": {
-                      "uniqueId": {
-                        "type": "string",
-                        "default": "2129879kjbljg767881"
-                      },
-                      "name": {
-                        "type": "string",
-                        "default": "Prajna Rai"
-                      },
-                      "email": {
-                        "type": "string",
-                        "default": "prajna.rai@upayments.com"
-                      },
-                      "mobile": {
-                        "type": "string",
-                        "default": "+96566336537"
-                      }
-                    },
-                    "required": [
-                      "uniqueId",
-                      "name",
-                      "email",
-                      "mobile"
-                    ]
-                  },
-                  "returnUrl": {
-                    "type": "string",
-                    "default": "https://upayments.com/en/"
-                  },
-                  "cancelUrl": {
-                    "type": "string",
-                    "default": "https://error.com"
-                  },
-                  "notificationUrl": {
-                    "type": "string",
-                    "default": "https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216"
-                  }
-                },
-                "required": [
-                  "products",
-                  "order",
-                  "paymentGateway",
-                  "language",
-                  "customer",
-                  "returnUrl",
-                  "cancelUrl",
-                  "notificationUrl"
-                ]
-              },
-              "examples": {
-                "New Example": {
-                  "summary": "New Example",
-                  "value": "{\n  \"products\": [\n    {\n      \"name\": \"Logitech K380\",\n      \"description\": \"Easy-Switch for Up to 3 Devices, Slim Bluetooth Tablet Keyboard\",\n      \"price\": 10.555,\n      \"quantity\": 1\n    },\n    {\n      \"name\": \"Logitech M171 Wireless Optical Mouse\",\n      \"description\": \"2.4GHz Wireless, Blue Grey\",\n      \"price\": 19.445,\n      \"quantity\": 1\n    }\n  ],\n  \"order\": {\n    \"id\": \"202210101255255144669\",\n    \"reference\": \"11111991\",\n    \"description\": \"Purchase order received for Logitech K380 Keyboard\",\n    \"currency\": \"KWD\",\n    \"amount\": 30\n  },\n  \"paymentGateway\": {\n    \"src\": \"cc\"\n  },\n  \"language\": \"en\",\n  \"reference\": {\n    \"id\": \"202210101202210101\"\n  },\n  \"customer\": {\n    \"uniqueId\": \"2129879kjbljg767881\",\n    \"name\": \"Prajna Rai\",\n    \"email\": \"prajna.rai@upayments.com\",\n    \"mobile\": \"+96566336537\"\n  },\n  \"returnUrl\": \"https://upayments.com/en/\",\n  \"cancelUrl\": \"https://error.com\",\n  \"notificationUrl\": \"https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216\"\n}0"
-                }
-              }
-            }
-          }
-        }
+        "parameters": []
       }
     }
   },

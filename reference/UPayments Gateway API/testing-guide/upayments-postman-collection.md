@@ -34,6 +34,4 @@ Please watch the following video and follow the steps:
 > | token_white_label   | e66a94d579cf75fba327ff716ad68c53aae11528                                             |
 > | customerUniqueToken | 9904917379121                                                                        |
 
-<PostmanRunButton 
-  collectionId="23496445-03a24396-5b76-49c6-8104-07ee8d94cb81" 
-  collectionUrl="https://www.postman.com/upayments/uinterface-api/collection/23496445-03a24396-5b76-49c6-8104-07ee8d94cb81"/>
+<br />

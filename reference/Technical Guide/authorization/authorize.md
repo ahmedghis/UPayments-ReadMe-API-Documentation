@@ -30,8 +30,6 @@ The request is a POST request with the following parameters:
 | cancelUrl       | String (URL)                                                                                                                                                                                                     | 255    | URL to redirect to if the customer cancels the payment.                |
 | notificationUrl | String (URL)                                                                                                                                                                                                     | 255    | Merchant endpoint for receiving asynchronous status updates (webhook). |
 
-<br />
-
 ```json Body Request
 {
     "products": [

@@ -1847,7 +1847,7 @@
     },
     "/authorize": {},
     "/charge": {
-      "get": {
+      "post": {
         "description": "",
         "operationId": "get_new-endpoint-1",
         "responses": {

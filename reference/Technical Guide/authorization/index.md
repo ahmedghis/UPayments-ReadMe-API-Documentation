@@ -10,8 +10,6 @@ deprecated: false
 hidden: true
 metadata:
   robots: index
-next:
-  description: 'Authorize API '
 ---
 ## Shared Request Data Models
 

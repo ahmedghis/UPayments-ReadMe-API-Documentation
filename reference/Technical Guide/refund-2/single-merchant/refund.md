@@ -22,7 +22,7 @@ Once refunded, the refund request cannot be cancelled
 
 Refunds are possible only if there is sufficient 'Balance' in your UPayments account  
 If 'Balance' is insufficient in your UPay account, you can top up your balance to process the refunds successfully  
-The top-up amount will be used for refund purposes only, and the remaining amount, if any, will be returned to the account within the next Deposit cycle.  
+The top-up amount will be used for refund purposes only, and any remaining amount will be returned to the account within the next Deposit cycle.  
 The refund will automatically reach your customer's account within 1 working day for K-NET transactions and up to 10 working days
 
 <Table align={["left","left","left","left"]}>

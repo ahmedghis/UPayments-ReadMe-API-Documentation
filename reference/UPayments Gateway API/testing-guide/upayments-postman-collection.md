@@ -34,7 +34,3 @@ Please watch the following video and follow the steps:
 > | token_white_label   | e66a94d579cf75fba327ff716ad68c53aae11528                                             |
 > | customerUniqueToken | 9904917379121                                                                        |
 
-<PostmanRunButton 
-  collectionId="123456-abcd-efgh-ijkl" 
-  collectionUrl="entityId=123456-abcd-efgh-ijkl&entityType=collection&workspaceId=abcdef-1234-5678"
-/>

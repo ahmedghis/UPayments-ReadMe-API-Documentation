@@ -35,6 +35,6 @@ Please watch the following video and follow the steps:
 > | customerUniqueToken | 9904917379121                                                                        |
 
 <PostmanRunButton 
-  collectionId="123456-abcd-efgh-ijkl" 
-  collectionUrl="entityId=123456-abcd-efgh-ijkl&entityType=collection&workspaceId=abcdef-1234-5678"
+  collectionId="23496445-03a24396-5b76-49c6-8104-07ee8d94cb81" 
+  collectionUrl="https://www.postman.com/upayments/uinterface-api/collection/23496445-03a24396-5b76-49c6-8104-07ee8d94cb81"
 />

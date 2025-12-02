@@ -11,9 +11,18 @@ hidden: true
 metadata:
   robots: index
 next:
+  description: >-
+    Below are 3 main APIs needed to complete Authorize, Capture and Void
+    workflow:
   pages:
     - slug: authorize
       title: Authorize
+      type: endpoint
+    - slug: capture
+      title: Capture
+      type: endpoint
+    - slug: void
+      title: Void
       type: endpoint
 ---
 ## Shared Request Data Models

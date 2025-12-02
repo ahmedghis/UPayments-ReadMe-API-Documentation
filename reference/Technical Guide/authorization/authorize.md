@@ -1,7 +1,7 @@
 ---
 title: Authorize
 excerpt: >-
-  The /authorize API is used to reserve a specified amount of funds on the
+  The Authorize API is used to reserve a specified amount of funds on the
   customer's payment method. It returns a payment link for the customer to
   complete the card details and confirms the authorization request.
 api:
@@ -41,9 +41,45 @@ The request is a POST request with the following parameters:
 | email           | String | 100        | Customer's email address.                             |
 | mobile          | String | 20         | Customer's mobile number, including the country code. |
 
-```json Create Token Request
+```json Body Request
 {
-    "customerUniqueToken":9904917379121
+    "products": [
+        {
+            "name": "Logitech K380",
+            "description": "Easy-Switch for Up to 3 Devices, Slim Bluetooth Tablet Keyboard",
+            "price": 0.005,
+            "quantity": 1
+        },
+        {
+            "name": "Logitech M171 Wireless Optical Mouse",
+            "description": "2.4GHz Wireless, Blue Grey",
+            "price": 0.005,
+            "quantity": 1
+        }
+    ],
+    "order": {
+        "id": "202210101255255144669",
+        "reference": "11111991",
+        "description": "Purchase order received for Logitech K380 Keyboard",
+        "currency": "KWD",
+        "amount": 65
+    },
+    "paymentGateway": {
+        "src": "cc"
+    },
+    "language" : "en",
+    "reference": {
+        "id": "202210101202210101"
+    },
+    "customer": {
+        "uniqueId": "2129879kjbljg767881",
+        "name": "Prajna Rai",
+        "email": "prajna.rai@upayments.com",
+        "mobile": "+96566336537"
+    },
+    "returnUrl": "https://upayments.com/en/",
+    "cancelUrl": "https://error.com",
+    "notificationUrl": "https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216"
 }
 ```
 

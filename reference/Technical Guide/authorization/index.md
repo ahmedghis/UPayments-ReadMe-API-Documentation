@@ -41,11 +41,3 @@ The following objects are used across one or more API requests.
 <br />
 
 <br />
-
-Below are 3 main APIs needed to complete Authorize, Capture and Void workflow:
-
-1. <Anchor label="Authorize API" target="_blank" href="https://developers.upayments.com/reference/authorize">Authorize API</Anchor>
-2. <Anchor label="Capture API" target="_blank" href="https://developers.upayments.com/reference/capture">Capture API</Anchor>
-3. <Anchor label="Void API" target="_blank" href="https://developers.upayments.com/reference/void">Void API</Anchor>
-
-<br />

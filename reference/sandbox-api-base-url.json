@@ -1859,7 +1859,7 @@
       }
     },
     "/void": {
-      "get": {
+      "post": {
         "description": "",
         "operationId": "get_new-endpoint",
         "responses": {

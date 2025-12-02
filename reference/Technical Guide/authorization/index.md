@@ -58,10 +58,3 @@ The following objects are used across one or more API requests.
 | :-------------- | :----- | :--------- | :------------------------------------------------------------------------------------------------------------------- |
 | src             | String | 10         | Specifies the payment source (e.g., knet, "cc" for credit card, samsung-pay, apple-pay, apple-pay-knet, google-pay). |
 
-<br />
-
-### Payment Gateway Model (Used in all APIs)
-
-| Input Parameter | Type   | Max Length | Description                                                                                                          |
-| :-------------- | :----- | :--------- | :------------------------------------------------------------------------------------------------------------------- |
-| src             | String | 10         | Specifies the payment source (e.g., knet, "cc" for credit card, samsung-pay, apple-pay, apple-pay-knet, google-pay). |

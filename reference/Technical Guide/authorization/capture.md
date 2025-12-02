@@ -72,7 +72,7 @@ Customer unique token created successfully
     }
 }
 ```
-```Text Forbidden Response
+```json Forbidden Response
 {
     "status": false,
     "message": "Total authorized amount already captured",

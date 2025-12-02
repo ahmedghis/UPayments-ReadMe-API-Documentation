@@ -1726,7 +1726,7 @@
         "parameters": []
       }
     },
-    "/charge": {
+    "/create-customer-unique-token": {
       "post": {
         "summary": "Create Customer Unique Token",
         "description": "Users can create customer unique token for saving Credit/Debit cards",

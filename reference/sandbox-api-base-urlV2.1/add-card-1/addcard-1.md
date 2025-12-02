@@ -6,5 +6,5 @@ excerpt: >-
 api:
   file: sandbox-api-baseurl (1).json
   operationId: addcard
-hidden: false
+hidden: true
 ---

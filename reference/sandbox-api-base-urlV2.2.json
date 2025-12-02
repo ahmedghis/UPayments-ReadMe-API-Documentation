@@ -1839,6 +1839,30 @@
         "responses": {
           "200": {
             "description": ""
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "examples": {
+                  "Created": {
+                    "summary": "Created",
+                    "value": {
+                      "status": true,
+                      "message": "Payment link generated successfully",
+                      "data": {
+                        "link": "https://dev-apiv2.upayments.com/merchant/?session_id=20250815013010856737489181515769970363960300194",
+                        "trackId": "019a338a6f59089a392ac76862130dbf"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Created"
           }
         },
         "parameters": []

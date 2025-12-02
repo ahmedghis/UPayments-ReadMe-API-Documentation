@@ -1957,6 +1957,16 @@
             }
           }
         }
+      },
+      "get": {
+        "description": "",
+        "operationId": "get_authorize",
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "parameters": []
       }
     }
   },

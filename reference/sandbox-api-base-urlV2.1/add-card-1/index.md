@@ -1,4 +1,4 @@
 ---
 title: /add-card
-hidden: false
+hidden: true
 ---

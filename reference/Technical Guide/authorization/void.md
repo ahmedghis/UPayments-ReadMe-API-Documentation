@@ -1,9 +1,5 @@
 ---
 title: Void
-excerpt: >-
-  The Void API is used to cancel a previously authorized transaction before any
-  funds have been captured. This releases the reserved funds on the customer's
-  card.
 api:
   file: sandbox-api-base-url.json
   operationId: get_new-endpoint
@@ -38,16 +34,13 @@ The request is a POST request with the following parameters:
 
 ## Response Model
 
-Customer unique token created successfully
-
-### Response Model
-
-| Input Parameter | Type         | Max Length | Description                                                                                              |
-| :-------------- | :----------- | :--------- | :------------------------------------------------------------------------------------------------------- |
-| status          | String       | 100        | `true `if the request was successfully processed (not necessarily authorized, but a link was generated). |
-| message         | String       | 100        | A descriptive message regarding the operation.                                                           |
-| data.link       | String (URL) | 100        | The payment URL to which the customer must be redirected to complete the authorization.                  |
-| data.trackId    | String       | 20         | A unique tracking ID for the authorization session.                                                      |
+| Input Parameter                   | Type         | Max Length | Description                                                                    |
+| :-------------------------------- | :----------- | :--------- | :----------------------------------------------------------------------------- |
+| status                            | Boolean      | 100        | `true `if the void request was successfully processed.                         |
+| message                           | String       | 100        | A descriptive message regarding the operation.                                 |
+| data.payMit.result                | String       | 100        | The result status from the payment gateway (e.g., "SUCCESS").                  |
+| data.payMit.order.status          | String       | 20         | The new status of the order (e.g., "VOID").                                    |
+| data.transactionData.redirect_url | String (URL) |            | Full URL containing all transaction details for logging/notification purposes. |
 
 ```json Success Response
 {

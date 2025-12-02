@@ -80,7 +80,7 @@ Customer unique token created successfully
 
 | Input Parameter | Type         | Max Length | Description                                                                                              |
 | :-------------- | :----------- | :--------- | :------------------------------------------------------------------------------------------------------- |
-| status          | String       | 100        | `true `if the request was successfully processed (not necessarily authorized, but a link was generated). |
+| status          | Boolean      | 100        | `true `if the request was successfully processed (not necessarily authorized, but a link was generated). |
 | message         | String       | 100        | A descriptive message regarding the operation.                                                           |
 | data.link       | String (URL) | 100        | The payment URL to which the customer must be redirected to complete the authorization.                  |
 | data.trackId    | String       | 20         | A unique tracking ID for the authorization session.                                                      |

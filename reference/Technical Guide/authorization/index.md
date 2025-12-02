@@ -25,3 +25,13 @@ The following objects are used across one or more API requests.
 | quantity        | Integer | -          | Number of units purchased.                |
 
 <br />
+
+<br />
+
+Below are 3 main APIs needed to complete Authorize, Capture and Void workflow:
+
+1. <Anchor label="Authorize API" target="_blank" href="https://developers.upayments.com/reference/authorize">Authorize API</Anchor>
+2. Capture API
+3. Void API
+
+<br />

@@ -51,3 +51,17 @@ The following objects are used across one or more API requests.
 | amount          | Decimal | -          | The total amount for the current transaction (authorization amount, capture amount, or void amount). |
 
 <br />
+
+### Payment Gateway Model (Used in all APIs)
+
+| Input Parameter | Type   | Max Length | Description                                                                                                          |
+| :-------------- | :----- | :--------- | :------------------------------------------------------------------------------------------------------------------- |
+| src             | String | 10         | Specifies the payment source (e.g., knet, "cc" for credit card, samsung-pay, apple-pay, apple-pay-knet, google-pay). |
+
+<br />
+
+### Payment Gateway Model (Used in all APIs)
+
+| Input Parameter | Type   | Max Length | Description                                                                                                          |
+| :-------------- | :----- | :--------- | :------------------------------------------------------------------------------------------------------------------- |
+| src             | String | 10         | Specifies the payment source (e.g., knet, "cc" for credit card, samsung-pay, apple-pay, apple-pay-knet, google-pay). |

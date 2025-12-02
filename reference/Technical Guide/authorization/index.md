@@ -40,4 +40,14 @@ The following objects are used across one or more API requests.
 
 <br />
 
+### Order Model (Used in all APIs)
+
+| Input Parameter | Type    | Max Length | Description                                                                                          |
+| :-------------- | :------ | :--------- | :--------------------------------------------------------------------------------------------------- |
+| id              | String  | 50         | Merchant's unique ID for the order (used to track the overall payment lifecycle).                    |
+| reference       | String  | 50         | Secondary internal reference number for the order.                                                   |
+| description     | String  | 255        | A brief description of the transaction's purpose.                                                    |
+| currency        | String  | 3          | The 3-letter currency code (e.g., "KWD").                                                            |
+| amount          | Decimal | -          | The total amount for the current transaction (authorization amount, capture amount, or void amount). |
+
 <br />

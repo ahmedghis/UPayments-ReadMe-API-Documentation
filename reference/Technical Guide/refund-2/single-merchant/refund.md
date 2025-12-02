@@ -25,17 +25,192 @@ If 'Balance' is insufficient in your UPay account, you can top up your balance t
 The top-up amount will be used for refund purposes only, and the remaining amount, if any, will be returned to the account within the next Deposit cycle.  
 The refund will automatically reach your customer's account within 1 working day for K-NET transactions and up to 10 working days
 
-| Input Parameter      | Type              | Length     | Description                                                                                                                             |
-| :------------------- | :---------------- | :--------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| orderId              | string, mandatory | 255        | Pass **refund order ID**, which is received in[ Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) API. |
-| totalPrice           | float, mandatory  | 10,2       | Enter refund amount                                                                                                                     |
-| customerFirstName    | string, optional  | 255        | Pass the customer's first name                                                                                                          |
-| customerEmail        | string, optional  | 250        | Pass the customer's email                                                                                                               |
-| customerMobileNumber | string, optional  | 10         | Pass the customer's mobile number                                                                                                       |
-| reference            | string, optional  | 255        | Pass order reference                                                                                                                    |
-| notifyUrl            | string, optional  | 255        | Pass notification URL                                                                                                                   |
-| requireApproval      | boolean, optional | true/false | Pass true if the Refund request needs to be approved.                                                                                   |
-| refundReason         | string, optional  | 255        | Pass the refund reason                                                                                                                  |
+<Table align={["left","left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Input Parameter
+      </th>
+
+      <th>
+        Type
+      </th>
+
+      <th>
+        Length
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        orderId
+      </td>
+
+      <td>
+        string, mandatory
+      </td>
+
+      <td>
+        255
+      </td>
+
+      <td>
+        Pass **refund order ID**, which is received in[ Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) API.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        totalPrice
+      </td>
+
+      <td>
+        float, mandatory
+      </td>
+
+      <td>
+        10,2
+      </td>
+
+      <td>
+        Enter refund amount
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        customerFirstName
+      </td>
+
+      <td>
+        string, optional
+      </td>
+
+      <td>
+        255
+      </td>
+
+      <td>
+        Pass the customer's first name
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        customerEmail
+      </td>
+
+      <td>
+        string, optional
+      </td>
+
+      <td>
+        250
+      </td>
+
+      <td>
+        Pass the customer's email
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        customerMobileNumber
+      </td>
+
+      <td>
+        string, optional
+      </td>
+
+      <td>
+        10
+      </td>
+
+      <td>
+        Pass the customer's mobile number
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        reference
+      </td>
+
+      <td>
+        string, optional
+      </td>
+
+      <td>
+        255
+      </td>
+
+      <td>
+        Pass order reference
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        notifyUrl
+      </td>
+
+      <td>
+        string, optional
+      </td>
+
+      <td>
+        255
+      </td>
+
+      <td>
+        Pass notification URL
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        requireApproval
+      </td>
+
+      <td>
+        boolean, optional
+      </td>
+
+      <td>
+        true/false
+      </td>
+
+      <td>
+        Pass true if the Refund request needs to be approved.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        refundReason
+      </td>
+
+      <td>
+        string, optional
+      </td>
+
+      <td>
+        255
+      </td>
+
+      <td>
+        Pass the refund reason  
+        **Note:** required only when requireApproval is true
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 # Request Model
 

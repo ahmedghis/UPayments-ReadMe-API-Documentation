@@ -27,8 +27,6 @@ The request is a POST request with the following parameters:
 | Input Parameter | Type                                                                                                                                                                                                        | Length | Description                                                             |
 | :-------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----- | :---------------------------------------------------------------------- |
 | order           | <Anchor label="Object (Order Model)" target="_blank" href="https://developers.upayments.com/reference/authorization#order-model-used-in-all-apis">Object (Order Model)</Anchor>                             | -      | Order details, where the amount represents the specific capture amount. |
-| operationType   | String                                                                                                                                                                                                      | 20     | Must be set to "capture".                                               |
-| authorizeId     | String                                                                                                                                                                                                      | 100    | The unique ID of the authorized transaction to be captured.             |
 | paymentGateway  | <Anchor label="Object (PaymentGateway Model)" target="_blank" href="https://developers.upayments.com/reference/authorization#payment-gateway-model-used-in-all-apis">Object (PaymentGateway Model)</Anchor> | -      | Payment gateway configuration.                                          |
 
 ```json Body Request
@@ -40,8 +38,6 @@ The request is a POST request with the following parameters:
         "currency": "KWD",
         "amount": 19
     },
-    "operationType":"capture",
-    "authorizeId":"019a2ebf636ce2eb23e007326c764d00",
     "paymentGateway": {
         "src": "cc"
     }

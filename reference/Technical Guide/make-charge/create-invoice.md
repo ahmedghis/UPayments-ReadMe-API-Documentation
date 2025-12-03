@@ -284,7 +284,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        You need to pass payment source here like **create-invoice** 
+        You need to pass payment source here like **create-invoice**
       </td>
     </tr>
 
@@ -302,9 +302,9 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        • **email** - send the invoice link by email only. You should provide the customer.email.\
-        • **sms** - send the invoice link by SMS only. You should provide the customer.mobile.\
-        • **link** - returns only the invoice URL through the response.\
+        • **email** - send the invoice link by email only. You should provide the customer.email.  
+        • **sms** - send the invoice link by SMS only. You should provide the customer.mobile.  
+        • **link** - returns only the invoice URL through the response.  
         • **all**- send the invoice link by both email and SMS, you have to provide all the needed parameters.
       </td>
     </tr>
@@ -323,7 +323,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        EN to display the checkout page in English\
+        EN to display the checkout page in English  
         AR to display the checkout page in Arabic
       </td>
     </tr>
@@ -695,9 +695,9 @@ The request is a POST request with the following parameters:
     },
     "customer": {
         "uniqueId": "2129879kjbljg767881",
-        "name": "Dharmendra Kakde",
-        "email": "kakde.dharmendra@upayments.com",
-        "mobile": "+96566336537"
+        "name": "John Smith",
+        "email": "john.smith@upayments.com",
+        "mobile": "+96512345678"
     },
     "returnUrl": "https://upayments.com/en/",
     "cancelUrl": "https://error.com",
@@ -738,9 +738,9 @@ The request is a POST request with the following parameters:
     },
     "customer": {
         "uniqueId": "2129879kjbljg767881",
-        "name": "Dharmendra Kakde",
-        "email": "kakde.dharmendra@upayments.com",
-        "mobile": "+96566336537"
+        "name": "John Smith",
+        "email": "john.smith@upayments.com",
+        "mobile": "+96512345678"
     },
     "returnUrl": "https://upayments.com/en/",
     "cancelUrl": "https://error.com",
@@ -781,9 +781,9 @@ The request is a POST request with the following parameters:
     },
     "customer": {
         "uniqueId": "2129879kjbljg767881",
-        "name": "Dharmendra Kakde",
-        "email": "kakde.dharmendra@upayments.com",
-        "mobile": "+96566336537"
+        "name": "John Smith",
+        "email": "john.smith@upayments.com",
+        "mobile": "+96512345678"
     },
     "returnUrl": "https://upayments.com/en/",
     "cancelUrl": "https://error.com",

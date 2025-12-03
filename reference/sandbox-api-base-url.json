@@ -1574,7 +1574,305 @@
               "application/json": {
                 "examples": {
                   "Result": {
-                    "value": "{\n    \"status\": true,\n    \"message\": \"Response received successfully\",\n    \"data\": {\n        \"pagination\": {\n            \"current_page\": 1,\n            \"last_page\": 1,\n            \"per_page\": 10,\n            \"from\": 1,\n            \"to\": 5,\n            \"total\": 5,\n            \"path\": \"http://apiv2api.upayments.com/api/v1/reports/sales\",\n            \"links\": [\n                {\n                    \"url\": null,\n                    \"label\": \"&laquo; Previous\",\n                    \"active\": false\n                },\n                {\n                    \"url\": \"http://apiv2api.upayments.com/api/v1/reports/sales?page=1\",\n                    \"label\": \"1\",\n                    \"active\": true\n                },\n                {\n                    \"url\": null,\n                    \"label\": \"Next &raquo;\",\n                    \"active\": false\n                }\n            ]\n        },\n        \"report\": [\n            {\n                \"order_id\": \"0198f00c2966e30a7c7f33edc6ec4370\",\n                \"track_id\": \"0198f00c2966e30a7c7f33edc6ec436fv2\",\n                \"transaction_id\": \"fcb601cd-f9b4-4e19-9ab8-002be06d8a9e\",\n                \"date\": \"2025-08-28T09:39:45.000000Z\",\n                \"customer\": {\n                    \"name\": \"Prajna Rai \",\n                    \"mobile\": \"+96566336537\",\n                    \"email\": \"prajna.rai@upayments.com\"\n                },\n                \"products\": [\n                    {\n                        \"name\": \"Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    },\n                    {\n                        \"name\": \"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    }\n                ],\n                \"address\": {\n                    \"country\": null,\n                    \"area\": null,\n                    \"block\": null,\n                    \"street\": null,\n                    \"building\": null,\n                    \"floor\": null,\n                    \"apartment\": null,\n                    \"notes\": null\n                },\n                \"sub_total\": \"0.010\",\n                \"delivery_charges\": \"0.000\",\n                \"discount\": \"0.000\",\n                \"discount_code\": null,\n                \"discount_code_amount\": \"0.000\",\n                \"grand_total\": \"0.010\",\n                \"currency\": \"KWD\",\n                \"amount_paid\": \"0.010\",\n                \"refunded_amount\": null,\n                \"charges\": \"0.000\",\n                \"deposited\": 0,\n                \"deposited_date\": null\n            },\n            {\n                \"order_id\": \"0198ef7a634de02b850c11a6fc61e8ce\",\n                \"track_id\": \"0198ef7a634de02b850c11a6fc61e8cdv2\",\n                \"transaction_id\": \"41680324-3123-4c62-8235-c1da46e1ca4b\",\n                \"date\": \"2025-08-28T07:00:32.000000Z\",\n                \"customer\": {\n                    \"name\": \"Prajna Rai \",\n                    \"mobile\": \"+96566336537\",\n                    \"email\": \"prajna.rai@upayments.com\"\n                },\n                \"products\": [\n                    {\n                        \"name\": \"Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    },\n                    {\n                        \"name\": \"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    }\n                ],\n                \"address\": {\n                    \"country\": null,\n                    \"area\": null,\n                    \"block\": null,\n                    \"street\": null,\n                    \"building\": null,\n                    \"floor\": null,\n                    \"apartment\": null,\n                    \"notes\": null\n                },\n                \"sub_total\": \"0.100\",\n                \"delivery_charges\": \"0.000\",\n                \"discount\": \"0.000\",\n                \"discount_code\": null,\n                \"discount_code_amount\": \"0.000\",\n                \"grand_total\": \"0.100\",\n                \"currency\": \"KWD\",\n                \"amount_paid\": \"0.100\",\n                \"refunded_amount\": null,\n                \"charges\": \"0.003\",\n                \"deposited\": 0,\n                \"deposited_date\": null\n            },\n            {\n                \"order_id\": \"0198ef715fd5b8a500b6e5c430139dbe\",\n                \"track_id\": \"0198ef715fd5b8a500b6e5c430139dbfv2\",\n                \"transaction_id\": \"4a3cf449-f987-4b15-92ae-df4e8c1f2e6b\",\n                \"date\": \"2025-08-28T06:50:41.000000Z\",\n                \"customer\": {\n                    \"name\": \"Prajna Rai \",\n                    \"mobile\": \"+96566336537\",\n                    \"email\": \"prajna.rai@upayments.com\"\n                },\n                \"products\": [\n                    {\n                        \"name\": \"Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    },\n                    {\n                        \"name\": \"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    }\n                ],\n                \"address\": {\n                    \"country\": null,\n                    \"area\": null,\n                    \"block\": null,\n                    \"street\": null,\n                    \"building\": null,\n                    \"floor\": null,\n                    \"apartment\": null,\n                    \"notes\": null\n                },\n                \"sub_total\": \"0.100\",\n                \"delivery_charges\": \"0.000\",\n                \"discount\": \"0.000\",\n                \"discount_code\": null,\n                \"discount_code_amount\": \"0.000\",\n                \"grand_total\": \"0.100\",\n                \"currency\": \"KWD\",\n                \"amount_paid\": \"0.100\",\n                \"refunded_amount\": null,\n                \"charges\": \"0.003\",\n                \"deposited\": 0,\n                \"deposited_date\": null\n            },\n            {\n                \"order_id\": \"0198ef6fc0e83f8efcf0a1084c3645b0\",\n                \"track_id\": \"0198ef6fc0e83f8efcf0a1084c3645b1v2\",\n                \"transaction_id\": \"524028003353418\",\n                \"date\": \"2025-08-28T06:48:55.000000Z\",\n                \"customer\": {\n                    \"name\": \"Prajna Rai \",\n                    \"mobile\": \"+96566336537\",\n                    \"email\": \"prajna.rai@upayments.com\"\n                },\n                \"products\": [\n                    {\n                        \"name\": \"Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    },\n                    {\n                        \"name\": \"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    }\n                ],\n                \"address\": {\n                    \"country\": null,\n                    \"area\": null,\n                    \"block\": null,\n                    \"street\": null,\n                    \"building\": null,\n                    \"floor\": null,\n                    \"apartment\": null,\n                    \"notes\": null\n                },\n                \"sub_total\": \"0.100\",\n                \"delivery_charges\": \"0.000\",\n                \"discount\": \"0.000\",\n                \"discount_code\": null,\n                \"discount_code_amount\": \"0.000\",\n                \"grand_total\": \"0.100\",\n                \"currency\": \"KWD\",\n                \"amount_paid\": \"0.100\",\n                \"refunded_amount\": null,\n                \"charges\": \"0.201\",\n                \"deposited\": 0,\n                \"deposited_date\": null\n            },\n            {\n                \"order_id\": \"01989e1b637d11edd6f6d385d81b7275\",\n                \"track_id\": \"01989e022ffae69d21f9347b65497501\",\n                \"transaction_id\": \"57bd68c6-6e1e-4ac7-8ff3-f4024218e2a8\",\n                \"date\": \"2025-08-12T11:47:31.000000Z\",\n                \"customer\": {\n                    \"name\": \"Prajna \",\n                    \"mobile\": \"+96566336537\",\n                    \"email\": \"prajna.rai@upayments.com\"\n                },\n                \"products\": [\n                    {\n                        \"name\": \"Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    },\n                    {\n                        \"name\": \"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    }\n                ],\n                \"address\": {\n                    \"country\": null,\n                    \"area\": null,\n                    \"block\": null,\n                    \"street\": null,\n                    \"building\": null,\n                    \"floor\": null,\n                    \"apartment\": null,\n                    \"notes\": null\n                },\n                \"sub_total\": \"0.100\",\n                \"delivery_charges\": \"0.000\",\n                \"discount\": \"0.000\",\n                \"discount_code\": null,\n                \"discount_code_amount\": \"0.000\",\n                \"grand_total\": \"0.100\",\n                \"currency\": \"KWD\",\n                \"amount_paid\": \"0.100\",\n                \"refunded_amount\": null,\n                \"charges\": \"0.003\",\n                \"deposited\": 0,\n                \"deposited_date\": null\n            }\n        ]\n    }\n}"
+                    "value": {
+                      "status": true,
+                      "message": "Response received successfully",
+                      "data": {
+                        "pagination": {
+                          "current_page": 1,
+                          "last_page": 1,
+                          "per_page": 10,
+                          "from": 1,
+                          "to": 5,
+                          "total": 5,
+                          "path": "http://apiv2api.upayments.com/api/v1/reports/sales",
+                          "links": [
+                            {
+                              "url": null,
+                              "label": "&laquo; Previous",
+                              "active": false
+                            },
+                            {
+                              "url": "http://apiv2api.upayments.com/api/v1/reports/sales?page=1",
+                              "label": "1",
+                              "active": true
+                            },
+                            {
+                              "url": null,
+                              "label": "Next &raquo;",
+                              "active": false
+                            }
+                          ]
+                        },
+                        "report": [
+                          {
+                            "order_id": "0198f00c2966e30a7c7f33edc6ec4370",
+                            "track_id": "0198f00c2966e30a7c7f33edc6ec436fv2",
+                            "transaction_id": "fcb601cd-f9b4-4e19-9ab8-002be06d8a9e",
+                            "date": "2025-08-28T09:39:45.000000Z",
+                            "customer": {
+                              "name": "Juliette Bonilla",
+                              "email": "juliette.bonilla@upayments.com",
+                              "mobile": "+96566336537"
+                            },
+                            "products": [
+                              {
+                                "name": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              },
+                              {
+                                "name": "Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              }
+                            ],
+                            "address": {
+                              "country": null,
+                              "area": null,
+                              "block": null,
+                              "street": null,
+                              "building": null,
+                              "floor": null,
+                              "apartment": null,
+                              "notes": null
+                            },
+                            "sub_total": "0.010",
+                            "delivery_charges": "0.000",
+                            "discount": "0.000",
+                            "discount_code": null,
+                            "discount_code_amount": "0.000",
+                            "grand_total": "0.010",
+                            "currency": "KWD",
+                            "amount_paid": "0.010",
+                            "refunded_amount": null,
+                            "charges": "0.000",
+                            "deposited": 0,
+                            "deposited_date": null
+                          },
+                          {
+                            "order_id": "0198ef7a634de02b850c11a6fc61e8ce",
+                            "track_id": "0198ef7a634de02b850c11a6fc61e8cdv2",
+                            "transaction_id": "41680324-3123-4c62-8235-c1da46e1ca4b",
+                            "date": "2025-08-28T07:00:32.000000Z",
+                            "customer": {
+                              "name": "Juliette Bonilla",
+                              "email": "juliette.bonilla@upayments.com",
+                              "mobile": "+96566336537"
+                            },
+                            "products": [
+                              {
+                                "name": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              },
+                              {
+                                "name": "Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              }
+                            ],
+                            "address": {
+                              "country": null,
+                              "area": null,
+                              "block": null,
+                              "street": null,
+                              "building": null,
+                              "floor": null,
+                              "apartment": null,
+                              "notes": null
+                            },
+                            "sub_total": "0.100",
+                            "delivery_charges": "0.000",
+                            "discount": "0.000",
+                            "discount_code": null,
+                            "discount_code_amount": "0.000",
+                            "grand_total": "0.100",
+                            "currency": "KWD",
+                            "amount_paid": "0.100",
+                            "refunded_amount": null,
+                            "charges": "0.003",
+                            "deposited": 0,
+                            "deposited_date": null
+                          },
+                          {
+                            "order_id": "0198ef715fd5b8a500b6e5c430139dbe",
+                            "track_id": "0198ef715fd5b8a500b6e5c430139dbfv2",
+                            "transaction_id": "4a3cf449-f987-4b15-92ae-df4e8c1f2e6b",
+                            "date": "2025-08-28T06:50:41.000000Z",
+                            "customer": {
+                              "name": "Juliette Bonilla",
+                              "email": "juliette.bonilla@upayments.com",
+                              "mobile": "+96566336537"
+                            },
+                            "products": [
+                              {
+                                "name": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              },
+                              {
+                                "name": "Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              }
+                            ],
+                            "address": {
+                              "country": null,
+                              "area": null,
+                              "block": null,
+                              "street": null,
+                              "building": null,
+                              "floor": null,
+                              "apartment": null,
+                              "notes": null
+                            },
+                            "sub_total": "0.100",
+                            "delivery_charges": "0.000",
+                            "discount": "0.000",
+                            "discount_code": null,
+                            "discount_code_amount": "0.000",
+                            "grand_total": "0.100",
+                            "currency": "KWD",
+                            "amount_paid": "0.100",
+                            "refunded_amount": null,
+                            "charges": "0.003",
+                            "deposited": 0,
+                            "deposited_date": null
+                          },
+                          {
+                            "order_id": "0198ef6fc0e83f8efcf0a1084c3645b0",
+                            "track_id": "0198ef6fc0e83f8efcf0a1084c3645b1v2",
+                            "transaction_id": "524028003353418",
+                            "date": "2025-08-28T06:48:55.000000Z",
+                            "customer": {
+                              "name": "Juliette Bonilla",
+                              "email": "juliette.bonilla@upayments.com",
+                              "mobile": "+96566336537"
+                            },
+                            "products": [
+                              {
+                                "name": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              },
+                              {
+                                "name": "Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              }
+                            ],
+                            "address": {
+                              "country": null,
+                              "area": null,
+                              "block": null,
+                              "street": null,
+                              "building": null,
+                              "floor": null,
+                              "apartment": null,
+                              "notes": null
+                            },
+                            "sub_total": "0.100",
+                            "delivery_charges": "0.000",
+                            "discount": "0.000",
+                            "discount_code": null,
+                            "discount_code_amount": "0.000",
+                            "grand_total": "0.100",
+                            "currency": "KWD",
+                            "amount_paid": "0.100",
+                            "refunded_amount": null,
+                            "charges": "0.201",
+                            "deposited": 0,
+                            "deposited_date": null
+                          },
+                          {
+                            "order_id": "01989e1b637d11edd6f6d385d81b7275",
+                            "track_id": "01989e022ffae69d21f9347b65497501",
+                            "transaction_id": "57bd68c6-6e1e-4ac7-8ff3-f4024218e2a8",
+                            "date": "2025-08-12T11:47:31.000000Z",
+                            "customer": {
+                              "name": "Juliette Bonilla",
+                              "email": "juliette.bonilla@upayments.com",
+                              "mobile": "+96566336537"
+                            },
+                            "products": [
+                              {
+                                "name": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              },
+                              {
+                                "name": "Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              }
+                            ],
+                            "address": {
+                              "country": null,
+                              "area": null,
+                              "block": null,
+                              "street": null,
+                              "building": null,
+                              "floor": null,
+                              "apartment": null,
+                              "notes": null
+                            },
+                            "sub_total": "0.100",
+                            "delivery_charges": "0.000",
+                            "discount": "0.000",
+                            "discount_code": null,
+                            "discount_code_amount": "0.000",
+                            "grand_total": "0.100",
+                            "currency": "KWD",
+                            "amount_paid": "0.100",
+                            "refunded_amount": null,
+                            "charges": "0.003",
+                            "deposited": 0,
+                            "deposited_date": null
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 "schema": {

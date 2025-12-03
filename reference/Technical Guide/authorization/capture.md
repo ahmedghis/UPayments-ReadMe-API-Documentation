@@ -11,6 +11,11 @@ deprecated: false
 hidden: true
 metadata:
   robots: index
+next:
+  pages:
+    - slug: void
+      title: Void
+      type: endpoint
 ---
 ## Request Model
 

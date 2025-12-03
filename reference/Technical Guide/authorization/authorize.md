@@ -70,8 +70,8 @@ The request is a POST request with the following parameters:
     },
     "customer": {
         "uniqueId": "2129879kjbljg767881",
-        "name": "Prajna Rai",
-        "email": "prajna.rai@upayments.com",
+        "name": "Juliette Bonilla",
+        "email": "juliette.bonilla@upayments.com",
         "mobile": "+96566336537"
     },
     "returnUrl": "https://upayments.com/en/",

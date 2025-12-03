@@ -2143,72 +2143,6 @@
         "security": []
       }
     },
-    "/authorize": {},
-    "/charge": {
-      "post": {
-        "description": "",
-        "operationId": "get_new-endpoint-1",
-        "responses": {
-          "200": {
-            "description": ""
-          },
-          "201": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {}
-                },
-                "examples": {
-                  "Created": {
-                    "summary": "Created",
-                    "value": {
-                      "status": true,
-                      "message": "Data received successfully",
-                      "data": {
-                        "payMit": {
-                          "result": "SUCCESS",
-                          "order": {
-                            "status": "CAPTURED"
-                          }
-                        },
-                        "updateSessionTokenMitData": null,
-                        "transactionData": {
-                          "redirect_url": "https://upayments.com/en/?payment_id=&result=CAPTURED&post_date=&tran_id=016153570198200&ref=019a302bcd9e55ce7c3208e055ee9005&track_id=019a302add7303c3eeaa45a85772eab6&auth=iWGzjmc7noq9dPYNRqP0&order_id=019a302bcd9c14455bdbccb285bbba96&requested_order_id=202210101255255144669&refund_order_id=019a302bcd9c14455bdbccb285bbba96&payment_type=card&invoice_id=19124080&transaction_date=2025-10-30 08:10:09&receipt_id=019a302bcd9c14455bdbccb285bbba96"
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "description": "Created"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {}
-                },
-                "examples": {
-                  "Forbidden": {
-                    "summary": "Forbidden",
-                    "value": {
-                      "status": false,
-                      "message": "Total authorized amount already captured",
-                      "data": []
-                    }
-                  }
-                }
-              }
-            },
-            "description": "Forbidden"
-          }
-        },
-        "parameters": []
-      }
-    },
     "/void": {
       "post": {
         "description": "",
@@ -2272,6 +2206,80 @@
           }
         },
         "parameters": []
+      }
+    },
+    "/authorize/{order_id}/capture": {
+      "post": {
+        "description": "",
+        "operationId": "get_new-endpoint-1",
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "examples": {
+                  "Created": {
+                    "summary": "Created",
+                    "value": {
+                      "status": true,
+                      "message": "Data received successfully",
+                      "data": {
+                        "payMit": {
+                          "result": "SUCCESS",
+                          "order": {
+                            "status": "CAPTURED"
+                          }
+                        },
+                        "updateSessionTokenMitData": null,
+                        "transactionData": {
+                          "redirect_url": "https://upayments.com/en/?payment_id=&result=CAPTURED&post_date=&tran_id=016153570198200&ref=019a302bcd9e55ce7c3208e055ee9005&track_id=019a302add7303c3eeaa45a85772eab6&auth=iWGzjmc7noq9dPYNRqP0&order_id=019a302bcd9c14455bdbccb285bbba96&requested_order_id=202210101255255144669&refund_order_id=019a302bcd9c14455bdbccb285bbba96&payment_type=card&invoice_id=19124080&transaction_date=2025-10-30 08:10:09&receipt_id=019a302bcd9c14455bdbccb285bbba96"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "examples": {
+                  "Forbidden": {
+                    "summary": "Forbidden",
+                    "value": {
+                      "status": false,
+                      "message": "Total authorized amount already captured",
+                      "data": []
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ]
       }
     }
   },

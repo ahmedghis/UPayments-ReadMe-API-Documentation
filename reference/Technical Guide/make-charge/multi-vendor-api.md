@@ -80,9 +80,9 @@ The request is a POST request with the following parameters:
     },
     "customer": {
         "uniqueId": "2129879kjbljg767881",
-        "name": "Dharmendra Kakde",
-        "email": "kakde.dharmendra@upayments.com",
-        "mobile": "+96566336537"
+        "name": "John Smith",
+        "email": "john.smith@upayments.com",
+        "mobile": "+96512345678"
     },
     "returnUrl": "https://upayments.com/en/",
     "cancelUrl": "https://error.com",

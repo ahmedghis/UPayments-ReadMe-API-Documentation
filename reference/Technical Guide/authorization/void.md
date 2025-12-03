@@ -61,7 +61,6 @@ The request is a POST request with the following parameters:
                 "status": "VOID"
             }
         },
-        "updateSessionTokenMitData": null,
         "transactionData": {
             "redirect_url": "https://upayments.com/en/?payment_id=7618068836316276204807&result=REVERSED&post_date=&tran_id=&ref=019a33decb4ac93ebd92b531c60ecb8e&track_id=019a33de7a051a6979fd488dfc3da0ea&auth=&order_id=019a33decb47ff29650c2370edf59407&requested_order_id=202210101255255144669&refund_order_id=019a33decb47ff29650c2370edf59407&payment_type=card&invoice_id=19124092&transaction_date=2025-10-30 09:10:48&receipt_id=019a33decb47ff29650c2370edf59407"
         }

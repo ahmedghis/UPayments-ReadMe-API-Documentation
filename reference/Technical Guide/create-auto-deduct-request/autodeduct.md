@@ -15,7 +15,7 @@ next:
 ---
 ## Overview
 
-Overview description 
+Overview description
 
 > 📘 Request Header
 >
@@ -169,8 +169,8 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        * \*en\*\* to display the checkout page in English  
-        * \*ar\*\* to display the checkout page in Arabic
+        * *en** to display the checkout page in English
+        * *ar** to display the checkout page in Arabic
       </td>
     </tr>
 
@@ -352,10 +352,10 @@ The request is a POST request with the following parameters:
         "id": "202210101202210101"
     },
     "customer": {
-        "name": "Khalid Hamza",
-        "email": "khalid.hamza@upayments.com",
-        "mobile": "94771608",
-        "uniqueToken": "94771608"
+        "uniqueToken": "94771608",
+        "name": "John Smith",
+        "email": "john.smith@upayments.com",
+        "mobile": "+96512345678"
     },
     "card": {
         "token": "9527876950966554"

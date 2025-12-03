@@ -82,10 +82,6 @@ The request is a POST request with the following parameters:
 
 ## Response Model
 
-Customer unique token created successfully
-
-### Response Model
-
 | Input Parameter | Type         | Max Length | Description                                                                                              |
 | :-------------- | :----------- | :--------- | :------------------------------------------------------------------------------------------------------- |
 | status          | Boolean      | 100        | `true `if the request was successfully processed (not necessarily authorized, but a link was generated). |

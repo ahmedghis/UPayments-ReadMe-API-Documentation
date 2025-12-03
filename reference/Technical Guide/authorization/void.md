@@ -7,6 +7,14 @@ deprecated: false
 hidden: true
 metadata:
   robots: index
+next:
+  pages:
+    - slug: capture
+      title: Capture
+      type: endpoint
+    - slug: authorize
+      title: Authorize
+      type: endpoint
 ---
 ## Request Model
 

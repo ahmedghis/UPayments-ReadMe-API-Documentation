@@ -9,11 +9,11 @@ metadata:
   robots: index
 next:
   pages:
-    - slug: capture
-      title: Capture
-      type: endpoint
     - slug: authorize
       title: Authorize
+      type: endpoint
+    - slug: capture
+      title: Capture
       type: endpoint
 ---
 ## Request Model

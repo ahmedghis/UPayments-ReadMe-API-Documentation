@@ -16,6 +16,9 @@ next:
     - slug: void
       title: Void
       type: endpoint
+    - slug: authorize
+      title: Authorize
+      type: endpoint
 ---
 ## Request Model
 

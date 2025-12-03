@@ -10,6 +10,10 @@ metadata:
 next:
   description: ''
 ---
+The Charge request with Retrieving Saved Cards API allows merchants to seamlessly retrieve a customer’s previously saved (tokenized) payment cards while simultaneously initiating a new payment session. By supplying a valid customerUniqueToken, you can fetch all stored cards associated with that customer and present them during checkout—enabling a faster, frictionless, and secure payment experience for the customer.
+
+This endpoint is designed to streamline returning-customer flows by reducing the number of API calls required. Instead of fetching saved cards and starting a charge separately, both actions are handled in a single request. The response includes a payment link that automatically retrieves the customer’s saved cards during checkout.
+
 ## Request Model
 
 ```json Charge while retrieving saved cards

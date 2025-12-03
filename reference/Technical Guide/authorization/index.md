@@ -29,7 +29,7 @@ next:
 
 The following objects are used across one or more API requests.
 
-### Product Model (Used in Authorize API)
+### Product Model
 
 | Input Parameter | Type    | Max Length | Description                               |
 | :-------------- | :------ | :--------- | :---------------------------------------- |
@@ -40,7 +40,7 @@ The following objects are used across one or more API requests.
 
 <br />
 
-### Order Model (Used in all APIs)
+### Order Model
 
 | Input Parameter | Type    | Max Length | Description                                                                                          |
 | :-------------- | :------ | :--------- | :--------------------------------------------------------------------------------------------------- |
@@ -52,7 +52,7 @@ The following objects are used across one or more API requests.
 
 <br />
 
-### Payment Gateway Model (Used in all APIs)
+### Payment Gateway Model
 
 | Input Parameter | Type   | Max Length | Description                                                                                                          |
 | :-------------- | :----- | :--------- | :------------------------------------------------------------------------------------------------------------------- |

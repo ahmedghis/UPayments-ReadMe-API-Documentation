@@ -13,6 +13,14 @@ link:
   new_tab: false
 metadata:
   robots: index
+next:
+  pages:
+    - slug: capture
+      title: Capture
+      type: endpoint
+    - slug: void
+      title: Void
+      type: endpoint
 ---
 ## Request Model
 

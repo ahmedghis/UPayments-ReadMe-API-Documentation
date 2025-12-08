@@ -1,5 +1,5 @@
 ---
-title: Create Auto Deduct Request
+title: Auto Deduction
 excerpt: ''
 deprecated: false
 hidden: true

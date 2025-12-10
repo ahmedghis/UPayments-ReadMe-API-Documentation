@@ -42,3 +42,14 @@ The `get-payment-status` API can be utilized in three different ways, depending 
 | GET    | https://sandbox.upayments.com/api/v1/get-payment-status?session_id={session_id} | [https://sandbox.upayments.com/api/v1/get-payment-status?session_id=2025133235031228373483523989923251714885916179872](https://sandbox.upayments.com/api/v1/get-payment-status?session_id=2025133235031228373483523989923251714885916179872) |
 
 <br />
+
+* **By `invoice_id` (Query Parameter)**
+  This method is specifically used for transactions initiated via the `create-invoice` `Charge `API
+  * **How to get the `encrypted_invoice_id`:** The `encrypted_invoice_id `is returned in the response of the `create-invoice` API.
+  * **API Endpoint Format:** The merchant should pass the `encrypted_invoice_id` as a Query Parameter.
+
+| Method | Endpoint Format                                                                                                      | Example                                                                                                                                                        |
+| :----- | :------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | [https://sandbox.upayments.com/api/v1/get-payment-status?](https://sandbox.upayments.com/api/v1/get-payment-status?) | [https://sandbox.upayments.com/api/v1/get-payment-status?invoice_id=R9kA7oMzL4](https://sandbox.upayments.com/api/v1/get-payment-status?invoice_id=R9kA7oMzL4) |
+
+<br />

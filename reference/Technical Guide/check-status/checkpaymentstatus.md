@@ -48,8 +48,8 @@ The `get-payment-status` API can be utilized in three different ways, depending 
   * **How to get the `encrypted_invoice_id`:** The `encrypted_invoice_id `is returned in the response of the `create-invoice` API.
   * **API Endpoint Format:** The merchant should pass the `encrypted_invoice_id` as a Query Parameter.
 
-| Method | Endpoint Format                                                                                                      | Example                                                                                                                                                        |
-| :----- | :------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET    | [https://sandbox.upayments.com/api/v1/get-payment-status?](https://sandbox.upayments.com/api/v1/get-payment-status?) | [https://sandbox.upayments.com/api/v1/get-payment-status?invoice_id=R9kA7oMzL4](https://sandbox.upayments.com/api/v1/get-payment-status?invoice_id=R9kA7oMzL4) |
+| Method | Endpoint Format                                                                                                                                                                       | Example                                                                                                                                                        |
+| :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | [https://sandbox.upayments.com/api/v1/get-payment-status?invoice_id=encrypted_invoice_id](https://sandbox.upayments.com/api/v1/get-payment-status?invoice_id=\{encrypted_invoice_id}) | [https://sandbox.upayments.com/api/v1/get-payment-status?invoice_id=R9kA7oMzL4](https://sandbox.upayments.com/api/v1/get-payment-status?invoice_id=R9kA7oMzL4) |
 
 <br />

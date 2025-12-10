@@ -13,18 +13,32 @@ metadata:
 next:
   description: ''
 ---
-This API is designed for checking the status of a previously generated transaction. Its primary function is to update the transaction details from the client's side. However, due to rate limiting, clients are restricted to a maximum of 30 requests per minute. If this limit is exceeded, the client will be blocked from making further requests.
+This API is designed to retrieve the status and details of a previously initiated transaction. Its primary function is to allow the client to update their internal transaction records with the most current information.
 
-`track_id` can be fetched from the `returnUrl`, `cancelUrl`, [notificationUrl](https://developers.upayments.com/reference/webhook)
+**Rate Limiting Policy**
+To ensure system stability and fair usage, clients are restricted to a maximum of 30 requests per minute to this endpoint. If this rate limit is exceeded, the client's access will be temporarily blocked from making further requests. Please implement appropriate retry logic with exponential backoff on your side.
 
-# Checking Payment Status for 'create-invoice' API
+**Usage - Three Ways to Check Status**
+The `get-payment-status` API can be utilized in three different ways, depending on the unique identifier you have available:
 
-For the Create-invoice API, Invoice ID is received in the '[create-invoice](https://developers.upayments.com/reference/create-invoice)' response.
+* **By `track_id` (URL Path Parameter)**
+  The `track_id `is a unique identifier generated for every transaction attempt.
+  * **How to get the `track_id`:** It can be fetched from the redirect URLs (returnUrl, cancelUrl) or received via the <Anchor label="Notification Webhook" target="_blank" href="https://developers.upayments.com/reference/webhook">Notification Webhook</Anchor>.
+  * **API Endpoint Format:** The merchant should pass the `track_id `directly as a URL Path Parameter.
 
-The Invoice ID can be passed with get-payment-status to fetch all the transaction details:
+| Method | Endpoint Format                                                    | Example                                                                                                  |
+| :----- | :----------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------- |
+| GET    | https://sandbox.upayments.com/api/v1/get-payment-status/{track_id} | https://sandbox.upayments.com/api/v1/get-payment-status/002513252003128016557964529705334115177105131029 |
 
-## Example
+<br />
 
-```text get-payment-status of an Invoice
-https://sandbox.upayments.com/api/v1/get-payment-status?invoice_id=29043508-3
-```
+* **By `session_id` (Query Parameter)**
+  The `session_id `is a system-generated identifier for the transaction session.
+  * **How to get the `session_id`:** It can be fetched from the reponse of the charge request.
+  * **API Endpoint Format:** The merchant should pass the `session_id` as a Query Parameter.
+
+| Method | Endpoint Format                                                                                                                            | Example                                                                                                                                                                                                              |
+| :----- | :----------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | [https://sandbox.upayments.com/api/v1/get-payment-status/\{track_id}](https://sandbox.upayments.com/api/v1/get-payment-status/\{track_id}) | [https://sandbox.upayments.com/api/v1/get-payment-status/002513252003128016557964529705334115177105131029](https://sandbox.upayments.com/api/v1/get-payment-status/002513252003128016557964529705334115177105131029) |
+
+<br />

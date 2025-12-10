@@ -26,9 +26,9 @@ The `get-payment-status` API can be utilized in three different ways, depending 
   * **How to get the `track_id`:** It can be fetched from the redirect URLs (returnUrl, cancelUrl) or received via the <Anchor label="Notification Webhook" target="_blank" href="https://developers.upayments.com/reference/webhook">Notification Webhook</Anchor>.
   * **API Endpoint Format:** The merchant should pass the `track_id `directly as a URL Path Parameter.
 
-| Method | Endpoint Format                                                    | Example                                                                                                  |
-| :----- | :----------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------- |
-| GET    | https://sandbox.upayments.com/api/v1/get-payment-status/{track_id} | https://sandbox.upayments.com/api/v1/get-payment-status/002513252003128016557964529705334115177105131029 |
+| Method | Endpoint Format                                                    | Example                                                                                                                                                                                  |
+| :----- | :----------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | https://sandbox.upayments.com/api/v1/get-payment-status/{track_id} | [https://sandbox.upayments.com/api/v1/get-payment-status/019ae3cc7da914644b7efd5638cdc83fv2](https://sandbox.upayments.com/api/v1/get-payment-status/019ae3cc7da914644b7efd5638cdc83fv2) |
 
 <br />
 
@@ -37,8 +37,8 @@ The `get-payment-status` API can be utilized in three different ways, depending 
   * **How to get the `session_id`:** It can be fetched from the reponse of the charge request.
   * **API Endpoint Format:** The merchant should pass the `session_id` as a Query Parameter.
 
-| Method | Endpoint Format                                                                                                                            | Example                                                                                                                                                                                                              |
-| :----- | :----------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET    | [https://sandbox.upayments.com/api/v1/get-payment-status/\{track_id}](https://sandbox.upayments.com/api/v1/get-payment-status/\{track_id}) | [https://sandbox.upayments.com/api/v1/get-payment-status/002513252003128016557964529705334115177105131029](https://sandbox.upayments.com/api/v1/get-payment-status/002513252003128016557964529705334115177105131029) |
+| Method | Endpoint Format                                                                 | Example                                                                                                                                                                                                                                      |
+| :----- | :------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | https://sandbox.upayments.com/api/v1/get-payment-status?session_id={session_id} | [https://sandbox.upayments.com/api/v1/get-payment-status?session_id=2025133235031228373483523989923251714885916179872](https://sandbox.upayments.com/api/v1/get-payment-status?session_id=2025133235031228373483523989923251714885916179872) |
 
 <br />

@@ -999,6 +999,26 @@ next:
 
     <tr>
       <td style={{ textAlign: "left" }}>
+        72
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        UNSPECIFIED_FAILURE
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        System Failure/System Error: A temporary inability of the bank's system to process the request.
+
+        Restricted/Blacklisted Card: The card is on a Negative File or has severe restrictions.
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
         75
       </td>
 

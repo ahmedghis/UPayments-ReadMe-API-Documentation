@@ -1037,6 +1037,24 @@ next:
 
     <tr>
       <td style={{ textAlign: "left" }}>
+        79
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Life Cycle
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Fail
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        The "Life cycle" code indicates that the card is in a state that prevents the transaction from being approved. This typically means there is an issue with the card data itself or its status within the Mastercard network, rather than a simple "insufficient funds" or "Do Not Honor."
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
         82
       </td>
 

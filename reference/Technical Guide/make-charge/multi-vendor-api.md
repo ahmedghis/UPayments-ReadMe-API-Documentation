@@ -146,7 +146,7 @@ The request is a POST request with the following parameters:
     "cancelUrl": "https://error.com",
     "notificationUrl": "https://webhook.site/d7c6e1c8-b98b-4f77-8b51-b487540df336",
   "customerExtraData": "User define data",
-	"SubMerchantIban":"KW91KFHO1122334455611223344556",
+	"subMerchantIban":"KW91KFHO1122334455611223344556",
     "extraMerchantData": [
       {
         "amount": 10,

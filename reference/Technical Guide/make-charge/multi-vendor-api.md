@@ -155,14 +155,6 @@ The request is a POST request with the following parameters:
         "ccCharge": 10,
         "ccChargeType": "percentage",
         "ibanNumber": "KW91KFHO1122334455611223344556"
-      },
-      {
-        "amount": 10,
-        "knetCharge": 5,
-        "knetChargeType": "fixed",
-        "ccCharge": 7,
-        "ccChargeType": "percentage",
-        "ibanNumber": "KW31NBOK6677889910111213141516"
       }
 	]
 }

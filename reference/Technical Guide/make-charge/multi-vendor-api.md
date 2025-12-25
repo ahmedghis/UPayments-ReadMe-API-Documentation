@@ -52,7 +52,7 @@ The request is a POST request with the following parameters:
 
 ## Request Model
 
-```json Request
+```json Show Main-Merchant Details in Payment Link
 {
     "products": [
         {

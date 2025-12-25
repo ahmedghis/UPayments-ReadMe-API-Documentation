@@ -106,7 +106,7 @@ The request is a POST request with the following parameters:
         "ccChargeType": "percentage",
         "ibanNumber": "KW31NBOK6677889910111213141516"
       }
-	]
+ ]
 }
 ```
 ```json Show Sub-Merchant Details in Payment link

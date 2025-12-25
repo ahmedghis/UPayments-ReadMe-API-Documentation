@@ -149,7 +149,7 @@ The request is a POST request with the following parameters:
 	"subMerchantIban":"KW91KFHO1122334455611223344556",
     "extraMerchantData": [
           {
-            "amount": 10,
+            "amount": 20,
             "knetCharge": 5,
             "knetChargeType": "fixed",
             "ccCharge": 10,

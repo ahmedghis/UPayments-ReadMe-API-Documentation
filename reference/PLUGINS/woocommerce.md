@@ -45,7 +45,7 @@ Download the WooCommerce plugin (zip file) from our [GitHub repository.](https:/
 
 <Image border={false} src="https://files.readme.io/b21dfa9b3f2452e4024a826df4a4c9fe54c03173eee66eebe9f28b2050f9471a-image.png" />
 
-## Configuration
+### 3- Plugin Configuration
 
 1. Navigate to Settings under WooCommerce
 2. Click on Payments under settings.  

@@ -53,9 +53,7 @@ Download the WooCommerce plugin (zip file) from our [GitHub repository.](https:/
 
 <Image border={false} src="https://files.readme.io/e324c6390594942d5fca81d1a0496a5001f7309b0e8f72b13c95db9a73448f0b-image.png" />
 
-* <br />
-* Set the name you wish to show your users on Checkout (for example: "UPayments")
-* Fill the payment method's description (for example: "Pay with UPayments")
+* Fill the "Description" with the instructions that the customer will see on checkout (for example: "Pay with UPayments")
 * Copy the API keys from the UPayments Web Dashboard under Settings > Payment Gateway > API Keys
 * Enable/disable debug mode, which will log the requests and responses of UPayments to the debug.log file under thewp-content/plugins/UPayments/ directory.
 * Click "Save Changes"

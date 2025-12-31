@@ -42,8 +42,9 @@ Download the WooCommerce plugin (zip file) from our [GitHub repository.](https:/
 2. Extract the zip file to your computer.
 3. Upload the directory to the '/wp-content/plugins/' directory.
 4. Activate the plugin in the Plugin dashboard.
+5. Enable auto-updates to get the latest plugin updates seamlessly.
 
-<Image border={false} src="https://files.readme.io/b21dfa9b3f2452e4024a826df4a4c9fe54c03173eee66eebe9f28b2050f9471a-image.png" />
+<Image border={false} src="https://files.readme.io/ffee7489d4305cfb40a07b3a5fc1706cfa5f273d597df48f33b54b57a07445f9-image.png" />
 
 ### 3- Plugin Configuration
 

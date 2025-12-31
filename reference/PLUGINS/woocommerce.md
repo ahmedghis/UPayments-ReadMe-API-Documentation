@@ -105,8 +105,4 @@ Replace the entire existing code block with this single line:
 
 This action forces WooCommerce to use the traditional checkout structure, which is fully compatible with UPayment.
 
-If you would prefer our support team to perform this configuration for you, please reach out with the necessary administrator credentials.
-
-### Plugin Version
-
-The latest version of our plugin, which includes other recent stability fixes, can be found here: [https://drive.google.com/file/d/1wuWfp4PdM8qlV0seroT2z2TGAPCs94Zu/view?usp=sharing](https://drive.google.com/file/d/1wuWfp4PdM8qlV0seroT2z2TGAPCs94Zu/view?usp=sharing)
+If you would prefer our support team to perform this configuration for you, please reach out to us, and we will help you with.

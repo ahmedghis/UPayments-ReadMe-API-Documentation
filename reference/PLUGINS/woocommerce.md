@@ -55,7 +55,7 @@ Download the WooCommerce plugin (zip file) from our [GitHub repository.](https:/
 
 * Fill the "Description" with the instructions that the customer will see on checkout (Optional)
 * Copy the API keys from the UPayments Web Dashboard under Settings > Payment Gateway > API Keys
-* Enable/disable debug mode, which will log the requests and responses of UPayments to the debug.log file under thewp-content/plugins/UPayments/ directory.
+* Enable/disable debug mode, which logs the requests and responses of UPayments to the debug.log file located in the wp-content/plugins/UPayments/ directory.
 * Click "Save Changes"
 * All done!  
   ![](https://files.readme.io/a4e74db-image.png)

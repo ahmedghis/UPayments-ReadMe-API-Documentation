@@ -16,7 +16,7 @@ UPayments Plugin allows merchants to accept KNET, Cards, Samsung Pay, Apple Pay,
 ## Prerequisites
 
 * UPayments account
-* WordPress requires at least version 4.0  
+* WordPress requires at least version 4.0
 * WooCommerce requires at least version 2.4
 * PHP requires  at least: 5.5
 
@@ -47,12 +47,13 @@ Download the WooCommerce plugin (zip file) from our [GitHub repository.](https:/
 
 ### 3- Plugin Configuration
 
+* Activate the payment method from the plugin manager (if inactive)
 * Navigate to Settings under WooCommerce
-* Click on Payments under settings, then click on the Manage button.
+* Click on Payments under settings, then click on the Manage button
 
 <Image border={false} src="https://files.readme.io/e324c6390594942d5fca81d1a0496a5001f7309b0e8f72b13c95db9a73448f0b-image.png" />
 
-* Activate the payment method (if inactive)
+* <br />
 * Set the name you wish to show your users on Checkout (for example: "UPayments")
 * Fill the payment method's description (for example: "Pay with UPayments")
 * Copy the API keys from the UPayments Web Dashboard under Settings > Payment Gateway > API Keys
@@ -61,7 +62,7 @@ Download the WooCommerce plugin (zip file) from our [GitHub repository.](https:/
 * All done!  
   ![](https://files.readme.io/a4e74db-image.png)
 
-1.
+1. <br />
 
 ***
 

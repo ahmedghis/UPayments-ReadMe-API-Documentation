@@ -22,26 +22,28 @@ UPayments Plugin allows merchants to accept KNET, Cards, Samsung Pay, Apple Pay,
 
 ## Installation
 
+### 1- Download Plugin
+
 Download the WooCommerce plugin (zip file) from our [GitHub repository.](https://github.com/upaymentskwt/woocommerce/tree/upayments-V3.0.2)
 
 <Image align="center" border={false} width="40% " src="https://files.readme.io/b9e44cb-image.png" />
 
-### Uploading in WordPress Dashboard
+### 2- Uploading in WordPress Dashboard
 
 1. Navigate to the 'Add New' in the plugins dashboard
 2. Navigate to the 'Upload' area
-3. Select plugin zip file from your computer
+3. Select the plugin zip file from your computer
 4. Click 'Install Now'
 5. Activate the plugin in the Plugin dashboard
 
-### Using FTP
+### OR Using FTP
 
-1. Download Plugin zip file
+1. Download the plugin zip file
 2. Extract the zip file to your computer
 3. Upload the directory to the '/wp-content/plugins/' directory
 4. Activate the plugin in the Plugin dashboard
 
-<Image border={false} src="https://files.readme.io/a6eb18f-1-Upayments-plugin-list.png" />
+<Image border={false} src="https://files.readme.io/b21dfa9b3f2452e4024a826df4a4c9fe54c03173eee66eebe9f28b2050f9471a-image.png" />
 
 ## Configuration
 

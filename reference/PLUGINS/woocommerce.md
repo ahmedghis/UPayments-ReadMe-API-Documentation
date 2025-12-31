@@ -59,7 +59,8 @@ Download the WooCommerce plugin (zip file) from our [GitHub repository.](https:/
 * **Test Mode:** Enable test mode to be able to test the plugin on sandbox environment.
 * **Show paid orders as "Completed"?:** If enabled, all paid orders will be marked as completed.
 * **Use New Design:** If enabled, the plugin's modern design will be displayed; else if disabled classic design will be displayed
-* **Enable Save Card:** Allow customers to save card details **(Tokenization)**
+* **Enable Save Card:** If enabled, Allow customers to save card details **(Tokenization)**
+* **Enable Multimerchant:** If enabled, Handle Merchant Account & Charges
 * Click "Save Changes"
 
 <br />

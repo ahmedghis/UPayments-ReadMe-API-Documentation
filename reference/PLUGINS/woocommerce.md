@@ -49,7 +49,7 @@ Download the WooCommerce plugin (zip file) from our [GitHub repository.](https:/
 
 * Activate the payment method from the plugin manager (if inactive)
 * Navigate to Settings under WooCommerce
-* Click on Payments under settings, then click on the Manage button.
+* Click on "Payments" under Settings, then click the "Manage" button.
 
 <Image border={false} src="https://files.readme.io/e324c6390594942d5fca81d1a0496a5001f7309b0e8f72b13c95db9a73448f0b-image.png" />
 

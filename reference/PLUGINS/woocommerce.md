@@ -10,23 +10,19 @@ metadata:
 next:
   description: ''
 ---
-You can integrate UPayments Payment Gateway with your Woocommerce Store to  accept payments from customers.  
-UPayments Plugin allows merchants to accept KNET, Cards, Samsung Pay, Apple Pay, Google Pay Payments.
+You can integrate UPayments Payment Gateway with your WooCommerce Store to accept payments from customers.  
+UPayments Plugin allows merchants to accept KNET, Cards, Samsung Pay, Apple Pay, and Google Pay.
 
 ## Prerequisites
 
-* Upayments account
-* Wordpress Requires at least: 4.0  
-  Wordpress Tested up to: 6.3.1
-* Woocommerce requires at least: 2.4  
-  Woocommerce tested up to: 8.0.3
-* PHP requires  at least: 5.5  
-  PHP tested up to: 8.2.9
-* To enable Whitelabel API on your plugin, do contact your UPayments Account or [support@upayments.com](mailto:support@upayments.com)
+* UPayments account
+* WordPress requires at least version 4.0  
+* WooCommerce requires at least version 2.4
+* PHP requires  at least: 5.5
 
 ## Installation
 
-Download the WooCommerce plugin(zip file) from our [GitHub repository.](https://github.com/upaymentskw/woocommerce)
+Download the WooCommerce plugin(zip file) from our [GitHub repository.](https://github.com/upaymentskwt/woocommerce/tree/upayments-V3.0.2)
 
 <Image align="center" border={false} width="40% " src="https://files.readme.io/b9e44cb-image.png" />
 
@@ -82,8 +78,8 @@ Download the WooCommerce plugin(zip file) from our [GitHub repository.](https://
 <!-- wp:woocommerce/checkout --> <div class="wp-block-woocommerce-checkout alignwide wc-block-checkout is-loading"><!-- wp:woocommerce/checkout-fields-block -->
 ```
 
-<Callout icon="🚧">
-   **Important:** Before making any changes, we highly recommend you copy this entire code and save it as a backup.
+<Callout icon="🚧" theme="warn">
+  **Important:** Before making any changes, we highly recommend you copy this entire code and save it as a backup.
 </Callout>
 
 Replace the entire existing code block with this single line:

@@ -22,7 +22,7 @@ UPayments Plugin allows merchants to accept KNET, Cards, Samsung Pay, Apple Pay,
 
 ## Installation
 
-Download the WooCommerce plugin(zip file) from our [GitHub repository.](https://github.com/upaymentskwt/woocommerce/tree/upayments-V3.0.2)
+Download the WooCommerce plugin (zip file) from our [GitHub repository.](https://github.com/upaymentskwt/woocommerce/tree/upayments-V3.0.2)
 
 <Image align="center" border={false} width="40% " src="https://files.readme.io/b9e44cb-image.png" />
 

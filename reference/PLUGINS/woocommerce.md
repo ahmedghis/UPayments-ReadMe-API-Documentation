@@ -59,9 +59,11 @@ Download the WooCommerce plugin (zip file) from our [GitHub repository.](https:/
 * <br />
 * Click "Save Changes"
 * All done!  
-  ![](https://files.readme.io/a4e74db-image.png)
+* <br />
 
-1. <br />
+<Image border={false} src="https://files.readme.io/8c33a3b893b11d86f276d5716bf92b908828b25614b5717df8847ec326df3255-image.png" />
+
+<br />
 
 ***
 

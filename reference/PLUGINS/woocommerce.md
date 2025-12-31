@@ -58,8 +58,8 @@ Download the WooCommerce plugin (zip file) from our [GitHub repository.](https:/
 * Enable/disable debug mode, which logs the requests and responses of UPayments to the debug.log file located in the wp-content/plugins/UPayments/ directory.
 * <br />
 * Click "Save Changes"
-* All done!  
-* <br />
+
+<br />
 
 <Image border={false} src="https://files.readme.io/8c33a3b893b11d86f276d5716bf92b908828b25614b5717df8847ec326df3255-image.png" />
 

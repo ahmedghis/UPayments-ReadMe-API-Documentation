@@ -11,7 +11,7 @@ next:
   description: ''
 ---
 You can integrate UPayments Payment Gateway with your WooCommerce Store to accept payments from customers.  
-UPayments Plugin allows merchants to accept KNET, Cards, Samsung Pay, Apple Pay, and Google Pay.
+The UPayments Plugin enables merchants to accept payments via KNET, Cards, Samsung Pay, Apple Pay, and Google Pay.
 
 ## Prerequisites
 
@@ -28,20 +28,20 @@ Download the WooCommerce plugin (zip file) from our [GitHub repository.](https:/
 
 <Image align="center" border={false} width="40% " src="https://files.readme.io/b9e44cb-image.png" />
 
-### 2- Uploading in WordPress Dashboard
+### 2- Uploading to WordPress Dashboard
 
-1. Navigate to the 'Add New' in the plugins dashboard
-2. Navigate to the 'Upload' area
-3. Select the plugin zip file from your computer
+1. Navigate to the 'Add New' in the plugins dashboard.
+2. Navigate to the 'Upload' area.
+3. Select the plugin zip file from your computer.
 4. Click 'Install Now'
-5. Activate the plugin in the Plugin dashboard
+5. Activate the plugin in the Plugin dashboard.
 
 ### OR Using FTP
 
-1. Download the plugin zip file
-2. Extract the zip file to your computer
-3. Upload the directory to the '/wp-content/plugins/' directory
-4. Activate the plugin in the Plugin dashboard
+1. Download the plugin zip file.
+2. Extract the zip file to your computer.
+3. Upload the directory to the '/wp-content/plugins/' directory.
+4. Activate the plugin in the Plugin dashboard.
 
 <Image border={false} src="https://files.readme.io/b21dfa9b3f2452e4024a826df4a4c9fe54c03173eee66eebe9f28b2050f9471a-image.png" />
 
@@ -49,7 +49,7 @@ Download the WooCommerce plugin (zip file) from our [GitHub repository.](https:/
 
 * Activate the payment method from the plugin manager (if inactive)
 * Navigate to Settings under WooCommerce
-* Click on Payments under settings, then click on the Manage button
+* Click on Payments under settings, then click on the Manage button.
 
 <Image border={false} src="https://files.readme.io/e324c6390594942d5fca81d1a0496a5001f7309b0e8f72b13c95db9a73448f0b-image.png" />
 
@@ -57,7 +57,7 @@ Download the WooCommerce plugin (zip file) from our [GitHub repository.](https:/
 * Set the name you wish to show your users on Checkout (for example: "UPayments")
 * Fill the payment method's description (for example: "Pay with UPayments")
 * Copy the API keys from the UPayments Web Dashboard under Settings > Payment Gateway > API Keys
-* Enable/disable the debug, it will log the requests and responses of UPayments to  debug.log file under wp-content/plugins/UPayments/ directory.
+* Enable/disable debug mode, which will log the requests and responses of UPayments to the debug.log file under thewp-content/plugins/UPayments/ directory.
 * Click "Save Changes"
 * All done!  
   ![](https://files.readme.io/a4e74db-image.png)

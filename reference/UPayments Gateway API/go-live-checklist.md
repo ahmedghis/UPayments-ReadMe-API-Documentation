@@ -16,18 +16,18 @@ Once your test transactions are well tested and your application is ready to sta
 * **Production API**: `https://apiv2api.upayments.com/api/v1/`
 * **Example**: `https://sandboxapi.upayments.com/api/v1/charge` will now be replaced to `https://apiv2api.upayments.com/api/v1/charge`
 * **Production API Key (Bearer Token)**:
-  * If you have availed the UInterface API, you can find your API details (API Key or Bearer Token) from your UPay Dashboard in [Merchant API Detail](https://my.upayments.com/api-service/plans) section
+  * If you have availed the UInterface API, you can find your API details (API Key or Bearer Token) from your UPay Dashboard in <Anchor label="Merchant API Detail" target="_blank" href="https://my.upayments.com/api-service/plans">Merchant API Detail</Anchor> section
   * Contact us at [support@upayments.com](support@upayments.com) or [+965 1809888](https://wa.me/9651809888). API Key Token can be used for the Bearer Token Authorization.
 
 <br />
 
 > 📘 Note
 >
-> To start receiving real payments, ensure your UPayments account is Verified as part of our "[Know your Customer](https://help.upayments.com/en/support/solutions/150000066323)" (KYC) obligations.
+> To start receiving real payments, ensure your UPayments account is Verified as part of our "<Anchor label="Know your Customer" target="_blank" href="https://help.upayments.com/en/support/solutions/150000066323">Know your Customer</Anchor>" (KYC) obligations.
 
 ## Invoices for your live transactions
 
-Live transactions can be verified by referring to the Invoices on the [UPayment Dashboard](https://my.upayments.com/invoice/normal-invoices).
+Live transactions can be verified by referring to the Invoices on the <Anchor label="UPayment Dashboard" target="_blank" href="https://my.upayments.com/invoice/normal-invoices">UPayment Dashboard</Anchor>.
 
 <Image align="center" border={false} width="75% " src="https://files.readme.io/b2e8be2-image.png" />
 

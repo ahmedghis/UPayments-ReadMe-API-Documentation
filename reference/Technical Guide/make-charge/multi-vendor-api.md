@@ -40,16 +40,176 @@ This setup provides an efficient way to manage transactions for multiple sub-mer
 
 The request is a POST request with the following parameters:
 
-| Input Parameter                  | Type                     | Length | Description                                                                                                                                                                                                                                                                      |
-| :------------------------------- | :----------------------- | :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| extraMerchantData.amount         | float, optional          | 10     | Pass the merchant transaction amount.                                                                                                                                                                                                                                            |
-| extraMerchantData.knetCharge     | float, mandatory         | 2,2    | **Main merchant Knet charge rate** for the sub-merchant. This is the merchant's (main merchant) commission for each transaction from the sub-merchant. This amount is credited to the main merchant                                                                              |
-| extraMerchantData.knetChargeType | string,  mandatory       | 10     | Knet charge type (**Fixed** or **Percentage**)                                                                                                                                                                                                                                   |
-| extraMerchantData.ccCharge       | float, mandatory         | 2,2    | **Main Merchant Credit Card Charge Rate** for the Sub-Merchant.  This is the merchant's (main merchant) commission for each transaction from the sub-merchant. (Includes MasterCard, Visa, Samsung Pay, Google Pay, and Apple Pay). This amount is credited to the main merchant |
-| extraMerchantData.ccChargeType   | string,  mandatory       | 10     | CC charge type (**Fixed** or **Percentage**)                                                                                                                                                                                                                                     |
-| extraMerchantData.ibanNumber     | string, array, mandatory | 30     | Sub-merchant IBAN Numbers. Defines which sub-merchant bank account to deposit the Order amount after commissions are deducted.                                                                                                                                                   |
-| subMerchantIban                  | string, Optional         | 50     | Pass the IBAN of the Sub-Merchant if you want their logo and name to be displayed in the payment link instead of the Main-Merchant details.                                                                                                                                      |
-| enabledPaymentMethods            | object, Optional         |        | a                                                                                                                                                                                                                                                                                |
+<Table align={["left","left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Input Parameter
+      </th>
+
+      <th>
+        Type
+      </th>
+
+      <th>
+        Length
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        extraMerchantData.amount
+      </td>
+
+      <td>
+        float, optional
+      </td>
+
+      <td>
+        10
+      </td>
+
+      <td>
+        Pass the merchant transaction amount.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        extraMerchantData.knetCharge
+      </td>
+
+      <td>
+        float, mandatory
+      </td>
+
+      <td>
+        2,2
+      </td>
+
+      <td>
+        **Main merchant Knet charge rate** for the sub-merchant. This is the merchant's (main merchant) commission for each transaction from the sub-merchant. This amount is credited to the main merchant
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        extraMerchantData.knetChargeType
+      </td>
+
+      <td>
+        string,  mandatory
+      </td>
+
+      <td>
+        10
+      </td>
+
+      <td>
+        Knet charge type (**Fixed** or **Percentage**)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        extraMerchantData.ccCharge
+      </td>
+
+      <td>
+        float, mandatory
+      </td>
+
+      <td>
+        2,2
+      </td>
+
+      <td>
+        **Main Merchant Credit Card Charge Rate** for the Sub-Merchant.  This is the merchant's (main merchant) commission for each transaction from the sub-merchant. (Includes MasterCard, Visa, Samsung Pay, Google Pay, and Apple Pay). This amount is credited to the main merchant
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        extraMerchantData.ccChargeType
+      </td>
+
+      <td>
+        string,  mandatory
+      </td>
+
+      <td>
+        10
+      </td>
+
+      <td>
+        CC charge type (**Fixed** or **Percentage**)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        extraMerchantData.ibanNumber
+      </td>
+
+      <td>
+        string, array, mandatory
+      </td>
+
+      <td>
+        30
+      </td>
+
+      <td>
+        Sub-merchant IBAN Numbers. Defines which sub-merchant bank account to deposit the Order amount after commissions are deducted.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        subMerchantIban
+      </td>
+
+      <td>
+        string, Optional
+      </td>
+
+      <td>
+        50
+      </td>
+
+      <td>
+        Pass the IBAN of the Sub-Merchant if you want their logo and name to be displayed in the payment link instead of the Main-Merchant details.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        enabledPaymentMethods
+      </td>
+
+      <td>
+        object, Optional
+      </td>
+
+      <td>
+
+      </td>
+
+      <td>
+        By including the enabledPaymentMethods object in your Multi-Merchant API request, you can define exactly which options the end customer sees.
+
+
+        **Note: **This feature is currently available for the non-whitelabel payment links. If this parameter is not passed, the system will continue to use the default dashboard configurations.
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 ## Request Model
 

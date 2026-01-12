@@ -212,7 +212,7 @@ The request is a POST request with the following parameters:
         "apple_pay_knet": false,  
         "google_pay": false  
         },  
-        **Note: **This feature is currently available for the non-whitelabel payment links. If this parameter is not passed, the system will continue to use the default dashboard configurations.
+        **Note: **This feature is currently available for the non-whitelabel payment links. If this parameter is not passed, the system will continue to use the default UPayments dashboard configurations.
       </td>
     </tr>
   </tbody>

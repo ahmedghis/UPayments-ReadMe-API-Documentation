@@ -204,7 +204,14 @@ The request is a POST request with the following parameters:
       <td>
         By including the enabledPaymentMethods object in your Multi-Merchant API request, you can define exactly which options the end customer sees.
 
-
+        "enabledPaymentMethods": \{
+                "knet": true,
+                "credit_card": true,
+                "samsung_pay": false,
+                "apple_pay": false,
+                "apple_pay_knet": false,
+                "google_pay": false
+           \},  
         **Note: **This feature is currently available for the non-whitelabel payment links. If this parameter is not passed, the system will continue to use the default dashboard configurations.
       </td>
     </tr>

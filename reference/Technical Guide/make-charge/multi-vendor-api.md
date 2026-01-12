@@ -204,7 +204,7 @@ The request is a POST request with the following parameters:
       <td>
         By including the enabledPaymentMethods object in your Multi-Merchant API request, you can define exactly which options the end customer sees.
 
-        "enabledPaymentMethods": \{    
+        "enabledPaymentMethods": \{  
         "knet": true,  
         "credit_card": true,  
         "samsung_pay": false,  
@@ -325,6 +325,74 @@ The request is a POST request with the following parameters:
             "ibanNumber": "KW91KFHO1122334455611223344556"
           }
 	]
+}
+```
+```json enabledPaymentMethods
+{
+    "products": [
+        {
+            "name": "Logitech K380",
+            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboard ",
+            "price": 500,
+            "quantity": 1
+        },
+        {
+            "name": "Logitech M171 Wireless Optical Mouse",
+            "description": "Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)",
+            "price": 500,
+            "quantity": 1
+        }
+    ],
+    "order": {
+        "id": "202210101255255144669",
+        "reference": "11111991",
+        "description": "Purchase order received for Logitech",
+        "currency": "KWD",
+        "amount": 1200
+    },
+    "language": "en",
+    "reference": {
+        "id": "202210101202210101"
+    },
+    "customer": {
+        "uniqueId": "2129879kjbljg767881",
+        "name": "Dharmendra Kakde",
+        "email": "kakde.dharmendra@upayments.com",
+        "mobile": "+96566336537"
+    },
+    "customerExtraData": "User define data",
+    "extraMerchantData": [
+        {
+            "amount": 600,
+            "ccCharge": 25,
+            "ccChargeType": "percentage",
+            "knetCharge": 25,
+            "knetChargeType": "percentage",
+            "ibanNumber": "KW91KFHO1122334455611223344556"
+        },
+        {
+            "amount": 600,
+            "ccCharge": 25,
+            "ccChargeType": "percentage",
+            "knetCharge": 25,
+            "knetChargeType": "percentage",
+            "ibanNumber": "KW31NBOK6677889910111213141516"
+        }
+    ],
+    "enabledPaymentMethods": {
+        "knet": true,
+        "credit_card": true,
+        "samsung_pay": false,
+        "apple_pay": false,
+        "apple_pay_knet": false,
+        "google_pay": false
+    },
+    "paymentGateway": {
+        "src": "cc"
+    },
+    "returnUrl": "https://upayments.com/en/",
+    "cancelUrl": "https://error.com",
+    "notificationUrl": "https://webhook.site/d7c6e1c8-b98b-4f77-8b51-b487540df336"
 }
 ```
 

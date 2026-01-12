@@ -327,7 +327,7 @@ The request is a POST request with the following parameters:
 	]
 }
 ```
-```json enabledPaymentMethods
+```json Show Enabled Payment Methods per Sub-merchant or Request
 {
     "products": [
         {

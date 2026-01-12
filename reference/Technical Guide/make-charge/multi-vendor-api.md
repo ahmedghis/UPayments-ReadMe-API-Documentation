@@ -49,6 +49,7 @@ The request is a POST request with the following parameters:
 | extraMerchantData.ccChargeType   | string,  mandatory       | 10     | CC charge type (**Fixed** or **Percentage**)                                                                                                                                                                                                                                     |
 | extraMerchantData.ibanNumber     | string, array, mandatory | 30     | Sub-merchant IBAN Numbers. Defines which sub-merchant bank account to deposit the Order amount after commissions are deducted.                                                                                                                                                   |
 | subMerchantIban                  | string, Optional         | 50     | Pass the IBAN of the Sub-Merchant if you want their logo and name to be displayed in the payment link instead of the Main-Merchant details.                                                                                                                                      |
+|                                  |                          |        | a                                                                                                                                                                                                                                                                                |
 
 ## Request Model
 

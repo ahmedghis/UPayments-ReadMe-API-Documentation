@@ -27,11 +27,11 @@ The request is a POST request with the following parameters:
 >
 > **Format:** Must be a numeric string between 8 and 18 digits.
 >
-> **Strict Requirement: **Do not use a standalone phone number. Phone numbers are public-facing and easily guessable, which creates a high security risk.
+> **Strict Requirement:** Do not use a standalone phone number. Phone numbers are public-facing and easily guessable, which creates a high security risk.
 >
-> **Implementation Strategy: **We strongly recommend concatenating your internal System User ID with the customer's phone number.
+> **Implementation Strategy:** We strongly recommend concatenating your internal System User ID with the customer's phone number.
 >
-> **Objective: ** This composite approach ensures the token is unique to your system and impossible for unauthorized parties to guess or enumerate.
+> **Objective:** This composite approach ensures the token is unique to your system and impossible for unauthorized parties to guess or enumerate.
 
 ```json Create Token Request
 {

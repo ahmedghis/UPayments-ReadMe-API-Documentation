@@ -43,7 +43,7 @@ Customer unique token created successfully
 }
 ```
 
-> ❗️ customerUniqueToken formation
+> ❗️ customerUniqueToken Formation
 >
 > The customerUniqueToken is used as the primary identifier to retrieve a customer’s saved credit cards. To protect sensitive financial data, you must ensure this token is non-predictable.
 >

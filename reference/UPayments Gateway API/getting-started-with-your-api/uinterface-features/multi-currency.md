@@ -23,10 +23,10 @@ To use multi-currency support, simply pass the desired currency code via the `or
 UInterfaceV2 currently supports the following ISO currency codes:
 
 ```json
-KWD, SAR, USD, BHD, EUR, OMR, QAR, AED, INR, GBP
+KWD, SAR, USD, BHD, EUR, OMR, QAR, AED, INR, GBP, JOD
 ```
 
-📩 Need multi-currency enabled?\
+📩 Need multi-currency enabled?  
 Contact [support@upayments.com](mailto:support@upayments.com) to activate this feature for your account.
 
 ## 💡 Example: Multi-Currency Charge Request

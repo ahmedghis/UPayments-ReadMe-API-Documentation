@@ -12,7 +12,7 @@ next:
 ---
 # Installing Shopify App
 
-<br />
+Please follow the steps mentioned in the video
 
 <HTMLBlock>{`
 <iframe width="560" height="315" src="https://www.youtube.com/embed/2VZD56rJRQw?si=EdoVOIt9SxQeQPTQ&amp;controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -20,7 +20,7 @@ next:
 
 <br />
 
-<br />
+Or you can follow the steps below
 
 1. Click this installment link directly [https://accounts.shopify.com/store-login?no_redirect=true&redirect=%2Fadmin%2Fsettings%2Fpayments%2Falternative-providers%2F65961985](https://accounts.shopify.com/store-login?no_redirect=true\&redirect=%2Fadmin%2Fsettings%2Fpayments%2Falternative-providers%2F65961985)  
    and then go to **step no. 4**

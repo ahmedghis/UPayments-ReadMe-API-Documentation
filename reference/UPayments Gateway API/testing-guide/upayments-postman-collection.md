@@ -14,13 +14,6 @@ next:
 ---
 ## Import UPayments API Postman Collection
 
-<PostmanRunButton 
-  collectionId="23496445-03a24396-5b76-49c6-8104-07ee8d94cb81" 
-  collectionUrl="https://www.postman.com/upayments/uinterface-api/collection/23496445-03a24396-5b76-49c6-8104-07ee8d94cb81"
-/>
-
-[![Run in Postman](https://run.pstmn.io/button.svg)](https://god.gw.postman.com/run-collection/23496445-03a24396-5b76-49c6-8104-07ee8d94cb81?action=collection%2Ffork\&source=rip_markdown\&collection-url=entityId%3D23496445-03a24396-5b76-49c6-8104-07ee8d94cb81%26entityType%3Dcollection%26workspaceId%3D265e90e3-1a2c-46f2-a0a3-36d627140414)
-
 1. Open Postman
 2. Download and Import:
    1. Download the **Postman Collection** JSON file and save it on your computer [Download here](https://upayments.com/wp-content/uploads/2025/07/API-Documentation.postman_collectionV21.7.25.0.json)
@@ -42,3 +35,7 @@ Please watch the following video and follow the steps:
 > | customerUniqueToken | 9904917379121                                                                        |
 
 <br />
+
+<br />
+
+[![Run in Postman](https://run.pstmn.io/button.svg)](https://god.gw.postman.com/run-collection/23496445-03a24396-5b76-49c6-8104-07ee8d94cb81?action=collection%2Ffork\&source=rip_markdown\&collection-url=entityId%3D23496445-03a24396-5b76-49c6-8104-07ee8d94cb81%26entityType%3Dcollection%26workspaceId%3D265e90e3-1a2c-46f2-a0a3-36d627140414)

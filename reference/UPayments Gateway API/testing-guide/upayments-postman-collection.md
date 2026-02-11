@@ -13,14 +13,13 @@ next:
   description: ''
 ---
 ## Fork Collection on Postman
-<a href="https://www.w3schools.com">
+<a href="https://app.getpostman.com/run-collection/45792155-4e971090-12af-49ba-8cab-dfb09d040fb5?action=collection%2Ffork&source=rip_markdown&collection-url=entityId%3D45792155-4e971090-12af-49ba-8cab-dfb09d040fb5%26entityType%3Dcollection%26workspaceId%3D49f32fbe-fdcb-419c-9354-e97f8d17f46b#?env%5BSandbox%5D=W3sia2V5IjoidXJsIiwidmFsdWUiOiJodHRwczovL3NhbmRib3hhcGkudXBheW1lbnRzLmNvbS9hcGkvdjEvIiwiZW5hYmxlZCI6dHJ1ZSwidHlwZSI6ImRlZmF1bHQiLCJzZXNzaW9uVmFsdWUiOiJodHRwczovL3NhbmRib3hhcGkudXBheW1lbnRzLmNvbS9hcGkvdjEvIiwiY29tcGxldGVTZXNzaW9uVmFsdWUiOiJodHRwczovL3NhbmRib3hhcGkudXBheW1lbnRzLmNvbS9hcGkvdjEvIiwic2Vzc2lvbkluZGV4IjowfSx7ImtleSI6Im5vbl93aGl0ZWxhYmVsX2FwaV90b2tlbiIsInZhbHVlIjoianRlc3QxMjMiLCJlbmFibGVkIjp0cnVlLCJ0eXBlIjoic2VjcmV0Iiwic2Vzc2lvblZhbHVlIjoianRlc3QxMjMiLCJjb21wbGV0ZVNlc3Npb25WYWx1ZSI6Imp0ZXN0MTIzIiwic2Vzc2lvbkluZGV4IjoxfSx7ImtleSI6IndoaXRlbGFiZWxfYXBpX3Rva2VuIiwidmFsdWUiOiJlNjZhOTRkNTc5Y2Y3NWZiYTMyN2ZmNzE2YWQ2OGM1M2FhZTExNTI4IiwiZW5hYmxlZCI6dHJ1ZSwidHlwZSI6InNlY3JldCIsInNlc3Npb25WYWx1ZSI6ImU2NmE5NGQ1NzljZjc1ZmJhMzI3ZmY3MTZhZDY4YzUzYWFlMTE1MjgiLCJjb21wbGV0ZVNlc3Npb25WYWx1ZSI6ImU2NmE5NGQ1NzljZjc1ZmJhMzI3ZmY3MTZhZDY4YzUzYWFlMTE1MjgiLCJzZXNzaW9uSW5kZXgiOjJ9LHsia2V5IjoiY3VzdG9tZXJVbmlxdWVUb2tlbiIsInZhbHVlIjoiOTkwNDkxNzM3OTE5OSIsImVuYWJsZWQiOnRydWUsInR5cGUiOiJkZWZhdWx0Iiwic2Vzc2lvblZhbHVlIjoiOTkwNDkxNzM3OTE5OSIsImNvbXBsZXRlU2Vzc2lvblZhbHVlIjoiOTkwNDkxNzM3OTE5OSIsInNlc3Npb25JbmRleCI6M31d">
   <img 
-    src="https://files.readme.io" 
+    src="https://files.readme.io/4da54fdd5e61d6183267dc8b349620e378b1a740bf2fe9e5bbcd55fb14be487b-Postmanbutton.svg" 
     style={{ cursor: 'pointer', float: 'left' }} 
     alt="Postman Button"
   />
 </a>
-
 <br />
 
 ## Import UPayments API Postman Collection

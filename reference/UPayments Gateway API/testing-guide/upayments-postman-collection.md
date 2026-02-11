@@ -13,9 +13,9 @@ next:
   description: ''
 ---
 ## Fork Collection on Postman
-
+<a href="https://www.w3schools.com">
 <Image align="left" src="https://files.readme.io/4da54fdd5e61d6183267dc8b349620e378b1a740bf2fe9e5bbcd55fb14be487b-Postmanbutton.svg" />
-
+</a>
 <br />
 
 ## Import UPayments API Postman Collection

@@ -36,14 +36,8 @@ Please watch the following video and follow the steps:
 
 <br />
 
-<br />
-
-[![Run in Postman](https://run.pstmn.io/button.svg)](https://god.gw.postman.com/run-collection/23496445-03a24396-5b76-49c6-8104-07ee8d94cb81?action=collection%2Ffork\&source=rip_markdown\&collection-url=entityId%3D23496445-03a24396-5b76-49c6-8104-07ee8d94cb81%26entityType%3Dcollection%26workspaceId%3D265e90e3-1a2c-46f2-a0a3-36d627140414)
-
-[📮 Open in Postman](https://desktop.postman.com/workspace/265e90e3-1a2c-46f2-a0a3-36d627140414/collection/23496445-03a24396-5b76-49c6-8104-07ee8d94cb81)
-
 <a href="https://god.gw.postman.com/run-collection/23496445-03a24396-5b76-49c6-8104-07ee8d94cb81">
-  <img src="https://run.pstmn.io/button.svg" alt="Run in Postman"/>
+  <img src="https://run.pstmn.io/button.svg" alt="Run in Postman" />
 </a>
 
 <br />

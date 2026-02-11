@@ -14,8 +14,9 @@ next:
 ---
 ## Fork Collection on Postman
 
-<img src="https://run.pstmn.io/button.svg" alt="Run In Postman" width="128" height="32" />
+<Image align="left" src="https://files.readme.io/4da54fdd5e61d6183267dc8b349620e378b1a740bf2fe9e5bbcd55fb14be487b-Postmanbutton.svg" />
 
+<br />
 
 ## Import UPayments API Postman Collection
 
@@ -38,5 +39,3 @@ Please watch the following video and follow the steps:
 > | non_whitelabel_api_token | jtest123                                                                             |
 > | whitelabel_api_token     | e66a94d579cf75fba327ff716ad68c53aae11528                                             |
 > | customerUniqueToken      | 9904917379121                                                                        |
-
-

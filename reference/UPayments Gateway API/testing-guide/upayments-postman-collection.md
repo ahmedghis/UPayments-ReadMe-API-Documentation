@@ -16,7 +16,11 @@ next:
 
 1. Open Postman
 2. Download and Import:
-   1. Download the **Postman Collection** JSON file and save it on your computer [Download here](https://upayments.com/wp-content/uploads/2025/07/API-Documentation.postman_collectionV21.7.25.0.json)
+   1. Download the **Postman Collection** JSON file and save it on your computer [Download here](https://upayments.com/wp-content/uploads/2025/07/API-Documentation.postman_collectionV21.7.25.0.json) 
+      <PostmanRunButton 
+        collectionId="23496445-03a24396-5b76-49c6-8104-07ee8d94cb81" 
+        collectionUrl="https://upayments-api.postman.co/workspace/UInterface-API~265e90e3-1a2c-46f2-a0a3-36d627140414/collection/23496445-03a24396-5b76-49c6-8104-07ee8d94cb81?action=share&source=copy-link&creator=45792155&active-environment=7fae01e8-32db-46d6-a658-4464d29eaed9"
+      />
    2. Download the **Postman Environment Variables** JSON file and save it on your computer [Download here](https://upayments.com/wp-content/uploads/2025/07/Sandbox.postman_environment.json)
    3. Select Import in the sidebar, and import both files into Postman
 3. An Import Complete message displays in the footer. In the message, select the link icon next to a collection or environment to open the imported element.

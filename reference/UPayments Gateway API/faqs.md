@@ -34,7 +34,7 @@ next:
 
 ## **ReturnUrl and CancelUrl**
 
-* You will be redirected to the return URL for a successful payment (Captured) and the cancel URL for an unsuccessful payment (Not Captured), for example:\
+* You will be redirected to the return URL for a successful payment (Captured) and the cancel URL for an unsuccessful payment (Not Captured), for example:  
   `https://upayments.com/en/?payment_id=100527020000000598&result=CAPTURED&post_date=0927
   &tran_id=527020000293353&ref=527020000040&track_id=019988a5066a999800a57eb83d309bafv2
   &auth=B54978&order_id=019988a5066a999800a57eb83d309bae&requested_order_id=202210101255255144669
@@ -43,32 +43,32 @@ next:
 
 ***
 
-## Multivendor API
+## Multimerchant API
 
-1. ### **How can sub-vendors receive deposits from transactions made on their platform?**
-   * In the Multi-Vendor feature, sub-vendors receive payments directly into their respective accounts.
+1. ### **How can sub-merchants receive deposits from transactions made on their platform?**
+   * In the Multi-merchant feature, sub-merchants receive payments directly into their respective accounts.
 
-2. ### **Does the[Multi-Vendor](https://developers.upayments.com/reference/multi-vendor-api) API support the KFAST feature for saving Debit card details?**
+2. ### **Does the[Multimerchant](https://developers.upayments.com/reference/multi-vendor-api) API support the KFAST feature for saving Debit card details?**
    * Yes, all merchants utilizing UPayments can benefit from the KFAST & Save Card Feature. This can be enabled by configuring the respective parameters in the API.
 
-3. ### **How do I split a customer payment between multiple vendors with a commission and delivery fee?**
-   1. You can handle multi‑vendor payments using a single parent payment with an extraMerchantData array, which defines each vendor’s share and the admin’s commission.\
-         **Steps to Calculate Commission and Delivery Fee Split:**
-      1. Calculate the total price of all vendor products.
-      2. Determine the admin’s target earnings:\
-         adminTarget = (productsTotalPrice \* commissionRate) + deliveryFee
-      3. Compute the total customer payment:\
+3. ### **How do I split a customer payment between multiple merchants with a commission and delivery fee?**
+   1. You can handle multimerchant payments using a single parent payment with an extraMerchantData array, which defines each merchant’s share and the admin’s commission.  
+      **Steps to Calculate Commission and Delivery Fee Split:**
+      1. Calculate the total price of all merchant products.
+      2. Determine the admin’s target earnings:  
+         adminTarget = (productsTotalPrice * commissionRate) + deliveryFee
+      3. Compute the total customer payment:  
          grossTotal = productsTotalPrice + deliveryFee
-      4. Calculate the percentage to use for ccCharge and knetCharge:\
-               percentageAmount = (adminTarget / grossTotal) \* 100\
+      4. Calculate the percentage to use for ccCharge and knetCharge:  
+         percentageAmount = (adminTarget / grossTotal) * 100  
          **Example Scenario:**
-   2. Two vendors, each selling items for 500 KWD
+   2. Two merchants, each selling items for 500 KWD
    3. Delivery fee: 200 KWD
-   4. Commission: 10%\
-      productsTotalPrice = 1000\
-      adminTarget = (1000\_0.1)+200 = 300\
-      grossTotal = 1200\
-      percentageAmount = 300/1200\_100 = 25%\ <br />\
+   4. Commission: 10%  
+      productsTotalPrice = 1000  
+      adminTarget = (1000_0.1)+200 = 300  
+      grossTotal = 1200  
+      percentageAmount = 300/1200_100 = 25%\ <br />  
       **Request Example:**
       ```json
       {  
@@ -103,12 +103,12 @@ next:
         ]  
       }
       ```
-      Each vendor receives 450 KWD (500 − 10% commission).\
+      Each merchant receives 450 KWD (500 − 10% commission).  
       Admin earns 100 KWD commission + 200 KWD delivery fee = 300 KWD.
       > 📘 Note:
       >
-      > The sum of all `extraMerchantData.amount `must equal `order.amount`\
-      > This method supports any number of vendors, variable prices, delivery fees, and commission rates. Save Cards, KFAST
+      > The sum of all `extraMerchantData.amount `must equal `order.amount`  
+      > This method supports any number of merchants, variable prices, delivery fees, and commission rates. Save Cards, KFAST
 
 4. ### **What distinguishes the KFAST feature from the Save Cards feature?**
    * The **KFAST** feature is specifically designed for KNET, allowing cardholders to securely save their KNET card details via tokenization for faster and more convenient future transactions.
@@ -145,14 +145,14 @@ next:
 
    There are three primary methods to detect successful, failed, or canceled payments with Upayment:
 
-   1. **Redirect URLs: returnUrl and cancelUrl**\
+   1. **Redirect URLs: returnUrl and cancelUrl**  
       When you initiate a charge request, you should provide both a returnUrl for successful payments and a cancelUrl for failed or canceled transactions. After a customer completes the payment process on our gateway, they will be redirected back to the specified URL with query parameters that indicate the payment status. Your application can then read these parameters to display the correct status to the user.
 
-   2. **Webhook Notifications: notificationUrl**\
+   2. **Webhook Notifications: notificationUrl**  
       We highly recommend using webhooks for a more reliable and secure way to update your backend system. By providing a notificationUrl in your charge request, you're setting up a webhook endpoint on your server. The Upayment gateway will send an asynchronous POST request to this URL whenever a payment is captured or not captured, including details about the transaction. This method is ideal for updating your database with the final payment status, as it's not dependent on the user's browser redirection.
 
-   3. **Get Payment Status API**\
-         If you need to check the status of a specific payment at any time, you can use the Get Payment Status API. This API allows you to query the status of a transaction using its unique ID, providing a reliable way to verify the outcome of a payment, regardless of the user's actions or any redirection issues. This is especially useful for reconciliation purposes or for cases where the webhook notification might have been missed.\ <br />\
+   3. **Get Payment Status API**  
+      If you need to check the status of a specific payment at any time, you can use the Get Payment Status API. This API allows you to query the status of a transaction using its unique ID, providing a reliable way to verify the outcome of a payment, regardless of the user's actions or any redirection issues. This is especially useful for reconciliation purposes or for cases where the webhook notification might have been missed.\ <br />  
       These three methods—redirect URLs for immediate user feedback, webhooks for backend system updates, and the API for on-demand status checks—provide a comprehensive solution for handling all payment outcomes.
 
 ***
@@ -198,7 +198,7 @@ next:
 
 **Please follow these steps:**
 
-* Checkout Block Workaround\
+* Checkout Block Workaround  
   Go to your Admin Dashboard.
 * Navigate to Pages -> Checkout -> Edit.
 * In the right corner of the editor, look for the three dots (...). Click on them and select "Code editor."

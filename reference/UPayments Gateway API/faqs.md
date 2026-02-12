@@ -109,7 +109,7 @@ next:
       >
       > * The sum of all `extraMerchantData.amount `must equal `order.amount`  
       >   This method supports any number of merchants, variable prices, delivery fees, and commission rates. Save Cards, KFAST
-      > * Submerchant IBAN number must be regregistered with UPayments in their account
+      > * Submerchant IBAN number must be registered with UPayments in the submerchant account
 
 4. ### **What distinguishes the KFAST feature from the Save Cards feature?**
    * The **KFAST** feature is specifically designed for KNET, allowing cardholders to securely save their KNET card details via tokenization for faster and more convenient future transactions.

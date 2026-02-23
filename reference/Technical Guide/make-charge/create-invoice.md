@@ -652,7 +652,7 @@ The request is a POST request with the following parameters:
         "id": "202210101202210101"
     },
     "customer": {
-        "uniqueId": "2129879kjbljg767881",
+        "uniqueId": "922337203685475580",
         "name": "Jhon Smith",
         "email": "jhon.smith@upayments.com",
         "mobile": "+96512345678"

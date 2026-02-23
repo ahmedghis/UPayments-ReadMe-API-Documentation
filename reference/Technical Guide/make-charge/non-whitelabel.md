@@ -44,7 +44,7 @@ Using this API, you can generate payment links, define order and customer detail
         "id": "202210101202210101"
     },
     "customer": {
-        "uniqueId": "2129879kjbljg767881",
+        "uniqueId": "922337203685475580",
         "name": "John Smith",
         "email": "john.smith@upayments.com",
         "mobile": "+96512345678"

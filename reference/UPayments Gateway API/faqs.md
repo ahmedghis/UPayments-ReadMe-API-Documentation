@@ -10,6 +10,16 @@ metadata:
 next:
   description: ''
 ---
+## Merchant ID & API Tokens
+
+### How do I get my Merchant ID and API token from the UPayment Dashboard 
+
+![](https://files.readme.io/6b163fef109c90fe098377d4e1eeeeae6ec5a5317f79fa339b6c9603ea5cc6a5-image.png)
+
+***
+
+<br />
+
 ## Whitelabel API
 
 1. ### **How do I activate the[Whitelabel API](https://developers.upayments.com/reference/whitelabel-api) feature?**

@@ -24,7 +24,7 @@ The UPayments Plugin enables merchants to accept payments via KNET, Cards, Samsu
 
 ### 1- Download Plugin
 
-Download the WooCommerce plugin (zip file) from our [GitHub repository.](https://github.com/upaymentskwt/woocommerce/tree/upayments-V3.0.4)
+Download the WooCommerce plugin (zip file) from our [GitHub repository.](https://github.com/upaymentskwt/woocommerce/tree/main)
 
 <Image align="center" width="40% " src="https://files.readme.io/b9e44cb-image.png" />
 

@@ -69,7 +69,7 @@ The request is a POST request with the following parameters:
         "id": "202210101202210101"
     },
     "customer": {
-        "uniqueId": "2129879kjbljg767881",
+        "uniqueId": "2129879243767881",
         "name": "Juliette Bonilla",
         "email": "juliette.bonilla@upayments.com",
         "mobile": "+96566336537"

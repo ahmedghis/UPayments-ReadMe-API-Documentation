@@ -36,7 +36,7 @@ The request is a POST request with the following parameters:
         "reference": "11111991",
         "description": "Purchase order received for Logitech K380 Keyboard",
         "currency": "KWD",
-        "amount": 19
+        "amount": 20
     },
     "paymentGateway": {
         "src": "cc"

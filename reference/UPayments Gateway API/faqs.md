@@ -12,7 +12,7 @@ next:
 ---
 ## Merchant ID & API Tokens
 
-### How do I get my Merchant ID and API token from the UPayment Dashboard 
+### How do I get my Merchant ID and API token from the UPayment Dashboard
 
 ![](https://files.readme.io/6b163fef109c90fe098377d4e1eeeeae6ec5a5317f79fa339b6c9603ea5cc6a5-image.png)
 
@@ -184,18 +184,70 @@ next:
 
 ## Refund Process
 
-1. ### **Can we have more than one partial refund for the same transaction?**
-   Yes, you can have more than one partial refund on a single transaction until the remaining amount is fully refunded.
-2. ### **How long after a transaction can we do a refund? Can we do a refund after 1 year?**
-   KNET Refunds: Refunds can be initiated up to 6 months after the payment. Credit Card Refunds: There are currently no restrictions, and refunds can be done even beyond 2 years.
-3. ### **Can we do a refund for more than the actual value of the transaction?**
-   No, you cannot refund more than the original transaction value. We have a validation process in place to prevent such occurrences.
-4. ### **What happens if a refund is initiated two days after the settlement, when there is no longer a balance in the merchant account?**
-   In this scenario, you would need to top up your account balance before you can successfully perform the refund.
-5. ### **Will I receive a webhook notification after a refund is created?**
-   No, you will not receive a webhook notification after a refund is created.
-6. ### **How do I check the final status of a refund?**
-   You will only receive the immediate API response when you submit the refund request. To check the final status, you must use the Refund Check Status API by calling it periodically (e.g., using a cron job).
+### **Can we have more than one partial refund for the same transaction?**
+
+Yes, you can have more than one partial refund on a single transaction until the remaining amount is fully refunded.
+
+### **How long after a transaction can we do a refund? Can we do a refund after 1 year?**
+
+KNET Refunds: Refunds can be initiated up to 6 months after the payment. Credit Card Refunds: There are currently no restrictions, and refunds can be done even beyond 2 years.
+
+### **Can we do a refund for more than the actual value of the transaction?**
+
+No, you cannot refund more than the original transaction value. We have a validation process in place to prevent such occurrences.
+
+### **What happens if a refund is initiated two days after the settlement, when there is no longer a balance in the merchant account?**
+
+In this scenario, you would need to top up your account balance before you can successfully perform the refund.
+
+### **Will I receive a webhook notification after a refund is created?**
+
+No, you will not receive a webhook notification after a refund is created.
+
+### **How do I check the final status of a refund?**
+
+You will only receive the immediate API response when you submit the refund request. To check the final status, you must use the Refund Check Status API by calling it periodically (e.g., using a cron job).
+
+### **Which ID should I use to trigger a refund?**
+
+Use the `orderId`. This identifier is consistent across all payment methods, including KNET, Credit Cards, and Apple Pay.
+
+### **Are partial refunds supported?**
+
+Yes. Partial refunds are supported across all payment methods available in the Upayments ecosystem.
+
+### **Does Upayments notify customers when a refund is issued? ** 
+
+No. Automated customer notifications (SMS/Email) for refunds must be handled by the merchant.
+
+# Integration & Security 
+
+### **Does the API support Idempotency Keys?** 
+
+Not at this time. While we plan to implement Idempotency Keys in a future update, merchants are currently responsible for ensuring that a single refund request is not submitted multiple times (e.g., handling retries on your side).
+
+### **Can I reuse my Magento module credentials for direct API calls? **
+
+Yes. The API credentials used for your Magento integration can be reused for direct server-to-server calls. All requests must use the Bearer token authentication scheme.
+
+### **How are webhooks secured?** 
+
+Our server-to-server webhooks are signed. We are currently rolling out HMAC signatures for enhanced security across our APIs.
+
+# Performance & Processing 
+
+### **Is the refund response synchronous or asynchronous?** 
+
+Refund requests are queued for batch processing. Batches are processed every 4 hours.
+
+### **How long does it take for a customer to receive their funds?** 
+
+* KNET: Approximately 4 business days.
+* Visa/Mastercard: Up to a maximum of 14 days.
+
+### **What are the API rate limits? **
+
+The current rate limit for the Refund and Status-Query endpoints is 800 requests per minute.
 
 ***
 

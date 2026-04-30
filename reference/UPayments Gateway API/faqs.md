@@ -249,6 +249,12 @@ Refund requests are queued for batch processing. Batches are processed every 4 h
 
 The current rate limit for the Refund and Status-Query endpoints is 800 requests per minute.
 
+# Reporting
+
+### **Can I get payout/deposit reports via API?**
+
+You can use our <Anchor label="Sales Report API" target="_blank" href="https://developers.upayments.com/reference/sales-report">Sales Report API</Anchor> to track transaction data. Detailed deposit/payout reports are currently available exclusively through the Merchant Dashboard.
+
 ***
 
 # Plugins

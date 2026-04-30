@@ -216,36 +216,36 @@ Use the `orderId`. This identifier is consistent across all payment methods, inc
 
 Yes. Partial refunds are supported across all payment methods available in the Upayments ecosystem.
 
-### **Does Upayments notify customers when a refund is issued? ** 
+### **Does Upayments notify customers when a refund is issued?**
 
 No. Automated customer notifications (SMS/Email) for refunds must be handled by the merchant.
 
-# Integration & Security 
+# Integration & Security
 
-### **Does the API support Idempotency Keys?** 
+### **Does the API support Idempotency Keys?**
 
 Not at this time. While we plan to implement Idempotency Keys in a future update, merchants are currently responsible for ensuring that a single refund request is not submitted multiple times (e.g., handling retries on your side).
 
-### **Can I reuse my Magento module credentials for direct API calls? **
+### **Can I reuse my Magento module credentials for direct API calls?**
 
 Yes. The API credentials used for your Magento integration can be reused for direct server-to-server calls. All requests must use the Bearer token authentication scheme.
 
-### **How are webhooks secured?** 
+### **How are webhooks secured?**
 
 Our server-to-server webhooks are signed. We are currently rolling out HMAC signatures for enhanced security across our APIs.
 
-# Performance & Processing 
+# Performance & Processing
 
-### **Is the refund response synchronous or asynchronous?** 
+### **Is the refund response synchronous or asynchronous?**
 
 Refund requests are queued for batch processing. Batches are processed every 4 hours.
 
-### **How long does it take for a customer to receive their funds?** 
+### **How long does it take for a customer to receive their funds?**
 
 * KNET: Approximately 4 business days.
 * Visa/Mastercard: Up to a maximum of 14 days.
 
-### **What are the API rate limits? **
+### **What are the API rate limits?**
 
 The current rate limit for the Refund and Status-Query endpoints is 800 requests per minute.
 

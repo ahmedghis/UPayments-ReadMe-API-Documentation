@@ -11,39 +11,42 @@ metadata:
 next:
   description: ''
 ---
-> 🚧 CC refunds are done within 2-3 business days.
-
 ### Refund Management
 
 #### Cancellation Policy
 
 * **Eligible for Cancellation:** Refunds can only be deleted (cancelled) if the status is Initiated.
-* **Non-Cancellable:** Once the status changes to Refunded, the action is final and cannot be reversed.   
+* **Non-Cancellable:** Once the status changes to Refunded, the action is final and cannot be reversed.
 
 #### Funding & Balance
 
- To successfully process a refund, your UPayments account must have a sufficient Balance. 
+To successfully process a refund, your UPayments account must have a sufficient Balance.
 
 * **Insufficient Funds:** If your balance is too low, you must perform a top-up.
-* **Top-up Usage:** Funds added via top-up are reserved strictly for refund processing.   
-* **Residual Funds:** Any remaining top-up balance will be automatically swept back to your settlement account during the next Deposit Cycle.   
 
-Processing Timelines Once processed, funds are typically credited to the customer within the following windows: 
+* **Top-up Usage:** Funds added via top-up are reserved strictly for refund processing.
 
-* K-NET: 1 working day.   
-* Cards (MPGS/Cybersource): Up to 10 working days.   
+* **Residual Funds:** Any remaining top-up balance will be automatically swept back to your settlement account during the next Deposit Cycle.
+
+Processing TimelinesOnce processed, funds are typically credited to the customer within the following windows:
+
+* K-NET: 1 working day.
+
+* Cards (MPGS/Cybersource): Up to 10 working days.
 
 #### Gateway Retention Limits
 
-Refunds can only be requested for transactions within the following historical windows: 
+Refunds can only be requested for transactions within the following historical windows:
 
-| Payment Method      | Retention Period |
-| :------------------ | :--------------- |
-| K-NET               | 6 Months         |
-| MPGS                | 2 Years          |
-| Cybersource (CYBS)	 | 2 Years          |
+| Payment Method     | Retention Period |
+| :----------------- | :--------------- |
+| K-NET              | 6 Months         |
+| MPGS               | 2 Years          |
+| Cybersource (CYBS) | 2 Years          |
 
 > 🚧 KNET refunds are done within 4 hours of refund initiation
+
+> 🚧 CC refunds are done within 2-3 business days.
 
 <Table align={["left","left","left","left"]}>
   <thead>

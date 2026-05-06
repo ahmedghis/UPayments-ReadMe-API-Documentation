@@ -1,6 +1,4 @@
 ---
-title: Create Refund
-excerpt: Single refund from order id
 api:
   file: sandbox-api-base-url.json
   operationId: refund
@@ -13,17 +11,39 @@ metadata:
 next:
   description: ''
 ---
-> 🚧 KNET refunds are done within 4 hours of refund initiation
-
 > 🚧 CC refunds are done within 2-3 business days.
 
-Refunds can be deleted (cancelled) if they have been initiated and not "refunded".  
-Once refunded, the refund request cannot be cancelled
+### Refund Management
 
-Refunds are possible only if there is sufficient 'Balance' in your UPayments account  
-If 'Balance' is insufficient in your UPay account, you can top up your balance to process the refunds successfully  
-The top-up amount will be used for refund purposes only, and any remaining amount will be returned to the account within the next Deposit cycle.  
-The refund will automatically reach your customer's account within 1 working day for K-NET transactions and up to 10 working days
+#### Cancellation Policy
+
+* **Eligible for Cancellation:** Refunds can only be deleted (cancelled) if the status is Initiated.
+* **Non-Cancellable:** Once the status changes to Refunded, the action is final and cannot be reversed.   
+
+#### Funding & Balance
+
+ To successfully process a refund, your UPayments account must have a sufficient Balance. 
+
+* **Insufficient Funds:** If your balance is too low, you must perform a top-up.
+* **Top-up Usage:** Funds added via top-up are reserved strictly for refund processing.   
+* **Residual Funds:** Any remaining top-up balance will be automatically swept back to your settlement account during the next Deposit Cycle.   
+
+Processing Timelines Once processed, funds are typically credited to the customer within the following windows: 
+
+* K-NET: 1 working day.   
+* Cards (MPGS/Cybersource): Up to 10 working days.   
+
+#### Gateway Retention Limits
+
+Refunds can only be requested for transactions within the following historical windows: 
+
+| Payment Method      | Retention Period |
+| :------------------ | :--------------- |
+| K-NET               | 6 Months         |
+| MPGS                | 2 Years          |
+| Cybersource (CYBS)	 | 2 Years          |
+
+> 🚧 KNET refunds are done within 4 hours of refund initiation
 
 <Table align={["left","left","left","left"]}>
   <thead>
@@ -242,4 +262,4 @@ The refund will automatically reach your customer's account within 1 working day
 
 ## Data flow diagram for refunds
 
-<Image border={false} src="https://files.readme.io/d9894b3-image.png" />
+![](https://files.readme.io/d9894b3-image.png)

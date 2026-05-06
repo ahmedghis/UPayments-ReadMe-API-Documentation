@@ -13,11 +13,6 @@ next:
 ---
 ### Refund Management
 
-#### Cancellation Policy
-
-* **Eligible for Cancellation:** Refunds can only be deleted (cancelled) if the status is Initiated.
-* **Non-Cancellable:** Once the status changes to Refunded, the action is final and cannot be reversed.
-
 #### Funding & Balance
 
 To successfully process a refund, your UPayments account must have a sufficient Balance.
@@ -43,6 +38,11 @@ Refunds can only be requested for transactions within the following historical w
 | K-NET              | 6 Months         |
 | MPGS               | 2 Years          |
 | Cybersource (CYBS) | 2 Years          |
+
+#### Cancellation Policy
+
+* **Eligible for Cancellation:** Refunds can only be deleted (cancelled) if the status is Initiated.
+* **Non-Cancellable:** Once the status changes to Refunded, the action is final and cannot be reversed.
 
 > 🚧 KNET refunds are done within 4 hours of refund initiation
 

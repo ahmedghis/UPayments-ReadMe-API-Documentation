@@ -977,7 +977,20 @@
               "application/json": {
                 "examples": {
                   "Result": {
-                    "value": "{\n    \"status\": true,\n    \"message\": \"Response received successfully\",\n    \"data\": {\n        \"is_refunded\": true,\n        \"refunded_date\": \"2024-06-11 17:16:51\"\n    }\n}"
+                    "value": {
+                      "status": true,
+                      "message": "Response received successfully",
+                      "data": {
+                        "refund": [
+                          {
+                            "order_id": "GWK9k2xbBN028ecb24c5572dg44ff28c2447404743020ee96524359g0eb121gg8971345c54",
+                            "is_refunded": true,
+                            "refunded_date": "2026-02-15 22:12:24",
+                            "status": "Completed"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 "schema": {

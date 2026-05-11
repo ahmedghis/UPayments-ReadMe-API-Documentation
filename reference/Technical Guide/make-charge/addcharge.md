@@ -419,7 +419,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        150
+        50
       </td>
 
       <td>

@@ -1,6 +1,4 @@
 ---
-title: Make charge
-excerpt: It will return payment link
 api:
   file: upayment-api-documentation-6.json
   operationId: addCharge
@@ -277,7 +275,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        You need to pass payment source here like **knet, cc, samsung-pay, apple-pay, apple-pay-knet, google-pay and create-invoice** 
+        You need to pass payment source here like **knet, cc, samsung-pay, apple-pay, apple-pay-knet, google-pay and create-invoice**
       </td>
     </tr>
 
@@ -295,9 +293,9 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        • email - send the invoice link by email only. You should provide the customer.email.\
-        • sms - send the invoice link by SMS only. You should provide the customer.mobile.\
-        • link - returns only the invoice URL through the response.\
+        • email - send the invoice link by email only. You should provide the customer.email.  
+        • sms - send the invoice link by SMS only. You should provide the customer.mobile.  
+        • link - returns only the invoice URL through the response.  
         • all - send the invoice link by both email and SMS, you have to provide all the needed parameters.
       </td>
     </tr>
@@ -316,8 +314,8 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        * \*en\*\* to display the checkout page in English  
-        * \*ar\*\* to display the checkout page in Arabic
+        * *en** to display the checkout page in English
+        * *ar** to display the checkout page in Arabic
       </td>
     </tr>
 
@@ -385,7 +383,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        150
+        35
       </td>
 
       <td>
@@ -551,7 +549,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        * \*Main vendor Knet charge rate\*\* for the sub vendor. This is the merchant's (main vendor) commission for each transaction from the sub-vendor. This amount is credited to the main vendor
+        * *Main vendor Knet charge rate** for the sub vendor. This is the merchant's (main vendor) commission for each transaction from the sub-vendor. This amount is credited to the main vendor
       </td>
     </tr>
 
@@ -587,7 +585,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        * \*Main vendor Credit Card charge rate\*\* for the sub-vendor.  This is the merchants' (main vendor) commission for each transaction from the sub-vendor. (Includes MasterCard, Visa, Samsung Pay, Google Pay, and Apple Pay). This amount is credited to the main vendor
+        * *Main vendor Credit Card charge rate** for the sub-vendor.  This is the merchants' (main vendor) commission for each transaction from the sub-vendor. (Includes MasterCard, Visa, Samsung Pay, Google Pay, and Apple Pay). This amount is credited to the main vendor
       </td>
     </tr>
 
@@ -642,6 +640,7 @@ The request is a POST request with the following parameters:
 
       <td>
         The return URL you like to have the successful payment, example:\
+
         ```
         https://upayments.com/en/?payment_id=100527020000000598&result=CAPTURED&post_date=0927
         &tran_id=527020000293353&ref=527020000040&track_id=019988a5066a999800a57eb83d309bafv2

@@ -314,8 +314,8 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        * *en** to display the checkout page in English
-        * *ar** to display the checkout page in Arabic
+        * _en_* to display the checkout page in English
+        * _ar_* to display the checkout page in Arabic
       </td>
     </tr>
 
@@ -477,7 +477,12 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Pass customer phone number here. If **notificationType.mobile** is **true** customer will receive the payment sms on this mobile number.
+        Pass the customer phone number here. If **notificationType.mobile** is **true**, the customer will receive the payment sms on this mobile number.  
+        **Note:** The mobile number must include the country code at the beginning, prefixed with a + sign, followed strictly by digits. **Do not** include spaces or special characters such as dashes (-) or parentheses (()).
+
+        **Example of correct format:** +12345678901
+
+        **Example of incorrect format:** +1 (234) 567-8901
       </td>
     </tr>
 
@@ -549,7 +554,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        * *Main vendor Knet charge rate** for the sub vendor. This is the merchant's (main vendor) commission for each transaction from the sub-vendor. This amount is credited to the main vendor
+        * _Main vendor Knet charge rate_* for the sub vendor. This is the merchant's (main vendor) commission for each transaction from the sub-vendor. This amount is credited to the main vendor
       </td>
     </tr>
 
@@ -585,7 +590,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        * *Main vendor Credit Card charge rate** for the sub-vendor.  This is the merchants' (main vendor) commission for each transaction from the sub-vendor. (Includes MasterCard, Visa, Samsung Pay, Google Pay, and Apple Pay). This amount is credited to the main vendor
+        * _Main vendor Credit Card charge rate_* for the sub-vendor.  This is the merchants' (main vendor) commission for each transaction from the sub-vendor. (Includes MasterCard, Visa, Samsung Pay, Google Pay, and Apple Pay). This amount is credited to the main vendor
       </td>
     </tr>
 

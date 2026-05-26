@@ -2302,7 +2302,8 @@
             },
             "required": true
           }
-        ]
+        ],
+        "summary": "Void"
       }
     }
   },

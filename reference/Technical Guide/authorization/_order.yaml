@@ -1,3 +1,4 @@
 - authorize
 - capture
 - void
+- create-auto-deduct-request

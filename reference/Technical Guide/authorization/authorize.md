@@ -1,14 +1,9 @@
 ---
-title: Authorize
-excerpt: >-
-  The Authorize API is used to reserve a specified amount of funds on the
-  customer's payment method. It returns a payment link for the customer to
-  complete the card details and confirms the authorization request.
 api:
   file: sandbox-api-base-urlV2.2.json
   operationId: post_authorize
 deprecated: false
-hidden: true
+hidden: false
 link:
   new_tab: false
 metadata:

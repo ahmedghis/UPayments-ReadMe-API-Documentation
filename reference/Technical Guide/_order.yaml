@@ -1,8 +1,8 @@
 - tokens
 - cards-1
 - make-charge
-- create-auto-deduct-request
 - authorization
+- create-auto-deduct-request
 - refund-2
 - check-status
 - webhook

@@ -11,10 +11,6 @@ metadata:
 next:
   description: ''
 ---
-## Overview
-
-Overview description
-
 > 📘 Request Header
 >
 > Add "Authorization": "Bearer \{Token}" to the request header.
@@ -26,19 +22,19 @@ The request is a POST request with the following parameters:
 <Table align={["left","left","left","left"]}>
   <thead>
     <tr>
-      <th>
+      <th style={{ textAlign: "left" }}>
         Input Parameter
       </th>
 
-      <th>
+      <th style={{ textAlign: "left" }}>
         Type
       </th>
 
-      <th>
+      <th style={{ textAlign: "left" }}>
         Length
       </th>
 
-      <th>
+      <th style={{ textAlign: "left" }}>
         Description
       </th>
     </tr>
@@ -46,290 +42,290 @@ The request is a POST request with the following parameters:
 
   <tbody>
     <tr>
-      <td>
+      <td style={{ textAlign: "left" }}>
         order
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         array, mandatory
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
 
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
 
       </td>
     </tr>
 
     <tr>
-      <td>
+      <td style={{ textAlign: "left" }}>
         order.id
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         string, mandatory
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         50
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         Refers to the order or transaction ID in your system that you have sent in the request earlier
       </td>
     </tr>
 
     <tr>
-      <td>
+      <td style={{ textAlign: "left" }}>
         order.reference
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         string, mandatory
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         255
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         Refers to the order or transaction ID in your system that you have sent in the request earlier
       </td>
     </tr>
 
     <tr>
-      <td>
+      <td style={{ textAlign: "left" }}>
         order.description
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         string, mandatory
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         500
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         Refers to the order description
       </td>
     </tr>
 
     <tr>
-      <td>
+      <td style={{ textAlign: "left" }}>
         order.currency
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         string, mandatory
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         3
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         Pass your currency code here. You will get the[ Currency Code](https://developers.upayments.com/reference/multi-currency) from here.
       </td>
     </tr>
 
     <tr>
-      <td>
+      <td style={{ textAlign: "left" }}>
         order.amount
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         string, mandatory
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         22
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         The amount you are seeking to charge the customer accepts decimal values e.g. 2.50.
       </td>
     </tr>
 
     <tr>
-      <td>
+      <td style={{ textAlign: "left" }}>
         language
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         string, mandatory
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         2
       </td>
 
-      <td>
-        * *en** to display the checkout page in English
-        * *ar** to display the checkout page in Arabic
+      <td style={{ textAlign: "left" }}>
+        * _en_* to display the checkout page in English
+        * _ar_* to display the checkout page in Arabic
       </td>
     </tr>
 
     <tr>
-      <td>
+      <td style={{ textAlign: "left" }}>
         reference
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         array, mandatory
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
 
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
 
       </td>
     </tr>
 
     <tr>
-      <td>
+      <td style={{ textAlign: "left" }}>
         reference.id
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         string, mandatory
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         150
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         Refers to the order or transaction ID in your own system we will save your ID for our reference.
       </td>
     </tr>
 
     <tr>
-      <td>
+      <td style={{ textAlign: "left" }}>
         customer
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         array, mandatory
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
 
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
 
       </td>
     </tr>
 
     <tr>
-      <td>
+      <td style={{ textAlign: "left" }}>
         customer.name
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         string, mandatory
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         50
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         Pass customer name for our reference
       </td>
     </tr>
 
     <tr>
-      <td>
+      <td style={{ textAlign: "left" }}>
         customer.email
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         string, mandatory
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         50
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         Pass customer email address here.
       </td>
     </tr>
 
     <tr>
-      <td>
+      <td style={{ textAlign: "left" }}>
         customer.mobile
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         string, mandatory
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         15
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         Pass customer mobile number here.
       </td>
     </tr>
 
     <tr>
-      <td>
+      <td style={{ textAlign: "left" }}>
         customer.uniqueToken
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         integer, mandatory
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
 
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         Pass customer unique token here. you will get [saved card](https://developers.upayments.com/reference/createtokenfromcard) on payment page.
       </td>
     </tr>
 
     <tr>
-      <td>
+      <td style={{ textAlign: "left" }}>
         card
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         array, mandatory
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
 
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
 
       </td>
     </tr>
 
     <tr>
-      <td>
+      <td style={{ textAlign: "left" }}>
         card.token
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         string, mandatory
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
 
       </td>
 
-      <td>
+      <td style={{ textAlign: "left" }}>
         Pass the card token here. You will get the card token from [Retrieve cards](https://developers.upayments.com/reference/retrievecustomercards)
       </td>
     </tr>

@@ -2158,7 +2158,7 @@
     },
     "/authorize/{order_id}/capture": {
       "post": {
-        "description": "",
+        "description": "The Charge API with operationType: \"capture\" is used to capture funds previously reserved by an authorization. The captured amount can be equal to or less than the authorized amount.",
         "operationId": "get_new-endpoint-1",
         "responses": {
           "200": {
@@ -2227,7 +2227,8 @@
             },
             "required": true
           }
-        ]
+        ],
+        "summary": "Capture"
       }
     },
     "/authorize/{order_id}/void": {

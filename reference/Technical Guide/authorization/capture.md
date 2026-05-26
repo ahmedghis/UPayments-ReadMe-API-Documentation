@@ -1,14 +1,9 @@
 ---
-title: Capture
-excerpt: >-
-  The Charge API with operationType: "capture" is used to capture funds
-  previously reserved by an authorization. The captured amount can be equal to
-  or less than the authorized amount.
 api:
   file: sandbox-api-base-url.json
   operationId: get_new-endpoint-1
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   robots: index
 next:

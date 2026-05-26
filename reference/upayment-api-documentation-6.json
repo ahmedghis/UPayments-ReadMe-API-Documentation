@@ -86,7 +86,7 @@
           "Create Auto Deduct Request"
         ],
         "summary": "Create Auto Deduct Request",
-        "description": "Create an invoice and auto deduct the payment",
+        "description": "Auto Deduction API enables merchants to securely automate recurring billing and on-demand charges via payment tokenization. By safely saving a customer’s payment method during their initial authorized transaction, your system can trigger subsequent background payments without requiring manual re-entry or customer intervention. This streamlined API reduces churn, simplifies PCI-DSS compliance, and is ideal for subscription models, utility billing, and scheduled memberships.",
         "operationId": "AutoDeduct",
         "requestBody": {
           "content": {

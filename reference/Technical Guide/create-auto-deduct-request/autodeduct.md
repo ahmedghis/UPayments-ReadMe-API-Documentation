@@ -1,11 +1,9 @@
 ---
-title: Create Auto Deduct Request
-excerpt: Create an invoice and auto deduct the payment
 api:
   file: upayment-api-documentation-6.json
   operationId: AutoDeduct
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   title: ''
   description: ''

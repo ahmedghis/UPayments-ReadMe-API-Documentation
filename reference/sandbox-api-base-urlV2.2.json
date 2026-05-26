@@ -1834,7 +1834,7 @@
     },
     "/authorize": {
       "post": {
-        "description": "",
+        "description": "The Authorize API is used to reserve a specified amount of funds on the customer's payment method. It returns a payment link for the customer to complete the card details and confirms the authorization request.",
         "operationId": "post_authorize",
         "responses": {
           "200": {
@@ -1865,7 +1865,8 @@
             "description": "Created"
           }
         },
-        "parameters": []
+        "parameters": [],
+        "summary": "Authorize"
       }
     }
   },

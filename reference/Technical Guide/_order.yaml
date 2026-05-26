@@ -1,6 +1,7 @@
 - tokens
 - cards-1
 - make-charge
+- create-auto-deduct-request
 - authorization
 - refund-2
 - check-status

@@ -7,7 +7,7 @@ excerpt: >-
   allowing merchants to reserve funds first (Authorization) and then confirm the
   final amount (Capture) or release the reserved funds (Void).
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   robots: index
 next:

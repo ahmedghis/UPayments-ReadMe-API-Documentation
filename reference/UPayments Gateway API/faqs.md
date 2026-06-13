@@ -290,4 +290,8 @@ If you would prefer our support team to perform this configuration for you, plea
 
 ### Plugin Version
 
-The latest version of our plugin, which includes other recent stability fixes, can be found here: [https://drive.google.com/file/d/1wuWfp4PdM8qlV0seroT2z2TGAPCs94Zu/view?usp=sharing](https://drive.google.com/file/d/1wuWfp4PdM8qlV0seroT2z2TGAPCs94Zu/view?usp=sharing)
+The latest version of our plugin, which includes other recent stability fixes, can be found here: 
+
+<Anchor label="WooCommerce Plugin" target="_blank" href="https://github.com/upaymentskwt/woocommerce/tree/main">WooCommerce Plugin</Anchor>
+
+<br />

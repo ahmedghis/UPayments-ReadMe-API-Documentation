@@ -10,8 +10,6 @@ metadata:
 next:
   description: ''
 ---
-# KFAST Save Card (KNET Integration)
-
 **KFAST** is an integration powered by the **KNET Payment Gateway** that allows customers to save their card details for future purchases—eliminating the need to re-enter information at checkout.
 
 This feature enables a **faster, more convenient, and secure** payment experience for returning customers.
@@ -22,11 +20,11 @@ This feature enables a **faster, more convenient, and secure** payment experienc
 >
 > **KFAST guidelines**
 >
-> * The UDF3 field must contain a unique 8-digit numeric token for each customer. 
-> * Ensure that the same token is passed in future requests to retrieve saved card details. 
-> * Confirm that you are passing only numeric values without any special characters or spaces. 
-> * Before testing KFast retrieval, ensure you have successfully completed a Captured transaction with KFast enabled. 
-> * You must check the Terms and Conditions box and completed OTP verification during the first transaction. 
+> * The UDF3 field must contain a unique 8-digit numeric token for each customer.
+> * Ensure that the same token is passed in future requests to retrieve saved card details.
+> * Confirm that you are passing only numeric values without any special characters or spaces.
+> * Before testing KFast retrieval, ensure you have successfully completed a Captured transaction with KFast enabled.
+> * You must check the Terms and Conditions box and completed OTP verification during the first transaction.
 > * If the first transaction was not captured, KFast will not store the card details.
 
 ***

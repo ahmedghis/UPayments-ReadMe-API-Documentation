@@ -1,10 +1,7 @@
 ---
-title: Create Customer Unique Token
-excerpt: Users can create customer unique token for saving Credit/Debit cards
 api:
   file: sandbox-api-base-url.json
   operationId: createcustomeruniquetoken
-deprecated: false
 hidden: false
 metadata:
   title: ''
@@ -25,7 +22,7 @@ The request is a POST request with the following parameters:
 >
 > The customerUniqueToken is used as the primary identifier to retrieve a customer’s saved credit cards. To protect sensitive financial data, you must ensure this token is non-predictable.
 >
-> **Format:** Must be a numeric string between 8 and 18 digits.
+> **Format:** Must be a numeric string between 8 and 18 digits (8 digits is highly preffered in order to enable KFAST for saving KNET cards).
 >
 > **Strict Requirement:** Do not use a standalone phone number. Phone numbers are public-facing and easily guessable, which creates a high security risk.
 >

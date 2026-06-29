@@ -18,8 +18,7 @@ metadata:
 
 3. **Base64 encode** the resulting hash to create the signature.
 
-4. **Send the signature and timestamp** in the request headers along with your standard Bearer token
-   .
+4. **Send the signature and timestamp** in the request headers along with your standard Bearer token .
 
 5. **Validation:** The UPayments API validates the signature against the payload before processing the transaction.
 
@@ -55,7 +54,7 @@ The payload is a concatenated string formed as follows: timestamp + HTTP_METHOD 
 
 ## Example Payload
 
-```text
+```text Payload
 1718365200POSTcharge{"amount":100,"currency":"USD","order_id":"ORD123"}
 ```
 

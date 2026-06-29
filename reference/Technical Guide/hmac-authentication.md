@@ -6,7 +6,7 @@ excerpt: >-
   modified during transit. Merchants are required to include a valid digital
   signature with every authenticated request to verify the integrity of the data
 deprecated: false
-hidden: false
+hidden: true
 metadata:
   robots: index
 ---

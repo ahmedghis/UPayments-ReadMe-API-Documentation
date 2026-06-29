@@ -12,22 +12,86 @@ metadata:
 ---
 # How It Works
 
-1. **Build a payload** by concatenating the timestamp, HTTP method, API path, and the raw request body.    
-2. **Generate an HMAC SHA-256 hash** using your unique API Secret.    
-3. **Base64 encode** the resulting hash to create the signature.    
-4. **Send the signature and timestamp** in the request headers along with your standard Bearer token    .    
+1. **Build a payload** by concatenating the timestamp, HTTP method, API path, and the raw request body.
+
+2. **Generate an HMAC SHA-256 hash** using your unique API Secret.
+
+3. **Base64 encode** the resulting hash to create the signature.
+
+4. **Send the signature and timestamp** in the request headers along with your standard Bearer token
+   .
+
 5. **Validation:** The UPayments API validates the signature against the payload before processing the transaction.
 
 ## Prerequisites
 
-To implement HMAC, you must have the following credentials from your UPayments Dashboard:
+To implement HMAC, you must have the following credentials from your UPayments Dashboard:
 
-* Merchant ID   
+* Merchant ID
+
 * API Key
+
 * API Secret Key
 
-<Callout icon="🚧">
+<Callout icon="🚧" theme="warn">
   ## Security Warning
 
   Keep your API Secret strictly confidential. Never expose it in client-side applications (mobile or web frontend)
 </Callout>
+
+## Required Headers
+
+All requests must include the standard authorization header plus the specific HMAC security headers
+
+| Header        | Value                                                 |
+| :------------ | :---------------------------------------------------- |
+| Authorization | Bearer YOUR_ACCESS_TOKEN                              |
+| X-Timestamp   | Unix timestamp in UTC seconds                         |
+| X-Signature   | The generated HMAC SHA-256 signature (Base64 encoded) |
+
+## Payload Format
+
+The payload is a concatenated string formed as follows: timestamp + HTTP_METHOD + API_PATH + REQUEST_BODY
+
+## Example Payload
+
+```text
+1718365200POSTcharge{"amount":100,"currency":"USD","order_id":"ORD123"}
+```
+
+## Signature Algorithm
+
+The signature is generated using the following logic: signature = Base64Encode(HMAC_SHA256(payload, API_SECRET))
+
+## Code Implementation Examples
+
+```node Node.js
+const crypto = require('crypto');
+const payload = timestamp + method + path + body;
+
+const signature = crypto
+  .createHmac('sha256', API_SECRET)
+  .update(payload)
+  .digest('base64');
+
+```
+```php
+$payload = $timestamp . $method . $path . $body;
+
+$signature = base64_encode(
+    hash_hmac('sha256', $payload, $apiSecret, true)
+);
+```
+```python
+import hmac, hashlib, base64
+
+signature = base64.b64encode(
+    hmac.new(
+        api_secret.encode(),
+        payload.encode(),
+        hashlib.sha256
+    ).digest()
+).decode()
+```
+
+<br />

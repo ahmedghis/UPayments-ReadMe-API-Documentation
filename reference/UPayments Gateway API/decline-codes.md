@@ -139,8 +139,8 @@ next:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        The customer’s bank has declined the transaction as the credit card number has failed a security check, or the funds have been frozen or depleted.  
-        The customer should use an alternate credit card.
+        The customer’s bank has declined the transaction as the card number has failed a security check, or the funds have been frozen or depleted.  
+        The customer should use an alternate card.
       </td>
     </tr>
 

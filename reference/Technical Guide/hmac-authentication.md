@@ -93,4 +93,28 @@ signature = base64.b64encode(
 ).decode()
 ```
 
-<br />
+## Important Notes for Developers
+
+* **Endpoint Path:** Use the path immediately following /api/v1/ when generating the signature (e.g., use `charge `for the Charge endpoint)   .   
+* **No Domain:** Do not include the domain name (e.g., `sandboxapi.upayments.com`) in the payload string.   
+* **Body Matching:** The request body used to generate the signature must be an exact match (including spaces and formatting) to the JSON body sent in the HTTP request.   
+* **GET Requests:** For GET requests (such as `Get Payment Status`), use an empty string for the request body portion of the payload
+
+## Common Errors
+
+* **Missing Signature Headers:** The request will be rejected if X-Signature or X-Timestamp are absent.   
+* **Request Expired:** To prevent replay attacks, signatures are only valid for a **1-minute window** from the provided timestamp.
+* **Invalid Signature:** Usually caused by a mismatch in the payload string construction or an incorrect API Secret.
+
+## Security Best Practices
+
+* **Secure Storage:** Store API Secrets in environment variables or secure vault systems  .
+* **Dynamic Signatures:** Generate a fresh signature for every individual request.   
+* **HTTPS Only:** All API communications must be conducted over TLS/SSL (HTTPS)   .   
+* **Key Rotation:** Periodically rotate your API Secret Key through the dashboard to mitigate long-term exposure risks.
+
+<Callout icon="ℹ️">
+  ## Finding your API Secret Key
+
+  Your API Secret Key is located in the "Merchant API Details" section of your UPayments Dashboard
+</Callout>

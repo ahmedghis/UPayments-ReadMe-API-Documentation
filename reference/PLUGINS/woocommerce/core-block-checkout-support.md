@@ -23,10 +23,15 @@ metadata:
 
 ## Developer Guide: Architecture & Security
 
-- Runtime Detection: The plugin architecture features an auto-detection layer that identifies the active checkout implementation at runtime and loads the corresponding integration scripts
-  .
-  Phase 1 Scope: Currently, native block support is focused on standard product flows to ensure maximum stability and parity with global payment gateways
-  .
-  Secure Data Handling: All block-based transactions utilize the same secure UPayments backend infrastructure, ensuring that customer data is handled with PCI-DSS Level 1 compliance regardless of the frontend layout
+- **Runtime Detection:** The plugin architecture features an auto-detection layer that identifies the active checkout implementation at runtime and loads the corresponding integration scripts.
+- **Scope:** Currently, native block support is focused on standard product flows to ensure maximum stability and parity with global payment gateways.
+- **Secure Data Handling:** All block-based transactions utilize the same secure UPayments backend infrastructure, ensuring that customer data is handled with PCI-DSS Level 1 compliance regardless of the frontend layout
+
+## Troubleshooting FAQ
+
+- **What should I do if the UPayments option does not appear in the Checkout Block?** <br />Native block support is currently optimized for standard products. If you are using complex third-party plugins or customized checkout flows where the block is not functioning, you should revert to the Classic WooCommerce shortcode.
+- **How do I revert to the Classic Checkout?** <br />Navigate to Pages → Checkout → Edit. In the WordPress editor, click the three dots in the top right corner and select "Code editor." Replace the entire Block Checkout code with the single line: \[woocommerce\_checkout] and save the page.
+- **Are subscriptions supported in the Block Checkout?** <br />For the most reliable experience with WooCommerce Auto Deduction (Subscriptions), it is recommended to use the Classic Checkout layout, as subscriptions require specific Credit Card tokenization mandates that are currently best handled via the traditional checkout structure.
+- **Where can I find the latest stable version of the plugin?** <br />The latest version, which includes Phase 1 Block Checkout support and recent stability fixes, is available here: Official UPayments WooCommerce Plugin
 
 <br />

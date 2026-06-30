@@ -4,7 +4,7 @@ excerpt: >-
   This feature enables automatic recurring billing for subscription products,
   requiring no manual intervention once initiated
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   robots: index
 ---

@@ -30,7 +30,7 @@ metadata:
 ## Troubleshooting FAQ
 
 - **What should I do if the UPayments option does not appear in the Checkout Block?** <br />Native block support is currently optimized for standard products. If you are using complex third-party plugins or customized checkout flows where the block is not functioning, you should revert to the Classic WooCommerce shortcode.
-- **How do I revert to the Classic Checkout?** <br />Navigate to Pages → Checkout → Edit. In the WordPress editor, click the three dots in the top right corner and select "Code editor." Replace the entire Block Checkout code with the single line: \[woocommerce\_checkout] and save the page.
+- **How do I revert to the Classic Checkout?** <br />Navigate to Pages → Checkout → Edit. In the WordPress editor, click the three dots in the top right corner and select "Code editor." Take a backup of this code first, then replace the entire Block Checkout code with the single line: \[woocommerce\_checkout] and save the page.
 - **Are subscriptions supported in the Block Checkout?** <br />For the most reliable experience with WooCommerce Auto Deduction (Subscriptions), it is recommended to use the Classic Checkout layout, as subscriptions require specific Credit Card tokenization mandates that are currently best handled via the traditional checkout structure.
 - **Where can I find the latest stable version of the plugin?** <br />The latest version, which includes Phase 1 Block Checkout support and recent stability fixes, is available here: Official <Anchor target="_blank" href="https://github.com/upaymentskwt/woocommerce/tree/main">UPayments WooCommerce Plugin</Anchor>
 

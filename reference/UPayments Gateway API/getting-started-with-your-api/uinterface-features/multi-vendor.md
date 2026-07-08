@@ -21,7 +21,7 @@ This functionality allows you to process a single transaction and allocate funds
 
 ***
 
-## ⚙️ What is the Multi-Merchant API?
+## What is the Multi-Merchant API?
 
 UPay’s Multi-Merchant capability enables platforms to:
 
@@ -34,7 +34,7 @@ Whether you're managing a marketplace, food delivery app, or service platform, t
 
 ***
 
-## 🎯 Key Benefits
+## Key Benefits
 
 - **One API call** to handle many merchants
 - **Custom payouts and fees** per sub-merchant
@@ -44,7 +44,7 @@ Whether you're managing a marketplace, food delivery app, or service platform, t
 
 ***
 
-## 🛠️ How It Works
+## How It Works
 
 To enable multi-merchant functionality, include the `"ExtraMerchantsData"` array in your [Add Charge](https://developers.upayments.com/reference/addcharge) request. This array defines sub-merchant information, allocation amounts, and fee structures.
 
@@ -56,7 +56,7 @@ Example use cases:
 
 ***
 
-## ✅ Prerequisites
+## Prerequisites
 
 Before using the Multi-Merchant API:
 
@@ -69,6 +69,6 @@ Before using the Multi-Merchant API:
 
 ***
 
-## 🚀 Steps to Implement
+## Steps to Implement
 
 Please visit [Multimerchant API documentation](https://developers.upayments.com/reference/multi-vendor-api)

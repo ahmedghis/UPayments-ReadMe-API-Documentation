@@ -1,10 +1,8 @@
 ---
-title: Get payment status
 excerpt: ''
 api:
   file: upayment-api-documentation-6.json
   operationId: checkPaymentStatus
-deprecated: false
 hidden: true
 metadata:
   title: ''
@@ -19,9 +17,11 @@ This API is designed for checking the status of a previously generated transacti
 
 `track_id` can be fetched from the `returnUrl`, `cancelUrl`, [notificationUrl](https://developers.upayments.com/reference/webhook)
 
-> 📘 Request Header
->
-> Add "Authorization": "Bearer \{Token}" to the request header.
+<Callout icon="📘" theme="info">
+  ### Request Header
+
+  Add "Authorization": "Bearer {Token}" to the request header.
+</Callout>
 
 # Checking Payment Status for 'create-invoice' API
 
@@ -29,8 +29,10 @@ For Create-invoice API, Invoice ID is received in the '[create-invoice](https://
 
 The Invoice ID can be passed with get-payment-status to fetch all the transaction details:
 
-**Example** 
+**Example**
 
 ```html get-payment-status of an Invoice
-<https://sandbox.upayments.com/api/v1/get-payment-status?invoice_id=48avAzbeLV>
+<https://sandboxapi.upayments.com/api/v1/get-payment-status?invoice_id=48avAzbeLV>
 ```
+
+<br />

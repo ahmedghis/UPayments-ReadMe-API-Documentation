@@ -233,7 +233,7 @@
                       "status": true,
                       "message": "Data received successfully",
                       "data": {
-                        "link": "https://sandboxapi.upayments.com/my-cards?session_id=0667021n1210651V22U2FHj75672416644M754i1254kC2"
+                        "link": "https://sandbox.upayments.com/my-cards?session_id=0667021n1210651V22U2FHj75672416644M754i1254kC2"
                       }
                     }
                   }

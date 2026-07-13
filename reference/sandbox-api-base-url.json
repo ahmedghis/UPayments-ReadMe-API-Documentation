@@ -930,7 +930,6 @@
             }
           }
         },
-        "deprecated": false,
         "security": [],
         "x-readme": {
           "code-samples": [

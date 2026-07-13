@@ -1,10 +1,7 @@
 ---
-title: Add card
-excerpt: Add card
 api:
   file: upayment-api-documentation-6.json
   operationId: addCard
-deprecated: false
 hidden: true
 metadata:
   title: ''
@@ -19,9 +16,11 @@ To save a user's card details, you should include a unique numeric value in the 
 
 Users will be able to see their saved cards within the system and select them for future transactions. If there are no saved cards for the requested customer with the current merchant, the system will save the details for future transactions. By following this process, you can ensure that user card details are stored securely and easily accessible for future transactions.
 
-> 📘 Request Header
->
-> Add "Authorization": "Bearer \{Token}" to the request header.
+<Callout icon="📘" theme="info">
+  ### Request Header
+
+  Add "Authorization": "Bearer {Token}" to the request header.
+</Callout>
 
 ## Request Model
 
@@ -46,8 +45,10 @@ The request is a POST request with the following parameters:
     "status": true,
     "message": "Data received successfully",
     "data": {
-        "link": "https://sandbox.upayments.com/my-cards?session_id=259728N7127B05l673679224g05202250803k5w5b50Yn8"
+        "link": "https://sandboxapi.upayments.com/my-cards?session_id=259728N7127B05l673679224g05202250803k5w5b50Yn8"
     }
 }
 
 ```
+
+<br />

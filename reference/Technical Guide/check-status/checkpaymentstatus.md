@@ -1,10 +1,8 @@
 ---
-title: Get Payment Status
 excerpt: ''
 api:
   file: sandbox-api-base-url.json
   operationId: checkpaymentstatus
-deprecated: false
 hidden: false
 metadata:
   title: ''
@@ -23,35 +21,35 @@ To ensure system stability and fair usage, clients are restricted to a maximum o
 
 The `get-payment-status` API can be utilized in three different ways, depending on the unique identifier you have available:
 
-* **By `track_id` (URL Path Parameter)**
+- **By&#x20;**`track_id`**&#x20;(URL Path Parameter)**
   The `track_id `is a unique identifier generated for every transaction attempt.
-  * **How to get the `track_id`:** It can be fetched from the redirect URLs (returnUrl, cancelUrl) or received via the <Anchor label="Notification Webhook" target="_blank" href="https://developers.upayments.com/reference/webhook">Notification Webhook</Anchor>.
-  * **API Endpoint Format:** The merchant should pass the `track_id `directly as a URL Path Parameter.
+  - **How to get the&#x20;**`track_id`**:** It can be fetched from the redirect URLs (returnUrl, cancelUrl) or received via the <Anchor target="_blank" href="https://developers.upayments.com/reference/webhook">Notification Webhook</Anchor>.
+  - **API Endpoint Format:** The merchant should pass the `track_id `directly as a URL Path Parameter.
 
-| Method | Endpoint Format                                                                                                                            | Example                                                                                                                                                                                  |
-| :----- | :----------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET    | [https://sandbox.upayments.com/api/v1/get-payment-status/\{track_id}](https://sandbox.upayments.com/api/v1/get-payment-status/\{track_id}) | [https://sandbox.upayments.com/api/v1/get-payment-status/019ae3cc7da914644b7efd5638cdc83fv2](https://sandbox.upayments.com/api/v1/get-payment-status/019ae3cc7da914644b7efd5638cdc83fv2) |
+| Method | Endpoint Format                                                                                                                                 | Example                                                                                                                                                                                        |
+| :----- | :---------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | [https://sandboxapi.upayments.com/api/v1/get-payment-status/{track\_id}](https://sandboxapi.upayments.com/api/v1/get-payment-status/{track_id}) | [https://sandboxapi.upayments.com/api/v1/get-payment-status/019ae3cc7da914644b7efd5638cdc83fv2](https://sandboxapi.upayments.com/api/v1/get-payment-status/019ae3cc7da914644b7efd5638cdc83fv2) |
 
 <br />
 
-* **By `session_id` (Query Parameter)**
+- **By&#x20;**`session_id`**&#x20;(Query Parameter)**
   The `session_id `is a system-generated identifier for the transaction session.
-  * **How to get the `session_id`:** It can be fetched from the reponse of the charge request.
-  * **API Endpoint Format:** The merchant should pass the `session_id` as a Query Parameter.
+  - **How to get the&#x20;**`session_id`**:** It can be fetched from the reponse of the charge request.
+  - **API Endpoint Format:** The merchant should pass the `session_id` as a Query Parameter.
 
-| Method | Endpoint Format                                                                                                                                                      | Example                                                                                                                                                                                                                                      |
-| :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET    | [https://sandbox.upayments.com/api/v1/get-payment-status?session_id=\{session_id}](https://sandbox.upayments.com/api/v1/get-payment-status?session_id=\{session_id}) | [https://sandbox.upayments.com/api/v1/get-payment-status?session_id=2025133235031228373483523989923251714885916179872](https://sandbox.upayments.com/api/v1/get-payment-status?session_id=2025133235031228373483523989923251714885916179872) |
+| Method | Endpoint Format                                                                                                                                                            | Example                                                                                                                                                                                                                                             |
+| :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | [https://sandboxapi.upayments.com/api/v1/get-payment-status?session\_id={session\_id}](https://sandboxapi.upayments.com/api/v1/get-payment-status?session_id={session_id}) | [https://sandboxapi.upayments.com/api/v1/get-payment-status?session\_id=2025133235031228373483523989923251714885916179872](https://sandboxapi.upayments.com/api/v1/get-payment-status?session_id=2025133235031228373483523989923251714885916179872) |
 
 <br />
 
-* **By `invoice_id` (Query Parameter)**
+- **By&#x20;**`invoice_id`**&#x20;(Query Parameter)**
   This method is specifically used for transactions initiated via the `create-invoice` `Charge `API
-  * **How to get the `encrypted_invoice_id`:** The `encrypted_invoice_id `is returned in the response of the `create-invoice` API.
-  * **API Endpoint Format:** The merchant should pass the `encrypted_invoice_id` as a Query Parameter.
+  - **How to get the&#x20;**`encrypted_invoice_id`**:** The `encrypted_invoice_id `is returned in the response of the `create-invoice` API.
+  - **API Endpoint Format:** The merchant should pass the `encrypted_invoice_id` as a Query Parameter.
 
-| Method | Endpoint Format                                                                                                                                                                       | Example                                                                                                                                                        |
-| :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET    | [https://sandbox.upayments.com/api/v1/get-payment-status?invoice_id=encrypted_invoice_id](https://sandbox.upayments.com/api/v1/get-payment-status?invoice_id=\{encrypted_invoice_id}) | [https://sandbox.upayments.com/api/v1/get-payment-status?invoice_id=R9kA7oMzL4](https://sandbox.upayments.com/api/v1/get-payment-status?invoice_id=R9kA7oMzL4) |
+| Method | Endpoint Format                                                                                                                                                                               | Example                                                                                                                                                               |
+| :----- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | [https://sandboxapi.upayments.com/api/v1/get-payment-status?invoice\_id=encrypted\_invoice\_id](https://sandboxapi.upayments.com/api/v1/get-payment-status?invoice_id={encrypted_invoice_id}) | [https://sandboxapi.upayments.com/api/v1/get-payment-status?invoice\_id=R9kA7oMzL4](https://sandboxapi.upayments.com/api/v1/get-payment-status?invoice_id=R9kA7oMzL4) |
 
 <br />

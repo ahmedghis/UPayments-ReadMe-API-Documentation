@@ -1,12 +1,7 @@
 ---
-title: Add Card
-excerpt: >-
-  User card details are stored securely and easily accessible for future
-  transactions.
 api:
   file: sandbox-api-base-url.json
   operationId: addcard
-deprecated: false
 hidden: false
 metadata:
   title: ''
@@ -42,12 +37,16 @@ The request is a POST request with the following parameters:
     "status": true,
     "message": "Data received successfully",
     "data": {
-        "link": "https://sandbox.upayments.com/my-cards?session_id=259728N7127B05l673679224g05202250803k5w5b50Yn8"
+        "link": "https://sandboxapi.upayments.com/my-cards?session_id=259728N7127B05l673679224g05202250803k5w5b50Yn8"
     }
 }
 
 ```
 
-> 📘 Try it now by editing the Body Params section
->
-> Change values and click "Try It!" in the editor
+<Callout icon="📘" theme="info">
+  ### Try it now by editing the Body Params section
+
+  Change values and click "Try It!" in the editor
+</Callout>
+
+<br />

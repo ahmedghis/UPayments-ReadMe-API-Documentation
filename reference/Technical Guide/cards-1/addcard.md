@@ -37,7 +37,7 @@ The request is a POST request with the following parameters:
     "status": true,
     "message": "Data received successfully",
     "data": {
-        "link": "https://sandboxapi.upayments.com/my-cards?session_id=259728N7127B05l673679224g05202250803k5w5b50Yn8"
+        "link": "https://sandbox.upayments.com/my-cards?session_id=259728N7127B05l673679224g05202250803k5w5b50Yn8"
     }
 }
 

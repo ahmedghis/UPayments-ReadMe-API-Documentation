@@ -40,7 +40,27 @@ next:
    - In the Non-whitelabel API, the `track_id` can be retrieved from the [webhook](https://developers.upayments.com/reference/webhook) `returnUrl` or `cancelUrl`.
    - The `track_id` is generated only after the cardholder selects a payment gateway.
 
+## Why am I suddenly getting a 401 Unauthorized response when calling the Charge API?
+
+**Issue**
+
+Your API integration was working, but now returns an Unauthorized status even though your Bearer Token is correct.
+
+**Cause**
+
+The request is missing the required JSON headers. The API strictly requires both the Accept and Content-Type headers to parse the request payload correctly.
+
+**Solution**
+
+Add the following headers to your request configuration:
+
+`Accept: application/jsonContent-Type: application/json`
+
+<br />
+
 ***
+
+<br />
 
 ## **ReturnUrl and CancelUrl**
 
@@ -51,6 +71,8 @@ next:
   &transaction_date=2025-09-27%2003%3A09%3A49&receipt_id=019988a5066a999800a57eb83d309bae&trn_udf=User%20define%20data`
 
 ***
+
+<br />
 
 ## Multimerchant API
 
@@ -68,7 +90,7 @@ next:
       4. Calculate the percentage to use for ccCharge and knetCharge:<br />percentageAmount = (adminTarget / grossTotal) \* 100<br />**Example Scenario:**
    2. Two merchants, each selling items for 500 KWD
    3. Delivery fee: 200 KWD
-   4. Commission: 10%<br />productsTotalPrice = 1000<br />adminTarget = (1000\_0.1)+200 = 300<br />grossTotal = 1200<br />percentageAmount = 300/1200\_100 = 25%\ <br /><br />**Request Example:**
+   4. Commission: 10%<br />productsTotalPrice = 1000<br />adminTarget = (1000_0.1)+200 = 300<br />grossTotal = 1200<br />percentageAmount = 300/1200_100 = 25%\ <br /><br />**Request Example:**
       ```json
       {  
         "products": [  
@@ -118,6 +140,7 @@ next:
    Payment methods are set at the main merchant account level and apply to all of your sub-merchants. You cannot customize payment methods for each sub-merchant individually.
    ***
 
+<br />
 
 ## Checking Payment Status
 
@@ -205,6 +228,10 @@ Yes. Partial refunds are supported across all payment methods available in the U
 
 No. Automated customer notifications (SMS/Email) for refunds must be handled by the merchant.
 
+***
+
+<br />
+
 # Integration & Security
 
 ### **Does the API support Idempotency Keys?**
@@ -218,6 +245,10 @@ Yes. The API credentials used for your Magento integration can be reused for dir
 ### **How are webhooks secured?**
 
 Our server-to-server webhooks are signed. We are currently rolling out HMAC signatures for enhanced security across our APIs.
+
+***
+
+<br />
 
 # Performance & Processing
 
@@ -234,6 +265,10 @@ Refund requests are queued for batch processing. Batches are processed every 4 h
 
 The current rate limit for the Refund and Status-Query endpoints is 800 requests per minute.
 
+***
+
+<br />
+
 # Reporting
 
 ### **Can I get payout/deposit reports via API?**
@@ -241,6 +276,8 @@ The current rate limit for the Refund and Status-Query endpoints is 800 requests
 You can use our <Anchor target="_blank" href="https://developers.upayments.com/reference/sales-report">Sales Report API</Anchor> to track transaction data. Detailed deposit/payout reports are currently available exclusively through the Merchant Dashboard.
 
 ***
+
+<br />
 
 # Plugins
 

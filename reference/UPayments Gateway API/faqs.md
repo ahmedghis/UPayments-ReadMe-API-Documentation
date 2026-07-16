@@ -40,7 +40,7 @@ next:
    - In the Non-whitelabel API, the `track_id` can be retrieved from the [webhook](https://developers.upayments.com/reference/webhook) `returnUrl` or `cancelUrl`.
    - The `track_id` is generated only after the cardholder selects a payment gateway.
 2. ## Why am I suddenly getting a 401 Unauthorized response when calling the Charge API?
-   - ## **Issue**
+   - **Issue**
      - Your API integration was working, but now returns an Unauthorized status even though your Bearer Token is correct.
    - **Cause**
      - The request is missing the required JSON headers. The API strictly requires both the Accept and Content-Type headers to parse the request payload correctly.

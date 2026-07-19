@@ -28,7 +28,7 @@ The `result` or `status` field in your API response or Webhook payload will indi
 
 ***
 
-### **Status Scenarios and Reasons**
+### **Common Status Scenarios and Reasons**
 
 #### **1. KNET (Local Debit Cards)**
 
@@ -47,8 +47,6 @@ The `result` or `status` field in your API response or Webhook payload will indi
   - **Reason (Decline):** The bank rejected the charge (e.g., Response Code `05: Do not honour`).
   - **Reason (Expired):** The card has passed its expiration date (Response Code `54: Expired card`).
   - **Reason (Risk):&#x20;**&#x55;Payments or Bank Issuer's or Payment Gateway's risk engine rejected the transaction due to rule violations, such as `MSO_3D_SECURE` (failed authentication) or `MSO_IP_COUNTRY` restrictions.
-- **TIMED_OUT:**
-  - **Reason:** The connection to the acquirer or issuing bank timed out during the payment process.
 
 ***
 

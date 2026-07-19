@@ -14,7 +14,8 @@ metadata:
 - **Product Setup:** Products must be assigned the "Subscription Product" type and tagged with "subscription".
 - **Customer Eligibility:** To purchase, customers must be logged into their account and have a valid Mobile Number in their profile.
 - **Checkout Constraints:&#x20;**&#x4E;o Mixed Carts: Subscription products cannot be in the cart with standard products simultaneously.
-- **Payment Restrictions:** Auto-deduction strictly requires Credit Cards for tokenization; therefore, KNET, Apple Pay, and other methods are automatically hidden during a subscription checkout.
+- **Payment Restrictions:** Auto-deduction strictly requires Credit Cards for tokenization; therefore, KNET, Apple Pay, and other methods are automatically hidden during a subscription checkout, and another restriction is that subscription orders cannot be done through the WooCommerce backend since the customers must be logged into their account and do the payment, and the card is saved for the recurring payments later.
+- **Backend Orders Restrictions:** Subscription orders cannot be created manually via the WooCommerce backend. To ensure successful recurring payments, customers must log into their accounts and complete the checkout process themselves so their card details can be securely saved.
 - **Management:** Customers can Cancel, Pause, or Resume subscriptions from their "My Account" page.
 
 ## Developer Guide (Architecture & Security)

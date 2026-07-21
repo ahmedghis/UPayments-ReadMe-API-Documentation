@@ -19,12 +19,15 @@ The `result` or `status` field in your API response or Webhook payload will indi
 | Status           | Payment Method     | Meaning                                                                                                                                        |
 | :--------------- | :----------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
 | **CAPTURED**     | KNET / Credit Card | The transaction was successful, and funds have been secured.                                                                                   |
+| **AUTHORIZED**   | KNET / Credit Card | For Authorization transactions, the transaction has been successfully authorized but may require a capture API call step to become "CAPTURED". |
+| **APPROVED**     | Credit Card        | For Authorization transactions, the transaction has been successfully approved.                                                                |
+| **PENDING**      | Credit Card        | The transaction is awaiting a 3D Secure (3DS) challenge or additional verification.                                                            |
 | **NOT CAPTURED** | KNET               | The transaction was not completed, often due to incorrect card details or a timeout.                                                           |
 | **CANCELED**     | KNET               | The customer explicitly clicked the "Cancel" button on the KNET gateway page.                                                                  |
-| **FAILED**       | Credit Card        | The transaction was rejected by the issuing bank or risk engine.                                                                               |
-| **PENDING**      | Credit Card        | The transaction is awaiting a 3D Secure (3DS) challenge or additional verification.                                                            |
-| **APPROVED**     | Credit Card        | For Authorization transactions, the transaction has been successfully authorized but may require a capture API call step to become "CAPTURED". |
+| **FAILED**       | Credit Card        | The transaction was rejected by the issuing bank or risk engine, or insufficient funds.                                                        |
+| **REFUND**       | KNET / Credit Card | The Refund has been sent to the bank issuer.                                                                                                   |
 | **VOIDED**       | Credit Card        | An authorized (APPROVED) transaction has been **cancelled** before the capture process was initiated                                           |
+| **ERROR**        | KNET / Credit Card | No further action taken by the cardholder when proceeding with the payment.                                                                    |
 
 ***
 

@@ -91,10 +91,12 @@ Or you can follow the steps below
 ## Configure for Real Payments
 
 1. Once Shopify feature is enabled from UPayments, go to Shopify Admin > Settings > Payments > UPayments
+
 2. Click on 'More actions' dropdown > **Manage**
 
 
    <Image src="https://files.readme.io/38e5ffd3c7639f1db6a044ea2674e2faa04db91bc3dd8aca5094d5e2cefcb1a5-image.png" align="center" width="80% " />
+
 
 3. Enter your **Production API Key** and click**Submit**
 
@@ -128,9 +130,7 @@ Or you can follow the steps below
 <Callout icon="🖐️" theme="error">
   ## Regarding the multi-currency on the Shopify store
 
-  As outlined in Shopify multi-currency documentation [Shopify Help Center | Multi-currency](https://help.shopify.com/en/manual/payments/shopify-payments/store-currency/multi-currency) it requires Shopify Payments to be enabled, we are not able to enable multi-currency with the UPayments gateway on Shopify. To enable multi-currency it will require use of Shopify Currency converter apps.
-
-
+  As outlined in Shopify multi-currency documentation [Shopify Help Center | Multi-currency](https://help.shopify.com/en/manual/payments/shopify-payments/store-currency/multi-currency) it requires Shopify Payments to be enabled, we are not able to enable multi-currency with the UPayments gateway on Shopify. To enable multi-currency it will require use of Shopify Currency converter apps, because unfortunately, Shopify payments is regionally blocked by Shopify in Kuwait.
 </Callout>
 
 <br />

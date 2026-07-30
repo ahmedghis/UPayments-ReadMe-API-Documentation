@@ -2,7 +2,6 @@
 api:
   file: upayment-api-documentation-6.json
   operationId: addCharge
-deprecated: false
 hidden: false
 metadata:
   title: ''
@@ -15,9 +14,11 @@ next:
 
 Overview
 
-> 📘 Request Header
->
-> Add "Authorization": "Bearer \{Token}" to the request header.
+<Callout icon="📘" theme="info">
+  ### Request Header
+
+  Add "Authorization": "Bearer \{Token\}" to the request header.
+</Callout>
 
 ## Request Model
 
@@ -293,10 +294,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        • email - send the invoice link by email only. You should provide the customer.email.  
-        • sms - send the invoice link by SMS only. You should provide the customer.mobile.  
-        • link - returns only the invoice URL through the response.  
-        • all - send the invoice link by both email and SMS, you have to provide all the needed parameters.
+        • email - send the invoice link by email only. You should provide the customer.email.<br />• sms - send the invoice link by SMS only. You should provide the customer.mobile.<br />• link - returns only the invoice URL through the response.<br />• all - send the invoice link by both email and SMS, you have to provide all the needed parameters.
       </td>
     </tr>
 
@@ -314,8 +312,8 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        * _en_* to display the checkout page in English
-        * _ar_* to display the checkout page in Arabic
+        - _en_\* to display the checkout page in English
+        - _ar_\* to display the checkout page in Arabic
       </td>
     </tr>
 
@@ -477,8 +475,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Pass the customer phone number here. If **notificationType.mobile** is **true**, the customer will receive the payment sms on this mobile number.  
-        **Note:** The mobile number must include the country code at the beginning, prefixed with a + sign, followed strictly by digits. **Do not** include spaces or special characters such as dashes (-) or parentheses (()).
+        Pass the customer phone number here. If **notificationType.mobile** is **true**, the customer will receive the payment sms on this mobile number.<br />**Note:** The mobile number must include the country code at the beginning, prefixed with a + sign, followed strictly by digits. **Do not** include spaces or special characters such as dashes (-) or parentheses (()).
 
         **Example of correct format:** +12345678901
 
@@ -554,7 +551,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        * _Main vendor Knet charge rate_* for the sub vendor. This is the merchant's (main vendor) commission for each transaction from the sub-vendor. This amount is credited to the main vendor
+        - _Main vendor Knet charge rate_\* for the sub vendor. This is the merchant's (main vendor) commission for each transaction from the sub-vendor. This amount is credited to the main vendor
       </td>
     </tr>
 
@@ -590,7 +587,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        * _Main vendor Credit Card charge rate_* for the sub-vendor.  This is the merchants' (main vendor) commission for each transaction from the sub-vendor. (Includes MasterCard, Visa, Samsung Pay, Google Pay, and Apple Pay). This amount is credited to the main vendor
+        - _Main vendor Credit Card charge rate_\* for the sub-vendor.  This is the merchants' (main vendor) commission for each transaction from the sub-vendor. (Includes MasterCard, Visa, Samsung Pay, Google Pay, and Apple Pay). This amount is credited to the main vendor
       </td>
     </tr>
 
@@ -644,7 +641,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        The return URL you like to have the successful payment, example:\
+        The return URL you like to have the successful payment, example:\\
 
         ```
         https://upayments.com/en/?payment_id=100527020000000598&result=CAPTURED&post_date=0927
@@ -742,7 +739,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        If you want to set the expiration for the payment link, you need to set this parameter value in minutes.
+        If you want to set the expiration for the payment link, you need to set this parameter value in minutes.<br />Note: works with Non-Whitelabel only
       </td>
     </tr>
   </tbody>
@@ -757,3 +754,5 @@ The request is a POST request with the following parameters:
 3. [With Retrieving Saved Cards](https://developers.upayments.com/reference/retrieve-saved-cards)
 4. [Multi-merchant](https://developers.upayments.com/reference/multi-vendor-api)
 5. [Create Invoice](https://developers.upayments.com/reference/create-invoice)
+
+<br />

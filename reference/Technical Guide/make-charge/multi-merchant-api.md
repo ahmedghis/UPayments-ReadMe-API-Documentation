@@ -67,7 +67,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        float, optional
+        float, mandatory
       </td>
 
       <td>
@@ -175,7 +175,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        string, Optional
+        string, mandatory
       </td>
 
       <td>

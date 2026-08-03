@@ -742,26 +742,6 @@ The request is a POST request with the following parameters:
         If you want to set the expiration for the payment link, you need to set this parameter value in minutes.<br />Note: works with Non-Whitelabel only
       </td>
     </tr>
-
-    <tr>
-      <td>
-        enabledPaymentMethods
-      </td>
-
-      <td>
-        object, Optional
-      </td>
-
-      <td>
-
-      </td>
-
-      <td>
-        By including the enabledPaymentMethods object in your charge API request, you can define exactly which options the end customer sees.
-
-        "enabledPaymentMethods": \{<br />"knet": true,<br />"credit_card": true,<br />"samsung_pay": false,<br />"apple_pay": false,<br />"apple_pay_knet": false,<br />"google_pay": false<br />\},<br />**Note:** This feature is currently available for the non-whitelabel payment links. If this parameter is not passed, the system will continue to use the default UPayments dashboard configurations.
-      </td>
-    </tr>
   </tbody>
 </Table>
 

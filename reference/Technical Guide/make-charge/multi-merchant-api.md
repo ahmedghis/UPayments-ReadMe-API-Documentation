@@ -389,7 +389,7 @@ The request is a POST request with the following parameters:
 
 ## Response Model
 
-```json Success
+```json 201 - Success
 {
     "status": true,
     "message": "Data received successfully",

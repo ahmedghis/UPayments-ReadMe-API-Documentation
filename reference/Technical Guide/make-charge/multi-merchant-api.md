@@ -389,12 +389,22 @@ The request is a POST request with the following parameters:
 
 ## Response Model
 
-```json Extra Merchant Request
+```json Success
 {
     "status": true,
     "message": "Data received successfully",
     "data": {
         "link": "https://sandbox.upayments.com?session_id=20230944381710911035600999484952060712837211701"
+    }
+}
+```
+```json 422 Error - Amounts do not match
+{
+    "message": "Sum of Order amount and Extra Merchant Data total amount are not matched",
+    "errors": {
+        "orderAmount": [
+            "Sum of Order amount and Extra Merchant Data total amount are not matched"
+        ]
     }
 }
 ```

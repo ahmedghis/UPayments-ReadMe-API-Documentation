@@ -83,7 +83,7 @@ next:
       4. Calculate the percentage to use for ccCharge and knetCharge:<br />percentageAmount = (adminTarget / grossTotal) \* 100<br />**Example Scenario:**
    2. Two merchants, each selling items for 500 KWD
    3. Delivery fee: 200 KWD
-   4. Commission: 10%<br />productsTotalPrice = 1000<br />adminTarget = (1000_0.1)+200 = 300<br />grossTotal = 1200<br />percentageAmount = 300/1200_100 = 25%\ <br /><br />**Request Example:**
+   4. Commission: 10%<br />productsTotalPrice = 1000<br />adminTarget = (1000\*0.1)+200 = 300<br />grossTotal = 1200<br />percentageAmount = 300/1200\*100 = 25%<br /><br />**Request Example:**
       ```json
       {  
         "products": [  

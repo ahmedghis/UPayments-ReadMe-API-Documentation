@@ -75,9 +75,14 @@ Or you can follow the steps below
 5. Choose UPayments Payment Method
 6. Click 'Pay now'
 7. You will be redirected to UPayments Payment Page
-8. Choose the desired payment method (KNET & CC are the payment methods that are available in Test mode)
-9. Test Card details for KNET & Credit Card can be found in [https://developers.upayments.com/reference/test-cards](https://developers.upayments.com/reference/test-cards)
-10. Complete payment
+
+
+<Image src="https://files.readme.io/2dc4fe3f0bcf1b5e79e5a76e9d1845f371b18e22968fcf7e5e871ca16cbe35e9-image.png" align="center" width="600px" />
+
+
+2. Choose the desired payment method (KNET & CC are the payment methods that are available in Test mode)
+3. Test Card details for KNET & Credit Card can be found in [https://developers.upayments.com/reference/test-cards](https://developers.upayments.com/reference/test-cards)
+4. Complete payment
 
 <br />
 
@@ -132,5 +137,3 @@ Or you can follow the steps below
 
   As outlined in Shopify multi-currency documentation [Shopify Help Center | Multi-currency](https://help.shopify.com/en/manual/payments/shopify-payments/store-currency/multi-currency) it requires Shopify Payments to be enabled, we are not able to enable multi-currency with the UPayments gateway on Shopify. To enable multi-currency it will require use of Shopify Currency converter apps, because unfortunately, Shopify payments is regionally blocked by Shopify in Kuwait.
 </Callout>
-
-<br />

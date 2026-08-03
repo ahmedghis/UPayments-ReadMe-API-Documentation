@@ -175,7 +175,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        string, mandatory
+        string, Optional
       </td>
 
       <td>

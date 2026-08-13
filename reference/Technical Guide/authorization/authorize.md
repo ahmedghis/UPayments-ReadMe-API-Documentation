@@ -94,4 +94,12 @@ The request is a POST request with the following parameters:
 }
 ```
 
-<br />
+<Callout icon="⚠️" theme="warn">
+  ### Authorization hold periods vary by payment method
+
+  Credit Card: 7 days
+
+  KNET: 24 hours
+
+  If the transaction is not captured or settled within the hold window, the full authorization amount is automatically refunded.
+</Callout>

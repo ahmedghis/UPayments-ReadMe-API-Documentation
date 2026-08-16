@@ -13,8 +13,6 @@ metadata:
 next:
   description: ''
 ---
-<br />
-
 <Callout icon="📘" theme="info">
   ### Test API Keys (Bearer Token)
 
@@ -463,4 +461,14 @@ The request is a POST request with the following parameters:
   ### Not Supported Payment Method
 
   Multi-merchant requests using `ExtraMerchantsData `do not support `create-invoice` as a valid value for `paymentGateway.src`
+</Callout>
+
+<Callout icon="📘" theme="info">
+  ### Sub-Merchant Commission Limits
+
+  Sub-merchant commission cannot be set to zero. The total commission is calculated using the following formula:
+
+  Total Sub-Merchant Commission = UPayments Commission + Main Merchant Commission<br />While you can set the Main Merchant Commission to 0, the UPayments Commission must remain active. Setting the total commission to zero will cause UPayments processing fees to be deducted directly from the main merchant's account balance, resulting in a negative balance.
+
+  To prevent balance deficits, the sub-merchant commission must always cover at least the base UPayments processing rate.
 </Callout>

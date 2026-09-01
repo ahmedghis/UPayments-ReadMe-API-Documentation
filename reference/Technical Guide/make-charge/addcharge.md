@@ -739,7 +739,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        If you want to set the expiration for the payment link, you need to set this parameter value in minutes.<br />Note: works with Non-Whitelabel only
+        If you want to set the expiration for the payment link, you need to set this parameter value in minutes.
       </td>
     </tr>
   </tbody>

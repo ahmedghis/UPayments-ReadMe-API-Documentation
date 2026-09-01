@@ -63,6 +63,10 @@ Webook data can be saved in your database for future refernce in the [getpayment
     "order_id": "019fae40e18cb133e9ef60fcf15eddff",
     "transaction_date": "2026-08-31 13:45:12"
   }
+
+  Merchants can safely release inventory or mark orders as cancelled<br />immediately upon receiving "result": "NOT CAPTURED" with "isTerminalStatus": true, rather<br />than waiting indefinitely or polling
+
+  Merchants no longer need to run continuous GET inquiry polling for late captures once<br />isTerminalStatus: true is received.
 </Callout>
 
 # Knet webhook example

@@ -53,6 +53,16 @@ Webook data can be saved in your database for future refernce in the [getpayment
   ### Terminal Webhook Notification
 
   The system dispatches a webhook to the merchant's notificationUrl/notifyURL when the payment link is expired.<br />The webhook includes the isTerminalStatus: true boolean field indicating no<br />further state transitions will occur.
+
+  {
+    "result": "NOT CAPTURED",
+    "isTerminalStatus": true,
+    "payment_id": "101621057000329981",
+    "tran_id": "621059009157123",
+    "track_id": "019fae40e18cb133e9ef60fcf15eddfe",
+    "order_id": "019fae40e18cb133e9ef60fcf15eddff",
+    "transaction_date": "2026-08-31 13:45:12"
+  }
 </Callout>
 
 # Knet webhook example

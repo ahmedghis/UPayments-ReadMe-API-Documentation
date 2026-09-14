@@ -34,6 +34,7 @@ Webook data can be saved in your database for future refernce in the [getpayment
 
   - payment_id
   - result
+  - isTerminalStatus
   - post_date
   - tran_id
   - ref

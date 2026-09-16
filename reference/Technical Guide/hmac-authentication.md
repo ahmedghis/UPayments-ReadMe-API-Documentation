@@ -106,7 +106,7 @@ signature = base64.b64encode(
 
   ### HMAC Secret Key
 
-  For generating the HMAC Signature, use the HMAC Secret Key as explained <Anchor target="_blank" href="https://developers.upayments.com/reference/hmac-authentication">here </Anchor>
+  For generating the HMAC Signature, use the HMAC Secret Key
 
   **Secret Key:&#x20;**&#x73;k_test_01a0a4b450b4c4738b586d7f33134d44
 </Callout>

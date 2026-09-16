@@ -141,4 +141,6 @@ signature = base64.b64encode(
   ## Finding your API Secret Key
 
   Your API Secret Key is located in the "Merchant API Details" section of your UPayments Dashboard
+
+  ![](https://files.readme.io/c675f36e148278e3fab2f351eaa71c53b3602c09ff9273343ec5b8f45b345bee-image.png)
 </Callout>

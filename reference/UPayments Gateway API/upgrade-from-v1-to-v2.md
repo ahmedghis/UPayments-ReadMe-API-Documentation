@@ -243,7 +243,7 @@ The APIs below will need to be replaced with new V2 API Production Environment L
 
 ## Go-Live Checklist
 
-Once you finalize your upgrade by testing V2 Sandbox Environment and updating to V2 Production APIs, you are ready for the final Go-Live Checklist to ensure that everything is working smoothly:
+Once you finalize your upgrade by testing the V2 Sandbox Environment and updating to V2 Production APIs, you are ready for the final Go-Live Checklist to ensure that everything is working smoothly:
 
 * [x] **Update Endpoints**<br />Update V2 Sandbox Environment's endpoints to V2 Production Environment
   * V2 Production Environment API: [https://uapi.upayments.com/](https://uapi.upayments.com/)

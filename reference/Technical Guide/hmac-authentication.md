@@ -16,7 +16,7 @@ metadata:
 
 2. **Generate an HMAC SHA-256 hash** using your unique API Secret.
 
-3. **Base64 encode** the resulting hash to create the signature.
+3. **Base64-encode** the resulting hash to create the signature.
 
 4. **Send the signature and timestamp** in the request headers along with your standard Bearer token .
 

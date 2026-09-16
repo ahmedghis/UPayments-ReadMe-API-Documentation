@@ -19,7 +19,7 @@ Sandbox Mode facilitates integration testing without initiating real charges or 
 <Callout icon="📘" theme="info">
   ### Test API Keys (Bearer Token)
 
-  * [Non-whitelabeled ](https://developers.upayments.com/reference/whitelabel-api)API :  **NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL**
+  * [Non-whitelabeled ](https://developers.upayments.com/reference/whitelabel-api)API: **NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL**
 
   (or)
 

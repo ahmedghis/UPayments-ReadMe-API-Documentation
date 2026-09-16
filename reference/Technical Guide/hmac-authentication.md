@@ -96,11 +96,11 @@ signature = base64.b64encode(
 <Callout icon="📘" theme="info">
   ### Test API Keys (Bearer Token)
 
-  * [Non-whitelabeled ](https://developers.upayments.com/reference/whitelabel-api)API :  **jtest123**
+  * [Non-whitelabeled ](https://developers.upayments.com/reference/whitelabel-api)API :  **NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL**
 
   (or)
 
-  * [Whitelabeled](https://developers.upayments.com/reference/whitelabel-api) API: **e66a94d579cf75fba327ff716ad68c53aae11528**
+  * [Whitelabeled](https://developers.upayments.com/reference/whitelabel-api) API: **Wty6udt79cf75fba327ff718jht5ns6gfgst7hsy6T**
 
   Your API Key is either Non whitelabel or Whitelabel. Both features cannot be used simultaneously with the same API Key
 

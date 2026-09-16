@@ -135,9 +135,7 @@ signature = base64.b64encode(
 
 * **Dynamic Signatures:** Generate a fresh signature for every individual request.
 
-* **HTTPS Only:** All API communications must be conducted over TLS/SSL (HTTPS)  .
-
-* **Key Rotation:** Periodically rotate your API Secret Key through the dashboard to mitigate long-term exposure risks.
+* **HTTPS Only:** All API communications must be conducted over TLS/SSL (HTTPS).
 
 <Callout icon="ℹ️" theme="info">
   ## Finding your API Secret Key

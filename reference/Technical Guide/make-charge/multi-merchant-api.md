@@ -16,13 +16,19 @@ next:
 <Callout icon="📘" theme="info">
   ### Test API Keys (Bearer Token)
 
-  - [Non-whitelabeled ](https://developers.upayments.com/reference/whitelabel-api)API :  **jtest123**
+  * [Non-whitelabeled ](https://developers.upayments.com/reference/whitelabel-api)API: **NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL**
 
   (or)
 
-  - [Whitelabeled](https://developers.upayments.com/reference/whitelabel-api) API: **e66a94d579cf75fba327ff716ad68c53aae11528**
+  * [Whitelabeled](https://developers.upayments.com/reference/whitelabel-api) API: **Wty6udt79cf75fba327ff718jht5ns6gfgst7hsy6T**
 
-  Use this API Key to be able to test Multi-merchant API
+  Your API Key is either Non whitelabel or Whitelabel. Both features cannot be used simultaneously with the same API Key
+
+  ### HMAC Secret Key
+
+  For generating the HMAC Signature, use the HMAC Secret Key as explained <Anchor target="_blank" href="https://developers.upayments.com/reference/hmac-authentication">here </Anchor>
+
+  **Secret Key:&#x20;**&#x73;k_test_01a0a4b450b4c4738b586d7f33134d44
 </Callout>
 
 ## Steps to Enable Multi-merchant API

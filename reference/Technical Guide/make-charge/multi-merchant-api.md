@@ -35,9 +35,9 @@ next:
 
 1. **Using the Multi-merchant API**<br />To activate the multi-merchant functionality, include an array called `"ExtraMerchantsData"` within your [payment request](https://developers.upayments.com/reference/addcharge). This array allows you to provide specific information for each sub-merchant involved in the transaction.
 
-2. **Manage Payments for Sub-merchants**<br />With the `"ExtraMerchantsData"` array, you can define details for multiple sub-merchants, making it easy to organize and distribute payments efficiently within a single transaction. Fees for multiple sub-merchants can be defined within the array for each transaction.
+2. **Manage Payments for Sub-merchants**<br />With the `"ExtraMerchantsData"` array, you can define details for multiple sub-merchants, making it easy to organize and distribute payments efficiently within a single transaction. You can define fees for multiple sub-merchants within the array for each transaction.
 
-3. **Set Up Your UPay Account**<br />Ensure you have a UPay account with complete and verified information in the “My Account” section. This information is essential for verification purposes, and once verified, deposits can be facilitated through this account.
+3. **Set Up Your UPay Account**<br />Ensure you have a UPay account with complete and verified information in the “My Account” section. This information is essential for verification, and once verified, you can facilitate deposits through this account.
 
 This setup provides an efficient way to manage transactions for multiple sub-merchants, saving time and simplifying reconciliation. If you need additional assistance with setting up the Multi-merchant API, our support team is here to help!
 
@@ -450,18 +450,18 @@ The request is a POST request with the following parameters:
 
 ### For Sub-merchant-A
 
-- If a cardholder pays through KNET, Sub-merchant-A gets 99.100KWD and 0.900 KWD will go to the main merchant (API owner).
-- If a cardholder pays via MasterCard/Visa/Apple Pay/Samsung Pay/Google Pay, the Sub-merchant-A will get 90 KWD (90%) and 10% will go to the main merchant which is the owner of the API.
+- If a cardholder pays through KNET, Sub-merchant-A gets 99.100 KWD, and 0.900 KWD will go to the main merchant (API owner).
+- If a cardholder pays via MasterCard/Visa/Apple Pay/Samsung Pay/Google Pay, Sub-merchant-A will get 90 KWD (90%), and 10% will go to the main merchant, which is the owner of the API.
 
 ### For Sub-merchant-B
 
-- If a cardholder pays through KNET, Sub-merchant-B gets 108 KWD and 12 KWD (10%) will go to the main merchant (API owner).
-- If a cardholder pays via MasterCard/Visa/Apple Pay/Samsung Pay/Google Pay, the Sub-merchant-B will get 102 KWD (85%) and 18 KWD (15%) will go to the main merchant which is the owner of the API.
+- If a cardholder pays through KNET, Sub-merchant-B gets 108 KWD, and 12 KWD (10%) will go to the main merchant (API owner).
+- If a cardholder pays via MasterCard/Visa/Apple Pay/Samsung Pay/Google Pay, Sub-merchant-B will get 102 KWD (85%), and 18 KWD (15%) will go to the main merchant, which is the owner of the API.
 
 ### For Sub-merchant-C
 
-- If a cardholder pays through KNET, Sub-merchant-C gets 29.250 KWD and 0.750 KWD will go to the main merchant (API owner).
-- If a cardholder pays via MasterCard/Visa/Apple Pay/Samsung Pay/Google Pay, the Sub-merchant-C will get 24.6 KWD (82%) and 5.4KWD (18%) will go to the main merchant which is the owner of the API.
+- If a cardholder pays through KNET, Sub-merchant-C gets 29.250 KWD, and 0.750 KWD will go to the main merchant (API owner).
+- If a cardholder pays via MasterCard/Visa/Apple Pay/Samsung Pay/Google Pay, Sub-merchant-C will get 24.6 KWD (82%), and 5.4KWD (18%) will go to the main merchant, which is the owner of the API.
 
 <Callout icon="⚠️" theme="warn">
   ### Not Supported Payment Method

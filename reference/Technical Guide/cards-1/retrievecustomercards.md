@@ -1,10 +1,7 @@
 ---
-title: Retrieve Cards
-excerpt: Retrieve customer's cards from token
 api:
   file: sandbox-api-base-url.json
   operationId: retrievecustomercards
-deprecated: false
 hidden: false
 metadata:
   title: ''
@@ -19,7 +16,7 @@ This API allows you to retrieve the Card details saved by customers. You can lis
 
 ## Request Model
 
-The request is a POST request with the following parameters: 
+The request is a POST request with the following parameters:
 
 | Input Parameter     | Type               | Length      | Description                                                                                                                                                                                                            |
 | :------------------ | :----------------- | :---------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -75,7 +72,3 @@ The request is a POST request with the following parameters:
 **Flow of Add Card and Retrieve card**
 
 ![](https://files.readme.io/03c2ac8-image.png)
-
-> 📘 Try it now by editing the Body Params section
->
-> Change values and click "Try It!" in the editor

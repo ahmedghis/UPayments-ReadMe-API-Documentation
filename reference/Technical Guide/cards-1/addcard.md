@@ -42,11 +42,3 @@ The request is a POST request with the following parameters:
 }
 
 ```
-
-<Callout icon="📘" theme="info">
-  ### Try it now by editing the Body Params section
-
-  Change values and click "Try It!" in the editor
-</Callout>
-
-<br />

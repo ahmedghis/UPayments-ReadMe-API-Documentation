@@ -218,7 +218,7 @@ The old API endpoints must be replaced with the new API endpoints given below
 
 ### Testing your Upgrades
 
-After replacing all V1 APIs with UInterfaceV2 APIs, you can start [testing](https://developers.upayments.com/reference/test-environment-details) using the Sandbox Environment.
+After replacing all V1 APIs with UInterfaceV2 APIs, you can start <Anchor target="_blank" href="https://developers.upayments.com/reference/test-environment-details">testing</Anchor> using the Sandbox Environment.
 
 This Environment facilitates testing the upgrade without requiring real payments or charges. This environment has the same behavior as the Production Environment, including the creation of genuine objects.
 

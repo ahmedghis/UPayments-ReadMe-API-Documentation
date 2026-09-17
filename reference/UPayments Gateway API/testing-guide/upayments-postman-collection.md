@@ -4,7 +4,7 @@ excerpt: >-
   Use the UPayments Postman Collection to quickly understand and test our API
   endpoints.
 deprecated: false
-hidden: false
+hidden: true
 metadata:
   title: ''
   description: ''

@@ -44,7 +44,7 @@ All requests must include the standard authorization header plus the specific HM
 
 | Header        | Value                                                 |
 | :------------ | :---------------------------------------------------- |
-| Authorization | Bearer YOUR_ACCESS_TOKEN                              |
+| Authorization | Bearer API_Key                                        |
 | X-Timestamp   | Unix timestamp in UTC seconds                         |
 | X-Signature   | The generated HMAC SHA-256 signature (Base64 encoded) |
 

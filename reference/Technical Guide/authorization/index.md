@@ -71,6 +71,8 @@ The following objects are used across one or more API requests.
 
 <br />
 
+## Enhancements and Updates
+
 We have expanded our Authorization capabilities to support complex merchant workflows, multi-merchant platforms, and modern digital wallets.<br />**Key Enhancements**
 
 1. **Incremental Authorization**<br />Increase the held authorization amount on an active transaction without requiring the customer to perform a new checkout session.<br />Use Cases: Hotel extensions, additional car rental days, or post-order add-ons.<br />How it Works: Submit an incremental authorization request referencing the original order_id with the additional amount to be reserved on the customer’s card.

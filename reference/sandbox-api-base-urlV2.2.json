@@ -1903,7 +1903,7 @@
           }
         },
         "parameters": [],
-        "summary": "Copy of Authorize"
+        "summary": "Authorize Incremental"
       }
     }
   },

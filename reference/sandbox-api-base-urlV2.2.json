@@ -1869,10 +1869,9 @@
         "summary": "Authorize"
       }
     },
-    "/authorize-1": {
+    "/authorize/{track_id}/authorize-incremental": {
       "post": {
-        "description": "The Authorize API is used to reserve a specified amount of funds on the customer's payment method. It returns a payment link for the customer to complete the card details and confirms the authorization request.",
-        "operationId": "post_authorize-1",
+        "description": "Increase the held authorization amount on an active transaction without requiring the customer to perform a new checkout session",
         "responses": {
           "200": {
             "description": ""
@@ -1902,8 +1901,18 @@
             "description": "Created"
           }
         },
-        "parameters": [],
-        "summary": "Authorize Incremental"
+        "parameters": [
+          {
+            "in": "path",
+            "name": "track_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "summary": "Authorize Incremental",
+        "operationId": "post_authorize-track-id-authorize-incremental"
       }
     }
   },

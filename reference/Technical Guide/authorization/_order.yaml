@@ -1,5 +1,5 @@
 - authorize
-- post_authorize-1
+- authorize-incremental
 - capture
 - void
 - authorize-incremental1

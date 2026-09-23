@@ -1,7 +1,7 @@
 ---
 api:
   file: sandbox-api-base-urlV2.2.json
-  operationId: post_authorize-1
+  operationId: post_authorize-track-id-authorize-incremental
 hidden: true
 link:
   new_tab: false

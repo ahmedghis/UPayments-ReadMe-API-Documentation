@@ -1912,7 +1912,8 @@
           }
         ],
         "summary": "Authorize Incremental",
-        "operationId": "post_authorize-order-id-authorize-incremental"
+        "operationId": "post_authorize-order-id-authorize-incremental",
+        "x-internal": false
       }
     }
   },

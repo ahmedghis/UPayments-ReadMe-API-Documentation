@@ -18,10 +18,9 @@ next:
 
 The request is a POST request with the following parameters:
 
-| Input Parameter | Type                                                                                                                                                                  | Length | Description                                                             |
-| :-------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----- | :---------------------------------------------------------------------- |
-| order           | <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#order-model-used-in-all-apis">Object (Order Model)</Anchor>                    | \-     | Order details, where the amount represents the specific capture amount. |
-| paymentGateway  | <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#payment-gateway-model-used-in-all-apis">Object (PaymentGateway Model)</Anchor> | \-     | Payment gateway configuration.                                          |
+| Input Parameter | Type                                                                                                                                               | Length | Description                                                             |
+| :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- | :----- | :---------------------------------------------------------------------- |
+| order           | <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#order-model-used-in-all-apis">Object (Order Model)</Anchor> | \-     | Order details, where the amount represents the specific capture amount. |
 
 ```json Body Request
 {

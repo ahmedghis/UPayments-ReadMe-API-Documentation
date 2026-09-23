@@ -1,7 +1,7 @@
 ---
 title: Authorize Incremental
 deprecated: false
-hidden: false
+hidden: true
 metadata:
   robots: index
 ---

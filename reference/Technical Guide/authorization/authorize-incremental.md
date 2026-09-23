@@ -25,7 +25,7 @@ The request is a POST request with the following parameters:
 | order           | <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#order-model-used-in-all-apis">Object (Order Model)</Anchor> | \-     | Order details including amount and currency for authorization. |
 
 ```json Body Request
-{
+{    
     "order": {
         "id": "202210101255255144669",
         "reference": "11111991",
@@ -38,20 +38,28 @@ The request is a POST request with the following parameters:
 
 ## Response Model
 
-| Input Parameter | Type         | Max Length | Description                                                                                              |
-| :-------------- | :----------- | :--------- | :------------------------------------------------------------------------------------------------------- |
-| status          | Boolean      | 100        | `true `if the request was successfully processed (not necessarily authorized, but a link was generated). |
-| message         | String       | 100        | A descriptive message regarding the operation.                                                           |
-| data.link       | String (URL) | 100        | The payment URL to which the customer must be redirected to complete the authorization.                  |
-| data.trackId    | String       | 20         | A unique tracking ID for the authorization session.                                                      |
+| Input Parameter | Type    | Max Length | Description                                                                                              |
+| :-------------- | :------ | :--------- | :------------------------------------------------------------------------------------------------------- |
+| status          | Boolean | 100        | `true `if the request was successfully processed (not necessarily authorized, but a link was generated). |
+| message         | String  | 100        | A descriptive message regarding the operation.                                                           |
+| data            | Object  | \-         | Object contains the Authorize incremental status, total amount, and redirect_url                         |
 
 ```json Response
 {
     "status": true,
-    "message": "Payment link generated successfully",
+    "message": "Data received successfully",
     "data": {
-        "link": "https://sandboxapi.upayments.com/merchant/?session_id=20250815013010856737489181515769970363960300194",
-        "trackId": "019a338a6f59089a392ac76862130dbf"
+        "payMit": {
+            "result": "SUCCESS",
+            "order": {
+                "status": "AUTHORIZED"
+            },
+            "totalAmount": 15
+        },
+        "updateSessionTokenMitData": null,
+        "transactionData": {
+            "redirect_url": "https://upayments.com/en/?payment_id=7901427333626067804806&result=AUTHORIZED&post_date=&tran_id=&ref=01a0ccd23b296daec513c5b83626c6de&track_id=01a0ccd1f4bfa5f7338b710cebc95c00&auth=&order_id=01a0ccd23b2692951a5644e82a7910ba&requested_order_id=202210101255255144669&refund_order_id=01a0ccd23b2692951a5644e82a7910ba&payment_type=card&invoice_id=6120134&transaction_date=2026-09-23 08:09:52&receipt_id=01a0ccd23b2692951a5644e82a7910ba"
+        }
     }
 }
 ```

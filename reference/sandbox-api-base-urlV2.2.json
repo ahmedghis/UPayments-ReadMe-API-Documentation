@@ -1869,7 +1869,7 @@
         "summary": "Authorize"
       }
     },
-    "/authorize/{track_id}/authorize-incremental": {
+    "/authorize/{order_id}/authorize-incremental": {
       "post": {
         "description": "Increase the held authorization amount on an active transaction without requiring the customer to perform a new checkout session",
         "responses": {
@@ -1904,7 +1904,7 @@
         "parameters": [
           {
             "in": "path",
-            "name": "track_id",
+            "name": "order_id",
             "schema": {
               "type": "string"
             },
@@ -1912,7 +1912,7 @@
           }
         ],
         "summary": "Authorize Incremental",
-        "operationId": "post_authorize-track-id-authorize-incremental"
+        "operationId": "post_authorize-order-id-authorize-incremental"
       }
     }
   },

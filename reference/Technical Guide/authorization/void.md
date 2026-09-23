@@ -2,7 +2,6 @@
 api:
   file: sandbox-api-base-url.json
   operationId: get_new-endpoint
-deprecated: false
 hidden: false
 metadata:
   robots: index
@@ -19,10 +18,10 @@ next:
 
 The request is a POST request with the following parameters:
 
-| Input Parameter | Type                                                                                                                                                                                                        | Length | Description                                                                                                              |
-| :-------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----- | :----------------------------------------------------------------------------------------------------------------------- |
-| order           | <Anchor label="Object (Order Model)" target="_blank" href="https://developers.upayments.com/reference/authorization#order-model-used-in-all-apis">Object (Order Model)</Anchor>                             | -      | Order details. The amount field may be used to specify the amount to void, usually the full remaining authorized amount. |
-| paymentGateway  | <Anchor label="Object (PaymentGateway Model)" target="_blank" href="https://developers.upayments.com/reference/authorization#payment-gateway-model-used-in-all-apis">Object (PaymentGateway Model)</Anchor> | -      | Payment gateway configuration.                                                                                           |
+| Input Parameter | Type                                                                                                                                                                  | Length | Description                                                                                                              |
+| :-------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----- | :----------------------------------------------------------------------------------------------------------------------- |
+| order           | <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#order-model-used-in-all-apis">Object (Order Model)</Anchor>                    | \-     | Order details. The amount field may be used to specify the amount to void, usually the full remaining authorized amount. |
+| paymentGateway  | <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#payment-gateway-model-used-in-all-apis">Object (PaymentGateway Model)</Anchor> | \-     | Payment gateway configuration.                                                                                           |
 
 ```json Body Request
 {    
@@ -32,9 +31,6 @@ The request is a POST request with the following parameters:
         "description": "Purchase order received for Logitech K380 Keyboard",
         "currency": "KWD",
         "amount": 0.01
-    },
-    "paymentGateway": {
-        "src": "cc"
     }
 }
 ```
@@ -73,5 +69,3 @@ The request is a POST request with the following parameters:
     "data": []
 }
 ```
-
-<br />

@@ -3,7 +3,6 @@
 - cards-1
 - make-charge
 - authorization
-- authorize-incremental
 - create-auto-deduct-request
 - refund-2
 - check-status

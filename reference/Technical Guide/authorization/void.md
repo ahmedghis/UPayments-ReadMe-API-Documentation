@@ -18,10 +18,9 @@ next:
 
 The request is a POST request with the following parameters:
 
-| Input Parameter | Type                                                                                                                                                                  | Length | Description                                                                                                              |
-| :-------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----- | :----------------------------------------------------------------------------------------------------------------------- |
-| order           | <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#order-model-used-in-all-apis">Object (Order Model)</Anchor>                    | \-     | Order details. The amount field may be used to specify the amount to void, usually the full remaining authorized amount. |
-| paymentGateway  | <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#payment-gateway-model-used-in-all-apis">Object (PaymentGateway Model)</Anchor> | \-     | Payment gateway configuration.                                                                                           |
+| Input Parameter | Type                                                                                                                                               | Length | Description                                                                                                              |
+| :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- | :----- | :----------------------------------------------------------------------------------------------------------------------- |
+| order           | <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#order-model-used-in-all-apis">Object (Order Model)</Anchor> | \-     | Order details. The amount field may be used to specify the amount to void, usually the full remaining authorized amount. |
 
 ```json Body Request
 {    

@@ -54,9 +54,9 @@ The following objects are used across one or more API requests.
 
 ### Payment Gateway Model
 
-| Input Parameter | Type   | Max Length | Description                                                                             |
-| :-------------- | :----- | :--------- | :-------------------------------------------------------------------------------------- |
-| src             | String | 10         | Specifies the payment source (**Note:** currently accepting only "cc" for credit card). |
+| Input Parameter | Type   | Max Length | Description                                                                      |
+| :-------------- | :----- | :--------- | :------------------------------------------------------------------------------- |
+| src             | String | 10         | Specifies the payment source (KNET, apple-pay, samsung-pay, google-pay, and cc). |
 
 <br />
 

@@ -23,7 +23,7 @@ You can integrate UPayments Payment Gateway with your WooCommerce Store to accep
 
 ### 1- Download Plugin
 
-Download the WooCommerce plugin (zip file) from our [GitHub repository.](https://github.com/upaymentskwt/woocommerce/tree/main)
+Download the WooCommerce plugin (zip file) from our <Anchor target="_blank" href="https://github.com/upaymentskwt/woocommerce/tree/main">GitHub repository.</Anchor>
 
 
 <Image src="https://files.readme.io/b9e44cb-image.png" align="center" width="40% " />
@@ -76,5 +76,3 @@ Download the WooCommerce plugin (zip file) from our [GitHub repository.](https:/
 <br />
 
 ##
-
-<br />

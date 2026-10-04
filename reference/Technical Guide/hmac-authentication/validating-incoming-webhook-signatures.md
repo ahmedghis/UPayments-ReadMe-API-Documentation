@@ -42,7 +42,7 @@ timestamp + HTTP_METHOD + FULL_NOTIFICATION_URL + RAW_REQUEST_BODY
 
 ***
 
-#### **Webhook Verification Example (Node.js)**
+#### **Webhook Verification Examples**
 
 ```javascript
 const crypto = require('crypto');

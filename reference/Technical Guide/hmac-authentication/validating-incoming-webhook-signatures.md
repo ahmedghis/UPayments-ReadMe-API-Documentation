@@ -14,7 +14,7 @@ metadata:
 
 To verify an incoming webhook, follow the exact same steps used for generating outbound request signatures:
 
-1. **Extract Headers & Body:** Retrieve the `X-Timestamp` and `X-Signature` headers, along with the raw, unparsed JSON request body sent by UPayments.
+1. **Extract Headers & Body:** Retrieve the `X-Timestamp` (timestamp in UTC seconds) and `X-Signature` headers, along with the raw, unparsed JSON request body sent by UPayments.
 2. **Reconstruct the Payload String:** Build the string-to-sign using the timestamp, HTTP method (`POST`), webhook URL, and raw request body.
 3. **Generate the Expected Signature:** Calculate the HMAC SHA-256 hash using your **API Secret Key** and Base64-encode the result.
 4. **Compare Signatures:** Compare your generated signature against the `X-Signature` header value received in the request. If they match, the request is authentic.

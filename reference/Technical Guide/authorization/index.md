@@ -75,11 +75,10 @@ The following objects are used across one or more API requests.
 
 We have expanded our Authorization capabilities to support complex merchant workflows, multi-merchant platforms, and modern digital wallets.<br />**Key Enhancements**
 
-1. **Incremental Authorization**<br />Increase the held authorization amount on an active transaction without requiring the customer to perform a new checkout session.<br />Use Cases: Hotel extensions, additional car rental days, or post-order add-ons.<br />How it Works: Submit an incremental authorization request referencing the original order_id with the additional amount to be reserved on the customer’s card.
-2. **Partial Capture Logic**
+1. **Partial Capture Logic**
    Settle a final amount that is less than or equal to the original pre-authorized total
    Use Cases: When final order fulfillment costs less than estimated (e.g., out-of-stock items, weighted items, or adjusted service charges).
    How it Works: Pass the updated final amount in your POST request to /authorize/{order_id}/capture
    The remaining uncaptured balance is released back to the cardholder
-3. **Multi-Merchant Support in Capture API**<br />Process multi-merchant payouts directly during the capture step for marketplace and platform businesses.<br />Use Cases: E-commerce marketplaces, delivery platforms, and booking portals where funds need to be split across sub-merchants.<br />How it Works: Include the extraMerchantData array in your POST request to /authorize/{order_id}/capture to specify IBANs, sub-merchant settlement amounts, and platform commission rates.
-4. **Expanded Digital Wallet Support**<br />You can now authorize holds using KNET and digital wallets in addition to credit cards by setting the payment source in paymentGateway.src<br />Supported Sources: KNET, apple-pay, samsung-pay, google-pay, and cc.
+2. **Multi-Merchant Support in Capture API**<br />Process multi-merchant payouts directly during the capture step for marketplace and platform businesses.<br />Use Cases: E-commerce marketplaces, delivery platforms, and booking portals where funds need to be split across sub-merchants.<br />How it Works: Include the extraMerchantData array in your POST request to /authorize/{order_id}/capture to specify IBANs, sub-merchant settlement amounts, and platform commission rates.
+3. **Expanded Digital Wallet Support**<br />You can now authorize holds using KNET and digital wallets in addition to credit cards by setting the payment source in paymentGateway.src<br />Supported Sources: KNET, apple-pay, samsung-pay, google-pay, and cc.

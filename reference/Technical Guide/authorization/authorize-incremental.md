@@ -2,7 +2,7 @@
 api:
   file: sandbox-api-base-urlV2.2.json
   operationId: post_authorize-order-id-authorize-incremental
-hidden: false
+hidden: true
 link:
   new_tab: false
 metadata:

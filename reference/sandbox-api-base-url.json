@@ -737,7 +737,84 @@
               "application/json": {
                 "examples": {
                   "Result": {
-                    "value": "{\n    \"status\": true,\n    \"message\": \"Response received successfully\",\n    \"data\": {\n        \"transaction\": {\n            \"order_id\": \"9bf8387beea04c368be502649d3fcbc8\",\n            \"refund_order_id\": \"9bf8387beea04c368be502649d3fcbc8\",\n            \"payment_id\": \"100412610000005799\",\n            \"result\": \"CAPTURED\",\n            \"payment_type\": \"knet\",\n            \"track_id\": \"9bf8387bd32d45dda56f6c1c009eca4f\",\n            \"transaction_date\": \"2024-05-05 13:14:01\",\n            \"is_save_card\": false,\n            \"from_plugin\": false,\n            \"product_details\": \"{\\\"title\\\":[\\\"Logitech K380\\\",\\\"Logitech M171 Wireless Optical Mouse\\\"],\\\"name\\\":[\\\"Logitech K380 \\\\/ Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\\\",\\\"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\\\"],\\\"price\\\":[10,10],\\\"qty\\\":[1,1],\\\"more_details\\\":\\\"\\\"}\",\n            \"reference\": \"202210101202210101\",\n            \"total_paid_non_kwd\": \"20.000\",\n            \"total_price\": \"20.000\",\n            \"currency_type\": \"KWD\",\n            \"status\": \"done\",\n            \"session_id\": \"de561c446f23ff03884dde2c81707219\",\n            \"error_url\": \"https://error.com\",\n            \"success_url\": \"https://upayments.com/en/\",\n            \"redirect_url\": \"https://upayments.com/en/?payment_id=100412610000005799&result=CAPTURED&post_date=&tran_id=&ref=&track_id=9bf8387bd32d45dda56f6c1c009eca4f&auth=&order_id=9bf8387beea04c368be502649d3fcbc8&requested_order_id=202210101255255144669&refund_order_id=9bf8387beea04c368be502649d3fcbc8&payment_type=knet&invoice_id=5973181&transaction_date=2024-05-05 01:05:14&receipt_id=9bf8387beea04c368be502649d3fcbc8&trn_udf=User define data\",\n            \"notify_url\": \"https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216\",\n            \"notify_url_called\": true,\n            \"notify_url_response\": \"{\\\"success\\\":true,\\\"message\\\":\\\"Success\\\",\\\"data\\\":null}\",\n            \"whitelabled\": true,\n            \"customer_id\": 2962509,\n            \"customer_unique_id\": \"2129879kjbljg767881\",\n            \"merchant_requested_order_id\": \"202210101255255144669\",\n            \"extra_merchants_data\": null,\n            \"is_paid_from_knet\": true,\n            \"is_paid_from_cc\": false,\n            \"is_from_nbk\": false,\n            \"customer_extra_data\": \"User define data\",\n            \"created_at\": \"2024-05-05 13:14:01\"\n        }\n    }\n}"
+                    "value": {
+                      "status": true,
+                      "message": "Response received successfully",
+                      "data": {
+                        "transaction": {
+                          "order_id": "9bf8387beea04c368be502649d3fcbc8",
+                          "refund_order_id": "9bf8387beea04c368be502649d3fcbc8",
+                          "payment_id": "100412610000005799",
+                          "invoice_id": 41743563,
+                          "encrypted_invoice_id": "bLo7WbDyLv",
+                          "result": "CAPTURED",
+                          "error_message": null,
+                          "payment_type": "knet",
+                          "payment_method": "apple",
+                          "track_id": "9bf8387bd32d45dda56f6c1c009eca4f",
+                          "tran_id": "01a13ea3bb182fee6675da5016223dafv2",
+                          "auth": "554705",
+                          "ref": "01a13ea3bb1b7d6ec88c2ef058a9b4d6",
+                          "post_date": "2026-10-15T08:18:16.801Z",
+                          "transaction_date": "2024-05-05 13:14:01",
+                          "payment_date": "2026-10-15 11:18:18",
+                          "is_save_card": false,
+                          "from_plugin": false,
+                          "product_details": {
+                            "title": [
+                              "Logitech K380",
+                              "Logitech M171 Wireless Optical Mouse"
+                            ],
+                            "name": [
+                              "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar",
+                              "Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)"
+                            ],
+                            "price": [
+                              10,
+                              10
+                            ],
+                            "qty": [
+                              1,
+                              1
+                            ],
+                            "more_details": ""
+                          },
+                          "reference": "202210101202210101",
+                          "total_paid_non_kwd": "20.000",
+                          "total_price": "20.000",
+                          "currency_type": "KWD",
+                          "status": "done",
+                          "session_id": "de561c446f23ff03884dde2c81707219",
+                          "error_url": "https://error.com",
+                          "success_url": "https://upayments.com/en/",
+                          "redirect_url": "https://upayments.com/en/?payment_id=100412610000005799&result=CAPTURED&post_date=&tran_id=&ref=&track_id=9bf8387bd32d45dda56f6c1c009eca4f&auth=&order_id=9bf8387beea04c368be502649d3fcbc8&requested_order_id=202210101255255144669&refund_order_id=9bf8387beea04c368be502649d3fcbc8&payment_type=knet&invoice_id=5973181&transaction_date=2024-05-05 01:05:14&receipt_id=9bf8387beea04c368be502649d3fcbc8&trn_udf=User define data",
+                          "notify_url": "https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216",
+                          "notify_url_called": true,
+                          "notify_url_response": {
+                            "success": true,
+                            "message": "Success",
+                            "data": null
+                          },
+                          "whitelabled": true,
+                          "customer_id": 2962509,
+                          "customer_unique_id": "2129879kjbljg767881",
+                          "merchant_requested_order_id": "202210101255255144669",
+                          "extra_merchants_data": null,
+                          "is_paid_from_knet": true,
+                          "is_paid_from_cc": false,
+                          "is_from_nbk": false,
+                          "customer_extra_data": "User define data",
+                          "created_at": "2024-05-05 13:14:01",
+                          "customer": {
+                            "name": "customer name",
+                            "email": "none@none.com",
+                            "mobile_number": "99999999"
+                          },
+                          "authorize_invoices": null,
+                          "isTerminalStatus": true
+                        }
+                      }
+                    }
                   }
                 },
                 "schema": {

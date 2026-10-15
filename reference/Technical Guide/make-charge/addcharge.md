@@ -739,7 +739,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        If you want to set the expiration for the payment link, you need to set this parameter value in minutes.<br />Must be a positive integer greater than 0 (e.g., 1 to 30). Defaults to 30 mins if omitted.<br />The duration (in minutes) after which the payment session/link will automatically expire.
+        If you want to set the expiration for the payment link, you need to set this parameter value in minutes.<br />Must be a positive integer greater than 0. <br />Defaults to 30 mins if omitted.<br />The duration (in minutes) after which the payment session/link will automatically expire.
       </td>
     </tr>
   </tbody>

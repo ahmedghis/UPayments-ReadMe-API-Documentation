@@ -54,6 +54,22 @@ Or you can follow the steps below
 
 <br />
 
+<Callout icon="far fa-octagon-exclamation" theme="error">
+  ### Store Email Must Be Unique&#x20;
+
+  Make sure all stores using UPayments Shopify Plugin are using unique emails, and if you have only one email to apply for all stores, use unique email aliase for each store, example:
+
+  Original email: [admin@upayments.com](mailto:admin@upayments.com)&#x20;
+
+  First email alias: [admin+store1@upayments.com](mailto:admin+store1@upayments.com)&#x20;
+
+  Second email alias: [admin+store2@upayments.com](mailto:admin+store2@upayments.com)&#x20;
+
+  If you used same email address for all stores you will get the following error while installing the plugin:
+
+  ![](https://files.readme.io/e5a4676ddbdbf0c122a75173331d96ceab36f4ff2ae6450d076b8a661fda36ec-image.png)
+</Callout>
+
 # Configuring your Shopify App
 
 ## Configure for Test Payments

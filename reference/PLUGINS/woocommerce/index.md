@@ -72,7 +72,7 @@ Download the WooCommerce plugin (zip file) from our <Anchor target="_blank" href
 
 <br />
 
-![](https://files.readme.io/8c33a3b893b11d86f276d5716bf92b908828b25614b5717df8847ec326df3255-image.png)
+![](https://files.readme.io/54f7b993d90adf70de805df834cb962c67059ef726c4369934fefda445c8d79c-image_8.png)
 
 <br />
 

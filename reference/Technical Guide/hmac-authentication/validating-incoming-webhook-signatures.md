@@ -54,7 +54,7 @@ function verifyWebhookSignature(req, apiSecret) {
     
     // Use the full URL for webhooks (e.g., https://yourdomain.com/webhook)
     const fullUrl = req.protocol + '://' + req.get('host') + req.originalUrl;
-    const rawBody = JSON.stringify(req.body); // Ensure raw unformatted string
+    const rawBody = req.body; // Ensure raw unformatted string
 
     // Construct payload
     const payload = timestamp + httpMethod + fullUrl + rawBody;

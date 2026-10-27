@@ -21,7 +21,7 @@ Defining Webhook is **mandatory** and can be done using the `notificationUrl` pa
 **After Payment**
 
 - Successful transactions will be redirected on `returnUrl `
-- All other scenarios like failed or cancelled it will redirected on  `cancelUrl`.
+- All other scenarios like failed or cancelled it will be redirected to  `cancelUrl`.
 
 <Callout icon="far fa-octagon-exclamation" theme="error">
   ### Webhooks vs. Redirection URLs for Backend Updates
@@ -31,29 +31,32 @@ Defining Webhook is **mandatory** and can be done using the `notificationUrl` pa
 
 **Referencing webhook data**
 
-Webook data can be saved in your database for future refernce in the [getpaymentstatus ](https://developers.upayments.com/reference/checkpaymentstatus)API.
+Webhook data can be saved in your database for future reference in the [getpaymentstatus ](https://developers.upayments.com/reference/checkpaymentstatus)API.
 
 `track_id` can be fetched from the `returnUrl`, `cancelUrl`, `notificationUrl `and passed to the [getpaymentstatus ](https://developers.upayments.com/reference/checkpaymentstatus)API to fetch the transaction details at a later point
 
 <Callout icon="👍" theme="okay">
   ### You will get below data after a success or fail payment
 
-  - payment_id
-  - result
-  - isTerminalStatus
-  - post_date
-  - tran_id
-  - ref
-  - track_id
-  - auth
-  - order_id
-  - requested_order_id
-  - refund_order_id
-  - payment_type
-  - invoice_id
-  - transaction_date
-  - receipt_id
-  - trn_udf
+  •	auth
+  •	gateway_response
+  •	gateway_source
+  •	invoice_id
+  •	isTerminalStatus
+  •	order_id
+  •	payment_id
+  •	payment_method
+  •	payment_type
+  •	post_date
+  •	receipt_id
+  •	ref
+  •	refund_order_id
+  •	requested_order_id
+  •	result
+  •	track_id
+  •	tran_id
+  •	transaction_date
+  •	trn_udf
 </Callout>
 
 <Callout icon="📘" theme="info">

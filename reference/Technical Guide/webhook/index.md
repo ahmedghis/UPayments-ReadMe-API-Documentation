@@ -23,6 +23,12 @@ Defining Webhook is **mandatory** and can be done using the `notificationUrl` pa
 - Successful transactions will be redirected on `returnUrl `
 - All other scenarios like failed or cancelled it will redirected on  `cancelUrl`.
 
+<Callout icon="far fa-octagon-exclamation" theme="error">
+  ### Webhooks vs. Redirection URLs for Backend Updates
+
+  Do not rely on redirection parameters (success/cancel URLs) to update your backend logic. Instead, process payment status exclusively via the server-to-server webhook notifications sent to the notification_url provided by you in your initial request payload.
+</Callout>
+
 **Referencing webhook data**
 
 Webook data can be saved in your database for future refernce in the [getpaymentstatus ](https://developers.upayments.com/reference/checkpaymentstatus)API.

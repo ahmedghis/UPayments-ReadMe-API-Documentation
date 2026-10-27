@@ -18,15 +18,90 @@ Users will be able to see their saved cards within the system and select them fo
 
 The request is a POST request with the following parameters:
 
-| Input Parameter                                                                   | Type               | Length      | Description                                                                                                                                                                      |
-| :-------------------------------------------------------------------------------- | :----------------- | :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [customerUniqueToken](https://uint.readme.io/reference/createcustomeruniquetoken) | integer, mandatory | 8 (minimum) | This card will attach to this customer token. You will get **customerUniqueToken** from [Create Token](https://developers.upayments.com/reference/createcustomeruniquetoken) API |
-| returnUrl                                                                         | string, mandatory  | 255         | Pass the redirect URL here                                                                                                                                                       |
+<Table align={["left","left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Input Parameter
+      </th>
+
+      <th>
+        Type
+      </th>
+
+      <th>
+        Length
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        [customerUniqueToken](https://uint.readme.io/reference/createcustomeruniquetoken)
+      </td>
+
+      <td>
+        integer, mandatory
+      </td>
+
+      <td>
+        8 (minimum)
+      </td>
+
+      <td>
+        This card will attach to this customer token. You will get **customerUniqueToken** from [Create Token](https://developers.upayments.com/reference/createcustomeruniquetoken) API
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        returnUrl
+      </td>
+
+      <td>
+        string, mandatory
+      </td>
+
+      <td>
+        255
+      </td>
+
+      <td>
+        Pass the redirect URL here
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        language
+      </td>
+
+      <td>
+        string, optional
+      </td>
+
+      <td>
+        2
+      </td>
+
+      <td>
+        - _en_\* to display the checkout page in English
+        - _ar_\* to display the checkout page in Arabic
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 ```json Add Card Request
 {
-		"customerUniqueToken":"8866268287",
-    "returnUrl":"https://upayments.com/en/"
+  "customerUniqueToken":"8866268287",
+  "language": "en",
+  "returnUrl":"https://upayments.com/en/"
 }
 ```
 

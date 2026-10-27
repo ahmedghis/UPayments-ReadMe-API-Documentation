@@ -10,18 +10,18 @@ metadata:
 next:
   description: ''
 ---
-Webhooks (Web Callback) provides payment information to your application in real-time when
+Webhooks (Web Callback) provide payment information to your application in real time when
 
 - a payment is successful
 - a payment fails
 - error in payment
 
-Defining Webhook is **mandatory** and can be done using the `notificationUrl` parameter while creating [charge request](https://developers.upayments.com/reference/addcharge). The notification URL will receive the webhook data.
+Defining a webhook is **mandatory** and can be done using the `notificationUrl` parameter while creating a [charge request](https://developers.upayments.com/reference/addcharge). The notification URL will receive the webhook data.
 
 **After Payment**
 
-- Successful transactions will be redirected on `returnUrl `
-- All other scenarios like failed or cancelled it will be redirected to  `cancelUrl`.
+- Successful transactions will be redirected to `returnUrl `
+- All other scenarios, like failed or cancelled, will be redirected to  `cancelUrl`.
 
 <Callout icon="far fa-octagon-exclamation" theme="error">
   ### Webhooks vs. Redirection URLs for Backend Updates
@@ -35,29 +35,27 @@ Webhook data can be saved in your database for future reference in the [getpayme
 
 `track_id` can be fetched from the `returnUrl`, `cancelUrl`, `notificationUrl `and passed to the [getpaymentstatus ](https://developers.upayments.com/reference/checkpaymentstatus)API to fetch the transaction details at a later point
 
-<Callout icon="👍" theme="okay">
-  ### You will get below data after a success or fail payment
+### You will get the data below after a successful or failed payment
 
-  •	auth
-  •	gateway_response
-  •	gateway_source
-  •	invoice_id
-  •	isTerminalStatus
-  •	order_id
-  •	payment_id
-  •	payment_method
-  •	payment_type
-  •	post_date
-  •	receipt_id
-  •	ref
-  •	refund_order_id
-  •	requested_order_id
-  •	result
-  •	track_id
-  •	tran_id
-  •	transaction_date
-  •	trn_udf
-</Callout>
+- auth
+- gateway_response
+- gateway_source
+- invoice_id
+- isTerminalStatus
+- order_id
+- payment_id
+- payment_method
+- payment_type
+- post_date
+- receipt_id
+- ref
+- refund_order_id
+- requested_order_id
+- result
+- track_id
+- tran_id
+- transaction_date
+- trn_udf
 
 <Callout icon="📘" theme="info">
   ### Terminal Webhook Notification

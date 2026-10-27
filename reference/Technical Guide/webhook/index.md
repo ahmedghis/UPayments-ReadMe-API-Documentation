@@ -79,22 +79,6 @@ Webhook data can be saved in your database for future reference in the [getpayme
   Merchants no longer need to run continuous GET inquiry polling for late captures once<br />isTerminalStatus: true is received.
 </Callout>
 
-# Knet webhook example
+# Webhook example
 
-### Knet Success webhook data
-
-![](https://files.readme.io/d27ccc6-image.png)
-
-### Knet fail/canceled/error transaction webhook data
-
-![](https://files.readme.io/7adc253-image.png)
-
-# Master Card / Visa Card/ Apple Pay / Samsung Pay / Google Pay webhook example
-
-### Master Card / Visa Card/ Apple Pay / Samsung Pay / Google Pay success transaction webhook data
-
-![](https://files.readme.io/e880242-image.png)
-
-### Master Card / Visa Card/ Apple Pay / Samsung Pay / Google Pay fail/canceled/error transaction webhook data
-
-![](https://files.readme.io/99230aa-image.png)
+![](https://files.readme.io/746fb0835c6c69587b4f65baa60480adac10d9b188e46f283f71fb15a574319d-image.png)

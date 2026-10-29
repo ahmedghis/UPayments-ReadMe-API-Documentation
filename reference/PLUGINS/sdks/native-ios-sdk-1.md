@@ -5,7 +5,7 @@ excerpt: >-
   integrate UPayments payment processing directly into your native Swift/iOS
   applications
 deprecated: false
-hidden: false
+hidden: true
 metadata:
   robots: index
 ---

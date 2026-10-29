@@ -118,8 +118,6 @@ class CheckoutViewController: UIViewController, UInterfacePaymentDelegate {
 1. **Webhook-First Reconciliation:** Never mark an order as fulfilled based solely on the mobile delegate callback. Always rely on server-to-server **Webhooks** (`notificationUrl`) signed with HMAC authentication.
 2. **Status Query Verification:** Use the **Get Payment Status API** (`GET /api/v1/get-payment-status/{track_id}`) from your backend to verify final status if the webhook is delayed.
 
-The UPayments IOS SDK is a versatile SDK designed to simplify the integration of user interface components and payment processing features into your iOS applications. It includes a comprehensive PaymentSDK module that facilitates seamless payment processing across multiple projects. The below Github guide will walk you through the steps to integrate and use the SDK in your project from the Cocpod link below.
-
 ## UInterface IOS SDK Example app
 
 * [Github Link](https://github.com/upaymentskwt/uInterface-iOS)

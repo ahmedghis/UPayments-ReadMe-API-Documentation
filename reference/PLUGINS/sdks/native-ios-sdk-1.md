@@ -50,12 +50,18 @@ The native iOS integration follows a streamlined three-phase workflow:
 
 **👉 Implementation Guidelines & Code Samples:**<br />For step-by-step technical guides, complete Swift code samples, and data model references, please refer directly to the <Anchor target="_blank" href="https://github.com/upaymentskwt/uInterface-iOS">official uInterface-iOS GitHub Repository</Anchor>.
 
-<br />⚠️ CRITICAL: Inspecting Payment Status & Order Fulfillment<br />🚨 IMPORTANT SECURITY WARNING: Receiving a completion callback in your mobile app does NOT automatically mean the payment was captured or paid.<br />The SDK returns a callback whenever the checkout interaction completes (including when a payment is declined or cancelled by the user). Merchants MUST inspect the transaction status field to confirm whether the status is CAPTURED versus DECLINED or CANCELED.<br />Server-Side Source of Truth<br />To prevent fraud and tampering, never fulfill orders solely based on in-app callbacks:<br />Webhook (notificationURL): Rely on your backend webhook as the primary source of truth for payment status.<br />Status Inquiry: Query the /api/v1/get-payment-status/{track_id} endpoint from your backend if a webhook is delayed.
+<Callout icon="far fa-triangle-exclamation" theme="warn">
+  ### CRITICAL: Inspecting Payment Status & Order Fulfillment
+
+  **🚨 IMPORTANT SECURITY WARNING:** Receiving a completion callback in your mobile app does NOT automatically mean the payment was captured or paid.<br />The SDK returns a callback whenever the checkout interaction completes (including when a payment is declined or cancelled by the user). Merchants MUST inspect the transaction status field to confirm whether the status is CAPTURED versus DECLINED or CANCELED.
+</Callout>
 
 ## 🔒 Verification & Security Best Practices
 
-1. **Webhook-First Reconciliation:** Never mark an order as fulfilled based solely on the mobile delegate callback. Always rely on server-to-server **Webhooks** (`notificationUrl`) signed with HMAC authentication.
-2. **Status Query Verification:** Use the **Get Payment Status API** (`GET /api/v1/get-payment-status/{track_id}`) from your backend to verify final status if the webhook is delayed.
+**Server-Side Source of Truth**<br />To prevent fraud and tampering, **never fulfill orders solely based on in-app callbacks:**
+
+1. **Webhook (**`notificationURL`**):** Rely on your backend webhook as the primary source of truth for payment status.
+2. **Status Inquiry:&#x20;**&#x51;uery the `/api/v1/get-payment-status/{track_id}` endpoint from your backend if a webhook is delayed.
 
 ## UInterface IOS SDK Example app
 

@@ -1,9 +1,10 @@
 ---
 title: Native IOS SDK
 excerpt: >-
-  The UInterface Native iOS SDK provides a lightweight, secure wrapper to
-  integrate UPayments payment processing directly into your native Swift/iOS
-  applications
+  The Native iOS SDK (uInterfaceSDK) allows you to integrate UPayments payment
+  processing directly into your iOS applications . It handles checkout UI
+  presentation, 3D Secure bank redirects via WebKit, and native Apple Pay via
+  PassKit
 deprecated: false
 hidden: false
 metadata:

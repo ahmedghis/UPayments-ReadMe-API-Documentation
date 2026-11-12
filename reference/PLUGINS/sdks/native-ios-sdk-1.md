@@ -40,76 +40,17 @@ Swift Package Manager is the primary and recommended distribution method for `uI
   CocoaPods distributions (`uInterfaceSDK.podspec`) contain legacy versions (v1.1.2). For all new integrations using v2.0+, please use **Swift Package Manager (SPM)**
 </Callout>
 
-<br />
-
 ## 🛠 Workflow & Integration Steps
 
-```
-1. Mobile App  ---> [Call Backend API] ---> Calls UPayments POST /charge
-2. Mobile App  <--- [Receives Payment Link & Track ID] <--- Backend
-3. Mobile SDK  ---> [Presents Payment UI] ---> Customer completes payment
-4. Mobile SDK  ---> [Triggers Delegate Callback] ---> App handles Result
-5. Backend     <--- [Receives Webhook] <--- UPayments Gateway
-```
+The native iOS integration follows a streamlined three-phase workflow:
 
-### Step 1: Create Charge Request (Backend)
+1. **SDK Initialization:** Configure the SDK once during application startup using your API credentials and environment settings.
+2. **Payment Execution:&#x20;**&#x41;ssemble your order information and launch the payment process directly inside your app. The SDK automatically manages payment method selection, native Apple Pay sheets, and 3D Secure verification pages.
+3. **Result Handling & Verification:&#x20;**&#x43;apture the local transaction completion callback to update your frontend user experience.
 
-Your backend initiates the payment request using the **Make Charge API** (`/api/v1/charge`):
+**👉 Implementation Guidelines & Code Samples:**<br />For step-by-step technical guides, complete Swift code samples, and data model references, please refer directly to the <Anchor target="_blank" href="https://github.com/upaymentskwt/uInterface-iOS">official uInterface-iOS GitHub Repository</Anchor>.
 
-* Pass `plugin.src: "ios-sdk"` in the request payload.
-* Return the generated `data.link` and `data.trackId` to your iOS app.
-
-### Step 2: Initialize & Present the SDK (iOS)
-
-In your Swift ViewController, import the SDK and pass the generated payment link to launch the payment controller:
-
-```swift
-import UIKit
-import uInterfaceSDK
-
-class CheckoutViewController: UIViewController, UInterfacePaymentDelegate {
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-    }
-
-    @IBAction func startPaymentTapped(_ sender: UIButton) {
-        // Payment link received from your backend call to /api/v1/charge
-        let paymentUrl = "[suspicious link removed]"
-
-        let paymentVC = UInterfacePaymentViewController(paymentUrl: paymentUrl)
-        paymentVC.delegate = self
-        
-        self.present(paymentVC, animated: true, completion: nil)
-    }
-
-    // MARK: - UInterfacePaymentDelegate Methods
-
-    func paymentDidSucceed(trackId: String, responseData: [String: Any]?) {
-        print("Payment Successful for Track ID: \(trackId)")
-        // Verify status with your backend before finalizing order
-    }
-
-    func paymentDidFail(trackId: String, error: String?) {
-        print("Payment Failed for Track ID: \(trackId), Error: \(error ?? "Unknown")")
-    }
-
-    func paymentDidCancel(trackId: String) {
-        print("Payment Canceled by User.")
-    }
-}
-```
-
-***
-
-## ⚙️ Environment Configuration
-
-| Environment    | Base URL                                   | Bearer Token                                                                                                                |
-| :------------- | :----------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- |
-| **Sandbox**    | `https://sandboxapi.upayments.com/api/v1/` | `NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL `(Non-Whitelabel)<br />`Wty6udt79cf75fba327ff718jht5ns6gfgst7hsy6T `(Whitelabel) |
-| **Production** | `https://uapi.upayments.com/api/v1/`       | Found in UPayments Dashboard                                                                                                |
-
-***
+<br />⚠️ CRITICAL: Inspecting Payment Status & Order Fulfillment<br />🚨 IMPORTANT SECURITY WARNING: Receiving a completion callback in your mobile app does NOT automatically mean the payment was captured or paid.<br />The SDK returns a callback whenever the checkout interaction completes (including when a payment is declined or cancelled by the user). Merchants MUST inspect the transaction status field to confirm whether the status is CAPTURED versus DECLINED or CANCELED.<br />Server-Side Source of Truth<br />To prevent fraud and tampering, never fulfill orders solely based on in-app callbacks:<br />Webhook (notificationURL): Rely on your backend webhook as the primary source of truth for payment status.<br />Status Inquiry: Query the /api/v1/get-payment-status/{track_id} endpoint from your backend if a webhook is delayed.
 
 ## 🔒 Verification & Security Best Practices
 

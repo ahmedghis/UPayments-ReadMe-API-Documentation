@@ -1,50 +1,48 @@
 ---
 title: Native IOS SDK
 excerpt: >-
-  The UInterface Native iOS SDK provides a lightweight, secure wrapper to
-  integrate UPayments payment processing directly into your native Swift/iOS
-  applications
+  The Native iOS SDK (uInterfaceSDK) allows you to integrate UPayments payment
+  processing directly into your iOS applications . It handles checkout UI
+  presentation, 3D Secure bank redirects via WebKit, and native Apple Pay via
+  PassKit
 deprecated: false
 hidden: true
 metadata:
   robots: index
 ---
-## 🚀 Key Features
+## 🚀 Key Features & Supported Payment Methods
 
-* **Quick Setup:** Plug-and-play integration with minimal configuration required.
-* **Multi-Payment Support:** Facilitates transactions via KNET, Credit Cards (Mastercard / Visa), Apple Pay, Google Pay, and Samsung Pay.
-* **Environment Support:** Easily switch between Sandbox (`sandboxapi.upayments.com`) and Production (`uapi.upayments.com`) environments.
-* **PCI Compliance:** Offloads frontend payment security and tokenization handling to UPayments' PCI-DSS Level 1 infrastructure.
+* **Supported Payment Methods (iOS):&#x20;**&#x4B;NET (Kuwait Debit), Credit/Debit Cards (Visa, Mastercard, Amex), and Apple Pay (Native PassKit or Hosted). (Note: Google Pay and Samsung Pay are not supported on iOS).
+* **Automated Web Redirection:&#x20;**&#x4D;anages 3D Secure modal verification cleanly inside an in-app web view.
+* **Native Apple Pay:** Automatically presents the native biometric payment sheet when supported and configured.
+* **Environment Switching:&#x20;**&#x45;asily toggle between `.sandbox `and `.production` environments.
 
-***
+## 📋 Requirements & Prerequisites
+
+- **iOS Deployment Target:** iOS 13.0 or higher
+- **Swift Version:&#x20;**&#x53;wift 5.0+
+- **Xcode Version:** Xcode 14.0 or newer
+- **Frameworks:&#x20;**&#x4E;ative Apple frameworks (UIKit, WebKit, PassKit, Foundation) plus the uInterfaceNative companion dependency.
 
 ## 📦 Installation
 
 ### Swift Package Manager (SPM)
 
-Add the repository URL directly in Xcode via **File > Add Packages...**:
+Swift Package Manager is the primary and recommended distribution method for `uInterfaceSDK`.
 
-```text
-https://github.com/upaymentskwt/uInterface-iOS
-```
+1. In Xcode, navigate to File → Add Packages.
+2. Enter the repository URL: <Anchor target="_blank" href="https://github.com/upaymentskwt/uInterface-iOS">GitHub repository</Anchor>
+3. Set the Dependency Rule to **Up to Next Major Version** (e.g., starting from 2.0.0) and select your application target.
 
-### CocoaPods
+<Callout icon="far fa-circle-info" theme="info">
+  ### Note on CocoaPods
 
-Add the following line to your `Podfile`:
+  CocoaPods distributions (`uInterfaceSDK.podspec`) contain legacy versions (v1.1.2). For all new integrations using v2.0+, please use **Swift Package Manager (SPM)**
+</Callout>
 
-```ruby
-pod 'uInterfaceSDK', :git => '[suspicious link removed]'
-```
+<br />
 
-Then run:
-
-```bash
-pod install
-```
-
-***
-
-## 🛠 Integration Workflow
+## 🛠 Workflow & Integration Steps
 
 ```
 1. Mobile App  ---> [Call Backend API] ---> Calls UPayments POST /charge

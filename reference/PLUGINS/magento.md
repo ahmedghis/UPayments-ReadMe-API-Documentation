@@ -19,7 +19,7 @@ next:
 
 ### Install using FTP method
 
-1. Download the latest release of the plugin from our <Anchor label="GitHub repository." target="_blank" href="https://github.com/upaymentskwt/magento/tree/V2-3.3.9">GitHub repository.</Anchor>
+1. Download the latest release of the plugin from our <Anchor target="_blank" href="https://github.com/upaymentskwt/magento/tree/main">GitHub repository.</Anchor>
 2. Upload the content of the folder to magento2 installation directory: app/code/
 3. Run the following Magento commands:
    1. php bin/magento module:enable Mageserv_UPayments

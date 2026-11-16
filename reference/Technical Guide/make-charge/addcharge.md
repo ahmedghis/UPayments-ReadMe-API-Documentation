@@ -739,7 +739,9 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        If you want to set the expiration for the payment link, you need to set this parameter value in minutes.<br />Must be a positive integer greater than 0. <br />Defaults to 30 mins if omitted.<br />The duration (in minutes) after which the payment session/link will automatically expire.<br />Note: This Parameter has no effect for KNET payment method in Whitelabel
+        The duration (in minutes) before the payment link or session automatically expires.<br />Format: Positive integer greater than 0.<br />Default: 30 minutes.
+
+        Note: For Whitelabel KNET payments, this parameter is ignored and the expiration defaults to 7 minutes.
       </td>
     </tr>
   </tbody>

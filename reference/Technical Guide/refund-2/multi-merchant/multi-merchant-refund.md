@@ -22,9 +22,41 @@ next:
 
 ## Step 1:
 
-Create a [single refund](https://developers.upayments.com/reference/refund) 
+To process a multi-merchant refund, initiate a [single refund](https://developers.upayments.com/reference/refund) API call.
 
-<br />
+The response will return a `refundPayload `object containing the IBANs for each sub-merchant. To refund one or more sub-merchants, pass this same `refundPayload `object into your subsequent request and update the `totalPaid `values to reflect the desired refund amounts.
+
+```json Response
+{
+    "status": true,
+    "message": "success",
+    "data": {
+        "orderId": "01a1e868c86812c342a028f54e4235d2",
+        "isMultivendorRefund": true,
+        "refundPayload": [
+            {
+                "refundRequestId": "WEVsTGo0ZTlOMg==",
+                "ibanNumber": "KW91KFHO0000000000051010173254",
+                "totalPaid": "10.000",
+                "refundedAmount": 0,
+                "remainingLimit": 10,
+                "amountToRefund": 0,
+                "merchantType": "vendor"
+            },
+            {
+                "refundRequestId": "cThkdnYyWUJaMw==",
+                "ibanNumber": "KW31NBOK0000000000002010177457",
+                "totalPaid": "10.000",
+                "refundedAmount": 0,
+                "remainingLimit": 10,
+                "amountToRefund": 0,
+                "merchantType": "vendor"
+            }
+        ],
+        "multivendor_refund_end_point": "https://beta-apiv2api.upayments.com/api/v1/create-multivendor-refund"
+    }
+}
+```
 
 ## Step 2:
 
@@ -66,7 +98,7 @@ The request is a POST request with the following parameters:
             "merchantType": "vendor"
         },
         {
-            "refundRequestId": "RVc3OFhCRFoxSg==",
+            "refundRequestId": "cThkdnYyWUJaMw==",
             "ibanNumber": "KW31NBOK0000000000002010177457",
             "totalPaid": "10.000",
             "refundedAmount": 0,

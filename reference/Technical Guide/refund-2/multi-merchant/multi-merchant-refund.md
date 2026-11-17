@@ -86,7 +86,7 @@ The request is a POST request with the following parameters:
 
 ```json Multi Merchant Refund Request
 {
-    "orderId": "ME3OdxVO6m20221010125525514466916880191941658236257649d20fa014b0",
+    "orderId": "01a1e868c86812c342a028f54e4235d2",
     "refundPayload": [
         {
             "refundRequestId": "WEVsTGo0ZTlOMg==",

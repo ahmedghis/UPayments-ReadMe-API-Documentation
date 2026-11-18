@@ -27,6 +27,11 @@ Defining a webhook is **mandatory** and can be done using the `notificationUrl` 
   ### Webhooks vs. Redirection URLs for Backend Updates
 
   Do not rely on redirection parameters (success/cancel URLs) to update your backend logic. Instead, process payment status exclusively via the server-to-server webhook notifications sent to the notification_url provided by you in your initial request payload.
+
+  To ensure security and data integrity, your webhook handler must also:
+
+  - **Verify the origin:&#x20;**&#x43;onfirm that incoming requests originate from official UPayments domains.
+  - **Prevent duplicate processing:** Validate the uniqueness of both the track_id and order_id before updating your records.
 </Callout>
 
 **Referencing webhook data**

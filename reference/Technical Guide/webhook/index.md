@@ -26,7 +26,7 @@ Defining a webhook is **mandatory** and can be done using the `notificationUrl` 
 <Callout icon="far fa-octagon-exclamation" theme="error">
   ### Webhooks vs. Redirection URLs for Backend Updates
 
-  Do not rely on redirection parameters (success/cancel URLs) to update your backend logic. Instead, process payment status exclusively via the server-to-server webhook notifications sent to the notification_url provided by you in your initial request payload.
+  Do not rely on redirection parameters (success/cancel URLs) to update your backend logic. Instead, process payment status exclusively via the server-to-server webhook notifications sent to the `notification_url `provided by you in your initial request payload.
 
   To ensure security and data integrity, your webhook handler must also:
 

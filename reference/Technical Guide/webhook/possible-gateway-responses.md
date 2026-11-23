@@ -16,18 +16,167 @@ This guide provides a comprehensive overview of the transaction statuses and res
 
 The `result` or `status` field in your API response or Webhook payload will indicate the final outcome of the transaction.
 
-| Status           | Payment Method     | Meaning                                                                                                                                        |
-| :--------------- | :----------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
-| **CAPTURED**     | KNET / Credit Card | The transaction was successful, and funds have been secured.                                                                                   |
-| **AUTHORIZED**   | KNET / Credit Card | For Authorization transactions, the transaction has been successfully authorized but may require a capture API call step to become "CAPTURED". |
-| **APPROVED**     | Credit Card        | For Authorization transactions, the transaction has been successfully approved.                                                                |
-| **PENDING**      | Credit Card        | The transaction is awaiting a 3D Secure (3DS) challenge or additional verification.                                                            |
-| **NOT CAPTURED** | KNET               | The transaction was not completed, often due to incorrect card details or a timeout.                                                           |
-| **CANCELED**     | KNET               | The customer explicitly clicked the "Cancel" button on the KNET gateway page.                                                                  |
-| **FAILED**       | Credit Card        | The transaction was rejected by the issuing bank or risk engine, or insufficient funds.                                                        |
-| **REFUND**       | KNET / Credit Card | The Refund has been sent to the bank issuer.                                                                                                   |
-| **VOIDED**       | Credit Card        | An authorized (APPROVED) transaction has been **cancelled** before the capture process was initiated                                           |
-| **ERROR**        | KNET / Credit Card | No further action taken by the cardholder when proceeding with the payment.                                                                    |
+<Table align={["left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Status
+      </th>
+
+      <th>
+        Payment Method
+      </th>
+
+      <th>
+        Meaning
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        **CAPTURED**
+      </td>
+
+      <td>
+        KNET / Credit Card
+      </td>
+
+      <td>
+        The transaction was successful, and funds have been secured.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **AUTHORIZED**
+      </td>
+
+      <td>
+        KNET / Credit Card
+      </td>
+
+      <td>
+        For Authorization transactions, the transaction has been successfully authorized but may require a capture API call step to become "CAPTURED".
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **APPROVED**
+      </td>
+
+      <td>
+        Credit Card
+      </td>
+
+      <td>
+        For Authorization transactions, the transaction has been successfully approved.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **PENDING**
+      </td>
+
+      <td>
+        Credit Card
+      </td>
+
+      <td>
+        The transaction is awaiting a 3D Secure (3DS) challenge or additional verification or has encountered an `MPGS_Connection_Timeout`. It may still transition to a `Captured `status later.
+
+        **Handling Late Captures:** If you receive a Captured webhook or response for an order you have already closed on your end, call the `Refund `API with `requireApproval `set to false. This bypasses manual dashboard approval and automates a direct refund to the customer.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **NOT CAPTURED**
+      </td>
+
+      <td>
+        KNET
+      </td>
+
+      <td>
+        The transaction was not completed, often due to incorrect card details or a timeout.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **CANCELED**
+      </td>
+
+      <td>
+        KNET
+      </td>
+
+      <td>
+        The customer explicitly clicked the "Cancel" button on the KNET gateway page.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **FAILED**
+      </td>
+
+      <td>
+        Credit Card
+      </td>
+
+      <td>
+        The transaction was rejected by the issuing bank or risk engine, or insufficient funds.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **REFUND**
+      </td>
+
+      <td>
+        KNET / Credit Card
+      </td>
+
+      <td>
+        The Refund has been sent to the bank issuer.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **VOIDED**
+      </td>
+
+      <td>
+        Credit Card
+      </td>
+
+      <td>
+        An authorized (APPROVED) transaction has been **cancelled** before the capture process was initiated
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **ERROR**
+      </td>
+
+      <td>
+        KNET / Credit Card
+      </td>
+
+      <td>
+        No further action taken by the cardholder when proceeding with the payment.
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 ***
 
@@ -78,5 +227,3 @@ For common error response codes, when a transaction is not successful, the gatew
 1. **Webhook as Source of Truth:** Always rely on your `notificationUrl`**&#x20;(webhook)** to receive the final terminal status, as it captures the result even if the customer closes their browser before redirection.
 2. **Status Inquiry Fallback:** Use the **Get Payment Status API** to reconcile transactions if a webhook is delayed or not received.
 3. **Handling "Processing" (NULL Result):** If the result is `NULL` `Pending` or `Processing`Do not treat it as a failure, wait for the system CRON job to finalize the status (up to 13 minutes for KNET).
-
-<br />

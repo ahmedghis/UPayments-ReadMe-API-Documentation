@@ -272,7 +272,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        11 (maximum)
+        14 (maximum)
       </td>
 
       <td>

@@ -308,4 +308,28 @@ The latest version of our plugin, which includes other recent stability fixes, c
 
 <Anchor target="_blank" href="https://github.com/upaymentskwt/woocommerce/tree/main">WooCommerce Plugin</Anchor>
 
+***
+
 <br />
+
+## PCI Compliance & Security Verification
+
+### Q: What is UPayments' PCI DSS compliance status, and how does it affect our PCI scope?
+
+**A:&#x20;**&#x55;Payments is PCI-DSS Level 1 Certified and regulated by the Central Bank of Kuwait.<br /><br />**Cardholder Data Isolation:** All card entry and tokenization occur strictly on UPayments’ certified hosted pages and acquiring payment gateways (Cybersource, MPGS, KNET). Raw 16-digit card data never touches, passes through, or resides on merchant servers.<br /><br />**SAQ A Scope:** Because card collection for recurring auto-deductions is completely outsourced to UPayments’ hosted checkout flows, your integration qualifies for SAQ A scope.
+
+### Q: What are the security responsibilities of UPayments vs. the merchant?
+
+**A:** Security is a shared responsibility divided between gateway infrastructure and merchant implementation:
+
+**UPayments Security Responsibilities:**
+
+- Maintains PCI Level 1 infrastructure, card data encryption, and Central Bank of Kuwait compliance.
+- Handles 3D Secure (3DS) bank verification and signs real-time outgoing webhook notifications.
+
+**Merchant Security Responsibilities:**
+
+- API Authentication: Protect API secret keys and generate an HMAC signature with every API request sent to UPayments.
+- Token Management: Use non-predictable, unique customer tokens for saved card and subscription flows.
+- Transaction Verification & Validation: Always verify payment statuses using server-to-server webhooks or the getPaymentStatus API rather than relying on frontend browser redirects alone.
+- Header & Referrer Checks: Validate incoming browser redirects against the official upayments.com referrer domain, ensure track_id values are unique and non-duplicated, and verify incoming webhook HTTP headers against the expected HMAC signature.

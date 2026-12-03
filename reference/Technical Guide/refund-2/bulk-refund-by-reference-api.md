@@ -44,7 +44,7 @@ Dispatches asynchronous refund processing jobs for all captured transactions mat
 
 | Parameter              | Type    | Required / Optional | Constraints               | Description                                                                                                                                    |
 | :--------------------- | :------ | :------------------ | :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------- |
-| `reference`            | String  | **Required**        | Max: 500                  | The reference identifier assigned during initial transaction creation.                                                                         |
+| `reference`            | String  | **Required**        | Max: 500                  | The reference identifier assigned during initial transaction creation (`reference.id)`.                                                        |
 | `requireApproval`      | Integer | Optional            | `0` or `1` (Default: `0`) | `0` = Direct processing (refund generated immediately).<br />`1` = Creates a pending approval request for merchant UPayments Dashboard review. |
 | `refundReason`         | String  | Optional            | String                    | Reason for issuing the refund. Default: `"Bulk Reference initiated by the merchant - UAPI"`.                                                   |
 | `notifyUrl`            | String  | Optional            | URL, Max: 250             | Webhook URL to receive status notifications for refund transactions.                                                                           |

@@ -61,18 +61,15 @@ Dispatches asynchronous refund processing jobs for all captured transactions mat
 
 ### Example Request
 
-```bash
-curl -X POST "[https://apiv2api.upayments.com/api/v1/bulk-refund-by-reference](https://apiv2api.upayments.com/api/v1/bulk-refund-by-reference)" \
-  -H "Authorization: Bearer YOUR_API_KEY" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -d '{
+```json Payload
+{
     "reference": "ORD_REF_892341",
     "requireApproval": 0,
     "refundReason": "Customer returned multiple items from order",
-    "notifyUrl": "[https://merchant.example.com/webhooks/refunds](https://merchant.example.com/webhooks/refunds)",
+    "notifyUrl": "https://merchant.example.com/webhooks/refunds",
     "customerEmail": "someone@example.com",
     "customerName": "Some One",
     "customerMobileNumber": "+96598765432"
-  }'
+  }
+
 ```

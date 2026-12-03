@@ -42,9 +42,9 @@ next:
 
 <br />
 
-2. Then fill the API key in payment provider and select state enabled for activate UPayments provider.
+2. Enter the API key in the payment provider and set the state to Enabled to activate the UPayments provider.
 3. Test API Keys (Bearer Token)
-   * Production API Key (Bearer Token): Contact [support@upayments.com](mailto:support@upayments.com) or +965 1809888. Non encrypted API Token can be used for the Bearer Token.
+   * Production API Key (Bearer Token): Contact [support@upayments.com](mailto:support@upayments.com) or +965 1809888. A non-encrypted API Token can be used for the Bearer Token.
 
 <Callout icon="📘" theme="info">
   ### Test API Keys (Bearer Token)
@@ -84,13 +84,13 @@ next:
 
 <br />
 
-3. Click on Settings button to generate Payment Link
+3. Click on the Settings button to generate a Payment Link
 
 <Image align="center" width="50% " src="https://files.readme.io/9bac9d8e6194e25f969a8b2552cc321971b4cc3f699ea2ab03d87739ba378964-image.png" />
 
 <br />
 
-4. Copy the Payment link or Click on Send Email button to send payment link via email
+4. Copy the Payment link or Click on the Send Email button to send the payment link via email
 
 <Image align="center" width="50% " src="https://files.readme.io/214fb1d3cbfba7a7760d58dea7ed3e03fa714bf58725032a2bbe0e411487be90-image.png" />
 
@@ -114,7 +114,7 @@ next:
 
 <br />
 
-8. Select the payment in-case of multiple payment attempts for the same order
+8. Select the payment in case of multiple payment attempts for the same order
 
 <Image align="center" width="60% " src="https://files.readme.io/3d7d68ffe994476879974a552eed135c861b87286ddc6208185231eb37133fec-image.png" />
 
@@ -126,11 +126,11 @@ next:
 
 <br />
 
-10. Click on Check payment status and the System will return payment status
+10. Click on Check payment status, and the System will return the payment status
 
 ## Refund
 
-1. In case of Refund go the invoice of payment
+1. In case of a refund, go to the invoice of the payment
 
 <Image align="center" width="60% " src="https://files.readme.io/171c9f4513496fe7ccb6cb8caf354eb925f90106e022a6eb15c721b5a5cd6ec6-image.png" />
 
@@ -138,13 +138,13 @@ next:
 
 <br />
 
-2. Click on Payment info icon and click on View
+2. Click on the Payment info icon and click on View
 
 <Image align="center" width="50% " src="https://files.readme.io/f91d8bdb0532de783e8a5f064f33398fbab0f5eaf334dc9543f2343a77a5b449-image.png" />
 
 <br />
 
-3. Click on Refund Button (Note- Refund option is only available if payment is made online)
+3. Click on the Refund Button (Note: The refund option is only available if payment is made online)
 
 <Image align="center" width="50% " src="https://files.readme.io/73edfc1ee2256f616a4ef1ec4f636d1795131dfb1b161c6374525d6485bace5f-image.png" />
 
@@ -180,13 +180,13 @@ next:
 
 <br />
 
-3. Generate Payment link from Sales order
+3. Generate a Payment link from the Sales order
 
 ![](https://files.readme.io/11703046f04e8da3745fa3fb9672751551f275e2467294c0718d412e8fae9602-image.png)
 
 <br />
 
-4. Create Invoice and we can also generate payment link
+4. Create an Invoice, and we can also generate a payment link
 
 ![](https://files.readme.io/2f94304b1a99c9f83ae4354eeaeda1bdeb7d4077df8ca0a94370bc6272cbfeee-image.png)
 

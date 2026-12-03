@@ -42,18 +42,27 @@ next:
 
 <br />
 
-2. Then fill the API key in payment provider and select state enabled for activate UPayments provider. 
+2. Then fill the API key in payment provider and select state enabled for activate UPayments provider.
 3. Test API Keys (Bearer Token)
-   * Non-whitelabeled API : jtest123
-   * White Labeled API: e66a94d579cf75fba327ff716ad68c53aae11528
    * Production API Key (Bearer Token): Contact [support@upayments.com](mailto:support@upayments.com) or +965 1809888. Non encrypted API Token can be used for the Bearer Token.
-4. Enable the KWD currency, as it is essential. Otherwise, refund issues may occur since UPayments processes amounts in KWD.
+
+<Callout icon="📘" theme="info">
+  ### Test API Keys (Bearer Token)
+
+  * [Non-whitelabeled ](https://developers.upayments.com/reference/whitelabel-api)API: **NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL**
+
+  (or)
+
+  * [Whitelabeled](https://developers.upayments.com/reference/whitelabel-api) API: **Wty6udt79cf75fba327ff718jht5ns6gfgst7hsy6T**
+</Callout>
+
+2. Enable the KWD currency, as it is essential. Otherwise, refund issues may occur since UPayments processes amounts in KWD.
 
 <br />
 
 <Image align="center" className="border" width="50% " border={true} src="https://files.readme.io/c01269b7eed18d37258b969e6276454898f6f2ba6557e0ce4164e11b8a473b73-image.png" />
 
-5. Setup Multi Currency if Product is sold in any other currency other than KWD 
+5. Set up Multi Currency if the Product is sold in any currency other than KWD
 
 <Image align="center" className="border" width="60% " border={true} src="https://files.readme.io/cdef21f1e21f1cb445c9a4527841d13b8e37e3fb84b9d4aeaa26e98d9c7646c6-image.png" />
 
@@ -61,30 +70,9 @@ next:
 
 # Functional Features
 
-## Sales Module > Odoo 15 & 16
+### Sales Module > Odoo 17
 
-1. Select Sales Module
-2. Create Sales order
-
-<Image align="center" className="border" width="50% " border={true} src="https://files.readme.io/00f73db9f0d496b31fd05fb2e4e7ef72fb2d76a36dcc638d24741386747e56ad-image.png" />
-
-<br />
-
-3. Click on Action button to generate Payment Link
-
-<Image align="center" width="50% " src="https://files.readme.io/f7e914f91e28a927575cba3d3b3de9cfbb466dfdccc2af86c8aff9b796cc9f38-image.png" />
-
-<br />
-
-3. Check Payment details
-
-<Image align="center" width="50% " src="https://files.readme.io/365d6bd98e7f919f9e997f91eaed9cf1c011d80499cc2d709b0bf8f1f5413f4a-image.png" />
-
-<br />
-
-## Sales Module > Odoo 17
-
-1. Select Sales Module
+1. ### Select Sales Module
 
 <Image align="center" width="50% " src="https://files.readme.io/a51514a285c367b3de98f1adc42b37e3ec803366efc1b58e35f7174ad7f4c97a-image.png" />
 
@@ -176,22 +164,6 @@ next:
 
 <br />
 
-1. Reverse Journal 
-
-## Subscription Module > Odoo 15 & 16
-
-1. Select Subscription Module
-
-![](https://files.readme.io/a38e0edfc577843bf30d9f6d4c809819c4febb12e190748b868f0956cf8d188c-image.png)
-
-<br />
-
-2. Create Subscription and register invoice and Payment
-
-![](https://files.readme.io/63a6e4e820f68d4b2bdb7ac558768b571578db632ed301103a6b880869303fb7-image.png)
-
-<br />
-
 ## Subscription Module >Odoo 17
 
 1. Click on Subscription Module
@@ -229,23 +201,6 @@ next:
 6. Check Payment Transaction details
 
 ![](https://files.readme.io/76e93d6dfb66b4744d4fb3a72ac5d7b2116c21fce3d12778895b1771ecb55d41-image.png)
-
-<br />
-
-## E-Commerce Module - Odoo 15 & 16
-
-1. Select Website
-2. Select Product 
-3. Click Add to Cart
-4. Click on Process Checkout
-5. In case of non-white label API – UPayments option will be visible
-6. Click on Upayments and Select Payment Method
-7. Process the Payment
-8. Incase Payment failed below error will appeared. 
-9. In case Payment in completed we can check the invoice and payment status.
-10. Click on Payment Status smart button to check payment details 
-
-<br />
 
 ## E-Commerce Module - Odoo 17
 

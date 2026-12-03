@@ -18,7 +18,7 @@ next:
 
 <br />
 
-2. Enable online payments from Sales, Accounting and Invoicing Module.
+2. Enable online payments from the Sales, Accounting and Invoicing Module.
 
 <Image align="center" width="60% " src="https://files.readme.io/a228d495ee1546321f612d91c7b9b43019a1b01db2d7dd3adf68f20159b37cd6-image.png" />
 

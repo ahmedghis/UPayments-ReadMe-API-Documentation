@@ -3,3 +3,4 @@
 - checkrefundstatus
 - paymentbuttonavailabilitystatus
 - checkdepositstatus
+- fetch-bulk-refund-details

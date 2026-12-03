@@ -204,9 +204,9 @@ next:
 
 ## E-Commerce Module - Odoo 17
 
-1. Click on Website module
-2. Click on Shop and Select the product
-3. Click on Add to cart and go the check out
+1. Click on the Website module
+2. Click on Shop and select the product
+3. Click on Add to cart and go to checkout
 4. Payment Method will appear based on the API Key (If White label or Non-White label is enabled)
 5. Process the payment
-6. Sales order and Invoice is created check the payment transaction details
+6. Sales order and Invoice are created check the payment transaction details

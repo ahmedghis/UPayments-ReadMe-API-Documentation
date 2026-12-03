@@ -192,7 +192,7 @@ next:
 
 <br />
 
-5. Invoice is mark paid 
+5. Invoice is marked paid
 
 ![](https://files.readme.io/276bd033128b29fd85f2920efb97f324233d0e59438563eb6acaff52208a52c1-image.png)
 

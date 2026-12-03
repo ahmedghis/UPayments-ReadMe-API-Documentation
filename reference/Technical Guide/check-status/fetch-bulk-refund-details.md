@@ -47,7 +47,7 @@ metadata:
       "from": 1,
       "to": 2,
       "total": 2,
-      "path": "[https://apiv2api.upayments.com/api/v1/fetch-bulk-refund-by-reference](https://apiv2api.upayments.com/api/v1/fetch-bulk-refund-by-reference)",
+      "path": "https://sandboxapi.upayments.com/api/v1/fetch-bulk-refund-by-reference",
       "links": [
         {
           "url": null,
@@ -55,7 +55,7 @@ metadata:
           "active": false
         },
         {
-          "url": "[https://apiv2api.upayments.com/api/v1/fetch-bulk-refund-by-reference?page=1](https://apiv2api.upayments.com/api/v1/fetch-bulk-refund-by-reference?page=1)",
+          "url": "https://apiv2api.upayments.com/api/v1/fetch-bulk-refund-by-reference?page=1",
           "label": "1",
           "active": true
         },
@@ -77,7 +77,7 @@ metadata:
         "currency": "KWD",
         "result": "REFUND",
         "status": "paid",
-        "notifyUrl": "[https://merchant.example.com/webhooks/refunds](https://merchant.example.com/webhooks/refunds)",
+        "notifyUrl": "https://merchant.example.com/webhooks/refunds",
         "transactionDate": "2026-11-30 13:20:15"
       },
       {
@@ -90,7 +90,7 @@ metadata:
         "currency": "KWD",
         "result": "REFUND",
         "status": "paid",
-        "notifyUrl": "[https://merchant.example.com/webhooks/refunds](https://merchant.example.com/webhooks/refunds)",
+        "notifyUrl": "https://merchant.example.com/webhooks/refunds",
         "transactionDate": "2026-11-30 13:20:16"
       }
     ]

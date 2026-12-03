@@ -48,9 +48,9 @@ Dispatches asynchronous refund processing jobs for all captured transactions mat
 | `requireApproval`      | Integer | Optional            | `0` or `1` (Default: `0`) | `0` = Direct processing (refund generated immediately).<br />`1` = Creates a pending approval request for merchant UPayments Dashboard review. |
 | `refundReason`         | String  | Optional            | String                    | Reason for issuing the refund. Default: `"Bulk Reference initiated by the merchant - UAPI"`.                                                   |
 | `notifyUrl`            | String  | Optional            | URL, Max: 250             | Webhook URL to receive status notifications for refund transactions.                                                                           |
-| `customerEmail`        | String  | Optional            | Email, Max: 50            | Overrides the customer email address for refund records.                                                                                       |
-| `customerMobileNumber` | String  | Optional            | Max: 12                   | Overrides customer mobile number for refund records.                                                                                           |
-| `customerName`         | String  | Optional            | String                    | Overrides customer name for refund records.                                                                                                    |
+| `customerEmail`        | String  | Optional            | Email, Max: 50            | Customer email address for refund records.                                                                                                     |
+| `customerMobileNumber` | String  | Optional            | Max: 12                   | Customer mobile number for refund records.                                                                                                     |
+| `customerName`         | String  | Optional            | String                    | Customer name for refund records.                                                                                                              |
 
 ### Business Rules & Validations
 

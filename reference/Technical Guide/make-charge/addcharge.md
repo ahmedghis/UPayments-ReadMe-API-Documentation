@@ -282,11 +282,11 @@ The request is a POST request with the following parameters:
 
     <tr>
       <td>
-        [notificationType (for create-invoice)](https://developers.upayments.com/reference/create-invoice)
+        notificationType
       </td>
 
       <td>
-        string, (Mandatory if using the above **paymentGateway.src =  create-invoice**)
+        string, (Mandatory if using the above **paymentGateway.src =  create-invoice**) and optional for other payment methods
       </td>
 
       <td>
@@ -475,7 +475,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Pass the customer phone number here. If **notificationType.mobile** is **true**, the customer will receive the payment sms on this mobile number.<br />**Note:** The mobile number must include the country code at the beginning, prefixed with a + sign, followed strictly by digits. **Do not** include spaces or special characters such as dashes (-) or parentheses (()).
+        Pass the customer phone number here. If **notificationType.mobile** is **true**, the customer will receive the payment sms and whatsapp on this mobile number.<br />**Note:** The mobile number must include the country code at the beginning, prefixed with a + sign, followed strictly by digits. **Do not** include spaces or special characters such as dashes (-) or parentheses (()).
 
         **Example of correct format:** +12345678901
 

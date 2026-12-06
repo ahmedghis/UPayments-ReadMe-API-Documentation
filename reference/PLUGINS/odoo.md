@@ -12,6 +12,8 @@ next:
 ---
 # Installation and Setup of Odoo Version 17
 
+Latest version of UPayments Plugin is now available [https://apps.odoo.com/apps/modules/17.0/odoo_upayments](https://apps.odoo.com/apps/modules/17.0/odoo_upayments "https://apps.odoo.com/apps/modules/17.0/odoo_upayments")
+
 1. Click on Settings 
 
 <Image align="center" width="60% " src="https://files.readme.io/646e770898e5ae819142bb67c6f1381267e02fa1337a791e6f19e3b7f3fb827c-image.png" />

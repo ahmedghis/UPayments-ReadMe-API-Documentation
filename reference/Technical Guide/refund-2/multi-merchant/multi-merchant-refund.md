@@ -52,7 +52,9 @@ To process a multi-merchant refund, initiate a [single refund](https://developer
 
 The response will return a `refundPayload `object containing the IBANs for each sub-merchant. To refund one or more sub-merchants, pass this same `refundPayload `object into your subsequent request and update the `totalPaid `values to reflect the desired refund amounts.
 
-```json Response
+### Response Model
+
+```json Response of Refund Request from sub merchants only
 {
     "status": true,
     "message": "success",
@@ -77,6 +79,46 @@ The response will return a `refundPayload `object containing the IBANs for each 
                 "remainingLimit": 10,
                 "amountToRefund": 0,
                 "merchantType": "vendor"
+            }
+        ],
+        "multivendor_refund_end_point": "https://beta-apiv2api.upayments.com/api/v1/create-multivendor-refund"
+    }
+}
+```
+```json Response of Refund Request from sub merchants and main merchant
+{
+    "status": true,
+    "message": "success",
+    "data": {
+        "orderId": "01a1e868c86812c342a028f54e4235d2",
+        "isMultivendorRefund": true,
+        "refundPayload": [
+            {
+                "refundRequestId": "YTlLNTBueDFMQQ==",
+                "ibanNumber": "KW74BBYN0000000000000222964021",
+                "totalPaid": "10.000",
+                "refundedAmount": "2.000",
+                "remainingLimit": 8,
+                "amountToRefund": 0,
+                "merchantType": "main_vendor"
+            },
+            {
+                "refundRequestId": "WEVsTGo0ZTlOMg==",
+                "ibanNumber": "KW91KFHO0000000000051010173254",
+                "totalPaid": "10.000",
+                "refundedAmount": 0,
+                "remainingLimit": 10,
+                "amountToRefund": 0,
+                "merchantType": "sub_vendor"
+            },
+            {
+                "refundRequestId": "cThkdnYyWUJaMw==",
+                "ibanNumber": "KW31NBOK0000000000002010177457",
+                "totalPaid": "10.000",
+                "refundedAmount": 0,
+                "remainingLimit": 10,
+                "amountToRefund": 0,
+                "merchantType": "sub_vendor"
             }
         ],
         "multivendor_refund_end_point": "https://beta-apiv2api.upayments.com/api/v1/create-multivendor-refund"

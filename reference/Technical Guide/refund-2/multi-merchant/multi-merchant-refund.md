@@ -152,7 +152,7 @@ The request is a POST request with the following parameters:
 
 # Request Model
 
-```json Multi Merchant Refund Request
+```json Multi Merchant Refund Request from sub merchants only
 {
     "orderId": "01a1e868c86812c342a028f54e4235d2",
     "refundPayload": [
@@ -173,6 +173,46 @@ The request is a POST request with the following parameters:
             "remainingLimit": 10,
             "amountToRefund": 1,
             "merchantType": "vendor"
+        }
+    ],
+    "receiptId": "NHDBC55214",
+    "customerFirstName": "Jhon Smith",
+    "customerEmail": "jhonsmith@upayments.com",
+    "customerMobileNumber": "+96512345678",
+    "reference": "HCNHD1425KSM",
+    "notifyUrl": "https://upayments.com"
+}
+```
+```json Multi Merchant Refund Request from sub merchants and main merchant
+{
+    "orderId": "01a1e868c86812c342a028f54e4235d2",
+    "refundPayload": [
+        {
+            "refundRequestId": "YTlLNTBueDFMQQ==",
+            "ibanNumber": "KW74BBYN0000000000000222964021",
+            "totalPaid": "10.000",
+            "refundedAmount": "2.000",
+            "remainingLimit": 8,
+            "amountToRefund": 2,
+            "merchantType": "main_vendor"
+        },
+        {
+            "refundRequestId": "WEVsTGo0ZTlOMg==",
+            "ibanNumber": "KW91KFHO0000000000051010173254",
+            "totalPaid": "10.000",
+            "refundedAmount": 0,
+            "remainingLimit": 10,
+            "amountToRefund": 1,
+            "merchantType": "sub_vendor"
+        },
+        {
+            "refundRequestId": "cThkdnYyWUJaMw==",
+            "ibanNumber": "KW31NBOK0000000000002010177457",
+            "totalPaid": "10.000",
+            "refundedAmount": 0,
+            "remainingLimit": 10,
+            "amountToRefund": 1,
+            "merchantType": "sub_vendor"
         }
     ],
     "receiptId": "NHDBC55214",

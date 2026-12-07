@@ -24,6 +24,32 @@ next:
 
 To process a multi-merchant refund, initiate a [single refund](https://developers.upayments.com/reference/refund) API call.
 
+### Request Model
+
+```json Refund Request from sub merchants only
+{
+    "orderId": "mv1GZnrG2l20221010125525514466916867376022022026038648992c2755f2",
+    "totalPrice": 10,
+    "customerFirstName": "Jhon",
+    "customerEmail": "jhon@upayment.com",
+    "customerMobileNumber": "+96512345678",
+    "reference": "11223344",
+    "notifyUrl": "https://upayments.com/en"
+}
+```
+```json Refund Request from sub merchants and main merchant
+{
+    "orderId": "mv1GZnrG2l20221010125525514466916867376022022026038648992c2755f2",
+    "totalPrice": 10,
+    "customerFirstName": "Jhon",
+    "customerEmail": "jhon@upayment.com",
+    "customerMobileNumber": "+96512345678",
+    "reference": "11223344",
+    "notifyUrl": "https://upayments.com/en",
+    "refundFromMainMerchant" : true
+}
+```
+
 The response will return a `refundPayload `object containing the IBANs for each sub-merchant. To refund one or more sub-merchants, pass this same `refundPayload `object into your subsequent request and update the `totalPaid `values to reflect the desired refund amounts.
 
 ```json Response

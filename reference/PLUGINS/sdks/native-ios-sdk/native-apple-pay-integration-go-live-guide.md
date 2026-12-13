@@ -1,5 +1,5 @@
 ---
-title: Native Apple Pay Integration & Go-Live Guide
+title: Go-Live Guide
 excerpt: >-
   Follow the steps below to integrate, exchange certificates, test, and go live
   with Native Apple Pay (iOS).

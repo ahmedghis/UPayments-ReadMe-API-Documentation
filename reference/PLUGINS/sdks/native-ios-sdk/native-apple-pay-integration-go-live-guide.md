@@ -1,0 +1,32 @@
+---
+title: Native Apple Pay Integration & Go-Live Guide
+excerpt: >-
+  Follow the steps below to integrate, exchange certificates, test, and go live
+  with Native Apple Pay (iOS).
+deprecated: false
+hidden: false
+metadata:
+  robots: index
+---
+### 1. iOS Integration
+
+1. Review the [uInterface-iOS documentation](https://github.com/upaymentskwt/uInterface-iOS) and complete the integration steps on your side.
+2. Once your integration is ready, notify our team so we can schedule a certificate exchange and testing session.
+
+### 2. Certificate Exchange Session
+
+We will schedule a call to complete the **Payment Processing Certificate** exchange for your Native Apple Pay iOS app:
+
+* **UPayments** will generate the private key and create the `.csr` file using your business name.
+* **You (the merchant)** will upload the `.csr` file to your Apple **Payment Processing Certificate**, then download and share `apple_pay.cer`.
+* **UPayments** will upload the `.cer` file to the portal and complete the server configuration.
+
+### 3. Production Testing
+
+> **Note:** Native Apple Pay testing is **not available on Sandbox**.
+
+* Together, we will run a live test transaction in **Production** for a minimal amount (such as **100 fils**) to verify that everything works as expected.
+
+### 4. Go Live
+
+* Once the test transaction is confirmed successful, your Native Apple Pay integration is ready to go live.

@@ -128,7 +128,7 @@ The response will return a `refundPayload `object containing the IBANs for each 
 
 ## Step 2:
 
-If `isMultiVendorRefund `is true, call multivendorrefund and pass the refund payload that was received in the single refund response
+If `isMultiVendorRefund `is true, call create-multivendor-refund API and pass the refund payload that was received in the single refund response
 
 The request is a POST request with the following parameters:
 

@@ -81,7 +81,7 @@ The response will return a `refundPayload `object containing the IBANs for each 
                 "merchantType": "vendor"
             }
         ],
-        "multivendor_refund_end_point": "https://beta-apiv2api.upayments.com/api/v1/create-multivendor-refund"
+        "multivendor_refund_end_point": "https://sandboxapi.upayments.com/api/v1/create-multivendor-refund"
     }
 }
 ```

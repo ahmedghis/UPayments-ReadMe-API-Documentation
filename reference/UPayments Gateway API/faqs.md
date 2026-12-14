@@ -209,7 +209,7 @@ Refer to the <Anchor target="_blank" href="https://developers.upayments.com/refe
 
 Payment methods are configured at the main merchant account level and apply to all sub-merchants. Payment methods cannot be configured individually for each sub-merchant.
 
-### How are funds settled for marketplace or multi-vendor platforms using the Multi-Merchant API?
+### How are funds settled for marketplace or multi-merchant platforms using the Multi-Merchant API?
 
 When a marketplace uses `extraMerchantData` to allocate a customer payment:
 
@@ -219,7 +219,7 @@ When a marketplace uses `extraMerchantData` to allocate a customer payment:
 
 The main merchant must ensure that the sub-merchants are registered and that the allocation amounts and IBAN details are valid.
 
-### Can marketplace platforms refund their commission share on multi-vendor orders?
+### Can marketplace platforms refund their commission share on multi-merchant orders?
 
 Yes. The Multi-Merchant Refund flow supports refunds that include sub-merchant amounts, the main merchant's commission, or both.
 
@@ -237,7 +237,7 @@ When the main merchant wants to include its own commission in the refund, pass:
 
 When this option is used, the single-refund response includes a `mainMerchantRefundPayload` for the main merchant's portion.
 
-**Step 2: Create the multi-vendor refund**
+**Step 2: Create the multi-merchant refund**
 
 Call:
 
@@ -253,7 +253,7 @@ Use the refund payload returned by Step 1. The supported refund can cover:
 
 For this supported Multi-Merchant Refund flow, the standard 100-fils refund fee is waived.
 
-For request and response details, refer to the [Multi-Merchant Refund API documentation](https://developers.upayments.com/reference/multi-merchant-refund).
+For request and response details, refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/multi-merchant-refund">Multi-Merchant Refund API documentation</Anchor>.
 
 ***
 
@@ -265,13 +265,13 @@ Payment response fields can be received through:
 
 - The `returnUrl` or `cancelUrl` redirect after the customer's payment attempt.
 - The asynchronous payment notification sent to the merchant's `notificationUrl` webhook.
-- The [Get Payment Status API](https://developers.upayments.com/reference/checkpaymentstatus), which retrieves the current status and details of a previously initiated transaction.
+- The <Anchor target="_blank" href="https://developers.upayments.com/reference/checkpaymentstatus">Get Payment Status API</Anchor>, which retrieves the current status and details of a previously initiated transaction.
 
-Refer to the [Webhook documentation](https://developers.upayments.com/reference/webhook) for the notification fields and payload details.
+Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/webhook">Webhook documentation</Anchor> for the notification fields and payload details.
 
 ### Is there an endpoint to check whether a payment has been successfully captured?
 
-Yes. Use the [Get Payment Status API](https://developers.upayments.com/reference/checkpaymentstatus) to retrieve the latest transaction status. Merchants should also configure a webhook to receive asynchronous payment updates.
+Yes. You must use the <Anchor target="_blank" href="https://developers.upayments.com/reference/checkpaymentstatus">Get Payment Status API</Anchor> as a Fallback mechanism to retrieve the latest transaction status. Merchants should also configure a webhook to receive asynchronous payment updates.
 
 ### How can we get the payment ID, transaction ID, order ID, payment status, and transaction time?
 
@@ -322,7 +322,7 @@ When a payment link expires, UPayments sends a webhook notification to the merch
 
 **Whitelabel KNET exception:** The `paymentLinkExpiryInMinutes` parameter is not supported for Whitelabel KNET payments. The Whitelabel KNET payment session uses a 7-minute expiry.
 
-Refer to the [Make Charge API documentation](https://developers.upayments.com/reference/addcharge) for the current payment-link expiry rules.
+Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/addcharge">Charge API documentation</Anchor> for the current payment-link expiry rules.
 
 ### Why does our endpoint receive multiple webhook notifications for the same transaction?
 
@@ -356,7 +356,7 @@ Yes. In the Sandbox environment, merchants can use the payment notification webh
 
 ### Are there test credit card credentials available for testing UPayments payment processing features?
 
-Yes. Refer to the [Test Cards documentation](https://developers.upayments.com/reference/test-cards) for the available test card details and testing instructions.
+Yes. Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/test-cards">Test Cards documentation</Anchor> for the available test card details and testing instructions.
 
 ***
 
@@ -387,13 +387,13 @@ The merchant must top up the UPayments account balance before the refund can be 
 
 For the standard single-refund flow, merchants receive the immediate API response when the refund request is submitted; a separate refund-created webhook is not generally sent. Merchants should use the Refund Status API to check the final result.
 
-The Multi-Merchant Refund flow has its own request options and notification behaviour. Refer to the [Multi-Merchant Refund API documentation](https://developers.upayments.com/reference/multi-merchant-refund) for the supported `notifyUrl` configuration.
+The Multi-Merchant Refund flow has its own request options and notification behaviour. Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/multi-merchant-refund">Multi-Merchant Refund API documentation</Anchor> for the supported `notifyUrl` configuration.
 
 ### How do I check the final status of a refund?
 
 Use the Refund Check Status API. The initial refund response does not necessarily represent the final outcome of the refund processing. Merchants should query the status endpoint periodically, using a controlled schedule such as a background job, until the final status is available.
 
-Refer to the [Refund Status documentation](https://developers.upayments.com/reference/checkrefundstatus).
+Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/checkrefundstatus">Refund Status documentation</Anchor>.
 
 ### Which ID should I use to trigger a refund?
 
@@ -425,7 +425,7 @@ Yes. The API credentials used for a Magento integration can also be used for dir
 
 UPayments includes HMAC signature information in server-to-server webhook notifications. Merchants should validate the incoming signature before trusting the notification or updating an order's payment status.
 
-The webhook request includes the `X-Timestamp` and `X-Signature` headers. Refer to [Validating Incoming Webhook Signatures](https://developers.upayments.com/reference/validating-incoming-webhook-signatures) for the verification procedure and code examples.
+The webhook request includes the `X-Timestamp` and `X-Signature` headers. Refer to <Anchor target="_blank" href="https://developers.upayments.com/reference/validating-incoming-webhook-signatures">Validating Incoming Webhook Signatures</Anchor> for the verification procedure and code examples.
 
 ### Do merchants using the official WooCommerce or Shopify plugins need custom development to implement HMAC authentication?
 
@@ -457,7 +457,7 @@ Use the API path after `/api/v1/` (for example, `charge`) and do not include the
 
 The signature is generated using HMAC-SHA256 with the HMAC Secret Key and then Base64-encoded. Signatures are time-limited; the HMAC guide specifies a one-minute validity window.
 
-Refer to the [HMAC Authentication documentation](https://developers.upayments.com/reference/hmac-authentication) for the complete algorithm and implementation examples.
+Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/hmac-authentication">HMAC Authentication documentation</Anchor> for the complete algorithm and implementation examples.
 
 ### What is UPayments' PCI-DSS compliance status, and how does it affect our PCI scope?
 
@@ -530,7 +530,7 @@ Rate limits are endpoint-specific. The existing Refund FAQ lists **800 requests 
 
 ### Can I get payout or deposit reports through an API?
 
-You can use the [Sales Report API](https://developers.upayments.com/reference/sales-report) to retrieve transaction sales data. Detailed deposit and payout reports are currently available exclusively through the UPayments Merchant Dashboard.
+You can use the <Anchor target="_blank" href="https://developers.upayments.com/reference/sales-report">Sales Report API</Anchor> to retrieve transaction sales data. Detailed deposit and payout reports are currently available exclusively through the UPayments Merchant Dashboard.
 
 ***
 
@@ -547,7 +547,7 @@ To use Apple's native payment sheet through PassKit, merchants must:
 3. Complete the Apple Pay Payment Processing Certificate setup using a CSR generated by UPayments.
 4. Complete the native integration and coordinate the required testing with UPayments.
 
-Refer to the [Native iOS SDK documentation](https://developers.upayments.com/reference/native-ios-sdk) for integration details.
+Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/native-ios-sdk">Native iOS SDK documentation</Anchor> for integration details.
 
 ### What is the difference between `apple-pay` and `apple-pay-knet`?
 
@@ -626,7 +626,7 @@ POST /api/v1/authorize/{order_id}/void
 
 For a supported partial-capture flow, the final amount is captured and the unused authorized balance is released or reversed according to the payment method, acquirer rules, and transaction state. Merchants should follow the documented Capture and Void sequence and should not assume that a separate void can be submitted after capture in every transaction state.
 
-Refer to the [Authorize](https://developers.upayments.com/reference/authorize), [Capture](https://developers.upayments.com/reference/capture), and [Void](https://developers.upayments.com/reference/void) API documentation for implementation details.
+Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/authorize">Authorize</Anchor>, <Anchor target="_blank" href="https://developers.upayments.com/reference/capture">Capture</Anchor>, and <Anchor target="_blank" href="https://developers.upayments.com/reference/void">Void</Anchor> API documentation for implementation details.
 
 ### Which payment methods support foreign currencies such as USD, SAR, AED, and EUR?
 
@@ -647,7 +647,7 @@ Eligible foreign-currency transactions are settled in KWD using the applicable t
 
 KNET and Apple Pay KNET accept KWD only. Attempts to process a non-KWD transaction through these payment methods will fail.
 
-Merchants requiring multi-currency processing must ensure the feature is enabled on their account and that the requested currency is supported. Refer to the [Multi-Currency API documentation](https://developers.upayments.com/reference/multi-currency) for details.
+Merchants requiring multi-currency processing must ensure the feature is enabled on their account and that the requested currency is supported. Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/multi-currency">Multi-Currency API documentation</Anchor> for details.
 
 ***
 
@@ -675,7 +675,7 @@ If the issue persists, contact UPayments Support with the plugin version and rel
 
 #### What is the latest WooCommerce plugin version, and where can I download it?
 
-Download the latest UPayments WooCommerce plugin from the [official WooCommerce Plugin GitHub repository](https://github.com/upaymentskwt/woocommerce/tree/main).
+Download the latest UPayments WooCommerce plugin from the <Anchor target="_blank" href="https://github.com/upaymentskwt/woocommerce/tree/main">official WooCommerce Plugin GitHub repository</Anchor>.
 
 Enable plugin auto-updates where possible so that the store receives supported fixes and updates.
 
@@ -723,25 +723,4 @@ No custom HMAC development is required when using the official supported UPaymen
 
 In the latest supported version of the UPayments Shopify application, open the Payment Page Language setting and select `ar`. This forces the hosted payment page to display in Arabic regardless of the shopper's browser language preference.
 
-***
-
-## Related Documentation
-
-- [Whitelabel and Non-Whitelabel API](https://developers.upayments.com/reference/whitelabel-api)
-- [Make Charge API](https://developers.upayments.com/reference/addcharge)
-- [Get Payment Status API](https://developers.upayments.com/reference/checkpaymentstatus)
-- [Webhook](https://developers.upayments.com/reference/webhook)
-- [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication)
-- [Validating Incoming Webhook Signatures](https://developers.upayments.com/reference/validating-incoming-webhook-signatures)
-- [Multi-Vendor API](https://developers.upayments.com/reference/multi-vendor-api)
-- [Multi-Merchant Refund API](https://developers.upayments.com/reference/multi-merchant-refund)
-- [Refund API](https://developers.upayments.com/reference/refund)
-- [Refund Status API](https://developers.upayments.com/reference/checkrefundstatus)
-- [Authorize API](https://developers.upayments.com/reference/authorize)
-- [Capture API](https://developers.upayments.com/reference/capture)
-- [Void API](https://developers.upayments.com/reference/void)
-- [Multi-Currency](https://developers.upayments.com/reference/multi-currency)
-- [Test Cards](https://developers.upayments.com/reference/test-cards)
-- [WooCommerce](https://developers.upayments.com/reference/woocommerce)
-- [Shopify](https://developers.upayments.com/reference/shopify)
-- [Native iOS SDK](https://developers.upayments.com/reference/native-ios-sdk)
+<br />

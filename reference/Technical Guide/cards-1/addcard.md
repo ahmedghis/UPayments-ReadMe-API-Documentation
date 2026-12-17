@@ -23,6 +23,14 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 | `Content-Type`  | `application/json`                             |
 | `Accept`        | `application/json`                             |
 
+<Callout icon="📘" theme="info">
+  ### Activation required
+
+  Add Card must be enabled for your merchant account from the UPayments admin portal by your UPayments Account Manager. Otherwise the API returns a validation error asking you to contact customer support.
+</Callout>
+
+You can also save a card during a payment by sending `tokens.customerUniqueToken` in the [charge request](https://developers.upayments.com/reference/addcharge#saving-customer-cards).
+
 To save a user's card details, you should include a unique numeric value in the "**[customerUniqueToken](https://developers.upayments.com/reference/createcustomeruniquetoken)**" variable when sending a request. The value must be unique per customer. Do not use a standalone phone number: combine your internal user ID with the customer's phone number, as described in [Create Customer Unique Token](https://developers.upayments.com/reference/createcustomeruniquetoken).
 
 Users will be able to see their saved cards within the system and select them for future transactions. If there are no saved cards for the requested customer with the current merchant, the system will save the details for future transactions. By following this process, you can ensure that user card details are stored securely and easily accessible for future transactions.

@@ -18,8 +18,8 @@ Prefer a no‑code option? UInterface ships official plugins for the major comme
 | ----------------------------------------------------------------------------------- | ---------------------------------- | --------------------------- |
 | **[WooCommerce](https://developers.upayments.com/reference/woocommerce)**           | GitHub ZIP / WordPress marketplace | PHP 5.5+ / WC 2.4+          |
 | **[Shopify](https://developers.upayments.com/reference/shopify)**                   | Shopify App Store                  | OAuth‑based install         |
-| **[Magento](https://developers.upayments.com/reference/magento)**                   | Composer package                   | 2.x storefronts             |
+| **[Magento](https://developers.upayments.com/reference/magento)**                   | GitHub module (app/code)           | Magento 2.4.x               |
 | **[OpenCart](https://developers.upayments.com/reference/opencart)**                 | Extension Marketplace              | v3 compatible               |
 | **[CS-Cart](https://developers.upayments.com/reference/cs-cart)**                   | Add‑on archive                     | Multi‑vendor friendly       |
 | **[Odoo](https://developers.upayments.com/reference/odoo)**                         | Apps store                         | v15+                        |
-| **[iOS / Android SDKs](https://developers.upayments.com/reference/native-ios-sdk)** | CocoaPods / Gradle                 | Native tokenization helpers |
+| **[iOS / Android SDKs](https://developers.upayments.com/reference/native-ios-sdk)** | Swift Package Manager (iOS v2.0+) / Maven (Android) | Native tokenization helpers |

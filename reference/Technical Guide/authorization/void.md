@@ -29,11 +29,13 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 
 ## Request Model
 
+`{order_id}` in the path is the `order.id` you sent in `POST /authorize`. Void supports full void only. To release part of a hold, capture a lower amount instead: the remaining balance is voided automatically.
+
 The request is a POST request with the following parameters:
 
 | Input Parameter | Type                                                                                                                                               | Length | Description                                                                                                              |
 | :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- | :----- | :----------------------------------------------------------------------------------------------------------------------- |
-| order           | <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#order-model-used-in-all-apis">Object (Order Model)</Anchor> | \-     | Order details. The amount field may be used to specify the amount to void, usually the full remaining authorized amount. |
+| order           | <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#order-model-used-in-all-apis">Object (Order Model)</Anchor> | \-     | Required. `order.id` must be the `order.id` sent in `POST /authorize`. Void always releases the full authorized amount. |
 
 ```json Body Request
 {    
@@ -69,7 +71,7 @@ The request is a POST request with the following parameters:
             }
         },
         "transactionData": {
-            "redirect_url": "https://upayments.com/en/?payment_id=7618068836316276204807&result=REVERSED&post_date=&tran_id=&ref=019a33decb4ac93ebd92b531c60ecb8e&track_id=019a33de7a051a6979fd488dfc3da0ea&auth=&order_id=019a33decb47ff29650c2370edf59407&requested_order_id=202210101255255144669&refund_order_id=019a33decb47ff29650c2370edf59407&payment_type=card&invoice_id=19124092&transaction_date=2025-10-30 09:10:48&receipt_id=019a33decb47ff29650c2370edf59407"
+            "redirect_url": "https://upayments.com/en/?payment_id=7618068836316276204807&result=VOIDED&post_date=&tran_id=&ref=019a33decb4ac93ebd92b531c60ecb8e&track_id=019a33de7a051a6979fd488dfc3da0ea&auth=&order_id=019a33decb47ff29650c2370edf59407&requested_order_id=202210101255255144669&refund_order_id=019a33decb47ff29650c2370edf59407&payment_type=card&invoice_id=19124092&transaction_date=2025-10-30 09:10:48&receipt_id=019a33decb47ff29650c2370edf59407"
         }
     }
 }

@@ -1639,7 +1639,7 @@
             "transaction": {
               "deposited": "Yes",
               "deposited_date": "2024-01-11 17:26:02",
-              "invoice_url": "https://dev-uinvoice.upayments.com/KP0L1gy9rz"
+              "invoice_url": "https://sandboxapi.upayments.com/KP0L1gy9rz"
             }
           }
         }

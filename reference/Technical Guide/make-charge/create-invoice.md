@@ -828,7 +828,7 @@ The request is a POST request with the following parameters:
         "sms": false,
         "email": false,
         "link": true,
-        "url": "https://dev-uinvoice.upayments.com/68n4paAmZn",
+        "url": "https://sandboxapi.upayments.com/68n4paAmZn",
         "invoice_id": "68n4paAmZn"
     }
 }

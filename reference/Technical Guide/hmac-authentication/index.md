@@ -47,6 +47,8 @@ All requests must include the standard authorization header plus the specific HM
 | Authorization | Bearer API_Key                                        |
 | X-Timestamp   | Unix timestamp in UTC seconds                         |
 | X-Signature   | The generated HMAC SHA-256 signature (Base64 encoded) |
+| Content-Type  | application/json                                      |
+| Accept        | application/json                                      |
 
 ## Payload Format
 
@@ -144,3 +146,62 @@ signature = base64.b64encode(
 
   ![](https://files.readme.io/c675f36e148278e3fab2f351eaa71c53b3602c09ff9273343ec5b8f45b345bee-image.png)
 </Callout>
+
+## Testing with Postman
+
+You can call the API from Postman by letting a pre-request script sign each request for you.
+
+1. Create a Postman environment with a variable named `api_secret_key` set to your **Secret Key (HMAC)**.
+2. On your request (or collection), set **Authorization** to **Bearer Token** with your API Key.
+3. In **Headers**, add `Content-Type: application/json` and `Accept: application/json`.
+4. In **Headers**, also add `X-Signature` and `X-Timestamp` **with empty values**.
+5. Paste the script below into the **Pre-request Script** (Scripts → Pre-request) tab, then send the request.
+
+<Callout icon="🚧" theme="warn">
+  ### Add the two empty headers first
+
+  The script fills in `X-Signature` and `X-Timestamp`, but they must already exist on the request. Add both headers manually with empty values (step 4), otherwise the script will not work.
+</Callout>
+
+```javascript
+const secretKey = pm.environment.get("api_secret_key").trim();
+
+const timestamp = Math.floor(Date.now() / 1000).toString();
+
+const method = pm.request.method.toUpperCase();
+
+// FULL PATH
+const rawUrl = pm.variables.replaceIn(pm.request.url.toString());
+
+const pathname = new URL(rawUrl).pathname;
+
+const apiName = pathname.replace(/^\/api\/v1\//, '');
+
+var body = '';
+
+if (pm.request.body && pm.request.body.mode === 'raw') {
+    body = pm.request.body.raw || '';
+}
+
+// EXACT payload
+const payload = timestamp + method + apiName + body;
+
+const signature = CryptoJS.enc.Base64.stringify(
+    CryptoJS.HmacSHA256(
+        payload,
+        CryptoJS.enc.Utf8.parse(secretKey)
+    )
+);
+
+pm.request.headers.upsert({
+    key: 'X-Timestamp',
+    value: timestamp
+});
+
+pm.request.headers.upsert({
+    key: 'X-Signature',
+    value: signature
+});
+```
+
+The signature is valid for 1 minute, so the script creates a new timestamp and signature every time you send the request.

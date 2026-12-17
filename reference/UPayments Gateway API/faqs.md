@@ -72,6 +72,10 @@ UPayments V2 supports KNET, Credit Card, Apple Pay, Samsung Pay, and Google Pay 
 
 For more details, refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/addcharge">Whitelabel and Non-Whitelabel API documentation</Anchor>.
 
+### Can a whitelabel KNET payment link be opened more than once?
+
+No. KNET allows each payment link to be opened only once. This is a KNET rule that UPayments cannot change. If the same KNET link is opened again, by the same payer or a different one, the payment fails with the error `duplicate merchant track ID`. Create a new charge for every payment attempt. Because of this rule, every whitelabel KNET result is final (`isTerminalStatus` = `1`).
+
 ***
 
 ## Non-Whitelabel API
@@ -602,7 +606,7 @@ Merchants can initiate a pre-authorization using:
 POST /api/v1/authorize
 ```
 
-The authorization temporarily reserves the specified amount on the customer's payment method without immediately capturing the funds.
+For cards and digital wallets, the authorization temporarily reserves the amount on the customer's card without capturing it. For **KNET**, the customer is charged the full amount at authorization; any amount you don't capture is refunded. See <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#how-authorization-works">How Authorization Works</Anchor>.
 
 The maximum authorization validity period is:
 
@@ -635,14 +639,14 @@ UPayments supports foreign-currency transactions for eligible payment methods, s
 - Standard Apple Pay (`apple-pay`).
 - Google Pay.
 
-Eligible foreign-currency transactions are settled in KWD using the applicable transaction exchange rate.
+All payments are converted to KWD when the customer pays and are deposited to the merchant in KWD on the next business day (T+1).
 
 **KWD-only payment methods:**
 
 - KNET.
 - Apple Pay KNET (`apple-pay-knet`).
 
-KNET and Apple Pay KNET accept KWD only. Attempts to process a non-KWD transaction through these payment methods will fail.
+KNET and Apple Pay KNET charge the customer in KWD only. You can still create the payment in another currency: the amount is converted to KWD when the customer pays. For example, a whitelabel KNET charge for 20 USD opens the KNET page showing the KWD equivalent (about 6.100 KWD). The merchant is paid in KWD on the next business day (T+1).
 
 Merchants requiring multi-currency processing must ensure the feature is enabled on their account and that the requested currency is supported. Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/multi-currency">Multi-Currency API documentation</Anchor> for details.
 

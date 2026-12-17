@@ -89,7 +89,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        255
+        250
       </td>
 
       <td>

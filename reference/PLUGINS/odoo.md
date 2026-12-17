@@ -10,6 +10,12 @@ metadata:
 next:
   description: ''
 ---
+<Callout icon="🚧" theme="warn">
+  ### Always use the latest plugin version
+
+  Only the latest versions of the UPayments plugins support HMAC request signing. Older versions are not supported and may stop working at any time, which would stop your transactions. Update to the latest version and turn on automatic updates where your platform allows it.
+</Callout>
+
 # Installation and Setup of Odoo Version 17
 
 Latest version of UPayments Plugin is now available [https://apps.odoo.com/apps/modules/17.0/odoo_upayments](https://apps.odoo.com/apps/modules/17.0/odoo_upayments "https://apps.odoo.com/apps/modules/17.0/odoo_upayments")

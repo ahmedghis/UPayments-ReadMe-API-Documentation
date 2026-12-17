@@ -745,7 +745,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Supported plugin opencart,whmcs,cscart,woocommerce,magento,ecwid,android-sdk,ios-sdk and flutter-sdk
+        Supported values: opencart, cscart, woocommerce, magento, ecwid, android-sdk and ios-sdk
       </td>
     </tr>
 

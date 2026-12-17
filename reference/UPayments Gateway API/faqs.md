@@ -431,11 +431,9 @@ The webhook request includes the `X-Timestamp` and `X-Signature` headers. Refer 
 
 No custom coding is required when using the supported official UPayments plugins and applications.
 
-- **WooCommerce:** Update the official UPayments plugin to version **3.2.0 or later**.
-- **Shopify:** Update the official UPayments application to the latest supported version.
-- Retrieve the API Key and HMAC Secret Key from **Payment Gateway Details → Merchant API Detail** in the UPayments Dashboard and enter the credentials in the plugin or application settings where requested.
-
-The supported plugin or application handles HMAC signature generation for the merchant.
+- **Use the latest version** of the official UPayments plugin or app. Only the latest versions support HMAC; older versions may stop working at any time, which would stop your transactions.
+- **WooCommerce:** Enter the API Key and Secret Key (HMAC) from **Payment Gateway Details → Merchant API Detail** in the plugin settings. If you leave the Secret Key empty, UPayments handles HMAC signing for you.
+- **Shopify, Magento, OpenCart, CS-Cart and Odoo:** Enter your API Key only. UPayments handles HMAC signing for you.
 
 ### What causes a 401 Unauthorized (`INVALID_SIGNATURE`) or Missing Signature Headers error?
 
@@ -683,7 +681,7 @@ Enable plugin auto-updates where possible so that the store receives supported f
 
 #### Do WooCommerce merchants need custom development to implement HMAC authentication?
 
-No. Merchants using the official UPayments WooCommerce plugin do not need to implement HMAC signing themselves. Update the plugin to version **3.2.0 or later** and enter the API Key and HMAC Secret Key from **Payment Gateway Details → Merchant API Detail** in the UPayments Dashboard in the plugin settings.
+No. Merchants using the official UPayments WooCommerce plugin do not need to implement HMAC signing themselves. Update the plugin to the **latest version** and enter the API Key and HMAC Secret Key from **Payment Gateway Details → Merchant API Detail** in the UPayments Dashboard in the plugin settings.
 
 #### What causes the WooCommerce checkout error "Sorry, it seems that there are no available payment methods" or "Not a valid API request"?
 

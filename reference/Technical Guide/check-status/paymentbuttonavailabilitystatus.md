@@ -32,6 +32,6 @@ The Check Payment Button Availability endpoint provides the current status of en
 
 > ❗️ Rate Limiting
 >
-> This endpoint is rate-limited to 1 request per minute. Exceeding this limit will result in your API client being blocked.
+> This endpoint is rate-limited to 800 requests per minute, the same as the other APIs. Exceeding this limit will result in your API client being blocked.
 
 > 📘 Note: To enable or disable specific payment methods, users must configure these settings directly within their UPay web or mobile application; this API only provides their current status.

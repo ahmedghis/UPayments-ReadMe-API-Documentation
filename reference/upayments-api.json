@@ -1269,7 +1269,7 @@
             "in": "path",
             "schema": {
               "type": "string",
-              "default": "9bf8387bd32d45dda56f6c1c009eca4f"
+              "default": "01a286542e2f8742f2d611678d6e4399v2"
             },
             "required": true
           },
@@ -1292,61 +1292,39 @@
                       "message": "Response received successfully",
                       "data": {
                         "transaction": {
-                          "order_id": "9bf8387beea04c368be502649d3fcbc8",
-                          "refund_order_id": "9bf8387beea04c368be502649d3fcbc8",
-                          "payment_id": "100412610000005799",
-                          "invoice_id": 41743563,
-                          "encrypted_invoice_id": "bLo7WbDyLv",
+                          "order_id": "01a286542e2f8742f2d611678d6e4398",
+                          "refund_order_id": "01a286542e2f8742f2d611678d6e4398",
+                          "payment_id": "100635210000000313",
+                          "invoice_id": 6135636,
+                          "encrypted_invoice_id": "a8EYJYyd8n",
                           "result": "CAPTURED",
                           "error_message": null,
                           "payment_type": "knet",
-                          "payment_method": "apple",
-                          "track_id": "9bf8387bd32d45dda56f6c1c009eca4f",
-                          "tran_id": "01a13ea3bb182fee6675da5016223dafv2",
-                          "auth": "554705",
-                          "ref": "01a13ea3bb1b7d6ec88c2ef058a9b4d6",
-                          "post_date": "2026-10-15T08:18:16.801Z",
-                          "transaction_date": "2024-05-05 13:14:01",
-                          "payment_date": "2026-10-15 11:18:18",
+                          "payment_method": "knet",
+                          "track_id": "01a286542e2f8742f2d611678d6e4399v2",
+                          "tran_id": "635210001956898",
+                          "auth": "B42696",
+                          "ref": "635210000016",
+                          "post_date": "1218",
+                          "transaction_date": "2026-12-18 02:26:48",
+                          "payment_date": "2026-12-18 02:26:48",
                           "is_save_card": false,
                           "from_plugin": false,
-                          "product_details": {
-                            "title": [
-                              "Logitech K380",
-                              "Logitech M171 Wireless Optical Mouse"
-                            ],
-                            "name": [
-                              "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar",
-                              "Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)"
-                            ],
-                            "price": [
-                              10,
-                              10
-                            ],
-                            "qty": [
-                              1,
-                              1
-                            ],
-                            "more_details": ""
-                          },
+                          "product_details": "{\"title\":[\"Logitech K380\",\"Logitech M171 Wireless Optical Mouse\"],\"name\":[\"Logitech K380 \\/ Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\"],\"price\":[10,10],\"qty\":[1,1],\"more_details\":\"\"}",
                           "reference": "202210101202210101",
                           "total_paid_non_kwd": "20.000",
                           "total_price": "20.000",
                           "currency_type": "KWD",
                           "status": "done",
-                          "session_id": "de561c446f23ff03884dde2c81707219",
+                          "session_id": "cb0bb91a87311a60f6d7abf305f12535",
                           "error_url": "https://error.com",
                           "success_url": "https://upayments.com/en/",
-                          "redirect_url": "https://upayments.com/en/?payment_id=100412610000005799&result=CAPTURED&post_date=&tran_id=&ref=&track_id=9bf8387bd32d45dda56f6c1c009eca4f&auth=&order_id=9bf8387beea04c368be502649d3fcbc8&requested_order_id=202210101255255144669&refund_order_id=9bf8387beea04c368be502649d3fcbc8&payment_type=knet&invoice_id=5973181&transaction_date=2024-05-05 01:05:14&receipt_id=9bf8387beea04c368be502649d3fcbc8&trn_udf=User define data",
+                          "redirect_url": "https://upayments.com/en/?payment_id=100635210000000313&result=CAPTURED&post_date=1218&tran_id=635210001956898&ref=635210000016&track_id=01a286542e2f8742f2d611678d6e4399v2&auth=B42696&order_id=01a286542e2f8742f2d611678d6e4398&requested_order_id=202210101255255144669&refund_order_id=01a286542e2f8742f2d611678d6e4398&payment_type=knet&invoice_id=6135636&transaction_date=2026-12-18 02:12:26&receipt_id=01a286542e2f8742f2d611678d6e4398&trn_udf=User define data",
                           "notify_url": "https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216",
                           "notify_url_called": true,
-                          "notify_url_response": {
-                            "success": true,
-                            "message": "Success",
-                            "data": null
-                          },
-                          "whitelabled": true,
-                          "customer_id": 2962509,
+                          "notify_url_response": "{\"success\":true,\"message\":\"Success\",\"data\":null}",
+                          "whitelabled": false,
+                          "customer_id": 2978602,
                           "customer_unique_id": "2129879kjbljg767881",
                           "merchant_requested_order_id": "202210101255255144669",
                           "extra_merchants_data": null,
@@ -1354,11 +1332,20 @@
                           "is_paid_from_cc": false,
                           "is_from_nbk": false,
                           "customer_extra_data": "User define data",
-                          "created_at": "2024-05-05 13:14:01",
+                          "created_at": "2026-12-18 02:26:48",
+                          "gateway_source": "KNET",
+                          "gateway_response": {
+                            "result": "CAPTURED",
+                            "responseCode": null,
+                            "gatewayCode": "CAPTURED",
+                            "acquirerCode": null,
+                            "acquirerMessage": "CAPTURED",
+                            "gatewayRecommendation": null
+                          },
                           "customer": {
-                            "name": "customer name",
-                            "email": "none@none.com",
-                            "mobile_number": "99999999"
+                            "name": "John Smith",
+                            "email": "john.smith@example.com",
+                            "mobile_number": "+96512345678"
                           },
                           "authorize_invoices": null,
                           "isTerminalStatus": true
@@ -1607,14 +1594,8 @@
                       "status": true,
                       "message": "Response received successfully",
                       "data": {
-                        "refund": [
-                          {
-                            "order_id": "GWK9k2xbBN028ecb24c5572dg44ff28c2447404743020ee96524359g0eb121gg8971345c54",
-                            "is_refunded": true,
-                            "refunded_date": "2026-02-15 22:12:24",
-                            "status": "Completed"
-                          }
-                        ]
+                        "is_refunded": false,
+                        "refunded_date": null
                       }
                     }
                   }
@@ -1968,7 +1949,7 @@
             "in": "path",
             "schema": {
               "type": "string",
-              "default": "SESSION0002797232346L37730634L2"
+              "default": "01a286542e2f8742f2d611678d6e4399v2"
             },
             "required": true
           },

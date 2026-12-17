@@ -115,7 +115,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Knet charge type (**Fixed** or **Percentage**)
+        Knet charge type (**fixed** or **percentage**)
       </td>
     </tr>
 
@@ -151,7 +151,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        CC charge type (**Fixed** or **Percentage**)
+        CC charge type (**fixed** or **percentage**)
       </td>
     </tr>
 

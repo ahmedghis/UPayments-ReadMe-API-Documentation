@@ -966,6 +966,15 @@
                   "notifyUrl": {
                     "type": "string",
                     "default": "https://webhook.site/b2098235-3dc0-4ec2-b8dd-52983c51cae9"
+                  },
+                  "requireApproval": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "default": 0,
+                    "description": "1 = the refund needs approval; 0 = process directly."
                   }
                 }
               },
@@ -995,12 +1004,11 @@
                     "summary": "Created",
                     "value": {
                       "status": true,
-                      "message": "Refund approval request created successfully",
+                      "message": "Refund invoice generated successfully",
                       "data": {
-                        "orderId": "019a6d41a380ac23b432eed0b632e056",
-                        "refundOrderId": "019a6d41a380ac23b432eed0b632e056",
-                        "refundArn": "019a6d41a380ac23b432eed0b632e057v2",
-                        "refunRequestId": "REQ019a6d41a380ac23b432eed0b632e056"
+                        "orderId": "GWJ8qNlRAM01a286542e2f8742f2d611678d6e439801a286559ade5f4de3feafcd82f7dadc",
+                        "refundOrderId": "01a286559ade5f4de3feafcd82f7dadc",
+                        "refundArn": "01a286542e2f8742f2d611678d6e4399v2"
                       }
                     }
                   },

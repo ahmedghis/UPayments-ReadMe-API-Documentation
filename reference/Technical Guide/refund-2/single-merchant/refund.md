@@ -37,9 +37,9 @@ To successfully process a refund, your UPayments account must have a sufficient 
 
 Processing TimelinesOnce processed, funds are typically credited to the customer within the following windows:
 
-* K-NET: 1 working day.
+* K-NET: within 4 hours.
 
-* Cards (MPGS/Cybersource): Up to 10 working days.
+* Cards (MPGS/Cybersource): up to 14 days.
 
 #### Gateway Retention Limits
 
@@ -48,8 +48,8 @@ Refunds can only be requested for transactions within the following historical w
 | Payment Method     | Retention Period |
 | :----------------- | :--------------- |
 | K-NET              | 6 Months         |
-| MPGS               | 2 Years          |
-| Cybersource (CYBS) | 2 Years          |
+| MPGS               | No restriction   |
+| Cybersource (CYBS) | No restriction   |
 
 #### Cancellation Policy
 
@@ -58,7 +58,7 @@ Refunds can only be requested for transactions within the following historical w
 
 > 🚧 KNET refunds are done within 4 hours of refund initiation
 
-> 🚧 CC refunds are done within 2-3 business days.
+> 🚧 CC refunds are done within 14 days.
 
 | Input Parameter        | Type              | Length     | Description                                                                                                                             |
 | :--------------------- | :---------------- | :--------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
@@ -66,11 +66,11 @@ Refunds can only be requested for transactions within the following historical w
 | totalPrice             | float, mandatory  | 10,2       | Enter refund amount                                                                                                                     |
 | customerFirstName      | string, optional  | 255        | Pass the customer's first name                                                                                                          |
 | customerEmail          | string, optional  | 250        | Pass the customer's email                                                                                                               |
-| customerMobileNumber   | string, optional  | 10         | Pass the customer's mobile number                                                                                                       |
+| customerMobileNumber   | string, optional  | 15         | Pass the customer's mobile number                                                                                                       |
 | reference              | string, optional  | 255        | Pass order reference                                                                                                                    |
-| notifyUrl              | string, optional  | 255        | Pass notification URL                                                                                                                   |
-| requireApproval        | boolean, optional | true/false | Pass true if the Refund request needs to be approved.                                                                                   |
-| refundReason           | string, optional  | 255        | Pass the refund reason<br />**Note:** required only when requireApproval is true                                                        |
+| notifyUrl              | string, optional  | 250        | You will receive refund webhooks on this URL                                                                                                                   |
+| requireApproval        | integer, optional | 0 or 1     | Pass `1` if the refund request needs to be approved; `0` (default) processes it directly. |
+| refundReason           | string, optional  | 255        | Pass the refund reason<br />**Note:** required only when requireApproval is `1`                                                        |
 | refundFromMainMerchant | boolean, optional | true/false | Pass this field only for multimerchant Refund if you want to refund from the main merchant also not only the sub merchants              |
 
 # Request Model

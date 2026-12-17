@@ -329,7 +329,6 @@ Refer to the <Anchor target="_blank" href="https://developers.upayments.com/refe
 Multiple notifications can occur because:
 
 - Intermediate statuses, such as `AUTHENTICATION_INITIATED`, may be sent before the final payment status.
-- Network interruptions or unsuccessful webhook deliveries may result in notification retries.
 - Payment processing can involve asynchronous status updates.
 
 Merchants must implement idempotent webhook handling:
@@ -371,7 +370,7 @@ Yes. More than one partial refund can be created for a single transaction until 
 The published refund limits differ by payment method:
 
 - **KNET:** Refunds can be initiated up to 6 months after the original payment.
-- **Credit Cards:** The current policy does not specify the same 6-month restriction; refunds may be possible beyond 2 years, subject to transaction eligibility and acquiring-bank rules.
+- **Credit Cards:** There is no time restriction on card refunds.
 
 Merchants should confirm eligibility through the refund API and contact UPayments Support if a transaction is outside the expected period.
 
@@ -385,7 +384,7 @@ The merchant must top up the UPayments account balance before the refund can be 
 
 ### Will I receive a webhook notification after a refund is created?
 
-For the standard single-refund flow, merchants receive the immediate API response when the refund request is submitted; a separate refund-created webhook is not generally sent. Merchants should use the Refund Status API to check the final result.
+Yes. Pass a `notifyUrl` in the refund request (single, multi-merchant or bulk refund) and UPayments sends refund webhooks to that URL. You can also use the Refund Status API to check the result at any time.
 
 The Multi-Merchant Refund flow has its own request options and notification behaviour. Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/multi-merchant-refund">Multi-Merchant Refund API documentation</Anchor> for the supported `notifyUrl` configuration.
 
@@ -511,10 +510,10 @@ Refund requests are queued for batch processing. Batches are processed every 4 h
 
 ### How long does it take for a customer to receive refunded funds?
 
-The general refund-processing estimates currently published in the FAQ are:
+Refund processing times are:
 
-- **KNET:** Approximately 4 business days.
-- **Visa/Mastercard:** Up to a maximum of 14 days.
+- **KNET:** Within 4 hours.
+- **Visa/Mastercard:** Up to 14 days.
 
 Actual crediting times may vary depending on the payment method, issuing bank, and processing rules.
 

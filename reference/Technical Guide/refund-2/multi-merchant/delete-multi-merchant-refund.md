@@ -14,6 +14,8 @@ next:
   description: ''
 ---
 
+> ❗️ A multi-merchant refund can be deleted (cancelled) only while its status is **initiated**. Once it is refunded, it can't be cancelled.
+
 ## Required Headers
 
 Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.

@@ -49,7 +49,7 @@ Dispatches asynchronous refund processing jobs for all captured transactions mat
 | `refundReason`         | String  | Optional            | String                    | Reason for issuing the refund. Default: `"Bulk Reference initiated by the merchant - UAPI"`.                                                   |
 | `notifyUrl`            | String  | Optional            | URL, Max: 250             | Webhook URL to receive status notifications for refund transactions.                                                                           |
 | `customerEmail`        | String  | Optional            | Email, Max: 50            | Customer email address for refund records.                                                                                                     |
-| `customerMobileNumber` | String  | Optional            | Max: 12                   | Customer mobile number for refund records.                                                                                                     |
+| `customerMobileNumber` | String  | Optional            | Max: 15                   | Customer mobile number for refund records.                                                                                                     |
 | `customerName`         | String  | Optional            | String                    | Customer name for refund records.                                                                                                              |
 
 ### Business Rules & Validations

@@ -21,7 +21,7 @@ Required input parameters in  [charge request](https://developers.upayments.com/
 >
 > The `invoice_id` received in the response can be passed with [get-payment-status](https://developers.upayments.com/reference/checkpaymentstatus) API to fetch the transaction details of the respective invoice
 
-* Create Invoice feature does not work when the ExtraMerchantsData parameter is used and has any value
+* Create Invoice feature does not work when the `extraMerchantData` parameter is used and has any value
 * `notificationType` is mandatory while using this feature
 
 > 🚧 Note

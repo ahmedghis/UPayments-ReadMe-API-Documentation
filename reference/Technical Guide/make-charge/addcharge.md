@@ -525,7 +525,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        object, optional
+        array of objects, optional
       </td>
 
       <td>
@@ -533,7 +533,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-
+        One object per sub-merchant. The sum of all `extraMerchantData[].amount` values must equal `order.amount`, otherwise the API returns HTTP 422.
       </td>
     </tr>
 

@@ -46,7 +46,7 @@ Whether you're managing a marketplace, food delivery app, or service platform, t
 
 ## How It Works
 
-To enable multi-merchant functionality, include the `"ExtraMerchantsData"` array in your [Add Charge](https://developers.upayments.com/reference/addcharge) request. This array defines sub-merchant information, allocation amounts, and fee structures.
+To enable multi-merchant functionality, include the `extraMerchantData` array in your [Add Charge](https://developers.upayments.com/reference/addcharge) request. This array defines sub-merchant information, allocation amounts, and fee structures.
 
 Example use cases:
 

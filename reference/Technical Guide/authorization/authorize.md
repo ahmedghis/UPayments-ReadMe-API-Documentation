@@ -1,7 +1,7 @@
 ---
 api:
-  file: sandbox-api-base-urlV2.2.json
-  operationId: post_authorize
+  file: upayments-api.json
+  operationId: authorize
 hidden: false
 link:
   new_tab: false

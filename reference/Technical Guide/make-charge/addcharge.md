@@ -1,6 +1,6 @@
 ---
 api:
-  file: upayment-api-documentation-6.json
+  file: upayments-api.json
   operationId: addCharge
 hidden: false
 metadata:

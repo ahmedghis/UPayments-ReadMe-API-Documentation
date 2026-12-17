@@ -4,7 +4,7 @@ excerpt: >-
   The rate-limited Check Payment Button Availability endpoint provides
   whitelabel API users with the current status of all enabled payment options.
 api:
-  file: sandbox-api-base-url.json
+  file: upayments-api.json
   operationId: paymentbuttonavailabilitystatus
 deprecated: false
 hidden: false

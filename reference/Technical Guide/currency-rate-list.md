@@ -5,7 +5,7 @@ excerpt: >-
   currencies. Using the get-currency-rate-list API, you can get KWD rate for the
   currency you want to process.
 api:
-  file: sandbox-api-base-url.json
+  file: upayments-api.json
   operationId: currency-rate-list
 deprecated: false
 hidden: false

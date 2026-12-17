@@ -1,6 +1,6 @@
 ---
 api:
-  file: sandbox-api-base-url.json
+  file: upayments-api.json
   operationId: refund
 hidden: false
 metadata:

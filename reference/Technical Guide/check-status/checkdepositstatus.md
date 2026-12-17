@@ -4,7 +4,7 @@ excerpt: >-
   This API allows you to retrieve the deposit status of a transaction using the
   trackId obtained from a successful payment.
 api:
-  file: sandbox-api-base-url.json
+  file: upayments-api.json
   operationId: checkdepositstatus
 deprecated: false
 hidden: false

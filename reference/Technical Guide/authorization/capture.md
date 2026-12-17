@@ -1,7 +1,7 @@
 ---
 api:
-  file: sandbox-api-base-url.json
-  operationId: get_new-endpoint-1
+  file: upayments-api.json
+  operationId: captureAuthorization
 hidden: false
 metadata:
   robots: index

@@ -355,6 +355,24 @@ The request is a POST request with the following parameters:
 
     <tr>
       <td>
+        tokens.creditCard
+      </td>
+
+      <td>
+        string, optional
+      </td>
+
+      <td>
+        25
+      </td>
+
+      <td>
+        Whitelabel only. Pass the saved card token (from [Retrieve Cards](https://developers.upayments.com/reference/retrievecustomercards)) to charge a saved card. Use with `paymentGateway.src` = **cc** and send `tokens.customerUniqueToken` as well. See the [Whitelabel](https://developers.upayments.com/reference/whitelabel) saved-card example.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
         reference
       </td>
 

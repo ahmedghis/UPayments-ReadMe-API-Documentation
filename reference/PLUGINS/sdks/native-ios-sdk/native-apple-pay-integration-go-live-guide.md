@@ -1,5 +1,5 @@
 ---
-title: Go-Live Guide
+title: Native Apple Pay Go-Live Guide
 excerpt: >-
   Follow the steps below to integrate, exchange certificates, test, and go live
   with Native Apple Pay (iOS).
@@ -10,7 +10,7 @@ metadata:
 ---
 ### 1. iOS Integration
 
-1. Review the [uInterface-iOS documentation](https://github.com/upaymentskwt/uInterface-iOS) and complete the integration steps on your side.
+1. Complete the [Native iOS Integration](https://developers.upayments.com/reference/native-ios-integration) steps on your side (see also the [uInterface-iOS documentation](https://github.com/upaymentskwt/uInterface-iOS)).
 2. Once your integration is ready, notify our team so we can schedule a certificate exchange and testing session.
 
 ### 2. Certificate Exchange Session

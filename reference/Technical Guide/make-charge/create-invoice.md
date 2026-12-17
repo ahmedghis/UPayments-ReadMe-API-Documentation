@@ -10,6 +10,19 @@ metadata:
 next:
   description: ''
 ---
+
+## Required Headers
+
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
+
 Using the [charge request](https://developers.upayments.com/reference/addcharge) API, you can create UPay invoices from your application (which could include an ERP, e-commerce, or any other external platform) and send them as a payment link to your end customers and cardholders.
 
 Required input parameters in  [charge request](https://developers.upayments.com/reference/addcharge)

@@ -14,11 +14,17 @@ next:
 
 Overview
 
-<Callout icon="📘" theme="info">
-  ### Request Header
+## Required Headers
 
-  Add "Authorization": "Bearer \{Token\}" to the request header.
-</Callout>
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
 
 ## Request Model
 

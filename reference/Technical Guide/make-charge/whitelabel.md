@@ -10,6 +10,19 @@ metadata:
 next:
   description: ''
 ---
+
+## Required Headers
+
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
+
 The Whitelabel Charge API allows merchants to fully integrate UPayments’ payment capabilities into their own website or mobile application while maintaining complete control over the checkout experience. Instead of redirecting customers to a hosted payment page, you collect payment details within your own UI and securely pass the required data to UPayments for processing.
 
 This API is designed for businesses that want a seamless, on-brand checkout flow with maximum customization. By handling your own payment interface, you can tailor the design, layout, and user experience while leveraging UPayments’ backend infrastructure, payment processing, and multi-method support. The Whitelabel API is ideal for advanced integrations where maintaining a unified customer journey is a top priority.

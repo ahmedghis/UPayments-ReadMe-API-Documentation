@@ -128,9 +128,11 @@ The response will return a `refundPayload `object containing the IBANs for each 
 
 ## Step 2:
 
-If `isMultiVendorRefund `is true, call create-multivendor-refund API and pass the refund payload that was received in the single refund response
+If `isMultivendorRefund` is true in the single refund response, call the create-multivendor-refund API and pass the refund payload that was received in that response.
 
-The request is a POST request with the following parameters:
+**Endpoint:** `POST https://sandboxapi.upayments.com/api/v1/create-multivendor-refund` (production: `POST https://uapi.upayments.com/api/v1/create-multivendor-refund`)
+
+The request takes the following parameters:
 
 | Input Parameter               | Type              | Length | Description                                                                                                                                              |
 | :---------------------------- | :---------------- | :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |

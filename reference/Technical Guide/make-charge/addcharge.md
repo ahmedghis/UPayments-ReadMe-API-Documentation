@@ -521,7 +521,7 @@ The request is a POST request with the following parameters:
 
     <tr>
       <td>
-        [extraMerchantData](https://developers.upayments.com/reference/multi-vendor-api)
+        [extraMerchantData](https://developers.upayments.com/reference/multi-merchant-api)
       </td>
 
       <td>
@@ -774,5 +774,5 @@ The request is a POST request with the following parameters:
 1. [Whitelabel](https://developers.upayments.com/reference/whitelabel)
 2. [Non-Whitelabel](https://developers.upayments.com/reference/non-whitelabel)
 3. [With Retrieving Saved Cards](https://developers.upayments.com/reference/retrieve-saved-cards)
-4. [Multi-merchant](https://developers.upayments.com/reference/multi-vendor-api)
+4. [Multi-merchant](https://developers.upayments.com/reference/multi-merchant-api)
 5. [Create Invoice](https://developers.upayments.com/reference/create-invoice)

@@ -17,10 +17,10 @@ The request is a POST request with the following parameters:
 
 | Input Parameter    | Type              | Length | Description                                                                                                                             |
 | :----------------- | :---------------- | :----- | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| generatedInvoiceId | string, mandatory | 255    | Pass Generated Invoice Id received in [Create Multi Vendor Refund](https://developers.upayments.com/reference/multi-vendor-refund) API. |
-| orderId            | string, mandatory | 255    | Pass Order Id received in [Create Multi Vendor Refund](https://developers.upayments.com/reference/multi-vendor-refund) API.             |
-| refundOrderId      | string, mandatory | 255    | Pass Refund Order Id received in [Create Multi Vendor Refund](https://developers.upayments.com/reference/multi-vendor-refund) API.      |
-| refundArn          | string, mandatory | 255    | Pass Refund Arn received in [Create Multi Vendor Refund](https://developers.upayments.com/reference/multi-vendor-refund) API.           |
+| generatedInvoiceId | string, mandatory | 255    | Pass Generated Invoice Id received in [Create Multi Vendor Refund](https://developers.upayments.com/reference/multi-merchant-refund) API. |
+| orderId            | string, mandatory | 255    | Pass Order Id received in [Create Multi Vendor Refund](https://developers.upayments.com/reference/multi-merchant-refund) API.             |
+| refundOrderId      | string, mandatory | 255    | Pass Refund Order Id received in [Create Multi Vendor Refund](https://developers.upayments.com/reference/multi-merchant-refund) API.      |
+| refundArn          | string, mandatory | 255    | Pass Refund Arn received in [Create Multi Vendor Refund](https://developers.upayments.com/reference/multi-merchant-refund) API.           |
 
 # Request Model
 

@@ -97,7 +97,7 @@ Allow returning customers to check out faster with saved payment methods:
 
 ## 🧾 More API Capabilities
 
-* **[Multi-merchant API](https://developers.upayments.com/reference/multi-vendor-api)** — Perfect for marketplaces and platforms managing multiple merchants.
+* **[Multi-merchant API](https://developers.upayments.com/reference/multi-merchant-api)** — Perfect for marketplaces and platforms managing multiple merchants.
 * **[Create Invoice or Payment Link](https://developers.upayments.com/reference/create-invoice)** — Easily generate one-time payment links.
 
 ***

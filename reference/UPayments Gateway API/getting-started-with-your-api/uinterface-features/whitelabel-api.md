@@ -33,7 +33,7 @@ The **Non-Whitelabeled API** allows merchants to redirect customers to a payment
 <Callout icon="💡" theme="default">
   ### To enable or manage payment methods, refer to the
 
-  [Enable Payment Methods](https://developers.upayments.com/reference/enable-payment-methods) guide.
+  [Enable Payment Methods](https://developers.upayments.com/reference/payment-methods) guide.
 </Callout>
 
 ![Non-Whitelabel Example](https://files.readme.io/a73fe3f-image.png)

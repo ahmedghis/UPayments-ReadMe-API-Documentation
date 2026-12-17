@@ -42,7 +42,7 @@ The request is a POST request with the following parameters:
   <tbody>
     <tr>
       <td>
-        [customerUniqueToken](https://uint.readme.io/reference/createcustomeruniquetoken)
+        [customerUniqueToken](https://developers.upayments.com/reference/createcustomeruniquetoken)
       </td>
 
       <td>

@@ -71,4 +71,4 @@ Before using the Multi-Merchant API:
 
 ## Steps to Implement
 
-Please visit [Multimerchant API documentation](https://developers.upayments.com/reference/multi-vendor-api)
+Please visit [Multimerchant API documentation](https://developers.upayments.com/reference/multi-merchant-api)

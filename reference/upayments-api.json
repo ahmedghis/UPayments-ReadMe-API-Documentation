@@ -1978,7 +1978,7 @@
               "application/json": {
                 "examples": {
                   "Result": {
-                    "value": "{\n    \"status\": true,\n    \"message\": \"Response received successfully\",\n    \"data\": {\n        \"transaction\": {\n            \"deposited\": true,\n            \"deposited_date\": \"2022-03-29 13:25:22\",\n            \"invoice_url\": \"https://sandboxapi.upayments.com/gLOvgAjE8j\"\n        }\n    }\n}"
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Response received successfully\",\n    \"data\": {\n        \"transaction\": {\n            \"deposited\": true,\n            \"deposited_date\": \"2022-03-29 13:25:22\",\n            \"invoice_url\": \"https://sandbox-uinvoice.upayments.com/gLOvgAjE8j\"\n        }\n    }\n}"
                   }
                 },
                 "schema": {
@@ -2010,7 +2010,7 @@
                             },
                             "invoice_url": {
                               "type": "string",
-                              "example": "https://sandboxapi.upayments.com/gLOvgAjE8j"
+                              "example": "https://sandbox-uinvoice.upayments.com/gLOvgAjE8j"
                             }
                           }
                         }

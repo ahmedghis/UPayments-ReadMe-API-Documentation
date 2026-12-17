@@ -280,7 +280,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        11 (maximum)
+        14 (maximum)
       </td>
 
       <td>
@@ -514,15 +514,15 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        number, mandatory
+        string, mandatory
       </td>
 
       <td>
-        10
+        15
       </td>
 
       <td>
-        Pass customer phone number here. If **notificationType = mobile** customer will receive the payment sms on this mobile number.
+        Pass customer phone number here, including the country code prefixed with + and digits only (e.g. +96512345678). If **notificationType = sms** or **all**, the customer will receive the payment SMS on this mobile number.
       </td>
     </tr>
 

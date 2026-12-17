@@ -657,7 +657,9 @@ Merchants requiring multi-currency processing must ensure the feature is enabled
 
 #### How do I resolve the issue where UPayments does not appear or function with the new WooCommerce Checkout Block?
 
-The UPayments WooCommerce plugin may not be natively supported by the new WooCommerce Checkout Block experience in some plugin versions or configurations. A common workaround is to use the classic WooCommerce checkout shortcode:
+The latest UPayments WooCommerce plugin supports the WooCommerce Checkout Block (WooCommerce 8.3+) for standard product orders. See <Anchor target="_blank" href="https://developers.upayments.com/reference/woocommerce-core-block-checkout-support">Core Block Checkout Support</Anchor>. First update to the latest plugin version.
+
+Use the classic checkout shortcode instead if you sell subscriptions (Auto Deduction), if your checkout is heavily customised, or if UPayments still does not appear in the Checkout Block:
 
 1. Open the WordPress Admin Dashboard.
 2. Navigate to **Pages → Checkout → Edit**.

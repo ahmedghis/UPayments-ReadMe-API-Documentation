@@ -68,7 +68,7 @@ Send these headers with every request. See [HMAC Authentication](https://develop
           "active": false
         },
         {
-          "url": "https://apiv2api.upayments.com/api/v1/fetch-bulk-refund-by-reference?page=1",
+          "url": "https://sandboxapi.upayments.com/api/v1/fetch-bulk-refund-by-reference?page=1",
           "label": "1",
           "active": true
         },

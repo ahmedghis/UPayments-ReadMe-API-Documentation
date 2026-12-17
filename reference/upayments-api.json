@@ -1681,7 +1681,7 @@
           "code-samples": [
             {
               "language": "text",
-              "code": "https://apiv2api.upayments.com/api/v1/check-refund/9c7cf29bc74e46feabbff746da2eae57v2"
+              "code": "https://sandboxapi.upayments.com/api/v1/check-refund/9c7cf29bc74e46feabbff746da2eae57v2"
             }
           ],
           "samples-languages": [
@@ -2201,7 +2201,7 @@
                           "from": 1,
                           "to": 5,
                           "total": 5,
-                          "path": "http://apiv2api.upayments.com/api/v1/reports/sales",
+                          "path": "https://sandboxapi.upayments.com/api/v1/reports/sales",
                           "links": [
                             {
                               "url": null,
@@ -2209,7 +2209,7 @@
                               "active": false
                             },
                             {
-                              "url": "http://apiv2api.upayments.com/api/v1/reports/sales?page=1",
+                              "url": "https://sandboxapi.upayments.com/api/v1/reports/sales?page=1",
                               "label": "1",
                               "active": true
                             },
@@ -2541,7 +2541,7 @@
                             },
                             "path": {
                               "type": "string",
-                              "example": "http://apiv2api.upayments.com/api/v1/reports/sales"
+                              "example": "https://sandboxapi.upayments.com/api/v1/reports/sales"
                             },
                             "links": {
                               "type": "array",

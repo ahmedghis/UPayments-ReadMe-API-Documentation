@@ -349,7 +349,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Pass customer unique token here. you will get [saved card](https://developers.upayments.com/reference/createtokenfromcard) on payment page.
+        Pass customer unique token here. you will get [saved cards](https://developers.upayments.com/reference/retrievecustomercards) on payment page.
       </td>
     </tr>
 

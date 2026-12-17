@@ -92,7 +92,7 @@ UInterfaceV2 goes beyond basic payments, offering tools that help you manage pos
 Allow returning customers to check out faster with saved payment methods:
 
 * [Create Customer Token](https://developers.upayments.com/reference/createcustomeruniquetoken)
-* [Add Card to Token](https://developers.upayments.com/reference/createtokenfromcard)
+* [Add Card to Token](https://developers.upayments.com/reference/addcard)
 * [Retrieve Saved Cards](https://developers.upayments.com/reference/retrievecustomercards)
 
 ## 🧾 More API Capabilities

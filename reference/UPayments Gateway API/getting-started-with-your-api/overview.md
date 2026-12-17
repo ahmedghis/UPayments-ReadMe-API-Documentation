@@ -92,12 +92,12 @@ UInterfaceV2 goes beyond basic payments, offering tools that help you manage pos
 Allow returning customers to check out faster with saved payment methods:
 
 * [Create Customer Token](https://developers.upayments.com/reference/createcustomeruniquetoken)
-* [Add Card to Token](https://developers.upayments.com/reference/createtokenfromcard)
+* [Add Card to Token](https://developers.upayments.com/reference/addcard)
 * [Retrieve Saved Cards](https://developers.upayments.com/reference/retrievecustomercards)
 
 ## 🧾 More API Capabilities
 
-* **[Multi-merchant API](https://developers.upayments.com/reference/multi-vendor-api)** — Perfect for marketplaces and platforms managing multiple merchants.
+* **[Multi-merchant API](https://developers.upayments.com/reference/multi-merchant-api)** — Perfect for marketplaces and platforms managing multiple merchants.
 * **[Create Invoice or Payment Link](https://developers.upayments.com/reference/create-invoice)** — Easily generate one-time payment links.
 
 ***
@@ -117,8 +117,8 @@ To access your production API token:
 * Or retrieve it from your Merchant Dashboard:
 
   1. [Login](https://my.upayments.com/auth/login) to your UPayments account  
-  2. Go to the **Payment Gateway** section  
-  3. Access your credentials via the [Gateway Details Page](https://my.upayments.com/api-service/plans)  
+  2. Open **Payment Gateway Details** in the side menu ([Payment Gateway Details](https://my.upayments.com/api-service/plans))  
+  3. Copy your credentials from the **Merchant API Detail** section: **Non-whitelabeled API Key**, **Whitelabeled API Key** and **Secret Key (HMAC)**  
 
 ![API Access Screenshot](https://files.readme.io/3f25fed082fffd1c486c4fce49c6cd1b93cba429c60f780a250f79521a5264de-my.upayments.com_api-service_plans.png)
 

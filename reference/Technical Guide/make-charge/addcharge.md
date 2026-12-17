@@ -1,6 +1,6 @@
 ---
 api:
-  file: upayment-api-documentation-6.json
+  file: upayments-api.json
   operationId: addCharge
 hidden: false
 metadata:
@@ -14,11 +14,17 @@ next:
 
 Overview
 
-<Callout icon="📘" theme="info">
-  ### Request Header
+## Required Headers
 
-  Add "Authorization": "Bearer \{Token\}" to the request header.
-</Callout>
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
 
 ## Request Model
 
@@ -349,7 +355,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Pass customer unique token here. you will get [saved card](https://developers.upayments.com/reference/createtokenfromcard) on payment page.
+        Pass customer unique token here. you will get [saved cards](https://developers.upayments.com/reference/retrievecustomercards) on payment page.
       </td>
     </tr>
 
@@ -521,7 +527,7 @@ The request is a POST request with the following parameters:
 
     <tr>
       <td>
-        [extraMerchantData](https://developers.upayments.com/reference/multi-vendor-api)
+        [extraMerchantData](https://developers.upayments.com/reference/multi-merchant-api)
       </td>
 
       <td>
@@ -774,5 +780,5 @@ The request is a POST request with the following parameters:
 1. [Whitelabel](https://developers.upayments.com/reference/whitelabel)
 2. [Non-Whitelabel](https://developers.upayments.com/reference/non-whitelabel)
 3. [With Retrieving Saved Cards](https://developers.upayments.com/reference/retrieve-saved-cards)
-4. [Multi-merchant](https://developers.upayments.com/reference/multi-vendor-api)
+4. [Multi-merchant](https://developers.upayments.com/reference/multi-merchant-api)
 5. [Create Invoice](https://developers.upayments.com/reference/create-invoice)

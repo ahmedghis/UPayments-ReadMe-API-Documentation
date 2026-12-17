@@ -1,7 +1,7 @@
 ---
 api:
-  file: sandbox-api-base-urlV2.2.json
-  operationId: post_authorize
+  file: upayments-api.json
+  operationId: authorize
 hidden: false
 link:
   new_tab: false
@@ -16,6 +16,19 @@ next:
       title: Void
       type: endpoint
 ---
+
+## Required Headers
+
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
+
 ## Request Model
 
 The request is a POST request with the following parameters:

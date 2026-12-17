@@ -1,6 +1,6 @@
 ---
 api:
-  file: upayment-api-documentation-6.json
+  file: upayments-api.json
   operationId: AutoDeduct
 deprecated: false
 hidden: false
@@ -11,9 +11,17 @@ metadata:
 next:
   description: ''
 ---
-> 📘 Request Header
->
-> Add "Authorization": "Bearer \{Token}" to the request header.
+## Required Headers
+
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
 
 ## Request Model
 
@@ -290,7 +298,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        Pass customer unique token here. you will get [saved card](https://developers.upayments.com/reference/createtokenfromcard) on payment page.
+        Pass customer unique token here. you will get [saved cards](https://developers.upayments.com/reference/retrievecustomercards) on payment page.
       </td>
     </tr>
 

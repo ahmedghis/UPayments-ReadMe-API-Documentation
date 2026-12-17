@@ -43,8 +43,8 @@ next:
 ### How do I get my Merchant ID and API credentials from the UPayments Dashboard?
 
 1. Log in to the UPayments Dashboard.
-2. Open the **Payment Gateway Details** page.
-3. Retrieve the credentials required for your integration, such as your Merchant ID, API Key, and HMAC Secret Key. HMAC authentication is required for all authenticated API requests.
+2. Open **Payment Gateway Details** in the side menu ([Payment Gateway Details](https://my.upayments.com/api-service/plans)).
+3. In the **Merchant API Detail** section, copy the credentials required for your integration, such as your Merchant ID, API Key, and HMAC Secret Key. HMAC authentication is required for all authenticated API requests.
 
 Keep your API credentials confidential. Never expose the API Key or HMAC Secret Key in a browser, mobile application, or other client-side code. Store server-side secrets in environment variables or a secure secrets manager.
 
@@ -433,7 +433,7 @@ No custom coding is required when using the supported official UPayments plugins
 
 - **WooCommerce:** Update the official UPayments plugin to version **3.2.0 or later**.
 - **Shopify:** Update the official UPayments application to the latest supported version.
-- Retrieve the API Key and HMAC Secret Key from the **Payment Gateway Details** page in the UPayments Dashboard and enter the credentials in the plugin or application settings where requested.
+- Retrieve the API Key and HMAC Secret Key from **Payment Gateway Details → Merchant API Detail** in the UPayments Dashboard and enter the credentials in the plugin or application settings where requested.
 
 The supported plugin or application handles HMAC signature generation for the merchant.
 
@@ -683,7 +683,7 @@ Enable plugin auto-updates where possible so that the store receives supported f
 
 #### Do WooCommerce merchants need custom development to implement HMAC authentication?
 
-No. Merchants using the official UPayments WooCommerce plugin do not need to implement HMAC signing themselves. Update the plugin to version **3.2.0 or later** and enter the API Key and HMAC Secret Key from the **Payment Gateway Details** page in the UPayments Dashboard in the plugin settings.
+No. Merchants using the official UPayments WooCommerce plugin do not need to implement HMAC signing themselves. Update the plugin to version **3.2.0 or later** and enter the API Key and HMAC Secret Key from **Payment Gateway Details → Merchant API Detail** in the UPayments Dashboard in the plugin settings.
 
 #### What causes the WooCommerce checkout error "Sorry, it seems that there are no available payment methods" or "Not a valid API request"?
 
@@ -719,7 +719,7 @@ This depends on the integration mode:
 
 #### Do Shopify merchants need custom development to implement HMAC authentication?
 
-No custom HMAC development is required when using the official supported UPayments Shopify application. Update the application to the latest supported version and enter the API Key and HMAC Secret Key from the **Payment Gateway Details** page in the UPayments Dashboard in the application settings where requested.
+No custom HMAC development is required when using the official supported UPayments Shopify application. Update the application to the latest supported version and enter the API Key and HMAC Secret Key from **Payment Gateway Details → Merchant API Detail** in the UPayments Dashboard in the application settings where requested.
 
 #### How can Shopify merchants force the hosted payment page to display in Arabic?
 

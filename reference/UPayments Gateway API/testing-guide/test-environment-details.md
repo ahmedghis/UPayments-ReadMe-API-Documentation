@@ -54,8 +54,9 @@ To get started with test payments (from Postman), follow the steps below
 
 Endpoint to create a payment request: `https://sandboxapi.upayments.com/api/v1/charge`
 
-1. In the **Header,** add **Accept: application/json**
+1. In the **Headers**, add **Accept: application/json** and **Content-Type: application/json**
 2. Go to **Authorization** -> Pass the API Token in '**Bearer Token**'
+3. Sign every request with HMAC: add `X-Signature` and `X-Timestamp` headers with empty values, then add the pre-request script from [HMAC Authentication → Testing with Postman](https://developers.upayments.com/reference/hmac-authentication#testing-with-postman). It fills both headers automatically.
 
 <Callout icon="📘" theme="info">
   ### Test API Keys (Bearer Token)
@@ -75,7 +76,7 @@ Endpoint to create a payment request: `https://sandboxapi.upayments.com/api/v1/c
   **Secret Key:&#x20;**&#x73;k_test_01a0a4b450b4c4738b586d7f33134d44
 </Callout>
 
-3. In the **Body**, copy and paste the sample code from '[Create a payment request](https://developers.upayments.com/reference/addcharge)' page using the copy icon. If the sample code works fine, replace the it with your own code or request to generate a new payment request.
+4. In the **Body**, copy and paste the sample code from '[Create a payment request](https://developers.upayments.com/reference/addcharge)' page using the copy icon. If the sample code works fine, replace the it with your own code or request to generate a new payment request.
 
 
 <Image src="https://files.readme.io/ab5d21a-image.png" align="center" width="50% " border={true} />
@@ -86,7 +87,7 @@ If the sample code works fine, replace the it with your own code or request to g
 <Callout icon="📘" theme="info">
   ### Production API Keys
 
-  Contact [support@upayments.com](support@upayments.com) or [+965 1809888](https://wa.me/9651809888) for the Production API keys (Bearer Token),
+  Your production API keys and Secret Key (HMAC) are in the UPayments Dashboard under <Anchor target="_blank" href="https://my.upayments.com/api-service/plans">Payment Gateway Details</Anchor> → **Merchant API Detail**. If you can't see them, contact [support@upayments.com](mailto:support@upayments.com) or [+965 1809888](https://wa.me/9651809888).
 </Callout>
 
 **Passing Non Whitelabel API Token**

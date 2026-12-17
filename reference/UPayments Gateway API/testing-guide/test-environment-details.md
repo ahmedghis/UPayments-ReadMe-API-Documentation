@@ -86,7 +86,7 @@ If the sample code works fine, replace the it with your own code or request to g
 <Callout icon="📘" theme="info">
   ### Production API Keys
 
-  Contact [support@upayments.com](support@upayments.com) or [+965 1809888](https://wa.me/9651809888) for the Production API keys (Bearer Token),
+  Your production API keys and Secret Key (HMAC) are in the UPayments Dashboard under <Anchor target="_blank" href="https://my.upayments.com/api-service/plans">Payment Gateway Details</Anchor> → **Merchant API Detail**. If you can't see them, contact [support@upayments.com](mailto:support@upayments.com) or [+965 1809888](https://wa.me/9651809888).
 </Callout>
 
 **Passing Non Whitelabel API Token**

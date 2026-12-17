@@ -117,8 +117,8 @@ To access your production API token:
 * Or retrieve it from your Merchant Dashboard:
 
   1. [Login](https://my.upayments.com/auth/login) to your UPayments account  
-  2. Go to the **Payment Gateway** section  
-  3. Access your credentials via the [Gateway Details Page](https://my.upayments.com/api-service/plans)  
+  2. Open **Payment Gateway Details** in the side menu ([Payment Gateway Details](https://my.upayments.com/api-service/plans))  
+  3. Copy your credentials from the **Merchant API Detail** section: **Non-whitelabeled API Key**, **Whitelabeled API Key** and **Secret Key (HMAC)**  
 
 ![API Access Screenshot](https://files.readme.io/3f25fed082fffd1c486c4fce49c6cd1b93cba429c60f780a250f79521a5264de-my.upayments.com_api-service_plans.png)
 

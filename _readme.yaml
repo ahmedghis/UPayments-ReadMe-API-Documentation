@@ -1,6 +1,16 @@
 navigation:
   - kind: version
     name: Version
+  - kind: reference
+    directory: reference
+    name: API Reference
+    icon: far fa-code-simple
+  - kind: changelog
+    name: Changelog
+    icon: far fa-bullhorn
+  - kind: custom_pages
+    slug: contact-upayments
+    name: Contact UPayments
   - kind: guide
     directory: docs
     name: Guides
@@ -11,17 +21,7 @@ navigation:
     name: Recipes
     hidden: true
     icon: far fa-flask
-  - kind: reference
-    directory: reference
-    name: API Reference
-    icon: far fa-code-simple
-  - kind: changelog
-    name: Changelog
-    icon: far fa-bullhorn
   - kind: discuss
     name: Discussions
     hidden: true
     icon: far fa-comments
-  - kind: custom_pages
-    slug: contact-upayments
-    name: Contact UPayments

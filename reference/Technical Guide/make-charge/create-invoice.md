@@ -73,7 +73,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        object, optional
+        array of objects, optional
       </td>
 
       <td>
@@ -347,7 +347,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        boolean, mandatory
+        boolean, optional
       </td>
 
       <td>
@@ -355,7 +355,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        "true" or "false" to indicate if the customer wants to save the card or not
+        Set to `true` to let the customer save the card on the invoice payment page. Use together with `tokens.customerUniqueToken`.
       </td>
     </tr>
 
@@ -365,7 +365,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        object, mandatory
+        object, optional
       </td>
 
       <td>
@@ -405,11 +405,11 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        8 (minimum)
+        8–18
       </td>
 
       <td>
-        Pass customer unique token here. you will get [saved cards](https://developers.upayments.com/reference/retrievecustomercards) on payment page.
+        Send this to show the customer their saved cards and let them save a new card. Integer of 8 to 18 digits; use **exactly 8 digits** if you want to use [KFAST](https://developers.upayments.com/reference/kfast-save-card). Create it first with [Create Customer Unique Token](https://developers.upayments.com/reference/createcustomeruniquetoken).
       </td>
     </tr>
 
@@ -419,7 +419,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        object
+        object, mandatory
       </td>
 
       <td>
@@ -477,7 +477,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        150
+        50
       </td>
 
       <td>

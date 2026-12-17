@@ -645,15 +645,26 @@
                   "generatedInvoiceId": {
                     "type": "string",
                     "default": "WVIwcXlvQndhcQ=="
+                  },
+                  "refundArn": {
+                    "type": "string",
+                    "default": "20230613132906948529208806612"
                   }
-                }
+                },
+                "required": [
+                  "generatedInvoiceId",
+                  "orderId",
+                  "refundOrderId",
+                  "refundArn"
+                ]
               },
               "examples": {
                 "Request Example": {
                   "value": {
                     "orderId": "Zl1a64XJx3mv1GZnrG2l1670058921116463366638b13a9ef214rjSUPbzflGBK955Z6dh45W2ptuOyqkVd",
                     "refundOrderId": "rjSUPbzflGBK955Z6dh45W2ptuOyqkVd",
-                    "generatedInvoiceId": "WVIwcXlvQndhcQ=="
+                    "generatedInvoiceId": "WVIwcXlvQndhcQ==",
+                    "refundArn": "20230613132906948529208806612"
                   }
                 }
               }

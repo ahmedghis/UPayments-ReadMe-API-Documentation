@@ -44,7 +44,7 @@ next:
 
 1. Log in to the UPayments Dashboard.
 2. Open the **Payment Gateway Details** page.
-3. Retrieve the credentials required for your integration, such as your Merchant ID, API Key, and HMAC Secret Key (where HMAC authentication is enabled for your account).
+3. Retrieve the credentials required for your integration, such as your Merchant ID, API Key, and HMAC Secret Key. HMAC authentication is required for all authenticated API requests.
 
 Keep your API credentials confidential. Never expose the API Key or HMAC Secret Key in a browser, mobile application, or other client-side code. Store server-side secrets in environment variables or a secure secrets manager.
 
@@ -91,7 +91,7 @@ Accept: application/json
 Content-Type: application/json
 ```
 
-Also verify that the Bearer API Key belongs to the correct merchant account and environment, and that all required authentication headers are present when HMAC authentication is enabled.
+Also verify that the Bearer API Key belongs to the correct merchant account and environment, and that all required authentication headers (`Authorization`, `X-Timestamp` and `X-Signature`) are present.
 
 ***
 
@@ -419,7 +419,7 @@ For webhook processing, merchants must also make their notification handler idem
 
 ### Can I reuse my Magento module credentials for direct API calls?
 
-Yes. The API credentials used for a Magento integration can also be used for direct server-to-server API calls, provided that the credentials belong to the correct merchant account and environment. Requests must include the required Bearer token authentication and any additional HMAC headers required for the account.
+Yes. The API credentials used for a Magento integration can also be used for direct server-to-server API calls, provided that the credentials belong to the correct merchant account and environment. Requests must include the Bearer token and the HMAC headers (`X-Timestamp` and `X-Signature`), which are required for all authenticated API requests.
 
 ### How are webhooks secured?
 
@@ -657,7 +657,9 @@ Merchants requiring multi-currency processing must ensure the feature is enabled
 
 #### How do I resolve the issue where UPayments does not appear or function with the new WooCommerce Checkout Block?
 
-The UPayments WooCommerce plugin may not be natively supported by the new WooCommerce Checkout Block experience in some plugin versions or configurations. A common workaround is to use the classic WooCommerce checkout shortcode:
+The latest UPayments WooCommerce plugin supports the WooCommerce Checkout Block (WooCommerce 8.3+) for standard product orders. See <Anchor target="_blank" href="https://developers.upayments.com/reference/woocommerce-core-block-checkout-support">Core Block Checkout Support</Anchor>. First update to the latest plugin version.
+
+Use the classic checkout shortcode instead if you sell subscriptions (Auto Deduction), if your checkout is heavily customised, or if UPayments still does not appear in the Checkout Block:
 
 1. Open the WordPress Admin Dashboard.
 2. Navigate to **Pages → Checkout → Edit**.

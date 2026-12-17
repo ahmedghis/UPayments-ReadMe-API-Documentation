@@ -33,9 +33,9 @@ next:
 
 ## Steps to Enable Multi-merchant API
 
-1. **Using the Multi-merchant API**<br />To activate the multi-merchant functionality, include an array called `"ExtraMerchantsData"` within your [payment request](https://developers.upayments.com/reference/addcharge). This array allows you to provide specific information for each sub-merchant involved in the transaction.
+1. **Using the Multi-merchant API**<br />To activate the multi-merchant functionality, include an array called `extraMerchantData` within your [payment request](https://developers.upayments.com/reference/addcharge). This array allows you to provide specific information for each sub-merchant involved in the transaction.
 
-2. **Manage Payments for Sub-merchants**<br />With the `"ExtraMerchantsData"` array, you can define details for multiple sub-merchants, making it easy to organize and distribute payments efficiently within a single transaction. You can define fees for multiple sub-merchants within the array for each transaction.
+2. **Manage Payments for Sub-merchants**<br />With the `extraMerchantData` array, you can define details for multiple sub-merchants, making it easy to organize and distribute payments efficiently within a single transaction. You can define fees for multiple sub-merchants within the array for each transaction.
 
 3. **Set Up Your UPay Account**<br />Ensure you have a UPay account with complete and verified information in the “My Account” section. This information is essential for verification, and once verified, you can facilitate deposits through this account.
 
@@ -115,7 +115,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Knet charge type (**Fixed** or **Percentage**)
+        Knet charge type (**fixed** or **percentage**)
       </td>
     </tr>
 
@@ -151,7 +151,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        CC charge type (**Fixed** or **Percentage**)
+        CC charge type (**fixed** or **percentage**)
       </td>
     </tr>
 
@@ -466,7 +466,7 @@ The request is a POST request with the following parameters:
 <Callout icon="⚠️" theme="warn">
   ### Not Supported Payment Method
 
-  Multi-merchant requests using `ExtraMerchantsData `do not support `create-invoice` as a valid value for `paymentGateway.src`
+  Multi-merchant requests using `extraMerchantData` do not support `create-invoice` as a valid value for `paymentGateway.src`
 </Callout>
 
 <Callout icon="📘" theme="info">

@@ -54,7 +54,7 @@ Here’s a sample request to charge a customer in USD:
     "reference": "11111991",
     "description": "Purchase order received for Logitech K380 Keyboard",
     "currency": "USD", // Pass your preferred currency here
-    "amount": 200
+    "amount": 20
   },
   "language": "en",
   "paymentGateway": {

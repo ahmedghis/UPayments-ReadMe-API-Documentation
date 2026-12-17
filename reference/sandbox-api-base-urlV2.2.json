@@ -35,7 +35,7 @@
             "in": "header",
             "schema": {
               "type": "string",
-              "default": "Bearer jtest123"
+              "default": "Bearer NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
             }
           }
         ],
@@ -190,7 +190,7 @@
             "in": "header",
             "schema": {
               "type": "string",
-              "default": "Bearer jtest123"
+              "default": "Bearer NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
             }
           }
         ],
@@ -275,7 +275,7 @@
             "in": "header",
             "schema": {
               "type": "string",
-              "default": "Bearer jtest123"
+              "default": "Bearer NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
             }
           }
         ],
@@ -374,7 +374,7 @@
             "in": "header",
             "schema": {
               "type": "string",
-              "default": "Bearer jtest123"
+              "default": "Bearer NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
             }
           }
         ],
@@ -506,7 +506,7 @@
             "in": "header",
             "schema": {
               "type": "string",
-              "default": "Bearer jtest123"
+              "default": "Bearer NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
             }
           }
         ],
@@ -630,15 +630,26 @@
                   "generatedInvoiceId": {
                     "type": "string",
                     "default": "WVIwcXlvQndhcQ=="
+                  },
+                  "refundArn": {
+                    "type": "string",
+                    "default": "20230613132906948529208806612"
                   }
-                }
+                },
+                "required": [
+                  "generatedInvoiceId",
+                  "orderId",
+                  "refundOrderId",
+                  "refundArn"
+                ]
               },
               "examples": {
                 "Request Example": {
                   "value": {
                     "orderId": "Zl1a64XJx3mv1GZnrG2l1670058921116463366638b13a9ef214rjSUPbzflGBK955Z6dh45W2ptuOyqkVd",
                     "refundOrderId": "rjSUPbzflGBK955Z6dh45W2ptuOyqkVd",
-                    "generatedInvoiceId": "WVIwcXlvQndhcQ=="
+                    "generatedInvoiceId": "WVIwcXlvQndhcQ==",
+                    "refundArn": "20230613132906948529208806612"
                   }
                 }
               }
@@ -710,7 +721,7 @@
             "in": "header",
             "schema": {
               "type": "string",
-              "default": "Bearer e66a94d579cf75fba327ff716ad68c53aae11528"
+              "default": "Bearer Wty6udt79cf75fba327ff718jht5ns6gfgst7hsy6T"
             }
           }
         ],
@@ -953,7 +964,7 @@
             "in": "header",
             "schema": {
               "type": "string",
-              "default": "Bearer e66a94d579cf75fba327ff716ad68c53aae11528"
+              "default": "Bearer Wty6udt79cf75fba327ff718jht5ns6gfgst7hsy6T"
             }
           }
         ],
@@ -1067,7 +1078,7 @@
             "in": "header",
             "schema": {
               "type": "string",
-              "default": "Bearer e66a94d579cf75fba327ff716ad68c53aae11528"
+              "default": "Bearer Wty6udt79cf75fba327ff718jht5ns6gfgst7hsy6T"
             }
           }
         ],
@@ -1215,7 +1226,7 @@
             "in": "header",
             "schema": {
               "type": "string",
-              "default": "Bearer jtest123"
+              "default": "Bearer NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
             }
           }
         ],
@@ -1435,7 +1446,7 @@
             "in": "header",
             "schema": {
               "type": "string",
-              "default": "Bearer jtest123"
+              "default": "Bearer NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
             }
           }
         ],
@@ -1550,7 +1561,7 @@
             "in": "header",
             "schema": {
               "type": "string",
-              "default": "Bearer jtest123"
+              "default": "Bearer NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
             }
           }
         ],

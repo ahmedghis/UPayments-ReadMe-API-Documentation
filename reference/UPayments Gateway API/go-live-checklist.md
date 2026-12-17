@@ -27,6 +27,17 @@ Once your test transactions are well tested and your application is ready to sta
   To start receiving real payments, ensure your UPayments account is Verified as part of our "<Anchor target="_blank" href="https://help.upayments.com/en/support/solutions/150000066323">Know your Customer</Anchor>" (KYC) obligations.
 </Callout>
 
+## Security and account configuration
+
+Before accepting live payments, also make sure that:
+
+- **HMAC Secret Key:** Your server uses the **production** HMAC Secret Key from the UPayments Dashboard to sign requests. Sandbox and production secrets are different. See <Anchor target="_blank" href="https://developers.upayments.com/reference/hmac-authentication">HMAC Authentication</Anchor>.
+- **Webhook signatures:** Your `notificationUrl` handler verifies the `X-Timestamp` and `X-Signature` headers on every notification before updating an order. See <Anchor target="_blank" href="https://developers.upayments.com/reference/validating-incoming-webhook-signatures">Validating Incoming Webhook Signatures</Anchor>.
+- **Notification URL:** Your production `notificationUrl` is publicly reachable over HTTPS.
+- **Whitelabel:** If you use a whitelabel checkout, whitelabel is activated for your **production** API key by your UPayments Account Manager.
+- **Account features:** Any features you use (for example multi-merchant or multi-currency) are enabled on your live account.
+- **Apple Pay in native iOS apps:** Complete the <Anchor target="_blank" href="https://developers.upayments.com/reference/native-apple-pay-integration-go-live-guide">Native Apple Pay Go-Live Guide</Anchor>.
+
 ## Invoices for your live transactions
 
 Live transactions can be verified by referring to the Invoices on the <Anchor target="_blank" href="https://my.upayments.com/invoice/normal-invoices">UPayment Dashboard</Anchor>.

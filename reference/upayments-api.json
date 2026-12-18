@@ -1751,7 +1751,7 @@
     "/create-refund": {
       "post": {
         "summary": "Create Refund",
-        "description": "Creates a refund for a captured payment. `orderId` is the `order_id` returned for the payment. A payment can be refunded more than once only with partial refunds, and the total refunded can't exceed the original amount. For multi-merchant payments the response has `isMultivendorRefund: true`; then call Create Multi-merchant Refund.",
+        "description": "Creates a refund for a captured payment. A payment can be refunded more than once only with partial refunds, and the total refunded can't exceed the original amount. For multi-merchant payments the response has `isMultivendorRefund: true`; then call Create Multi-merchant Refund.",
         "operationId": "refund",
         "parameters": [
           {

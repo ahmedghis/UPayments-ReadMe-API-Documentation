@@ -1,0 +1,125 @@
+{
+  "site": "https://developers.upayments.com/reference/",
+  "openapi": "reference/upayments-api.json",
+  "content_dirs": [
+    "reference",
+    "docs",
+    "custom_pages"
+  ],
+  "allowed_endpoint_like_urls": [
+    "https://sandboxapi.upayments.com/merchant/",
+    "https://sandboxapi.upayments.com/get-pay-by-",
+    "https://sandboxapi.upayments.com/get-knet-"
+  ],
+  "operations_documented_on_guide_pages": {
+    "bulkRefundByReference": "bulk-refund-by-reference-api",
+    "fetchBulkRefundByReference": "fetch-bulk-refund-details",
+    "createMultiMerchantRefund": "multi-merchant-refund"
+  },
+  "outdated_patterns": [
+    {
+      "pattern": "dev-uinvoice\\.upayments\\.com",
+      "message": "old sandbox host; use https://sandboxapi.upayments.com/api/v1"
+    },
+    {
+      "pattern": "http://(sandbox)?api\\.upayments",
+      "message": "use https"
+    },
+    {
+      "pattern": "developers\\.upayments\\.com/reference/(cards-1|refund-2|multi-vendor)\\b",
+      "message": "old page slug (renamed)"
+    },
+    {
+      "pattern": "\\bHMAC Secret Key\\b|\\bAPI Secret Key\\b|\\bMerchant API Secret Key\\b",
+      "message": "use the Dashboard name: Secret Key (HMAC)",
+      "prose_only": true
+    },
+    {
+      "pattern": "(?i)\\bsub[- ]vendors?\\b|\\bmulti[- ]vendor\\b",
+      "message": "use merchant / sub-merchant / multi-merchant",
+      "prose_only": true,
+      "allow_in": [
+        "shopify.md",
+        "readymade-plugins.md"
+      ]
+    },
+    {
+      "pattern": "\\bpostman\\.com/.*/collection|PostmanRunButton",
+      "message": "old Postman collection (removed until the new one is uploaded)"
+    }
+  ],
+  "secret_patterns": [
+    {
+      "pattern": "sk_live_[A-Za-z0-9]{8,}",
+      "message": "live Secret Key (HMAC) in the docs"
+    },
+    {
+      "pattern": "(?i)bearer\\s+(?!\\{|API_Key|\\$|<|test|jtest)[A-Za-z0-9]{30,}",
+      "message": "API key in an Authorization header example",
+      "except": [
+        "NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL",
+        "Wty6udt79cf75fba327ff718jht5ns6gfgst7hsy6T"
+      ]
+    }
+  ],
+  "parameter_name_pairs_allowed": [
+    [
+      "track_id",
+      "trackId"
+    ],
+    [
+      "order_id",
+      "orderId"
+    ],
+    [
+      "refund_order_id",
+      "refundOrderId"
+    ],
+    [
+      "invoice_id",
+      "invoiceId"
+    ],
+    [
+      "customer_unique_token",
+      "customerUniqueToken"
+    ],
+    [
+      "notification_url",
+      "notificationUrl"
+    ],
+    [
+      "is_refunded",
+      "isRefunded"
+    ]
+  ],
+  "slow_or_partial_code_labels": [
+    "fragment",
+    "pseudo",
+    "sketch",
+    "worker"
+  ],
+  "example_label_operations": [
+    {
+      "page": "multi-merchant-refund",
+      "label": "^json Refund Request",
+      "operationId": "refund"
+    },
+    {
+      "page": "multi-merchant-refund",
+      "label": "^json Multi Merchant Refund Request",
+      "operationId": "createMultiMerchantRefund"
+    }
+  ],
+  "known_gaps": [
+    {
+      "check": "error-docs",
+      "match": "POST /authorize no 4xx|/add-card|/retrieve-customer-cards|/delete-multivendor-refund|/check-payment-button-status|/get-currency-rate-list|/fetch-bulk-refund-by-reference|/create-multivendor-refund",
+      "reason": "error responses for this endpoint are not confirmed. Not confirmed by engineering yet; see the open engineering questions"
+    },
+    {
+      "check": "endpoint-urls",
+      "match": "get-payment-status\\?(session_id|invoice_id)",
+      "reason": "the session_id and invoice_id lookups are documented on the Check Payment Status page but are not in the API file yet. Not confirmed by engineering yet; see the open engineering questions"
+    }
+  ]
+}

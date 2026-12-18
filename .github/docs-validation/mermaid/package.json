@@ -1,0 +1,10 @@
+{
+  "name": "upayments-docs-mermaid-check",
+  "private": true,
+  "description": "Parses the Mermaid diagrams in the docs. Used only by the docs-validation workflow; not part of the published docs.",
+  "type": "module",
+  "dependencies": {
+    "jsdom": "31.3.0",
+    "mermaid": "13.0.0"
+  }
+}

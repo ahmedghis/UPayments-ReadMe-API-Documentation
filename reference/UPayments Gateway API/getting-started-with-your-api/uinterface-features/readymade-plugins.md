@@ -12,6 +12,12 @@ metadata:
 next:
   description: ''
 ---
+<Callout icon="🚧" theme="warn">
+  ### Always use the latest plugin version
+
+  Only the latest versions of the UPayments plugins support HMAC request signing. Older versions are not supported and may stop working at any time, which would stop your transactions. Update to the latest version and turn on automatic updates where your platform allows it.
+</Callout>
+
 Prefer a no‑code option? UInterface ships official plugins for the major commerce stacks below, each bundled with out‑of‑the‑box support for KNET, cards, and digital wallets
 
 | Platform                                                                            | Distribution channel               | Notes                       |

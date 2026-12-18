@@ -1,6 +1,6 @@
 ---
 api:
-  file: sandbox-api-base-url.json
+  file: upayments-api.json
   operationId: createcustomeruniquetoken
 hidden: false
 metadata:
@@ -10,6 +10,19 @@ metadata:
 next:
   description: ''
 ---
+
+## Required Headers
+
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
+
 ## Request Model
 
 The request is a POST request with the following parameters:
@@ -22,7 +35,7 @@ The request is a POST request with the following parameters:
 >
 > The customerUniqueToken is used as the primary identifier to retrieve a customer’s saved credit cards. To protect sensitive financial data, you must ensure this token is non-predictable.
 >
-> **Format:** Must be a numeric string between 8 and 18 digits (8 digits is highly preffered in order to enable KFAST for saving KNET cards).
+> **Format:** An integer of 8 to 18 digits (sending it as an integer is recommended). To use KFAST for saving KNET cards, it must be **exactly 8 digits**.
 >
 > **Strict Requirement:** Do not use a standalone phone number. Phone numbers are public-facing and easily guessable, which creates a high security risk.
 >

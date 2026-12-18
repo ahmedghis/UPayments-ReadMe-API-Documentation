@@ -10,6 +10,19 @@ metadata:
 next:
   description: ''
 ---
+
+## Required Headers
+
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
+
 The Non-Whitelabel Charge API enables merchants to accept online payments through a fully hosted checkout page provided by UPayments. Instead of building and maintaining your own payment interface, you simply create a payment request through the API and redirect customers to a secure UPayments-hosted checkout. This approach offers the fastest and simplest way to integrate payments, with no frontend UI work required.
 
 Using this API, you can generate payment links, define order and customer details, configure return and cancel URLs, and let UPayments handle the rest — including payment processing, UI updates, and support for available payment methods. The Non-Whitelabel API is ideal for businesses that want a quick, low-maintenance integration with a reliable, ready-made checkout experience.

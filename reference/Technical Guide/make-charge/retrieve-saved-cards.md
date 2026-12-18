@@ -10,6 +10,19 @@ metadata:
 next:
   description: ''
 ---
+
+## Required Headers
+
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
+
 The Charge request with Retrieving Saved Cards API allows merchants to seamlessly retrieve a customer’s previously saved (tokenized) payment cards while simultaneously initiating a new payment session. By supplying a valid customerUniqueToken, you can fetch all stored cards associated with that customer and present them during checkout—enabling a faster, frictionless, and secure payment experience for the customer.
 
 This endpoint is designed to streamline returning-customer flows by reducing the number of API calls required. Instead of fetching saved cards and starting a charge separately, both actions are handled in a single request. The response includes a payment link that automatically retrieves the customer’s saved cards during checkout.

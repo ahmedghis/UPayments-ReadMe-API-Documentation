@@ -13,7 +13,7 @@ metadata:
 next:
   description: ''
 ---
-UInterface offers lightweight APIs that seamlessly integrate with any web or mobile stack, eliminating the need for extensive back-end refactoring. To streamline your development process, we've provided a comprehensive Postman Collection along with a step-by-step guide, accessible via the [Postman Collection](https://developers.upayments.com/reference/upayments-postman-collection) 
+UInterface offers lightweight APIs that seamlessly integrate with any web or mobile stack, eliminating the need for extensive back-end refactoring. To streamline your development process, you can test every endpoint from Postman using the request-signing script in [HMAC Authentication → Testing with Postman](https://developers.upayments.com/reference/hmac-authentication#testing-with-postman) 
 
 ![](https://files.readme.io/14f6f50b4c58692ea79a59e6efa1c2fa9ec547213d1137192585b11a52a02263-image.png)
 

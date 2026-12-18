@@ -26,6 +26,13 @@ UInterfaceV2 currently supports the following ISO currency codes:
 KWD, SAR, USD, BHD, EUR, OMR, QAR, AED, INR, GBP, JOD
 ```
 
+## How currency conversion works
+
+* You can create payment links in any supported currency.
+* When the customer pays, the amount is converted to **KWD** and the customer is charged in KWD.
+* The merchant is paid in **KWD** on the next business day (T+1).
+* **Example (whitelabel KNET):** If you create a charge for **20 USD**, the customer is sent straight to the KNET page, which shows the KWD equivalent (about **6.100 KWD**).
+
 📩 Need multi-currency enabled?  
 Contact [support@upayments.com](mailto:support@upayments.com) to activate this feature for your account.
 

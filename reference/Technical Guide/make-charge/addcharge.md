@@ -1,6 +1,6 @@
 ---
 api:
-  file: upayment-api-documentation-6.json
+  file: upayments-api.json
   operationId: addCharge
 hidden: false
 metadata:
@@ -14,11 +14,26 @@ next:
 
 Overview
 
-<Callout icon="📘" theme="info">
-  ### Request Header
+## Required Headers
 
-  Add "Authorization": "Bearer \{Token\}" to the request header.
-</Callout>
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
+
+## Saving customer cards
+
+There are two ways to save a customer's card:
+
+1. **During a payment:** send `tokens.customerUniqueToken` in the charge request. The checkout shows the customer's saved cards and lets them save a new card. This also works for [invoices](https://developers.upayments.com/reference/create-invoice) and [authorizations](https://developers.upayments.com/reference/authorize).
+2. **Without a payment:** send the customer to the [Add Card](https://developers.upayments.com/reference/addcard) page (`POST /add-card`).
+
+`tokens` and `isSaveCard` are optional, but you need them if you want to offer saved cards. To list a customer's saved cards, use [Retrieve Cards](https://developers.upayments.com/reference/retrievecustomercards).
 
 ## Request Model
 
@@ -52,7 +67,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        object, optional
+        array of objects, optional
       </td>
 
       <td>
@@ -323,7 +338,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        object, mandatory
+        object, optional
       </td>
 
       <td>
@@ -345,11 +360,11 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        8 (minimum)
+        8–18
       </td>
 
       <td>
-        Pass customer unique token here. you will get [saved card](https://developers.upayments.com/reference/createtokenfromcard) on payment page.
+        Send this to show the customer their saved cards and let them save a new card. Integer of 8 to 18 digits; use **exactly 8 digits** if you want to use [KFAST](https://developers.upayments.com/reference/kfast-save-card). Create it first with [Create Customer Unique Token](https://developers.upayments.com/reference/createcustomeruniquetoken).
       </td>
     </tr>
 
@@ -368,6 +383,24 @@ The request is a POST request with the following parameters:
 
       <td>
         Whitelabel only. Pass the saved card token (from [Retrieve Cards](https://developers.upayments.com/reference/retrievecustomercards)) to charge a saved card. Use with `paymentGateway.src` = **cc** and send `tokens.customerUniqueToken` as well. See the [Whitelabel](https://developers.upayments.com/reference/whitelabel) saved-card example.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        isSaveCard
+      </td>
+
+      <td>
+        boolean, optional
+      </td>
+
+      <td>
+        
+      </td>
+
+      <td>
+        Set to `true` to save the card the customer pays with. Use together with `tokens.customerUniqueToken`.
       </td>
     </tr>
 
@@ -521,7 +554,7 @@ The request is a POST request with the following parameters:
 
     <tr>
       <td>
-        [extraMerchantData](https://developers.upayments.com/reference/multi-vendor-api)
+        [extraMerchantData](https://developers.upayments.com/reference/multi-merchant-api)
       </td>
 
       <td>
@@ -739,7 +772,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Supported plugin opencart,whmcs,cscart,woocommerce,magento,ecwid,android-sdk,ios-sdk and flutter-sdk
+        Supported values: opencart, cscart, woocommerce, magento, ecwid, android-sdk and ios-sdk
       </td>
     </tr>
 
@@ -774,5 +807,5 @@ The request is a POST request with the following parameters:
 1. [Whitelabel](https://developers.upayments.com/reference/whitelabel)
 2. [Non-Whitelabel](https://developers.upayments.com/reference/non-whitelabel)
 3. [With Retrieving Saved Cards](https://developers.upayments.com/reference/retrieve-saved-cards)
-4. [Multi-merchant](https://developers.upayments.com/reference/multi-vendor-api)
+4. [Multi-merchant](https://developers.upayments.com/reference/multi-merchant-api)
 5. [Create Invoice](https://developers.upayments.com/reference/create-invoice)

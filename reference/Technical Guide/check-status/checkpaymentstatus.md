@@ -1,7 +1,7 @@
 ---
 excerpt: ''
 api:
-  file: sandbox-api-base-url.json
+  file: upayments-api.json
   operationId: checkpaymentstatus
 hidden: false
 metadata:
@@ -11,6 +11,19 @@ metadata:
 next:
   description: ''
 ---
+
+## Required Headers
+
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
+
 This API is designed to retrieve the status and details of a previously initiated transaction. Its primary function is to allow the client to update their internal transaction records with the most current information.
 
 ## **Rate Limiting Policy**
@@ -42,6 +55,65 @@ The `get-payment-status` API can be utilized in three different ways, depending 
 | GET    | [https://sandboxapi.upayments.com/api/v1/get-payment-status?session\_id={session\_id}](https://sandboxapi.upayments.com/api/v1/get-payment-status?session_id={session_id}) | [https://sandboxapi.upayments.com/api/v1/get-payment-status?session\_id=2025133235031228373483523989923251714885916179872](https://sandboxapi.upayments.com/api/v1/get-payment-status?session_id=2025133235031228373483523989923251714885916179872) |
 
 <br />
+
+  **Before the customer pays:** You can query by `session_id` straight after creating the payment link, even before the customer opens it. The API returns `201` with `result: "NOT CAPTURED"`, `status: "PENDING"` and `error_message: "Not Processed"`, and `track_id` stays `null` until the customer selects a payment method. Treat this as pending, not failed.
+
+```json Response before the customer pays (by session_id)
+{
+    "status": true,
+    "message": "Response received successfully",
+    "data": {
+        "transaction": {
+            "order_id": "202210101255255144669",
+            "refund_order_id": null,
+            "payment_id": null,
+            "invoice_id": null,
+            "result": "NOT CAPTURED",
+            "error_message": "Not Processed",
+            "payment_type": null,
+            "payment_method": null,
+            "track_id": null,
+            "tran_id": null,
+            "auth": null,
+            "ref": null,
+            "post_date": null,
+            "transaction_date": null,
+            "payment_date": null,
+            "is_save_card": false,
+            "from_plugin": false,
+            "product_details": null,
+            "reference": "202210101202210101",
+            "total_paid_non_kwd": "20.000",
+            "total_price": "20.000",
+            "currency_type": "KWD",
+            "status": "PENDING",
+            "session_id": "20260106001812470055613795903918492112333204655473",
+            "error_url": "https://error.com",
+            "success_url": "https://upayments.com/en/",
+            "redirect_url": "https://error.com",
+            "notify_url": "https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216",
+            "notify_url_called": null,
+            "notify_url_response": null,
+            "whitelabled": null,
+            "customer_id": null,
+            "customer_unique_id": "2129879kjbljg767881",
+            "merchant_requested_order_id": "202210101255255144669",
+            "extra_merchants_data": null,
+            "is_paid_from_knet": null,
+            "is_paid_from_cc": null,
+            "is_from_nbk": null,
+            "customer_extra_data": "User define data",
+            "created_at": "2026-12-17T22:06:00.000000Z",
+            "customer": {
+                "name": "John Smith",
+                "email": "john.smith@example.com",
+                "mobile_number": "+96512345678"
+            }
+        }
+    }
+}
+```
+
 
 - **By&#x20;**`invoice_id`**&#x20;(Query Parameter)**
   This method is specifically used for transactions initiated via the `create-invoice` `Charge `API

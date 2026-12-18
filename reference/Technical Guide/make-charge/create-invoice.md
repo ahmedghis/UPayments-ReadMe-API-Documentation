@@ -10,6 +10,19 @@ metadata:
 next:
   description: ''
 ---
+
+## Required Headers
+
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
+
 Using the [charge request](https://developers.upayments.com/reference/addcharge) API, you can create UPay invoices from your application (which could include an ERP, e-commerce, or any other external platform) and send them as a payment link to your end customers and cardholders.
 
 Required input parameters in  [charge request](https://developers.upayments.com/reference/addcharge)
@@ -60,7 +73,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        object, optional
+        array of objects, optional
       </td>
 
       <td>
@@ -334,7 +347,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        boolean, mandatory
+        boolean, optional
       </td>
 
       <td>
@@ -342,7 +355,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        "true" or "false" to indicate if the customer wants to save the card or not
+        Set to `true` to let the customer save the card on the invoice payment page. Use together with `tokens.customerUniqueToken`.
       </td>
     </tr>
 
@@ -352,7 +365,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        object, mandatory
+        object, optional
       </td>
 
       <td>
@@ -392,11 +405,11 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        8 (minimum)
+        8–18
       </td>
 
       <td>
-        Pass customer unique token here. you will get [saved card](https://developers.upayments.com/reference/createtokenfromcard) on payment page.
+        Send this to show the customer their saved cards and let them save a new card. Integer of 8 to 18 digits; use **exactly 8 digits** if you want to use [KFAST](https://developers.upayments.com/reference/kfast-save-card). Create it first with [Create Customer Unique Token](https://developers.upayments.com/reference/createcustomeruniquetoken).
       </td>
     </tr>
 
@@ -406,7 +419,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        object
+        object, mandatory
       </td>
 
       <td>
@@ -464,7 +477,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        150
+        50
       </td>
 
       <td>
@@ -828,7 +841,7 @@ The request is a POST request with the following parameters:
         "sms": false,
         "email": false,
         "link": true,
-        "url": "https://dev-uinvoice.upayments.com/68n4paAmZn",
+        "url": "https://sandbox-uinvoice.upayments.com/68n4paAmZn",
         "invoice_id": "68n4paAmZn"
     }
 }

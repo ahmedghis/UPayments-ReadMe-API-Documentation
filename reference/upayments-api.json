@@ -1,12 +1,23 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "sandbox-api-base-urlV2.2",
-    "version": "2.2"
+    "title": "UPayments API",
+    "version": "2.0",
+    "description": "UPayments UInterface V2 API.\n\nEvery request must send these headers:\n\n| Header | Value |\n|---|---|\n| `Authorization` | `Bearer {API Key}` |\n| `X-Timestamp` | Unix timestamp in UTC seconds |\n| `X-Signature` | Base64(HMAC-SHA256(timestamp + METHOD + path after /api/v1/ + raw body, Secret Key (HMAC))) |\n| `Content-Type` | `application/json` |\n| `Accept` | `application/json` |\n\nSee [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication)."
   },
   "servers": [
     {
-      "url": "https://sandboxapi.upayments.com/api/v1"
+      "url": "https://sandboxapi.upayments.com/api/v1",
+      "description": "Sandbox"
+    },
+    {
+      "url": "https://uapi.upayments.com/api/v1",
+      "description": "Production"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
     }
   ],
   "components": {
@@ -14,16 +25,568 @@
       "bearerAuth": {
         "type": "http",
         "scheme": "bearer",
-        "bearerFormat": "JWT"
+        "description": "Your API Key from UPayments Dashboard → Payment Gateway Details → Merchant API Detail. The default is the sandbox non-whitelabel test key.",
+        "x-default": "NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
+      }
+    },
+    "parameters": {
+      "XTimestamp": {
+        "name": "X-Timestamp",
+        "in": "header",
+        "required": true,
+        "description": "Unix timestamp in UTC seconds. The signature is valid for 1 minute from this time.",
+        "schema": {
+          "type": "string",
+          "example": "1718365200"
+        }
+      },
+      "XSignature": {
+        "name": "X-Signature",
+        "in": "header",
+        "required": true,
+        "description": "Base64-encoded HMAC-SHA256 of timestamp + HTTP method + API path (after /api/v1/) + raw request body, signed with your Secret Key (HMAC). See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication).",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "examples": {
+      "AutoDeductExample": {
+        "summary": "Auto deduct example request",
+        "value": {
+          "order": {
+            "id": "20221010125525515728",
+            "reference": "202210101",
+            "description": "Test token",
+            "currency": "KWD",
+            "amount": "50.000"
+          },
+          "language": "en",
+          "reference": {
+            "id": "202210101202210101"
+          },
+          "customer": {
+            "name": "John Smith",
+            "email": "john.smith@example.com",
+            "mobile": "+96512345678",
+            "uniqueToken": 9904917679
+          },
+          "card": {
+            "token": "9527876950966554"
+          }
+        }
+      },
+      "ChargeExample": {
+        "summary": "Charge example request",
+        "value": {
+          "order": {
+            "id": "202210101202210123",
+            "reference": "202210101",
+            "description": "Product Description",
+            "currency": "KWD",
+            "amount": 20
+          },
+          "language": "en",
+          "paymentGateway": {
+            "src": "knet"
+          },
+          "reference": {
+            "id": "ord_000000101121012121211231212"
+          },
+          "customer": {
+            "uniqueId": "2129879kjbljg76788",
+            "name": "test",
+            "email": "test@test.com",
+            "mobile": 8866268287
+          },
+          "returnUrl": "https://www.yourwebsite.com/success",
+          "cancelUrl": "https://www.yourwebsite.com/cancel",
+          "notificationUrl": "https://www.yourwebsite.com/notification"
+        }
+      },
+      "ChargeResponse": {
+        "summary": "Charge Response",
+        "value": {
+          "status": true,
+          "message": "Payment link generated successfully",
+          "data": {
+            "link": "https://www.kpay.com.kw/kpg/PaymentHTTP.htm?param=paymentInit&trandata=d7a5fbcd5cfa0fc30cd7eae91c05811658d155a9eab9561f5aec407f4a70ec54563761894e77aca68be3d9fff4ef6ec60beaa2b120e0581cf8f38e0b1778b32c6f5dc25cc1c46f8ad8286cb7b388f389ed23da27f85a9e0322fdd06f451a55a0996c069db8a3ced0ff434df22b73f8e300d1ae9591875e6f6779c2093bcdfec877cefd96be1c110b16a4dbb5d2d155f846d05bb84e71f750f53ee4549337d28e225d68b5c15958ea8867300abece84f10374dd53fa3e7de39775390afe8954cbd59ac9f1ea0f2f44a707ba42be465551ce6a4deac7b37f3a7f80ad93bf51f6f9e24f0eb323f49c3e15ee8709a64a894c44de990bc92f7cc7f29adcbd26f8e2730fc19bbf5b8634f1d30fddb5db92fb62ba30de77886dc1fc4b7c26be695e9fd6&tranportalId=151301&responseURL=http://localhost:8000/get-knet-success-response&errorURL=http://localhost:8000/get-knet-error-response"
+          }
+        }
+      },
+      "SuccessAutoDeductResponse": {
+        "summary": "Success Auto Deduct Response",
+        "value": {
+          "status": true,
+          "message": "Your payment transaction was successful",
+          "data": {
+            "trackId": "01938b8d71ab3fc3f1d94cdd7ddf2f4f",
+            "transaction": {
+              "invoiceId": 6006429,
+              "trackId": "01938b8d71ab3fc3f1d94cdd7ddf2f4f",
+              "paid_amount": "0.01",
+              "paid_currency": "KWD",
+              "invoice_amount": "0.01",
+              "invoice_currency": "KWD",
+              "sessionId": "SESSION0002321222612G15068704J8",
+              "status": "done",
+              "reference": "202210101202210101",
+              "paymentId": "01938b8d7201c3e24613a36e01f13a07",
+              "paymentType": "card",
+              "orderId": "20221010125525515728",
+              "result": "CAPTURED",
+              "transactionDate": "2024-12-03 11:05:25"
+            }
+          }
+        },
+        "description": "Real sandbox response, shortened: the full response also contains a detailed \"al\" object with the gateway record."
+      },
+      "TestChargeExample": {
+        "summary": "Test charge example request",
+        "value": {
+          "order": {
+            "id": "202210101202210123",
+            "reference": "202210101",
+            "description": "Test product",
+            "currency": "KWD",
+            "amount": 20
+          },
+          "language": "en",
+          "paymentGateway": {
+            "src": "knet"
+          },
+          "reference": {
+            "id": "ord_000000101121012121211231212"
+          },
+          "customer": {
+            "uniqueId": "2129879kjbljg76788",
+            "name": "test",
+            "email": "test@test.com",
+            "mobile": "+9651234567"
+          },
+          "returnUrl": "https://www.yourwebsite.com/success",
+          "cancelUrl": "https://www.yourwebsite.com/cancel",
+          "notificationUrl": "https://www.yourwebsite.com/notification"
+        }
+      },
+      "TestChargeResponse": {
+        "summary": "Test Charge Response",
+        "value": {
+          "status": true,
+          "message": "Payment link generated successfully",
+          "data": {
+            "link": "https://kpaytest.com.kw/kpg/PaymentHTTP.htm?param=paymentInit&trandata=d7a5fbcd5cfa0fc30cd7eae91c05811658d155a9eab9561f5aec407f4a70ec54563761894e77aca68be3d9fff4ef6ec60beaa2b120e0581cf8f38e0b1778b32c6f5dc25cc1c46f8ad8286cb7b388f389ed23da27f85a9e0322fdd06f451a55a0996c069db8a3ced0ff434df22b73f8e300d1ae9591875e6f6779c2093bcdfec877cefd96be1c110b16a4dbb5d2d155f846d05bb84e71f750f53ee4549337d28e225d68b5c15958ea8867300abece84f10374dd53fa3e7de39775390afe8954cbc53235eb34820d58e1dcf80d844f903b247db12d06a5ec266b874377fb7b41882164d40c8fc06837cfe7ed4ea5b0d345a1e533cbda2984eccf8be6ee33bdf00e5967c47f463c817eed6200671630302c5ac68e44c0a89e917bc2abef33b8c3ce&tranportalId=151301&responseURL=http://localhost:8000/get-knet-success-response&errorURL=http://localhost:8000/get-knet-error-response"
+          }
+        }
+      },
+      "UnauthorizedAutoDeductResponse": {
+        "summary": "Unauthorized Auto Deduct Response",
+        "value": {
+          "message": "Unauthorized"
+        }
+      },
+      "UnprocessableEntityAutoDeductResponse": {
+        "summary": "Unprocessable Entity Auto Deduct Response",
+        "value": {
+          "message": "The selected card.token is invalid.",
+          "errors": []
+        }
       }
     }
   },
-  "security": [
-    {
-      "bearerAuth": []
-    }
-  ],
   "paths": {
+    "/charge": {
+      "post": {
+        "tags": [
+          "Create Payment Request"
+        ],
+        "summary": "Make charge",
+        "description": "It will return payment link",
+        "operationId": "addCharge",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "examples": {
+                "TestChargeExample": {
+                  "$ref": "#/components/examples/TestChargeExample"
+                },
+                "ChargeExample": {
+                  "$ref": "#/components/examples/ChargeExample"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {},
+                "examples": {
+                  "TestChargeResponse": {
+                    "$ref": "#/components/examples/TestChargeResponse"
+                  },
+                  "ChargeResponse": {
+                    "$ref": "#/components/examples/ChargeResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
+          }
+        ]
+      }
+    },
+    "/authorize": {
+      "post": {
+        "description": "The Authorize API is used to reserve a specified amount of funds on the customer's payment method. It returns a payment link for the customer to complete the card details and confirms the authorization request.",
+        "operationId": "authorize",
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "examples": {
+                  "Created": {
+                    "summary": "Created",
+                    "value": {
+                      "status": true,
+                      "message": "Payment link generated successfully",
+                      "data": {
+                        "link": "https://sandboxapi.upayments.com/merchant/?session_id=20250815013010856737489181515769970363960300194",
+                        "trackId": "019a338a6f59089a392ac76862130dbf"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
+          }
+        ],
+        "summary": "Authorize"
+      }
+    },
+    "/authorize/{order_id}/capture": {
+      "post": {
+        "description": "The Charge API with operationType: \"capture\" is used to capture funds previously reserved by an authorization. The captured amount can be equal to or less than the authorized amount.",
+        "operationId": "captureAuthorization",
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "examples": {
+                  "Created": {
+                    "summary": "Created",
+                    "value": {
+                      "status": true,
+                      "message": "Data received successfully",
+                      "data": {
+                        "payMit": {
+                          "result": "SUCCESS",
+                          "order": {
+                            "status": "CAPTURED"
+                          }
+                        },
+                        "updateSessionTokenMitData": null,
+                        "transactionData": {
+                          "redirect_url": "https://upayments.com/en/?payment_id=&result=CAPTURED&post_date=&tran_id=016153570198200&ref=019a302bcd9e55ce7c3208e055ee9005&track_id=019a302add7303c3eeaa45a85772eab6&auth=iWGzjmc7noq9dPYNRqP0&order_id=019a302bcd9c14455bdbccb285bbba96&requested_order_id=202210101255255144669&refund_order_id=019a302bcd9c14455bdbccb285bbba96&payment_type=card&invoice_id=19124080&transaction_date=2025-10-30 08:10:09&receipt_id=019a302bcd9c14455bdbccb285bbba96"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "examples": {
+                  "Forbidden": {
+                    "summary": "Forbidden",
+                    "value": {
+                      "status": false,
+                      "message": "Total authorized amount already captured",
+                      "data": []
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
+          }
+        ],
+        "summary": "Capture"
+      }
+    },
+    "/authorize/{order_id}/void": {
+      "post": {
+        "description": "",
+        "operationId": "voidAuthorization",
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "examples": {
+                  "Created": {
+                    "summary": "Created",
+                    "value": {
+                      "status": true,
+                      "message": "Data received successfully",
+                      "data": {
+                        "payMit": {
+                          "result": "SUCCESS",
+                          "order": {
+                            "status": "VOID"
+                          }
+                        },
+                        "updateSessionTokenMitData": null,
+                        "transactionData": {
+                          "redirect_url": "https://upayments.com/en/?payment_id=7618068836316276204807&result=REVERSED&post_date=&tran_id=&ref=019a33decb4ac93ebd92b531c60ecb8e&track_id=019a33de7a051a6979fd488dfc3da0ea&auth=&order_id=019a33decb47ff29650c2370edf59407&requested_order_id=202210101255255144669&refund_order_id=019a33decb47ff29650c2370edf59407&payment_type=card&invoice_id=19124092&transaction_date=2025-10-30 09:10:48&receipt_id=019a33decb47ff29650c2370edf59407"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "examples": {
+                  "Forbidden": {
+                    "summary": "Forbidden",
+                    "value": {
+                      "status": false,
+                      "message": "Transaction is partially captured. We can not proceed for VOID",
+                      "data": []
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
+          }
+        ],
+        "summary": "Void"
+      }
+    },
+    "/authorize/{order_id}/authorize-incremental": {
+      "post": {
+        "description": "Increase the held authorization amount on an active transaction without requiring the customer to perform a new checkout session",
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "examples": {
+                  "Created": {
+                    "summary": "Created",
+                    "value": {
+                      "status": true,
+                      "message": "Payment link generated successfully",
+                      "data": {
+                        "link": "https://sandboxapi.upayments.com/merchant/?session_id=20250815013010856737489181515769970363960300194",
+                        "trackId": "019a338a6f59089a392ac76862130dbf"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
+          }
+        ],
+        "summary": "Authorize Incremental",
+        "operationId": "authorizeIncremental",
+        "x-internal": true
+      }
+    },
+    "/auto-deduct": {
+      "post": {
+        "tags": [
+          "Create Auto Deduct Request"
+        ],
+        "summary": "Create Auto Deduct Request",
+        "description": "Auto Deduction API enables merchants to securely automate recurring billing and on-demand charges via payment tokenization. By safely saving a customer’s payment method during their initial authorized transaction, your system can trigger subsequent background payments without requiring manual re-entry or customer intervention. This streamlined API reduces churn, simplifies PCI-DSS compliance, and is ideal for subscription models, utility billing, and scheduled memberships.",
+        "operationId": "AutoDeduct",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {},
+              "examples": {
+                "AutoDeductExample": {
+                  "$ref": "#/components/examples/AutoDeductExample"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {},
+                "examples": {
+                  "SuccessAutoDeductResponse": {
+                    "$ref": "#/components/examples/SuccessAutoDeductResponse"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {},
+                "examples": {
+                  "UnauthorizedAutoDeductResponse": {
+                    "$ref": "#/components/examples/UnauthorizedAutoDeductResponse"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {},
+                "examples": {
+                  "UnprocessableEntityAutoDeductResponse": {
+                    "$ref": "#/components/examples/UnprocessableEntityAutoDeductResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
+          }
+        ]
+      }
+    },
     "/create-customer-unique-token": {
       "post": {
         "summary": "Create Customer Unique Token",
@@ -31,12 +594,10 @@
         "operationId": "createcustomeruniquetoken",
         "parameters": [
           {
-            "name": "Authorization",
-            "in": "header",
-            "schema": {
-              "type": "string",
-              "default": "Bearer NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
-            }
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
           }
         ],
         "requestBody": {
@@ -174,9 +735,7 @@
               }
             }
           }
-        },
-        "deprecated": false,
-        "security": []
+        }
       }
     },
     "/add-card": {
@@ -186,12 +745,10 @@
         "operationId": "addcard",
         "parameters": [
           {
-            "name": "Authorization",
-            "in": "header",
-            "schema": {
-              "type": "string",
-              "default": "Bearer NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
-            }
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
           }
         ],
         "requestBody": {
@@ -230,7 +787,13 @@
               "application/json": {
                 "examples": {
                   "Result": {
-                    "value": "{\n    \"status\": true,\n    \"message\": \"Data received successfully\",\n    \"data\": {\n        \"link\": \"https://sandbox.upayments.com/my-cards?session_id=0667021n1210651V22U2FHj75672416644M754i1254kC2\"\n    }\n}"
+                    "value": {
+                      "status": true,
+                      "message": "Data received successfully",
+                      "data": {
+                        "link": "https://sandbox.upayments.com/my-cards?session_id=0667021n1210651V22U2FHj75672416644M754i1254kC2"
+                      }
+                    }
                   }
                 },
                 "schema": {
@@ -259,9 +822,7 @@
               }
             }
           }
-        },
-        "deprecated": false,
-        "security": []
+        }
       }
     },
     "/retrieve-customer-cards": {
@@ -271,12 +832,10 @@
         "operationId": "retrievecustomercards",
         "parameters": [
           {
-            "name": "Authorization",
-            "in": "header",
-            "schema": {
-              "type": "string",
-              "default": "Bearer NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
-            }
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
           }
         ],
         "requestBody": {
@@ -358,9 +917,7 @@
               }
             }
           }
-        },
-        "deprecated": false,
-        "security": []
+        }
       }
     },
     "/create-refund": {
@@ -370,12 +927,10 @@
         "operationId": "refund",
         "parameters": [
           {
-            "name": "Authorization",
-            "in": "header",
-            "schema": {
-              "type": "string",
-              "default": "Bearer NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
-            }
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
           }
         ],
         "requestBody": {
@@ -411,6 +966,15 @@
                   "notifyUrl": {
                     "type": "string",
                     "default": "https://webhook.site/b2098235-3dc0-4ec2-b8dd-52983c51cae9"
+                  },
+                  "requireApproval": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "default": 0,
+                    "description": "1 = the refund needs approval; 0 = process directly."
                   }
                 }
               },
@@ -436,6 +1000,18 @@
             "content": {
               "application/json": {
                 "examples": {
+                  "Created": {
+                    "summary": "Created",
+                    "value": {
+                      "status": true,
+                      "message": "Refund invoice generated successfully",
+                      "data": {
+                        "orderId": "GWJ8qNlRAM01a286542e2f8742f2d611678d6e439801a286559ade5f4de3feafcd82f7dadc",
+                        "refundOrderId": "01a286559ade5f4de3feafcd82f7dadc",
+                        "refundArn": "01a286542e2f8742f2d611678d6e4399v2"
+                      }
+                    }
+                  },
                   "Result": {
                     "value": "{\n    \"status\": true,\n    \"message\": \"Refund invoice generated successfully\",\n    \"data\": {\n        \"orderId\": \"64Jw0r3REb9bf8387beea04c368be502649d3fcbc89bf8396c78ea404cbe376e3ec6c9c577\",\n        \"refundOrderId\": \"9bf8396c78ea404cbe376e3ec6c9c577\",\n        \"refundArn\": \"9bf8387bd32d45dda56f6c1c009eca4f\"\n    }\n}"
                   }
@@ -490,24 +1066,20 @@
               }
             }
           }
-        },
-        "deprecated": false,
-        "security": []
+        }
       }
     },
     "/delete-refund": {
-      "get": {
+      "post": {
         "summary": "Delete Refund (Cancel Refund)",
         "description": "Single Delete Refund (Cancel Refund) by order id",
         "operationId": "delete-refund",
         "parameters": [
           {
-            "name": "Authorization",
-            "in": "header",
-            "schema": {
-              "type": "string",
-              "default": "Bearer NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
-            }
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
           }
         ],
         "requestBody": {
@@ -594,8 +1166,7 @@
             }
           }
         },
-        "deprecated": false,
-        "security": []
+        "deprecated": false
       }
     },
     "/delete-multivendor-refund": {
@@ -605,12 +1176,10 @@
         "operationId": "delete-multi-merchant-refund",
         "parameters": [
           {
-            "name": "authorization",
-            "in": "header",
-            "schema": {
-              "type": "string",
-              "default": "bearer jtest123"
-            }
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
           }
         ],
         "requestBody": {
@@ -697,8 +1266,7 @@
             }
           }
         },
-        "deprecated": false,
-        "security": []
+        "deprecated": false
       }
     },
     "/get-payment-status/{track_id}": {
@@ -712,17 +1280,15 @@
             "in": "path",
             "schema": {
               "type": "string",
-              "default": "9bf8387bd32d45dda56f6c1c009eca4f"
+              "default": "01a286542e2f8742f2d611678d6e4399v2"
             },
             "required": true
           },
           {
-            "name": "Authorization",
-            "in": "header",
-            "schema": {
-              "type": "string",
-              "default": "Bearer Wty6udt79cf75fba327ff718jht5ns6gfgst7hsy6T"
-            }
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
           }
         ],
         "responses": {
@@ -732,7 +1298,71 @@
               "application/json": {
                 "examples": {
                   "Result": {
-                    "value": "{\n    \"status\": true,\n    \"message\": \"Response received successfully\",\n    \"data\": {\n        \"transaction\": {\n            \"order_id\": \"9bf8387beea04c368be502649d3fcbc8\",\n            \"refund_order_id\": \"9bf8387beea04c368be502649d3fcbc8\",\n            \"payment_id\": \"100412610000005799\",\n            \"result\": \"CAPTURED\",\n            \"payment_type\": \"knet\",\n            \"track_id\": \"9bf8387bd32d45dda56f6c1c009eca4f\",\n            \"transaction_date\": \"2024-05-05 13:14:01\",\n            \"is_save_card\": false,\n            \"from_plugin\": false,\n            \"product_details\": \"{\\\"title\\\":[\\\"Logitech K380\\\",\\\"Logitech M171 Wireless Optical Mouse\\\"],\\\"name\\\":[\\\"Logitech K380 \\\\/ Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\\\",\\\"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\\\"],\\\"price\\\":[10,10],\\\"qty\\\":[1,1],\\\"more_details\\\":\\\"\\\"}\",\n            \"reference\": \"202210101202210101\",\n            \"total_paid_non_kwd\": \"20.000\",\n            \"total_price\": \"20.000\",\n            \"currency_type\": \"KWD\",\n            \"status\": \"done\",\n            \"session_id\": \"de561c446f23ff03884dde2c81707219\",\n            \"error_url\": \"https://error.com\",\n            \"success_url\": \"https://upayments.com/en/\",\n            \"redirect_url\": \"https://upayments.com/en/?payment_id=100412610000005799&result=CAPTURED&post_date=&tran_id=&ref=&track_id=9bf8387bd32d45dda56f6c1c009eca4f&auth=&order_id=9bf8387beea04c368be502649d3fcbc8&requested_order_id=202210101255255144669&refund_order_id=9bf8387beea04c368be502649d3fcbc8&payment_type=knet&invoice_id=5973181&transaction_date=2024-05-05 01:05:14&receipt_id=9bf8387beea04c368be502649d3fcbc8&trn_udf=User define data\",\n            \"notify_url\": \"https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216\",\n            \"notify_url_called\": true,\n            \"notify_url_response\": \"{\\\"success\\\":true,\\\"message\\\":\\\"Success\\\",\\\"data\\\":null}\",\n            \"whitelabled\": true,\n            \"customer_id\": 2962509,\n            \"customer_unique_id\": \"2129879kjbljg767881\",\n            \"merchant_requested_order_id\": \"202210101255255144669\",\n            \"extra_merchants_data\": null,\n            \"is_paid_from_knet\": true,\n            \"is_paid_from_cc\": false,\n            \"is_from_nbk\": false,\n            \"customer_extra_data\": \"User define data\",\n            \"created_at\": \"2024-05-05 13:14:01\"\n        }\n    }\n}"
+                    "value": {
+                      "status": true,
+                      "message": "Response received successfully",
+                      "data": {
+                        "transaction": {
+                          "order_id": "01a286542e2f8742f2d611678d6e4398",
+                          "refund_order_id": "01a286542e2f8742f2d611678d6e4398",
+                          "payment_id": "100635210000000313",
+                          "invoice_id": 6135636,
+                          "encrypted_invoice_id": "a8EYJYyd8n",
+                          "result": "CAPTURED",
+                          "error_message": null,
+                          "payment_type": "knet",
+                          "payment_method": "knet",
+                          "track_id": "01a286542e2f8742f2d611678d6e4399v2",
+                          "tran_id": "635210001956898",
+                          "auth": "B42696",
+                          "ref": "635210000016",
+                          "post_date": "1218",
+                          "transaction_date": "2026-12-18 02:26:48",
+                          "payment_date": "2026-12-18 02:26:48",
+                          "is_save_card": false,
+                          "from_plugin": false,
+                          "product_details": "{\"title\":[\"Logitech K380\",\"Logitech M171 Wireless Optical Mouse\"],\"name\":[\"Logitech K380 \\/ Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\"],\"price\":[10,10],\"qty\":[1,1],\"more_details\":\"\"}",
+                          "reference": "202210101202210101",
+                          "total_paid_non_kwd": "20.000",
+                          "total_price": "20.000",
+                          "currency_type": "KWD",
+                          "status": "done",
+                          "session_id": "cb0bb91a87311a60f6d7abf305f12535",
+                          "error_url": "https://error.com",
+                          "success_url": "https://upayments.com/en/",
+                          "redirect_url": "https://upayments.com/en/?payment_id=100635210000000313&result=CAPTURED&post_date=1218&tran_id=635210001956898&ref=635210000016&track_id=01a286542e2f8742f2d611678d6e4399v2&auth=B42696&order_id=01a286542e2f8742f2d611678d6e4398&requested_order_id=202210101255255144669&refund_order_id=01a286542e2f8742f2d611678d6e4398&payment_type=knet&invoice_id=6135636&transaction_date=2026-12-18 02:12:26&receipt_id=01a286542e2f8742f2d611678d6e4398&trn_udf=User define data",
+                          "notify_url": "https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216",
+                          "notify_url_called": true,
+                          "notify_url_response": "{\"success\":true,\"message\":\"Success\",\"data\":null}",
+                          "whitelabled": false,
+                          "customer_id": 2978602,
+                          "customer_unique_id": "2129879kjbljg767881",
+                          "merchant_requested_order_id": "202210101255255144669",
+                          "extra_merchants_data": null,
+                          "is_paid_from_knet": true,
+                          "is_paid_from_cc": false,
+                          "is_from_nbk": false,
+                          "customer_extra_data": "User define data",
+                          "created_at": "2026-12-18 02:26:48",
+                          "gateway_source": "KNET",
+                          "gateway_response": {
+                            "result": "CAPTURED",
+                            "responseCode": null,
+                            "gatewayCode": "CAPTURED",
+                            "acquirerCode": null,
+                            "acquirerMessage": "CAPTURED",
+                            "gatewayRecommendation": null
+                          },
+                          "customer": {
+                            "name": "John Smith",
+                            "email": "john.smith@example.com",
+                            "mobile_number": "+96512345678"
+                          },
+                          "authorize_invoices": null,
+                          "isTerminalStatus": true
+                        }
+                      }
+                    }
                   }
                 },
                 "schema": {
@@ -929,8 +1559,6 @@
             }
           }
         },
-        "deprecated": false,
-        "security": [],
         "x-readme": {
           "code-samples": [
             {
@@ -960,12 +1588,10 @@
             "required": true
           },
           {
-            "name": "Authorization",
-            "in": "header",
-            "schema": {
-              "type": "string",
-              "default": "Bearer Wty6udt79cf75fba327ff718jht5ns6gfgst7hsy6T"
-            }
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
           }
         ],
         "responses": {
@@ -975,7 +1601,14 @@
               "application/json": {
                 "examples": {
                   "Result": {
-                    "value": "{\n    \"status\": true,\n    \"message\": \"Response received successfully\",\n    \"data\": {\n        \"is_refunded\": true,\n        \"refunded_date\": \"2024-06-11 17:16:51\"\n    }\n}"
+                    "value": {
+                      "status": true,
+                      "message": "Response received successfully",
+                      "data": {
+                        "is_refunded": false,
+                        "refunded_date": null
+                      }
+                    }
                   }
                 },
                 "schema": {
@@ -1044,12 +1677,11 @@
           }
         },
         "deprecated": false,
-        "security": [],
         "x-readme": {
           "code-samples": [
             {
               "language": "text",
-              "code": "https://apiv2api.upayments.com/api/v1/check-refund/9c7cf29bc74e46feabbff746da2eae57v2"
+              "code": "https://sandboxapi.upayments.com/api/v1/check-refund/9c7cf29bc74e46feabbff746da2eae57v2"
             }
           ],
           "samples-languages": [
@@ -1074,12 +1706,10 @@
             "required": true
           },
           {
-            "name": "Authorization",
-            "in": "header",
-            "schema": {
-              "type": "string",
-              "default": "Bearer Wty6udt79cf75fba327ff718jht5ns6gfgst7hsy6T"
-            }
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
           }
         ],
         "responses": {
@@ -1201,7 +1831,6 @@
           }
         },
         "deprecated": false,
-        "security": [],
         "x-readme": {
           "code-samples": [
             {
@@ -1222,12 +1851,10 @@
         "operationId": "paymentbuttonavailabilitystatus",
         "parameters": [
           {
-            "name": "Authorization",
-            "in": "header",
-            "schema": {
-              "type": "string",
-              "default": "Bearer NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
-            }
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
           }
         ],
         "responses": {
@@ -1309,7 +1936,6 @@
           }
         },
         "deprecated": false,
-        "security": [],
         "x-readme": {
           "code-samples": [
             {
@@ -1334,17 +1960,15 @@
             "in": "path",
             "schema": {
               "type": "string",
-              "default": "SESSION0002797232346L37730634L2"
+              "default": "01a286542e2f8742f2d611678d6e4399v2"
             },
             "required": true
           },
           {
-            "name": "Authorization",
-            "in": "header",
-            "schema": {
-              "type": "string",
-              "default": "Bearer oxxnDz0ES48qyaT96f8VG6YYyFr0krk2akJI7LH5"
-            }
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
           }
         ],
         "responses": {
@@ -1354,7 +1978,7 @@
               "application/json": {
                 "examples": {
                   "Result": {
-                    "value": "{\n    \"status\": true,\n    \"message\": \"Response received successfully\",\n    \"data\": {\n        \"transaction\": {\n            \"deposited\": true,\n            \"deposited_date\": \"2022-03-29 13:25:22\",\n            \"invoice_url\": \"https://dev-uinvoice.upayments.com/gLOvgAjE8j\"\n        }\n    }\n}"
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Response received successfully\",\n    \"data\": {\n        \"transaction\": {\n            \"deposited\": true,\n            \"deposited_date\": \"2022-03-29 13:25:22\",\n            \"invoice_url\": \"https://sandbox-uinvoice.upayments.com/gLOvgAjE8j\"\n        }\n    }\n}"
                   }
                 },
                 "schema": {
@@ -1386,7 +2010,7 @@
                             },
                             "invoice_url": {
                               "type": "string",
-                              "example": "https://dev-uinvoice.upayments.com/gLOvgAjE8j"
+                              "example": "https://sandbox-uinvoice.upayments.com/gLOvgAjE8j"
                             }
                           }
                         }
@@ -1431,8 +2055,7 @@
             }
           }
         },
-        "deprecated": false,
-        "security": []
+        "deprecated": false
       }
     },
     "/get-currency-rate-list": {
@@ -1442,12 +2065,10 @@
         "operationId": "currency-rate-list",
         "parameters": [
           {
-            "name": "Authorization",
-            "in": "header",
-            "schema": {
-              "type": "string",
-              "default": "Bearer NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
-            }
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
           }
         ],
         "responses": {
@@ -1499,14 +2120,13 @@
             }
           }
         },
-        "deprecated": false,
-        "security": []
+        "deprecated": false
       }
     },
     "/reports/sales": {
       "get": {
         "summary": "Sales Report",
-        "description": "Retrieve detailed sales data and related store activity. This API allows merchants to integrate their ERP or inventory systems (e.g., SAP, Oracle, etc.) for automated reporting, reconciliation, and operational processing.",
+        "description": "Retrieve detailed sales data and related store activity. ",
         "operationId": "sales-report",
         "parameters": [
           {
@@ -1557,12 +2177,10 @@
             }
           },
           {
-            "name": "Authorization",
-            "in": "header",
-            "schema": {
-              "type": "string",
-              "default": "Bearer NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL"
-            }
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
           }
         ],
         "responses": {
@@ -1572,7 +2190,305 @@
               "application/json": {
                 "examples": {
                   "Result": {
-                    "value": "{\n    \"status\": true,\n    \"message\": \"Response received successfully\",\n    \"data\": {\n        \"pagination\": {\n            \"current_page\": 1,\n            \"last_page\": 1,\n            \"per_page\": 10,\n            \"from\": 1,\n            \"to\": 5,\n            \"total\": 5,\n            \"path\": \"http://apiv2api.upayments.com/api/v1/reports/sales\",\n            \"links\": [\n                {\n                    \"url\": null,\n                    \"label\": \"&laquo; Previous\",\n                    \"active\": false\n                },\n                {\n                    \"url\": \"http://apiv2api.upayments.com/api/v1/reports/sales?page=1\",\n                    \"label\": \"1\",\n                    \"active\": true\n                },\n                {\n                    \"url\": null,\n                    \"label\": \"Next &raquo;\",\n                    \"active\": false\n                }\n            ]\n        },\n        \"report\": [\n            {\n                \"order_id\": \"0198f00c2966e30a7c7f33edc6ec4370\",\n                \"track_id\": \"0198f00c2966e30a7c7f33edc6ec436fv2\",\n                \"transaction_id\": \"fcb601cd-f9b4-4e19-9ab8-002be06d8a9e\",\n                \"date\": \"2025-08-28T09:39:45.000000Z\",\n                \"customer\": {\n                    \"name\": \"Prajna Rai \",\n                    \"mobile\": \"+96566336537\",\n                    \"email\": \"prajna.rai@upayments.com\"\n                },\n                \"products\": [\n                    {\n                        \"name\": \"Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    },\n                    {\n                        \"name\": \"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    }\n                ],\n                \"address\": {\n                    \"country\": null,\n                    \"area\": null,\n                    \"block\": null,\n                    \"street\": null,\n                    \"building\": null,\n                    \"floor\": null,\n                    \"apartment\": null,\n                    \"notes\": null\n                },\n                \"sub_total\": \"0.010\",\n                \"delivery_charges\": \"0.000\",\n                \"discount\": \"0.000\",\n                \"discount_code\": null,\n                \"discount_code_amount\": \"0.000\",\n                \"grand_total\": \"0.010\",\n                \"currency\": \"KWD\",\n                \"amount_paid\": \"0.010\",\n                \"refunded_amount\": null,\n                \"charges\": \"0.000\",\n                \"deposited\": 0,\n                \"deposited_date\": null\n            },\n            {\n                \"order_id\": \"0198ef7a634de02b850c11a6fc61e8ce\",\n                \"track_id\": \"0198ef7a634de02b850c11a6fc61e8cdv2\",\n                \"transaction_id\": \"41680324-3123-4c62-8235-c1da46e1ca4b\",\n                \"date\": \"2025-08-28T07:00:32.000000Z\",\n                \"customer\": {\n                    \"name\": \"Prajna Rai \",\n                    \"mobile\": \"+96566336537\",\n                    \"email\": \"prajna.rai@upayments.com\"\n                },\n                \"products\": [\n                    {\n                        \"name\": \"Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    },\n                    {\n                        \"name\": \"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    }\n                ],\n                \"address\": {\n                    \"country\": null,\n                    \"area\": null,\n                    \"block\": null,\n                    \"street\": null,\n                    \"building\": null,\n                    \"floor\": null,\n                    \"apartment\": null,\n                    \"notes\": null\n                },\n                \"sub_total\": \"0.100\",\n                \"delivery_charges\": \"0.000\",\n                \"discount\": \"0.000\",\n                \"discount_code\": null,\n                \"discount_code_amount\": \"0.000\",\n                \"grand_total\": \"0.100\",\n                \"currency\": \"KWD\",\n                \"amount_paid\": \"0.100\",\n                \"refunded_amount\": null,\n                \"charges\": \"0.003\",\n                \"deposited\": 0,\n                \"deposited_date\": null\n            },\n            {\n                \"order_id\": \"0198ef715fd5b8a500b6e5c430139dbe\",\n                \"track_id\": \"0198ef715fd5b8a500b6e5c430139dbfv2\",\n                \"transaction_id\": \"4a3cf449-f987-4b15-92ae-df4e8c1f2e6b\",\n                \"date\": \"2025-08-28T06:50:41.000000Z\",\n                \"customer\": {\n                    \"name\": \"Prajna Rai \",\n                    \"mobile\": \"+96566336537\",\n                    \"email\": \"prajna.rai@upayments.com\"\n                },\n                \"products\": [\n                    {\n                        \"name\": \"Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    },\n                    {\n                        \"name\": \"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    }\n                ],\n                \"address\": {\n                    \"country\": null,\n                    \"area\": null,\n                    \"block\": null,\n                    \"street\": null,\n                    \"building\": null,\n                    \"floor\": null,\n                    \"apartment\": null,\n                    \"notes\": null\n                },\n                \"sub_total\": \"0.100\",\n                \"delivery_charges\": \"0.000\",\n                \"discount\": \"0.000\",\n                \"discount_code\": null,\n                \"discount_code_amount\": \"0.000\",\n                \"grand_total\": \"0.100\",\n                \"currency\": \"KWD\",\n                \"amount_paid\": \"0.100\",\n                \"refunded_amount\": null,\n                \"charges\": \"0.003\",\n                \"deposited\": 0,\n                \"deposited_date\": null\n            },\n            {\n                \"order_id\": \"0198ef6fc0e83f8efcf0a1084c3645b0\",\n                \"track_id\": \"0198ef6fc0e83f8efcf0a1084c3645b1v2\",\n                \"transaction_id\": \"524028003353418\",\n                \"date\": \"2025-08-28T06:48:55.000000Z\",\n                \"customer\": {\n                    \"name\": \"Prajna Rai \",\n                    \"mobile\": \"+96566336537\",\n                    \"email\": \"prajna.rai@upayments.com\"\n                },\n                \"products\": [\n                    {\n                        \"name\": \"Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    },\n                    {\n                        \"name\": \"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    }\n                ],\n                \"address\": {\n                    \"country\": null,\n                    \"area\": null,\n                    \"block\": null,\n                    \"street\": null,\n                    \"building\": null,\n                    \"floor\": null,\n                    \"apartment\": null,\n                    \"notes\": null\n                },\n                \"sub_total\": \"0.100\",\n                \"delivery_charges\": \"0.000\",\n                \"discount\": \"0.000\",\n                \"discount_code\": null,\n                \"discount_code_amount\": \"0.000\",\n                \"grand_total\": \"0.100\",\n                \"currency\": \"KWD\",\n                \"amount_paid\": \"0.100\",\n                \"refunded_amount\": null,\n                \"charges\": \"0.201\",\n                \"deposited\": 0,\n                \"deposited_date\": null\n            },\n            {\n                \"order_id\": \"01989e1b637d11edd6f6d385d81b7275\",\n                \"track_id\": \"01989e022ffae69d21f9347b65497501\",\n                \"transaction_id\": \"57bd68c6-6e1e-4ac7-8ff3-f4024218e2a8\",\n                \"date\": \"2025-08-12T11:47:31.000000Z\",\n                \"customer\": {\n                    \"name\": \"Prajna \",\n                    \"mobile\": \"+96566336537\",\n                    \"email\": \"prajna.rai@upayments.com\"\n                },\n                \"products\": [\n                    {\n                        \"name\": \"Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    },\n                    {\n                        \"name\": \"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\",\n                        \"sku\": \"\",\n                        \"quantity\": 1,\n                        \"price\": 10,\n                        \"total\": \"10.000\",\n                        \"variants\": null,\n                        \"tags\": []\n                    }\n                ],\n                \"address\": {\n                    \"country\": null,\n                    \"area\": null,\n                    \"block\": null,\n                    \"street\": null,\n                    \"building\": null,\n                    \"floor\": null,\n                    \"apartment\": null,\n                    \"notes\": null\n                },\n                \"sub_total\": \"0.100\",\n                \"delivery_charges\": \"0.000\",\n                \"discount\": \"0.000\",\n                \"discount_code\": null,\n                \"discount_code_amount\": \"0.000\",\n                \"grand_total\": \"0.100\",\n                \"currency\": \"KWD\",\n                \"amount_paid\": \"0.100\",\n                \"refunded_amount\": null,\n                \"charges\": \"0.003\",\n                \"deposited\": 0,\n                \"deposited_date\": null\n            }\n        ]\n    }\n}"
+                    "value": {
+                      "status": true,
+                      "message": "Response received successfully",
+                      "data": {
+                        "pagination": {
+                          "current_page": 1,
+                          "last_page": 1,
+                          "per_page": 10,
+                          "from": 1,
+                          "to": 5,
+                          "total": 5,
+                          "path": "https://sandboxapi.upayments.com/api/v1/reports/sales",
+                          "links": [
+                            {
+                              "url": null,
+                              "label": "&laquo; Previous",
+                              "active": false
+                            },
+                            {
+                              "url": "https://sandboxapi.upayments.com/api/v1/reports/sales?page=1",
+                              "label": "1",
+                              "active": true
+                            },
+                            {
+                              "url": null,
+                              "label": "Next &raquo;",
+                              "active": false
+                            }
+                          ]
+                        },
+                        "report": [
+                          {
+                            "order_id": "0198f00c2966e30a7c7f33edc6ec4370",
+                            "track_id": "0198f00c2966e30a7c7f33edc6ec436fv2",
+                            "transaction_id": "fcb601cd-f9b4-4e19-9ab8-002be06d8a9e",
+                            "date": "2025-08-28T09:39:45.000000Z",
+                            "customer": {
+                              "name": "Juliette Bonilla",
+                              "email": "juliette.bonilla@upayments.com",
+                              "mobile": "+96566336537"
+                            },
+                            "products": [
+                              {
+                                "name": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              },
+                              {
+                                "name": "Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              }
+                            ],
+                            "address": {
+                              "country": null,
+                              "area": null,
+                              "block": null,
+                              "street": null,
+                              "building": null,
+                              "floor": null,
+                              "apartment": null,
+                              "notes": null
+                            },
+                            "sub_total": "0.010",
+                            "delivery_charges": "0.000",
+                            "discount": "0.000",
+                            "discount_code": null,
+                            "discount_code_amount": "0.000",
+                            "grand_total": "0.010",
+                            "currency": "KWD",
+                            "amount_paid": "0.010",
+                            "refunded_amount": null,
+                            "charges": "0.000",
+                            "deposited": 0,
+                            "deposited_date": null
+                          },
+                          {
+                            "order_id": "0198ef7a634de02b850c11a6fc61e8ce",
+                            "track_id": "0198ef7a634de02b850c11a6fc61e8cdv2",
+                            "transaction_id": "41680324-3123-4c62-8235-c1da46e1ca4b",
+                            "date": "2025-08-28T07:00:32.000000Z",
+                            "customer": {
+                              "name": "Juliette Bonilla",
+                              "email": "juliette.bonilla@upayments.com",
+                              "mobile": "+96566336537"
+                            },
+                            "products": [
+                              {
+                                "name": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              },
+                              {
+                                "name": "Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              }
+                            ],
+                            "address": {
+                              "country": null,
+                              "area": null,
+                              "block": null,
+                              "street": null,
+                              "building": null,
+                              "floor": null,
+                              "apartment": null,
+                              "notes": null
+                            },
+                            "sub_total": "0.100",
+                            "delivery_charges": "0.000",
+                            "discount": "0.000",
+                            "discount_code": null,
+                            "discount_code_amount": "0.000",
+                            "grand_total": "0.100",
+                            "currency": "KWD",
+                            "amount_paid": "0.100",
+                            "refunded_amount": null,
+                            "charges": "0.003",
+                            "deposited": 0,
+                            "deposited_date": null
+                          },
+                          {
+                            "order_id": "0198ef715fd5b8a500b6e5c430139dbe",
+                            "track_id": "0198ef715fd5b8a500b6e5c430139dbfv2",
+                            "transaction_id": "4a3cf449-f987-4b15-92ae-df4e8c1f2e6b",
+                            "date": "2025-08-28T06:50:41.000000Z",
+                            "customer": {
+                              "name": "Juliette Bonilla",
+                              "email": "juliette.bonilla@upayments.com",
+                              "mobile": "+96566336537"
+                            },
+                            "products": [
+                              {
+                                "name": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              },
+                              {
+                                "name": "Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              }
+                            ],
+                            "address": {
+                              "country": null,
+                              "area": null,
+                              "block": null,
+                              "street": null,
+                              "building": null,
+                              "floor": null,
+                              "apartment": null,
+                              "notes": null
+                            },
+                            "sub_total": "0.100",
+                            "delivery_charges": "0.000",
+                            "discount": "0.000",
+                            "discount_code": null,
+                            "discount_code_amount": "0.000",
+                            "grand_total": "0.100",
+                            "currency": "KWD",
+                            "amount_paid": "0.100",
+                            "refunded_amount": null,
+                            "charges": "0.003",
+                            "deposited": 0,
+                            "deposited_date": null
+                          },
+                          {
+                            "order_id": "0198ef6fc0e83f8efcf0a1084c3645b0",
+                            "track_id": "0198ef6fc0e83f8efcf0a1084c3645b1v2",
+                            "transaction_id": "524028003353418",
+                            "date": "2025-08-28T06:48:55.000000Z",
+                            "customer": {
+                              "name": "Juliette Bonilla",
+                              "email": "juliette.bonilla@upayments.com",
+                              "mobile": "+96566336537"
+                            },
+                            "products": [
+                              {
+                                "name": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              },
+                              {
+                                "name": "Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              }
+                            ],
+                            "address": {
+                              "country": null,
+                              "area": null,
+                              "block": null,
+                              "street": null,
+                              "building": null,
+                              "floor": null,
+                              "apartment": null,
+                              "notes": null
+                            },
+                            "sub_total": "0.100",
+                            "delivery_charges": "0.000",
+                            "discount": "0.000",
+                            "discount_code": null,
+                            "discount_code_amount": "0.000",
+                            "grand_total": "0.100",
+                            "currency": "KWD",
+                            "amount_paid": "0.100",
+                            "refunded_amount": null,
+                            "charges": "0.201",
+                            "deposited": 0,
+                            "deposited_date": null
+                          },
+                          {
+                            "order_id": "01989e1b637d11edd6f6d385d81b7275",
+                            "track_id": "01989e022ffae69d21f9347b65497501",
+                            "transaction_id": "57bd68c6-6e1e-4ac7-8ff3-f4024218e2a8",
+                            "date": "2025-08-12T11:47:31.000000Z",
+                            "customer": {
+                              "name": "Juliette Bonilla",
+                              "email": "juliette.bonilla@upayments.com",
+                              "mobile": "+96566336537"
+                            },
+                            "products": [
+                              {
+                                "name": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              },
+                              {
+                                "name": "Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)",
+                                "sku": "",
+                                "quantity": 1,
+                                "price": 10,
+                                "total": "10.000",
+                                "variants": null,
+                                "tags": []
+                              }
+                            ],
+                            "address": {
+                              "country": null,
+                              "area": null,
+                              "block": null,
+                              "street": null,
+                              "building": null,
+                              "floor": null,
+                              "apartment": null,
+                              "notes": null
+                            },
+                            "sub_total": "0.100",
+                            "delivery_charges": "0.000",
+                            "discount": "0.000",
+                            "discount_code": null,
+                            "discount_code_amount": "0.000",
+                            "grand_total": "0.100",
+                            "currency": "KWD",
+                            "amount_paid": "0.100",
+                            "refunded_amount": null,
+                            "charges": "0.003",
+                            "deposited": 0,
+                            "deposited_date": null
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 "schema": {
@@ -1625,7 +2541,7 @@
                             },
                             "path": {
                               "type": "string",
-                              "example": "http://apiv2api.upayments.com/api/v1/reports/sales"
+                              "example": "https://sandboxapi.upayments.com/api/v1/reports/sales"
                             },
                             "links": {
                               "type": "array",
@@ -1838,105 +2754,8 @@
               }
             }
           }
-        },
-        "deprecated": false,
-        "security": []
-      }
-    },
-    "/authorize": {
-      "post": {
-        "description": "The Authorize API is used to reserve a specified amount of funds on the customer's payment method. It returns a payment link for the customer to complete the card details and confirms the authorization request.",
-        "operationId": "post_authorize",
-        "responses": {
-          "200": {
-            "description": ""
-          },
-          "201": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {}
-                },
-                "examples": {
-                  "Created": {
-                    "summary": "Created",
-                    "value": {
-                      "status": true,
-                      "message": "Payment link generated successfully",
-                      "data": {
-                        "link": "https://sandboxapi.upayments.com/merchant/?session_id=20250815013010856737489181515769970363960300194",
-                        "trackId": "019a338a6f59089a392ac76862130dbf"
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "description": "Created"
-          }
-        },
-        "parameters": [],
-        "summary": "Authorize"
-      }
-    },
-    "/authorize/{order_id}/authorize-incremental": {
-      "post": {
-        "description": "Increase the held authorization amount on an active transaction without requiring the customer to perform a new checkout session",
-        "responses": {
-          "200": {
-            "description": ""
-          },
-          "201": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {}
-                },
-                "examples": {
-                  "Created": {
-                    "summary": "Created",
-                    "value": {
-                      "status": true,
-                      "message": "Payment link generated successfully",
-                      "data": {
-                        "link": "https://sandboxapi.upayments.com/merchant/?session_id=20250815013010856737489181515769970363960300194",
-                        "trackId": "019a338a6f59089a392ac76862130dbf"
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "description": "Created"
-          }
-        },
-        "parameters": [
-          {
-            "in": "path",
-            "name": "order_id",
-            "schema": {
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "summary": "Authorize Incremental",
-        "operationId": "post_authorize-order-id-authorize-incremental",
-        "x-internal": true
+        }
       }
     }
-  },
-  "x-readme": {
-    "headers": [
-      {
-        "key": "accept",
-        "value": "application/json"
-      }
-    ],
-    "explorer-enabled": true,
-    "proxy-enabled": true
-  },
-  "x-readme-fauxas": true
+  }
 }

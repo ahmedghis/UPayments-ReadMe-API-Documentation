@@ -10,6 +10,12 @@ metadata:
 next:
   description: ''
 ---
+<Callout icon="🚧" theme="warn">
+  ### Always use the latest plugin version
+
+  Only the latest versions of the UPayments plugins support HMAC request signing. Older versions are not supported and may stop working at any time, which would stop your transactions. Update to the latest version and turn on automatic updates where your platform allows it.
+</Callout>
+
 ## Prerequisites
 
 * Upayments account

@@ -79,7 +79,7 @@ PUBLIC_BASE_URL=https://your-public-https-url.example.com
 PORT=3000
 ```
 
-`PUBLIC_BASE_URL` must be reachable from the internet so UPayments can send webhooks. While developing locally, use an HTTPS tunnel to your machine and put its URL here.
+`PUBLIC_BASE_URL` must be reachable from the internet so UPayments can send webhooks. The shared sandbox keys send webhooks to any public `notificationUrl` you pass. While developing locally, use an HTTPS tunnel to your machine and put its URL here.
 
 Keep your server clock synchronized (NTP): signatures are valid for only 1 minute.
 
@@ -166,7 +166,7 @@ When the customer checks out, store the order first, then call [Make Charge](htt
 ```
 
 * `order.id` is your own ID (max 50 characters) and comes back as `merchant_requested_order_id` in Get Payment Status and `requested_order_id` in the webhook. `reference.id` (max 35) is also yours.
-* `amount` is a number; KWD allows up to 3 decimal places.
+* `amount` is a number greater than 0.050 KWD, with up to 3 decimal places.
 * No `paymentGateway` is needed with a non-whitelabel key. With a whitelabel key, add `"paymentGateway": { "src": "knet" }` (or `cc`, `apple-pay`, and so on).
 * Nothing has been charged yet. The response only means the payment was created.
 * **Don't resend a charge automatically** if it fails or times out (25 seconds): every request creates a new payment, and a repeated `order.id` is not rejected.

@@ -119,6 +119,8 @@ Sandbox base URL: `https://sandboxapi.upayments.com/api/v1`. Production base URL
 
 ## Troubleshooting
 
+* [Troubleshooting](https://developers.upayments.com/reference/troubleshooting): problem, possible cause, diagnosis and solution for every area of the integration.
+* [Testing Your Integration](https://developers.upayments.com/reference/testing-your-integration): sandbox test scenarios, test cards, webhook, timeout, duplicate and authentication tests.
 * [Decline codes and Error handling](https://developers.upayments.com/reference/decline-codes): card decline codes and what to tell the customer.
 * [Possible Gateway Responses](https://developers.upayments.com/reference/possible-gateway-responses): payment results and gateway response codes.
 * [Frequently Asked Questions (FAQ)](https://developers.upayments.com/reference/faqs): authentication errors (401, `INVALID_SIGNATURE`), duplicate webhooks, refunds, rate limits and plugin errors.

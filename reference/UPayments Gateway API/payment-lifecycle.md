@@ -186,7 +186,7 @@ sequenceDiagram
 | Redirect arrived, no webhook | Webhook delivery failed (not retried) | Call Get Payment Status with the `track_id` from the redirect. |
 | Webhook arrived, no redirect | Customer closed the browser | Nothing extra; the webhook is enough once verified. |
 | Webhook says `CAPTURED` but redirect went to `cancelUrl` | Signals disagree | Call Get Payment Status and use its terminal result. |
-| Result empty, `PENDING`, `AUTHENTICATION_INITIATED`, or a failure that is not terminal | Payment still in progress | Don't fail the order; check again (KNET up to 13 minutes) until it is captured or expires. |
+| Result empty, `PENDING` (Get Payment Status only), `AUTHENTICATION_INITIATED`, or a failure that is not terminal | Payment still in progress | Don't fail the order; check again (KNET up to 13 minutes) until it is captured or expires. |
 | `CAPTURED` after you closed the order | Late capture | Refund it with `requireApproval: 0`. |
 | Same webhook received twice | Duplicate or intermediate notification | Skip it by its event key (`track_id` + `result` + `isTerminalStatus`); return HTTP 200. |
 | `POST /charge` timed out | Unknown whether a payment was created | Don't resend automatically; create a new payment when the customer retries. |

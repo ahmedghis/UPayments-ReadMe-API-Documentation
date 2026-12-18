@@ -37,12 +37,12 @@ stateDiagram-v2
     PartiallyRefunded --> REFUND: Merchant refunds the rest
 ```
 
-A typical card payment goes `PENDING` → `AUTHENTICATION_INITIATED` → `CAPTURED` or `NOT CAPTURED`.
+A typical card payment goes `PENDING` → `AUTHENTICATION_INITIATED` → `CAPTURED` or `NOT CAPTURED`. `PENDING` is never sent in a webhook; you see it only from Get Payment Status.
 
 | State | Meaning | Possible previous states | Allowed next states | Terminal | Recommended merchant action | Retry safe? |
 | :---- | :------ | :----------------------- | :------------------ | :------- | :-------------------------- | :---------- |
 | `NULL` / `Processing` (no result yet) | The payment was created and is being processed or confirmed. | None (payment just created). | Any other result. | No | Keep the order *awaiting payment*. Wait for the webhook; check Get Payment Status later (KNET up to 13 minutes). | **No.** |
-| `PENDING` | The payment is not finished: waiting for 3D Secure or other verification, or an `MPGS_Connection_Timeout` occurred. | Payment created. | Usually `AUTHENTICATION_INITIATED`; then any other result until the payment is captured or expires. | No | Don't fail the order. Check Get Payment Status until terminal. | **No.** It can still be captured. |
+| `PENDING` | The payment is not finished: waiting for 3D Secure or other verification, or an `MPGS_Connection_Timeout` occurred. Only returned by Get Payment Status, never in a webhook. | Payment created. | Usually `AUTHENTICATION_INITIATED`; then any other result until the payment is captured or expires. | No | Don't fail the order. Check Get Payment Status until terminal. | **No.** It can still be captured. |
 | `AUTHENTICATION_INITIATED` | Card authentication has started. | Usually `PENDING`. | Usually `CAPTURED` or `NOT CAPTURED`. | No | Store it but don't act on it. Never let it overwrite a terminal result. | **No.** |
 | `FAILED` | The card payment was rejected by the issuing bank or a risk engine (for example code `05`, `51`, `54`, or `MSO_3D_SECURE`). | `PENDING`, `AUTHENTICATION_INITIATED`, payment created. | `CAPTURED`, or `NOT CAPTURED` when the link expires. | No | Keep the order *awaiting payment*: the payment can still change until it is captured or the link expires. See [Decline codes](https://developers.upayments.com/reference/decline-codes). | **No**, until the payment is terminal. |
 | `CANCELED` | The customer clicked **Cancel** on the KNET page. | Payment created. | Non-whitelabel: `CAPTURED`, or `NOT CAPTURED` when the link expires. Whitelabel KNET: none. | Whitelabel KNET: **Yes**. Otherwise: No. | Whitelabel KNET: mark *payment failed*. Otherwise wait for a terminal result. | **Yes** once terminal (a KNET link can't be reopened, so create a new charge). |

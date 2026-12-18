@@ -43,7 +43,6 @@ Sandbox base URL: `https://sandboxapi.upayments.com/api/v1`. Production base URL
 | [Authorize](https://developers.upayments.com/reference/authorize) | `POST /authorize` | Holds (reserves) the amount on the customer's card without charging it. |
 | [Capture](https://developers.upayments.com/reference/capture) | `POST /authorize/{order_id}/capture` | Charges an amount that was held with Authorize. |
 | [Void](https://developers.upayments.com/reference/void) | `POST /authorize/{order_id}/void` | Releases the full held amount of an authorization without charging it. |
-| [Authorize Incremental](https://developers.upayments.com/reference/authorization) | `POST /authorize/{order_id}/authorize-incremental` | Increase the held authorization amount on an active transaction without requiring the customer to perform a new checkout session. |
 
 ### Auto Deduct
 

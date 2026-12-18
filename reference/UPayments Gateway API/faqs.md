@@ -46,7 +46,7 @@ next:
 2. Open **Payment Gateway Details** in the side menu ([Payment Gateway Details](https://my.upayments.com/api-service/plans)).
 3. In the **Merchant API Detail** section, copy the credentials required for your integration, such as your Merchant ID, API Key, and Secret Key (HMAC). HMAC authentication is required for all authenticated API requests.
 
-Keep your API credentials confidential. Never expose the API Key or Secret Key (HMAC) in a browser, mobile application, or other client-side code. Store server-side secrets in environment variables or a secure secrets manager.
+Keep your API credentials confidential. Never expose the API Key or Secret Key (HMAC) in a browser or other client-side code. For mobile apps, see [Protecting your keys in mobile apps](https://developers.upayments.com/reference/sdks#protecting-your-keys-in-mobile-apps). Store server-side secrets in environment variables or a secure secrets manager.
 
 ![](https://files.readme.io/6b163fef109c90fe098377d4e1eeeeae6ec5a5317f79fa339b6c9603ea5cc6a5-image.png)
 

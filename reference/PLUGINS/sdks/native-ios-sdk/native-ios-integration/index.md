@@ -14,7 +14,7 @@ This option is available now for **native iOS apps**. A native option for web ap
 ## Before you start
 
 * Complete the requirements and installation steps on the [iOS SDK](https://developers.upayments.com/reference/native-ios-sdk) page (iOS 13.0+, Swift 5.0+, Xcode 14.0+, `uInterfaceSDK` v2.0+ via Swift Package Manager, plus the `uInterfaceNative` companion dependency).
-* Store your API Key and Secret Key (HMAC) in a secure secrets vault and load them at runtime. Never hard-code them in your app.
+* Never hard-code your API Key or Secret Key (HMAC) in your app's source code, bundle or config files. See [Protecting your keys in mobile apps](https://developers.upayments.com/reference/sdks#protecting-your-keys-in-mobile-apps) for the recommended setup.
 * For Apple Pay, you also need an Apple **Payment Processing Certificate**, created together with UPayments (see the [Go-Live Guide](https://developers.upayments.com/reference/native-apple-pay-integration-go-live-guide)).
 
 ## How it works

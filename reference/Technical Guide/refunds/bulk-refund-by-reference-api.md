@@ -56,7 +56,7 @@ Dispatches asynchronous refund processing jobs for all captured transactions mat
 
 * **Transaction Discovery:** The gateway selects transactions belonging to the authenticated merchant where `result = 'CAPTURED'`, `reference = :reference`
 * **Refundable Balance Check:** Computes `remainingAmount = original_amount_paid - sum_of_prior_refunds`. If all transactions under the reference are already fully refunded (`remainingAmount <= 0`), the API returns `status: false` (`"You already refunded full amount"`).
-* **Merchant Account Balance:** UPayments verifies available settled balance. If the balance is insufficient, it returns a `200` response with `status: false` and `error_code: "insufficient_balance"`.
+* **Merchant Account Balance:** UPayments verifies available settled balance. If the balance is insufficient, it returns a `201` response with `status: false` and `error_code: "insufficient_balance"`.
 * **Queue Processing:** Eligible transactions are batched into chunks of 50 for efficient background queue execution.
 
 ### Example Request

@@ -293,7 +293,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Payment method to open directly. One of `knet`, `cc`, `samsung-pay`, `apple-pay`, `apple-pay-knet`, `google-pay`, or `create-invoice` for an invoice. Mandatory for whitelabel; non-whitelabel keys show the hosted page with all enabled methods.
+        Payment method to open directly. One of `knet`, `cc`, `samsung-pay`, `apple-pay`, `apple-pay-knet`, `google-pay`, or `create-invoice` for an invoice; no other value is accepted. Amex cards use `cc`. Mandatory for whitelabel; non-whitelabel keys show the hosted page with all enabled methods.
       </td>
     </tr>
 

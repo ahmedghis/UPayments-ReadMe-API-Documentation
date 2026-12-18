@@ -110,7 +110,7 @@ The response will return a `refundPayload `object containing the IBANs for each 
                 "refundRequestId": "YTlLNTBueDFMQQ==",
                 "ibanNumber": "KW74BBYN0000000000000222964021",
                 "totalPaid": "10.000",
-                "refundedAmount": "2.000",
+                "refundedAmount": 2.000,
                 "remainingLimit": 8,
                 "amountToRefund": 0,
                 "merchantType": "main_vendor"
@@ -157,7 +157,7 @@ The request takes the following parameters:
 | refundPayload.refundedAmount  | float, mandatory  | 10,3   | Pass refunded amount received in [Create Single Refund](https://developers.upayments.com/reference/refund) API.                                          |
 | refundPayload.remainingLimit  | float, mandatory  | 10,3   | Pass the remaining amount received in [Create Single Refund](https://developers.upayments.com/reference/refund) API.                                     |
 | refundPayload.amountToRefund  | float, mandatory  | 10,3   | Amount to refund from this merchant, up to `remainingLimit`. Up to 3 decimal places for KWD.                                                                                                     |
-| refundPayload.merchantType    | string, mandatory | 255    | Pass merchant type received in [Create Single Refund](https://developers.upayments.com/reference/refund) API.                                            |
+| refundPayload.merchantType    | string, mandatory | 255    | One of `vendor`, `main_vendor` or `sub_vendor`. Use the merchant type received in [Create Single Refund](https://developers.upayments.com/reference/refund) API.                                            |
 | receiptId                     | string, optional  | 255    | Your receipt ID. Stored with the refund.                                                                                                      |
 | customerFirstName             | string, optional  | 255    | Pass customer first name                                                                                                                                 |
 | customerEmail                 | string, optional  | 255    | Pass customer email address                                                                                                                              |
@@ -206,7 +206,7 @@ The request takes the following parameters:
             "refundRequestId": "YTlLNTBueDFMQQ==",
             "ibanNumber": "KW74BBYN0000000000000222964021",
             "totalPaid": "10.000",
-            "refundedAmount": "2.000",
+            "refundedAmount": 2.000,
             "remainingLimit": 8,
             "amountToRefund": 2,
             "merchantType": "main_vendor"

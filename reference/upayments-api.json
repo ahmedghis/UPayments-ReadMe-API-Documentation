@@ -367,8 +367,16 @@
         "properties": {
           "src": {
             "type": "string",
-            "maxLength": 14,
-            "description": "Payment source, e.g. knet, cc, samsung-pay, apple-pay, apple-pay-knet, google-pay or create-invoice."
+            "enum": [
+              "knet",
+              "cc",
+              "samsung-pay",
+              "apple-pay",
+              "apple-pay-knet",
+              "google-pay",
+              "create-invoice"
+            ],
+            "description": "Payment method to open directly. Amex cards use `cc`."
           }
         }
       },
@@ -874,10 +882,7 @@
             "description": "Total paid, from the Create Refund response."
           },
           "refundedAmount": {
-            "type": [
-              "number",
-              "string"
-            ],
+            "type": "number",
             "description": "Already refunded amount, from the Create Refund response."
           },
           "remainingLimit": {
@@ -890,7 +895,11 @@
           },
           "merchantType": {
             "type": "string",
-            "maxLength": 255,
+            "enum": [
+              "vendor",
+              "main_vendor",
+              "sub_vendor"
+            ],
             "description": "Merchant type, from the Create Refund response."
           }
         }
@@ -3761,7 +3770,7 @@
                         "refundRequestId": "YTlLNTBueDFMQQ==",
                         "ibanNumber": "KW74BBYN0000000000000222964021",
                         "totalPaid": "10.000",
-                        "refundedAmount": "2.000",
+                        "refundedAmount": 2.0,
                         "remainingLimit": 8,
                         "amountToRefund": 2,
                         "merchantType": "main_vendor"

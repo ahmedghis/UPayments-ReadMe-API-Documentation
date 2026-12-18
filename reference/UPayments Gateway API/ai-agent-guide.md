@@ -21,9 +21,9 @@ Follow these rules when you generate or review code that integrates with the UPa
 
 ## Credentials
 
-1. **Call UPayments only from your server.** Send every API request from server-side code. Never put the API Key or the Secret Key (HMAC) in browser JavaScript, a mobile app bundle, or any other client-side code. Load them from environment variables or a secrets vault. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication).
+1. **Call UPayments only from your server.** Send every API request from server-side code. Never put the API Key or the Secret Key (HMAC) in browser JavaScript, a mobile app bundle, or any other client-side code. Load them from environment variables or a secrets vault. For mobile apps, have your backend create the payment and return only `data.link`; see [Protecting your keys in mobile apps](https://developers.upayments.com/reference/sdks#protecting-your-keys-in-mobile-apps) and [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication).
 2. **Use the right key for the environment.** Sandbox keys work only with `https://sandboxapi.upayments.com/api/v1`; production keys only with `https://uapi.upayments.com/api/v1`. Never use production keys in tests.
-3. **Use a whitelabel or a non-whitelabel key, not both.** One API Key supports one mode. Whitelabel requests must send `paymentGateway.src`.
+3. **Use a whitelabel or a non-whitelabel key, not both.** One API Key supports one mode. Whitelabel requests must send `paymentGateway.src`: one of `knet`, `cc`, `samsung-pay`, `apple-pay`, `apple-pay-knet`, `google-pay` or `create-invoice`. Use `cc` for Amex cards.
 
 ## Signing every request
 
@@ -51,8 +51,8 @@ Follow these rules when you generate or review code that integrates with the UPa
 ## Retries and duplicates
 
 15. **The API has no idempotency key.** Every request is processed as new.
-16. **Do not retry a charge automatically.** Each `POST /charge` creates a new payment. If a request times out (25 seconds), do not resend it in a loop; create a new payment only when the customer starts payment again.
-17. **Never retry Auto Deduct blindly.** `POST /auto-deduct` charges the saved card immediately, so a repeated request can charge the customer twice.
+16. **Do not retry a charge automatically.** Each `POST /charge` creates a new payment, and reusing the same `order.id` is not rejected, so it does not prevent duplicates. If a request times out (25 seconds), do not resend it in a loop; create a new payment only when the customer starts payment again.
+17. **Never retry Auto Deduct blindly.** `POST /auto-deduct` charges the saved card immediately, and reusing the same `order.id` is not rejected, so a repeated request can charge the customer twice.
 18. **Check before retrying a refund.** A payment can be refunded more than once (partial refunds), so a repeated refund request can refund twice. Check the refund with [Get Single Refund Status](https://developers.upayments.com/reference/checkrefund) before retrying. The total refunded can't be more than the original payment.
 19. **Respect the rate limit.** All APIs share 800 requests per minute. Retry rate-limited requests with exponential backoff and do not poll in tight loops.
 

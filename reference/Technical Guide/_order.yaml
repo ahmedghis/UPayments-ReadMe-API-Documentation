@@ -1,10 +1,10 @@
 - hmac-authentication
 - tokens
-- cards-1
+- cards
 - make-charge
 - authorization
 - create-auto-deduct-request
-- refund-2
+- refunds
 - check-status
 - webhook
 - currency-rate-list

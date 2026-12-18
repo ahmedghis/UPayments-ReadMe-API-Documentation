@@ -1,7 +1,7 @@
 ---
 title: Welcome to UInterface Changelog
 author: Ahmed Hisham Ghis
-hidden: true
+hidden: false
 published_at: '2026-12-18T17:01:56.665Z'
 ---
 We're thrilled to introduce our brand-new Changelog page, this is where you'll find all the exciting updates, new features, improvements, and bug fixes for our API.

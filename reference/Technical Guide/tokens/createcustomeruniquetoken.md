@@ -29,7 +29,7 @@ The request is a POST request with the following parameters:
 
 | Input Parameter     | Type               | Length                      | Description                           |
 | :------------------ | :----------------- | :-------------------------- | :------------------------------------ |
-| customerUniqueToken | integer, mandatory | 8 (minimum) to 18 (maximum) | Pass the customer's unique token here |
+| customerUniqueToken | integer, mandatory | 8 (minimum) to 18 (maximum) | The token you choose for this customer, digits only. It must be unique; an existing token returns `422`. |
 
 > ❗️ customerUniqueToken Formation
 >

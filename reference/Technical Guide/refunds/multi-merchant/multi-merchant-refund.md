@@ -156,14 +156,14 @@ The request takes the following parameters:
 | refundPayload.totalPaid       | string, mandatory | 255    | Pass total paid which is received in [Create Single Refund](https://developers.upayments.com/reference/refund) API.                                      |
 | refundPayload.refundedAmount  | float, mandatory  | 10,3   | Pass refunded amount received in [Create Single Refund](https://developers.upayments.com/reference/refund) API.                                          |
 | refundPayload.remainingLimit  | float, mandatory  | 10,3   | Pass the remaining amount received in [Create Single Refund](https://developers.upayments.com/reference/refund) API.                                     |
-| refundPayload.amountToRefund  | float, mandatory  | 10,3   | Pass how much amount you want refund to the merchant                                                                                                     |
+| refundPayload.amountToRefund  | float, mandatory  | 10,3   | Amount to refund from this merchant, up to `remainingLimit`. Up to 3 decimal places for KWD.                                                                                                     |
 | refundPayload.merchantType    | string, mandatory | 255    | Pass merchant type received in [Create Single Refund](https://developers.upayments.com/reference/refund) API.                                            |
-| receiptId                     | string, optional  | 255    | You can pass the receipt ID here for your reference                                                                                                      |
+| receiptId                     | string, optional  | 255    | Your receipt ID. Stored with the refund.                                                                                                      |
 | customerFirstName             | string, optional  | 255    | Pass customer first name                                                                                                                                 |
 | customerEmail                 | string, optional  | 255    | Pass customer email address                                                                                                                              |
 | customerMobileNumber          | string, optional  | 15     | Pass customer mobile number                                                                                                                              |
-| reference                     | string, optional  | 255    | You can pass the reference here                                                                                                                          |
-| notifyUrl                     | string, optional  | 250     | You will get webhook data on this URL                                                                                                                    |
+| reference                     | string, optional  | 255    | Your reference. Stored with the refund.                                                                                                                          |
+| notifyUrl                     | string, optional  | 250     | URL that receives the refund webhook                                                                                                                    |
 
 # Request Model
 

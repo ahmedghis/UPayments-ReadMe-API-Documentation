@@ -95,7 +95,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Pass product name here
+        Product name, shown on the checkout page and receipt.
       </td>
     </tr>
 
@@ -113,7 +113,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Pass product description here
+        Product description, shown on the checkout page.
       </td>
     </tr>
 
@@ -131,7 +131,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Pass product price here
+        Unit price of the product, in `order.currency`.
       </td>
     </tr>
 
@@ -149,7 +149,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Pass quantity here
+        Number of units of the product.
       </td>
     </tr>
 
@@ -293,7 +293,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        You need to pass payment source here like **knet, cc, samsung-pay, apple-pay, apple-pay-knet, google-pay and create-invoice**
+        Payment method to open directly. One of `knet`, `cc`, `samsung-pay`, `apple-pay`, `apple-pay-knet`, `google-pay`, or `create-invoice` for an invoice. Mandatory for whitelabel; non-whitelabel keys show the hosted page with all enabled methods.
       </td>
     </tr>
 
@@ -438,7 +438,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Refers to the order or transaction ID in your own system we will save your ID for our reference.
+        Your own ID for this request, for example your order number. UPayments stores it and returns it as `reference` in Get Payment Status, so you can match the result to your order.
       </td>
     </tr>
 
@@ -474,7 +474,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Pass customer unique ID for our reference
+        Your ID for the customer. Stored with the transaction and shown in the UPayments dashboard.
       </td>
     </tr>
 
@@ -492,7 +492,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Pass customer name for our reference
+        Customer full name. Stored with the transaction and shown in the UPayments dashboard.
       </td>
     </tr>
 
@@ -510,7 +510,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Pass customer email address here. If **notificationType  = email**  customer will receive the payment receipt on this email address.
+        Customer email address. When `notificationType` is `email` or `all`, the payment receipt is sent to this address.
       </td>
     </tr>
 
@@ -528,11 +528,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Pass the customer phone number here. If **notificationType.mobile** is **true**, the customer will receive the payment sms and whatsapp on this mobile number.<br />**Note:** The mobile number must include the country code at the beginning, prefixed with a + sign, followed strictly by digits. **Do not** include spaces or special characters such as dashes (-) or parentheses (()).
-
-        **Example of correct format:** +12345678901
-
-        **Example of incorrect format:** +1 (234) 567-8901
+        Customer mobile number with the country code, e.g. `+96512345678`. When `notificationType` is `sms` or `all`, the payment link is sent to this number by SMS.
       </td>
     </tr>
 
@@ -550,7 +546,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        We can pass any User Define Data (UDF) here
+        Free-text user-defined data (UDF). Returned unchanged as `trn_udf` in the webhook and in the `returnUrl` query string.
       </td>
     </tr>
 

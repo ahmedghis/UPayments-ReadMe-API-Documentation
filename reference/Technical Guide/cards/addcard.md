@@ -93,7 +93,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Pass the redirect URL here
+        URL the customer is redirected to after saving the card
       </td>
     </tr>
 

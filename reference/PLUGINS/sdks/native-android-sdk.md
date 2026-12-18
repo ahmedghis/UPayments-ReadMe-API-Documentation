@@ -15,7 +15,7 @@ The UPayments Android SDK is a versatile SDK designed to simplify the integratio
 <Callout icon="🔐" theme="info">
   ### Keep your credentials safe
 
-  Store your API Key and Secret Key (HMAC) in a secure secrets vault and load them at runtime. Never hard-code them in your app's source code or bundle.
+  Never hard-code your API Key or Secret Key (HMAC) in your app's source code, bundle or config files. See [Protecting your keys in mobile apps](https://developers.upayments.com/reference/sdks#protecting-your-keys-in-mobile-apps) for the recommended setup.
 </Callout>
 
 

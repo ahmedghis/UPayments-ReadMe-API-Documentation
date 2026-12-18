@@ -88,7 +88,7 @@ The `result` or `status` field in your API response or Webhook payload will indi
       <td>
         The transaction is awaiting a 3D Secure (3DS) challenge or additional verification or has encountered an `MPGS_Connection_Timeout`. It may still transition to a `Captured `status later.
 
-        **Handling Late Captures:** If you receive a Captured webhook or response for an order you have already closed on your end, call the `Refund `API with `requireApproval `set to false. This bypasses manual dashboard approval and automates a direct refund to the customer.
+        **Handling Late Captures:** If you receive a Captured webhook or response for an order you have already closed on your end, call the `Refund `API with `requireApproval` set to `0`. This bypasses manual dashboard approval and automates a direct refund to the customer.
       </td>
     </tr>
 

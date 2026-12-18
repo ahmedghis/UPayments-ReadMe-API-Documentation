@@ -30,7 +30,7 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 
 | Parameter   | Type    | Required / Optional | Constraints                | Description                                                |
 | :---------- | :------ | :------------------ | :------------------------- | :--------------------------------------------------------- |
-| `reference` | String  | **Required**        | Max: 500                   | The reference identifier for which refunds were initiated. |
+| `reference` | String  | **Required**        | Max: 35                    | The reference identifier for which refunds were initiated. |
 | `perPage`   | Integer | Optional            | Numeric, Min: 10, Max: 100 | Number of records per page (Default: `10`).                |
 | `page`      | Integer | Optional            | Numeric, Min: 1            | Page number to retrieve (Default: `1`).                    |
 

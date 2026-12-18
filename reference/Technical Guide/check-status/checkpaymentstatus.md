@@ -28,7 +28,7 @@ This API is designed to retrieve the status and details of a previously initiate
 
 ## **Rate Limiting Policy**
 
-To ensure system stability and fair usage, clients are restricted to a maximum of 800 requests per minute to this endpoint, the same as all UPayments APIs. If this rate limit is exceeded, the client's access will be temporarily blocked from making further requests. Please implement appropriate retry logic with exponential backoff on your side.
+To ensure system stability and fair usage, clients are restricted to a maximum of 800 requests per minute to this endpoint, the same as all UPayments APIs. If this rate limit is exceeded, the client's access will be temporarily blocked from making further requests. Retry a rate-limited request with exponential backoff (for example after 1, 2, 4 and 8 seconds), and poll no more often than you need to.
 
 ## **Usage - Three Ways to Check Status**
 

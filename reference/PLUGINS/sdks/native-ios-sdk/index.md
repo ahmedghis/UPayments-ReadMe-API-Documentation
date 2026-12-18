@@ -27,7 +27,7 @@ The SDK supports all the features available in a direct API integration.
 <Callout icon="🔐" theme="info">
   ### Keep your credentials safe
 
-  Store your API Key and Secret Key (HMAC) in a secure secrets vault and load them at runtime. Never hard-code them in your app's source code or bundle.
+  Never hard-code your API Key or Secret Key (HMAC) in your app's source code, bundle or config files. See [Protecting your keys in mobile apps](https://developers.upayments.com/reference/sdks#protecting-your-keys-in-mobile-apps) for the recommended setup.
 </Callout>
 
 ## 🚀 Key Features & Supported Payment Methods
@@ -68,7 +68,7 @@ The native iOS integration follows a streamlined three-phase workflow:
 2. **Payment Execution:&#x20;**&#x41;ssemble your order information and launch the payment process directly inside your app. The SDK automatically manages payment method selection, native Apple Pay sheets, and 3D Secure verification pages.
 3. **Result Handling & Verification:&#x20;**&#x43;apture the local transaction completion callback to update your frontend user experience.
 
-**👉 Implementation Guidelines & Code Samples:**<br />For step-by-step technical guides, complete Swift code samples, and data model references, please refer directly to the <Anchor target="_blank" href="https://github.com/upaymentskwt/uInterface-iOS">official uInterface-iOS GitHub Repository</Anchor>.
+**👉 Implementation Guidelines & Code Samples:**<br />For step-by-step technical guides, complete Swift code samples, and data model references, please refer directly to the <Anchor target="_blank" href="https://github.com/upaymentskwt/uInterface-iOS">official UInterface-iOS GitHub Repository</Anchor>.
 
 <Callout icon="far fa-triangle-exclamation" theme="warn">
   ### CRITICAL: Inspecting Payment Status & Order Fulfillment

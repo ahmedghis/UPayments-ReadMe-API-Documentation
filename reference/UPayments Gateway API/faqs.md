@@ -44,15 +44,15 @@ next:
 
 1. Log in to the UPayments Dashboard.
 2. Open **Payment Gateway Details** in the side menu ([Payment Gateway Details](https://my.upayments.com/api-service/plans)).
-3. In the **Merchant API Detail** section, copy the credentials required for your integration, such as your Merchant ID, API Key, and HMAC Secret Key. HMAC authentication is required for all authenticated API requests.
+3. In the **Merchant API Detail** section, copy the credentials required for your integration, such as your Merchant ID, API Key, and Secret Key (HMAC). HMAC authentication is required for all authenticated API requests.
 
-Keep your API credentials confidential. Never expose the API Key or HMAC Secret Key in a browser, mobile application, or other client-side code. Store server-side secrets in environment variables or a secure secrets manager.
+Keep your API credentials confidential. Never expose the API Key or Secret Key (HMAC) in a browser or other client-side code. For mobile apps, see [Protecting your keys in mobile apps](https://developers.upayments.com/reference/sdks#protecting-your-keys-in-mobile-apps). Store server-side secrets in environment variables or a secure secrets manager.
 
 ![](https://files.readme.io/6b163fef109c90fe098377d4e1eeeeae6ec5a5317f79fa339b6c9603ea5cc6a5-image.png)
 
-### What is the difference between the API Key and the HMAC Secret Key?
+### What is the difference between the API Key and the Secret Key (HMAC)?
 
-The **API Key** is used as the Bearer token in the `Authorization` request header. The **HMAC Secret Key** is used to generate and verify HMAC signatures.
+The **API Key** is used as the Bearer token in the `Authorization` request header. The **Secret Key (HMAC)** is used to generate and verify HMAC signatures.
 
 These credentials serve different purposes and must not be used interchangeably.
 
@@ -444,7 +444,7 @@ These errors are commonly caused by one or more of the following:
 
 1. The request is missing the `X-Timestamp` or `X-Signature` header.
 2. The timestamp is not a Unix epoch timestamp in seconds. Do not send an ISO 8601 date-time string instead. Use the current Unix timestamp in seconds (normally a 10-digit value).
-3. The HMAC signature was generated using the API Key instead of the HMAC Secret Key.
+3. The HMAC signature was generated using the API Key instead of the Secret Key (HMAC).
 4. The signed API path or raw request body does not exactly match the request sent to UPayments.
 5. The timestamp is outside the allowed validity window.
 
@@ -456,7 +456,7 @@ Unix timestamp + HTTP method + API path + raw request body
 
 Use the API path after `/api/v1/` (for example, `charge`) and do not include the API domain. The request body used for signing must exactly match the raw JSON body sent in the request, including whitespace and formatting. For GET requests, use an empty string for the request-body portion of the payload.
 
-The signature is generated using HMAC-SHA256 with the HMAC Secret Key and then Base64-encoded. Signatures are time-limited; the HMAC guide specifies a one-minute validity window.
+The signature is generated using HMAC-SHA256 with the Secret Key (HMAC) and then Base64-encoded. Signatures are time-limited; the HMAC guide specifies a one-minute validity window.
 
 Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/hmac-authentication">HMAC Authentication documentation</Anchor> for the complete algorithm and implementation examples.
 
@@ -492,7 +492,7 @@ HMAC is used in both directions, but the payload construction differs according 
 
 **Outgoing API requests (Merchant → UPayments)**
 
-- Generate the HMAC-SHA256 signature using the HMAC Secret Key.
+- Generate the HMAC-SHA256 signature using the Secret Key (HMAC).
 - Concatenate the Unix timestamp, HTTP method, API path (the path after `/api/v1/`), and exact raw request body.
 - Base64-encode the signature and send it in the `X-Signature` header together with `X-Timestamp` and the standard Bearer API Key.
 
@@ -500,7 +500,7 @@ HMAC is used in both directions, but the payload construction differs according 
 
 - UPayments sends the `X-Signature` and `X-Timestamp` headers with the notification to the merchant's configured `notificationUrl`.
 - The merchant should reconstruct the webhook signature payload using the timestamp, HTTP method (`POST`), full webhook URL, and exact raw request body, as described in the webhook signature validation guide.
-- Generate the expected HMAC-SHA256 signature using the HMAC Secret Key, Base64-encode it, and compare it securely with the received signature before processing the notification.
+- Generate the expected HMAC-SHA256 signature using the Secret Key (HMAC), Base64-encode it, and compare it securely with the received signature before processing the notification.
 
 Do not parse and re-serialize the webhook JSON before signature verification. Verify the exact raw request body received over HTTPS.
 
@@ -697,7 +697,7 @@ Enable plugin auto-updates where possible so that the store receives supported f
 
 #### Do WooCommerce merchants need custom development to implement HMAC authentication?
 
-No. Merchants using the official UPayments WooCommerce plugin do not need to implement HMAC signing themselves. Update the plugin to the **latest version** and enter the API Key and HMAC Secret Key from **Payment Gateway Details → Merchant API Detail** in the UPayments Dashboard in the plugin settings.
+No. Merchants using the official UPayments WooCommerce plugin do not need to implement HMAC signing themselves. Update the plugin to the **latest version** and enter the API Key and Secret Key (HMAC) from **Payment Gateway Details → Merchant API Detail** in the UPayments Dashboard in the plugin settings.
 
 #### What causes the WooCommerce checkout error "Sorry, it seems that there are no available payment methods" or "Not a valid API request"?
 

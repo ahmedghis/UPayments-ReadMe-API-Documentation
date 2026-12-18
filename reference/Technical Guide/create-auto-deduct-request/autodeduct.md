@@ -143,7 +143,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        Pass your currency code here. You will get the[ Currency Code](https://developers.upayments.com/reference/multi-currency) from here.
+        ISO 4217 currency code, e.g. `KWD`. See [Multi-Currency](https://developers.upayments.com/reference/multi-currency) for supported currencies.
       </td>
     </tr>
 
@@ -216,7 +216,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        Refers to the order or transaction ID in your own system we will save your ID for our reference.
+        Your own ID for this request, for example your order number. UPayments stores it and returns it as `reference` in Get Payment Status, so you can match the result to your order.
       </td>
     </tr>
 
@@ -252,7 +252,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        Pass customer name for our reference
+        Customer full name. Stored with the transaction and shown in the UPayments dashboard.
       </td>
     </tr>
 
@@ -270,7 +270,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        Pass customer email address here.
+        Customer email address.
       </td>
     </tr>
 
@@ -288,7 +288,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        Pass customer mobile number here.
+        Customer mobile number with the country code, e.g. `+96512345678`.
       </td>
     </tr>
 
@@ -307,7 +307,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        Pass customer unique token here. you will get [saved cards](https://developers.upayments.com/reference/retrievecustomercards) on payment page.
+        The customer unique token (8–18 digits) the card was saved under. See [Create Customer Unique Token](https://developers.upayments.com/reference/createcustomeruniquetoken).
       </td>
     </tr>
 
@@ -343,7 +343,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        Pass the card token here. You will get the card token from [Retrieve cards](https://developers.upayments.com/reference/retrievecustomercards)
+        Token of the saved card to charge. Get it from `data.customerCards[].token` in [Retrieve Cards](https://developers.upayments.com/reference/retrievecustomercards).
       </td>
     </tr>
   </tbody>

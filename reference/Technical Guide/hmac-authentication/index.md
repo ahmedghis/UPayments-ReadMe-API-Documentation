@@ -14,7 +14,7 @@ metadata:
 
 1. **Build a payload** by concatenating the timestamp, HTTP method, API path, and the raw request body.
 
-2. **Generate an HMAC SHA-256 hash** using your unique API Secret.
+2. **Generate an HMAC SHA-256 hash** using your unique Secret Key (HMAC).
 
 3. **Base64-encode** the resulting hash to create the signature.
 
@@ -30,12 +30,12 @@ To implement HMAC, you must have the following credentials from your UPayments D
 
 * API Key
 
-* API Secret Key
+* Secret Key (HMAC)
 
 <Callout icon="🚧" theme="warn">
   ## Security Warning
 
-  Keep your API Secret strictly confidential. Never expose it in client-side applications (mobile or web frontend)
+  Keep your Secret Key (HMAC) strictly confidential. Never expose it in client-side applications (mobile or web frontend)
 </Callout>
 
 ## Required Headers
@@ -106,9 +106,9 @@ signature = base64.b64encode(
 
   Your API Key is either Non whitelabel or Whitelabel. Both features cannot be used simultaneously with the same API Key
 
-  ### HMAC Secret Key
+  ### Secret Key (HMAC)
 
-  For generating the HMAC Signature, use the HMAC Secret Key
+  For generating the HMAC Signature, use the Secret Key (HMAC)
 
   **Secret Key:&#x20;**&#x73;k_test_01a0a4b450b4c4738b586d7f33134d44
 </Callout>
@@ -129,20 +129,20 @@ signature = base64.b64encode(
 
 * **Request Expired:** To prevent replay attacks, signatures are only valid for a **1-minute window** from the provided timestamp.
 
-* **Invalid Signature:** Usually caused by a mismatch in the payload string construction or an incorrect API Secret.
+* **Invalid Signature:** Usually caused by a mismatch in the payload string construction or an incorrect Secret Key (HMAC).
 
 ## Security Best Practices
 
-* **Secure Storage:** Store API Secrets in environment variables or secure vault systems  .
+* **Secure Storage:** Store Secret Keys (HMAC) in environment variables or secure vault systems  .
 
 * **Dynamic Signatures:** Generate a fresh signature for every individual request.
 
 * **HTTPS Only:** All API communications must be conducted over TLS/SSL (HTTPS).
 
 <Callout icon="ℹ️" theme="info">
-  ## Finding your API Secret Key
+  ## Finding your Secret Key (HMAC)
 
-  In the UPayments Dashboard, open **Payment Gateway Details** in the side menu ([Payment Gateway Details](https://my.upayments.com/api-service/plans)). Your API Secret Key is shown as **Secret Key (HMAC)** in the **Merchant API Detail** section.
+  In the UPayments Dashboard, open **Payment Gateway Details** in the side menu ([Payment Gateway Details](https://my.upayments.com/api-service/plans)). Your Secret Key (HMAC) is shown as **Secret Key (HMAC)** in the **Merchant API Detail** section.
 
   ![](https://files.readme.io/c675f36e148278e3fab2f351eaa71c53b3602c09ff9273343ec5b8f45b345bee-image.png)
 </Callout>

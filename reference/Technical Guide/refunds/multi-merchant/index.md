@@ -1,5 +1,5 @@
 ---
-title: Multi-merchant
+title: 'Multi-merchant Refunds'
 excerpt: Create and cancel refunds for multi-merchant payments.
 deprecated: false
 hidden: false

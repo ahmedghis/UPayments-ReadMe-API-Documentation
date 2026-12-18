@@ -1,5 +1,5 @@
 ---
-title: Create Refund
+title: 'Create Multi-merchant Refund'
 excerpt: Creating Refund for Multi-merchant is done on 2 steps
 deprecated: false
 hidden: false
@@ -25,7 +25,7 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 
 ## Multi-merchants can create refunds on behalf of a sub-merchant
 
-* Multi-merchant refunds are made from the respective sub-merchant accounts (Sub-merchant IBAN will identify the sub-vendor account from which the refund must be made)
+* Multi-merchant refunds are made from the respective sub-merchant accounts (Sub-merchant IBAN will identify the sub-merchant account from which the refund must be made)
 * Multi-merchant refunds are possible only if there is sufficient 'Balance in Hand' in the sub-merchant's account
 * If the balance is not sufficient in the Sub-merchant's UPay account, the Sub-merchant will have to top up their balance to process the refunds successfully
 * The top up amount will be used for refund purposes only, and the remaining amount, if any, will be returned to the account within the next Deposit cycle.
@@ -110,7 +110,7 @@ The response will return a `refundPayload `object containing the IBANs for each 
                 "refundRequestId": "YTlLNTBueDFMQQ==",
                 "ibanNumber": "KW74BBYN0000000000000222964021",
                 "totalPaid": "10.000",
-                "refundedAmount": "2.000",
+                "refundedAmount": 2.000,
                 "remainingLimit": 8,
                 "amountToRefund": 0,
                 "merchantType": "main_vendor"
@@ -141,7 +141,7 @@ The response will return a `refundPayload `object containing the IBANs for each 
 
 ## Step 2:
 
-If `isMultivendorRefund` is true in the single refund response, call the create-multivendor-refund API and pass the refund payload that was received in that response.
+If `isMultivendorRefund` is true in the single refund response, call the Create Multi-merchant Refund API (`POST /create-multivendor-refund`) and pass the refund payload that was received in that response.
 
 **Endpoint:** `POST https://sandboxapi.upayments.com/api/v1/create-multivendor-refund` (production: `POST https://uapi.upayments.com/api/v1/create-multivendor-refund`). The `multivendor_refund_end_point` field in the step 1 response always returns the URL for the environment you are calling: sandbox in sandbox, production in production.
 
@@ -156,14 +156,14 @@ The request takes the following parameters:
 | refundPayload.totalPaid       | string, mandatory | 255    | Pass total paid which is received in [Create Single Refund](https://developers.upayments.com/reference/refund) API.                                      |
 | refundPayload.refundedAmount  | float, mandatory  | 10,3   | Pass refunded amount received in [Create Single Refund](https://developers.upayments.com/reference/refund) API.                                          |
 | refundPayload.remainingLimit  | float, mandatory  | 10,3   | Pass the remaining amount received in [Create Single Refund](https://developers.upayments.com/reference/refund) API.                                     |
-| refundPayload.amountToRefund  | float, mandatory  | 10,3   | Pass how much amount you want refund to the merchant                                                                                                     |
-| refundPayload.merchantType    | string, mandatory | 255    | Pass merchant type received in [Create Single Refund](https://developers.upayments.com/reference/refund) API.                                            |
-| receiptId                     | string, optional  | 255    | You can pass the receipt ID here for your reference                                                                                                      |
+| refundPayload.amountToRefund  | float, mandatory  | 10,3   | Amount to refund from this merchant, up to `remainingLimit`. Up to 3 decimal places for KWD.                                                                                                     |
+| refundPayload.merchantType    | string, mandatory | 255    | One of `vendor`, `main_vendor` or `sub_vendor`. Use the merchant type received in [Create Single Refund](https://developers.upayments.com/reference/refund) API.                                            |
+| receiptId                     | string, optional  | 255    | Your receipt ID. Stored with the refund.                                                                                                      |
 | customerFirstName             | string, optional  | 255    | Pass customer first name                                                                                                                                 |
 | customerEmail                 | string, optional  | 255    | Pass customer email address                                                                                                                              |
 | customerMobileNumber          | string, optional  | 15     | Pass customer mobile number                                                                                                                              |
-| reference                     | string, optional  | 255    | You can pass the reference here                                                                                                                          |
-| notifyUrl                     | string, optional  | 250     | You will get webhook data on this URL                                                                                                                    |
+| reference                     | string, optional  | 255    | Your reference. Stored with the refund.                                                                                                                          |
+| notifyUrl                     | string, optional  | 250     | URL that receives the refund webhook                                                                                                                    |
 
 # Request Model
 
@@ -206,7 +206,7 @@ The request takes the following parameters:
             "refundRequestId": "YTlLNTBueDFMQQ==",
             "ibanNumber": "KW74BBYN0000000000000222964021",
             "totalPaid": "10.000",
-            "refundedAmount": "2.000",
+            "refundedAmount": 2.000,
             "remainingLimit": 8,
             "amountToRefund": 2,
             "merchantType": "main_vendor"

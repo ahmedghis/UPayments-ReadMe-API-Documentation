@@ -1,5 +1,5 @@
 ---
-title: Multi-merchant
+title: 'Multi-merchant Payment'
 excerpt: >-
   Merchants who manage multiple sub-merchants can streamline payments using
   UPay’s charge API and passing Multi-merchant parameter. This feature allows a
@@ -37,9 +37,9 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 
   Your API Key is either Non whitelabel or Whitelabel. Both features cannot be used simultaneously with the same API Key
 
-  ### HMAC Secret Key
+  ### Secret Key (HMAC)
 
-  For generating the HMAC Signature, use the HMAC Secret Key as explained <Anchor target="_blank" href="https://developers.upayments.com/reference/hmac-authentication">here </Anchor>
+  For generating the HMAC Signature, use the Secret Key (HMAC) as explained <Anchor target="_blank" href="https://developers.upayments.com/reference/hmac-authentication">here </Anchor>
 
   **Secret Key:&#x20;**&#x73;k_test_01a0a4b450b4c4738b586d7f33134d44
 </Callout>

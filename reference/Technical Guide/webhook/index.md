@@ -1,6 +1,6 @@
 ---
 title: Webhook
-excerpt: ''
+excerpt: 'How UPayments notifies your notificationUrl about payment results, the body format, fields, terminal status and how to handle duplicates.'
 deprecated: false
 hidden: false
 metadata:
@@ -27,12 +27,12 @@ Defining a webhook is **mandatory** and can be done using the `notificationUrl` 
 <Callout icon="far fa-octagon-exclamation" theme="error">
   ### Webhooks vs. Redirection URLs for Backend Updates
 
-  Do not rely on redirection parameters (success/cancel URLs) to update your backend logic. Instead, process payment status exclusively via the server-to-server webhook notifications sent to the `notification_url `provided by you in your initial request payload.
+  Do not rely on redirection parameters (success/cancel URLs) to update your backend logic. Instead, process payment status exclusively via the server-to-server webhook notifications sent to the `notificationUrl` provided by you in your initial request payload.
 
   To ensure security and data integrity, your webhook handler must also:
 
-  - **Verify the origin:&#x20;**&#x43;onfirm that incoming requests originate from official UPayments domains.
-  - **Prevent duplicate processing:** Validate the uniqueness of both the `track_id `and `order_id `before updating your records.
+  - **Verify the signature:** validate the `X-Signature` header as described in [Validating Incoming Webhook Signatures](https://developers.upayments.com/reference/validating-incoming-webhook-signatures), and reject the request if it does not match.
+  - **Prevent duplicate processing:** Store each `track_id` + `order_id` pair you process, and ignore a webhook whose pair you have already processed.
 </Callout>
 
 **Referencing webhook data**

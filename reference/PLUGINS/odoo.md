@@ -1,6 +1,6 @@
 ---
 title: Odoo
-excerpt: ''
+excerpt: 'Install and configure the UPayments payment module for Odoo 17.'
 deprecated: false
 hidden: false
 metadata:

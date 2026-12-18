@@ -1,6 +1,6 @@
 ---
 title: Non-Whitelabel
-excerpt: ''
+excerpt: 'Send customers to the UPayments hosted payment page, which shows every enabled payment method.'
 deprecated: false
 hidden: false
 metadata:

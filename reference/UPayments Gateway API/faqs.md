@@ -347,7 +347,7 @@ Merchants must implement idempotent webhook handling:
 
 Use the Get Payment Status API to retrieve the latest status from UPayments. Do not mark an order as paid based only on an intermediate status, and do not treat a browser redirect as the definitive payment record.
 
-The Get Payment Status endpoint is rate-limited. The published endpoint documentation currently specifies a limit of 30 requests per minute. Implement controlled retries with exponential backoff and avoid unnecessary polling.
+The Get Payment Status endpoint is rate-limited to 800 requests per minute, the same as all UPayments APIs. Implement controlled retries with exponential backoff and avoid unnecessary polling.
 
 ***
 
@@ -523,7 +523,7 @@ Actual crediting times may vary depending on the payment method, issuing bank, a
 
 ### What are the API rate limits?
 
-Rate limits are endpoint-specific. The existing Refund FAQ lists **800 requests per minute** for the Refund and Refund Status-Query endpoints. Separately, the published Get Payment Status API documentation specifies a maximum of **30 requests per minute** for the `get-payment-status` endpoint. Do not apply the 800-requests-per-minute limit to the Get Payment Status API. Always follow the limit stated in the relevant endpoint reference and implement retry logic with exponential backoff.
+All UPayments APIs share the same rate limit: **800 requests per minute**. If you exceed it, your API client is temporarily blocked, so implement retry logic with exponential backoff and avoid unnecessary polling.
 
 ***
 
@@ -720,7 +720,7 @@ This depends on the integration mode:
 
 #### Do Shopify merchants need custom development to implement HMAC authentication?
 
-No custom HMAC development is required when using the official supported UPayments Shopify application. Update the application to the latest supported version and enter the API Key and HMAC Secret Key from **Payment Gateway Details → Merchant API Detail** in the UPayments Dashboard in the application settings where requested.
+No custom HMAC development is required when using the official UPayments Shopify application. Update the application to the latest version and enter your API Key from **Payment Gateway Details → Merchant API Detail**. There is no Secret Key (HMAC) to enter: UPayments handles HMAC signing for the Shopify app.
 
 #### How can Shopify merchants force the hosted payment page to display in Arabic?
 

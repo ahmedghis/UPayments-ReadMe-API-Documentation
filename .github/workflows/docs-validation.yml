@@ -25,6 +25,7 @@ jobs:
         with:
           node-version: 22
 
+      # --no-check: a PR checkout has no local v2.0 branch, which the CLI otherwise expects.
       # Each check runs even if an earlier one failed, so one run shows every problem.
       - name: Content checks (links, navigation, endpoints, examples, outdated references)
         if: success() || failure()
@@ -32,7 +33,7 @@ jobs:
 
       - name: OpenAPI validation (same validator ReadMe uses)
         if: success() || failure()
-        run: npx -y @readme/cli@0.6.1 oas:validate --dereference
+        run: npx -y @readme/cli@0.6.1 --no-check oas:validate --dereference
 
       - name: Code examples (syntax and webhook signature test vector)
         if: success() || failure()

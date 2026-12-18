@@ -4,7 +4,7 @@
 cd "$(git rev-parse --show-toplevel)" || exit 1
 status=0
 echo "== Content checks";  python3 .github/docs-validation/validate_docs.py || status=1
-echo; echo "== OpenAPI";      npx -y @readme/cli@0.6.1 oas:validate --dereference || status=1
+echo; echo "== OpenAPI";      npx -y @readme/cli@0.6.1 --no-check oas:validate --dereference || status=1
 echo; echo "== Code examples"; python3 .github/docs-validation/code_examples.py || status=1
 echo; echo "== Mermaid"
 npm install --prefix .github/docs-validation/mermaid --no-package-lock --no-audit --no-fund --silent \

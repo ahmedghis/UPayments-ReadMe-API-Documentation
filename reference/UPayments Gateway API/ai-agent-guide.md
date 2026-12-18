@@ -46,7 +46,7 @@ Follow these rules when you generate or review code that integrates with the UPa
 
 11. **Validate the signature before anything else.** Read the raw body before any body parser runs. Compute `Base64(HMAC-SHA256(X-Timestamp + "POST" + full notification URL + raw body, Secret Key (HMAC)))` and compare it with `X-Signature` using a constant-time comparison. Reject the request if they differ. The full URL starts with `https://` (unlike request signing, which uses the relative path). See [Validating Incoming Webhook Signatures](https://developers.upayments.com/reference/validating-incoming-webhook-signatures).
 12. **Parse the body as URL-encoded form data, not JSON.** `gateway_response` inside it is a JSON string.
-13. **Make the handler idempotent.** The same transaction can be notified more than once. Store each `track_id` + `order_id` you process, skip fulfilment for one you already processed, and never let an older or non-terminal notification overwrite a terminal result.
+13. **Make the handler idempotent.** The same payment can be notified more than once (intermediate then final, or the same event twice). Store each event once under the key `track_id` + `result` + `isTerminalStatus` (not `track_id` alone, which the intermediate and final results share), fulfil each order once with a conditional update, and never let an older or non-terminal notification overwrite a terminal result. See [Webhook](https://developers.upayments.com/reference/webhook).
 14. **Respond with HTTP 200** once the notification is stored, including for a duplicate you already processed.
 
 ## Retries and duplicates

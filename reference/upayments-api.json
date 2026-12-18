@@ -3901,7 +3901,7 @@
     "paymentNotification": {
       "post": {
         "summary": "Payment webhook",
-        "description": "UPayments sends this `POST` to the `notificationUrl` you passed when a payment succeeds, fails or errors. Auto Deduct payments send the same webhook. The body is URL-encoded `key=value` pairs, not JSON.\n\nBefore you process it: validate `X-Signature` (HMAC-SHA256 of `X-Timestamp` + `POST` + full notification URL + raw body, signed with your Secret Key (HMAC), Base64); ignore a `track_id` + `order_id` you have already processed; and only treat `isTerminalStatus` = `1` as final. Failed deliveries are not retried, so reconcile with Get Payment Status.",
+        "description": "UPayments sends this `POST` to the `notificationUrl` you passed when a payment succeeds, fails or errors. Auto Deduct payments send the same webhook. The body is URL-encoded `key=value` pairs, not JSON.\n\nBefore you process it: validate `X-Signature` (HMAC-SHA256 of `X-Timestamp` + `POST` + full notification URL + raw body, signed with your Secret Key (HMAC), Base64); store each event once under `track_id` + `result` + `isTerminalStatus` and skip duplicates; and only treat `isTerminalStatus` = `1` as final. Failed deliveries are not retried, so reconcile with Get Payment Status.\n\nUPayments does not document an event ordering guarantee or a response timeout: respond quickly with HTTP 200 after storing the event, process it in the background, and never let a non-terminal event overwrite a terminal result.",
         "parameters": [
           {
             "name": "X-Timestamp",

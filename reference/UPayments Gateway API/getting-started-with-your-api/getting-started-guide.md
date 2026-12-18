@@ -98,6 +98,7 @@ Every request needs these headers:
 * `path` is everything after `/api/v1/`, with no domain, including path parameters and the query string: `charge`, `get-payment-status/{track_id}`, `get-payment-status?session_id={session_id}`.
 * `body` is the exact JSON string you send. Serialize the body **once** and use that same string to sign and to send. For `GET` requests it is an empty string.
 * Create a new timestamp and signature for every request. A signature expires after 1 minute.
+* The **Try It** panel on the API pages doesn't sign requests for you. Send signed test requests from your own code or from Postman (see [Testing with Postman](https://developers.upayments.com/reference/hmac-authentication#testing-with-postman)).
 
 In the example, this is the `sign()` and `upayments()` pair:
 

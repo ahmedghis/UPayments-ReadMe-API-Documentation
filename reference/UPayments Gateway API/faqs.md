@@ -720,7 +720,7 @@ This depends on the integration mode:
 
 #### Do Shopify merchants need custom development to implement HMAC authentication?
 
-No custom HMAC development is required when using the official supported UPayments Shopify application. Update the application to the latest supported version and enter the API Key and HMAC Secret Key from **Payment Gateway Details → Merchant API Detail** in the UPayments Dashboard in the application settings where requested.
+No custom HMAC development is required when using the official UPayments Shopify application. Update the application to the latest version and enter your API Key from **Payment Gateway Details → Merchant API Detail**. There is no Secret Key (HMAC) to enter: UPayments handles HMAC signing for the Shopify app.
 
 #### How can Shopify merchants force the hosted payment page to display in Arabic?
 

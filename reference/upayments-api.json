@@ -97,7 +97,7 @@
             "uniqueId": "2129879kjbljg76788",
             "name": "test",
             "email": "test@test.com",
-            "mobile": 8866268287
+            "mobile": "+96512345678"
           },
           "returnUrl": "https://www.yourwebsite.com/success",
           "cancelUrl": "https://www.yourwebsite.com/cancel",
@@ -191,6 +191,539 @@
           "message": "The selected card.token is invalid.",
           "errors": []
         }
+      },
+      "AuthorizeExample": {
+        "summary": "Authorize",
+        "value": {
+          "products": [
+            {
+              "name": "Logitech K380",
+              "description": "Easy-Switch for Up to 3 Devices, Slim Bluetooth Tablet Keyboard",
+              "price": 0.005,
+              "quantity": 1
+            },
+            {
+              "name": "Logitech M171 Wireless Optical Mouse",
+              "description": "2.4GHz Wireless, Blue Grey",
+              "price": 0.005,
+              "quantity": 1
+            }
+          ],
+          "order": {
+            "id": "202210101255255144669",
+            "reference": "11111991",
+            "description": "Purchase order received for Logitech K380 Keyboard",
+            "currency": "KWD",
+            "amount": 65
+          },
+          "paymentGateway": {
+            "src": "cc"
+          },
+          "language": "en",
+          "reference": {
+            "id": "202210101202210101"
+          },
+          "customer": {
+            "uniqueId": "2129879243767881",
+            "name": "Juliette Bonilla",
+            "email": "juliette.bonilla@upayments.com",
+            "mobile": "+96566336537"
+          },
+          "returnUrl": "https://upayments.com/en/",
+          "cancelUrl": "https://error.com",
+          "notificationUrl": "https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216"
+        }
+      },
+      "CaptureExample": {
+        "summary": "Capture",
+        "value": {
+          "order": {
+            "id": "202210101255255144669",
+            "reference": "11111991",
+            "description": "Purchase order received for Logitech K380 Keyboard",
+            "currency": "KWD",
+            "amount": 20
+          }
+        }
+      },
+      "VoidExample": {
+        "summary": "Void",
+        "value": {
+          "order": {
+            "id": "202210101255255144669",
+            "reference": "11111991",
+            "description": "Purchase order received for Logitech K380 Keyboard",
+            "currency": "KWD",
+            "amount": 0.01
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Product": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Product name."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Product description."
+          },
+          "price": {
+            "type": "number",
+            "description": "Unit price (max length 6)."
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Quantity (max length 18)."
+          }
+        }
+      },
+      "Order": {
+        "type": "object",
+        "required": [
+          "id",
+          "description",
+          "currency",
+          "amount"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 50,
+            "description": "Your order or transaction ID."
+          },
+          "reference": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Secondary reference for the order."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Order description."
+          },
+          "currency": {
+            "type": "string",
+            "maxLength": 3,
+            "description": "ISO 4217 currency code, e.g. KWD."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount to charge. Accepts decimal values, e.g. 2.500."
+          }
+        }
+      },
+      "Reference": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 35,
+            "description": "Your own reference ID for this request."
+          }
+        }
+      },
+      "Customer": {
+        "type": "object",
+        "description": "Optional for every API except Auto Deduct.",
+        "properties": {
+          "uniqueId": {
+            "type": "string",
+            "maxLength": 50,
+            "description": "Customer unique ID for your reference."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 50,
+            "description": "Customer name."
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 50,
+            "description": "Customer email.",
+            "format": "email"
+          },
+          "mobile": {
+            "type": "string",
+            "maxLength": 15,
+            "description": "Customer mobile number with country code, e.g. +96512345678."
+          }
+        }
+      },
+      "PaymentGateway": {
+        "type": "object",
+        "description": "Mandatory for whitelabel and Create Invoice only.",
+        "required": [
+          "src"
+        ],
+        "properties": {
+          "src": {
+            "type": "string",
+            "maxLength": 14,
+            "description": "Payment source, e.g. knet, cc, samsung-pay, apple-pay, apple-pay-knet, google-pay or create-invoice."
+          }
+        }
+      },
+      "Tokens": {
+        "type": "object",
+        "properties": {
+          "customerUniqueToken": {
+            "type": "integer",
+            "minimum": 10000000,
+            "maximum": 999999999999999999,
+            "description": "Customer unique token, 8–18 digits. Create it with POST /create-customer-unique-token."
+          },
+          "creditCard": {
+            "type": "string",
+            "maxLength": 25,
+            "description": "Whitelabel only. Saved card token from Retrieve Customer Cards."
+          }
+        }
+      },
+      "ExtraMerchantData": {
+        "type": "object",
+        "description": "One object per sub-merchant. All fields are mandatory for multi-merchant.",
+        "required": [
+          "amount",
+          "knetCharge",
+          "knetChargeType",
+          "ccCharge",
+          "ccChargeType",
+          "ibanNumber"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "description": "Sub-merchant transaction amount. The sum of all amounts must equal order.amount."
+          },
+          "knetCharge": {
+            "type": "number",
+            "description": "Main merchant KNET charge rate for the sub-merchant."
+          },
+          "knetChargeType": {
+            "type": "string",
+            "maxLength": 10,
+            "description": "fixed or percentage.",
+            "enum": [
+              "fixed",
+              "percentage"
+            ]
+          },
+          "ccCharge": {
+            "type": "number",
+            "description": "Main merchant credit card charge rate for the sub-merchant."
+          },
+          "ccChargeType": {
+            "type": "string",
+            "maxLength": 10,
+            "description": "fixed or percentage.",
+            "enum": [
+              "fixed",
+              "percentage"
+            ]
+          },
+          "ibanNumber": {
+            "type": "string",
+            "maxLength": 30,
+            "description": "Sub-merchant IBAN that receives the funds."
+          }
+        }
+      },
+      "ChargeRequest": {
+        "type": "object",
+        "required": [
+          "order",
+          "language",
+          "reference",
+          "returnUrl",
+          "cancelUrl",
+          "notificationUrl"
+        ],
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Product"
+            }
+          },
+          "order": {
+            "$ref": "#/components/schemas/Order"
+          },
+          "paymentGateway": {
+            "$ref": "#/components/schemas/PaymentGateway"
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 2,
+            "description": "en or ar.",
+            "enum": [
+              "en",
+              "ar"
+            ]
+          },
+          "reference": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/Customer"
+          },
+          "returnUrl": {
+            "type": "string",
+            "maxLength": 250,
+            "description": "Where the customer is sent after a successful payment.",
+            "format": "uri"
+          },
+          "cancelUrl": {
+            "type": "string",
+            "maxLength": 250,
+            "description": "Where the customer is sent after a cancelled or failed payment.",
+            "format": "uri"
+          },
+          "notificationUrl": {
+            "type": "string",
+            "maxLength": 250,
+            "description": "Your webhook endpoint.",
+            "format": "uri"
+          },
+          "notificationType": {
+            "type": "string",
+            "maxLength": 5,
+            "description": "Mandatory when paymentGateway.src is create-invoice.",
+            "enum": [
+              "email",
+              "sms",
+              "link",
+              "all"
+            ]
+          },
+          "isSaveCard": {
+            "type": "boolean",
+            "description": "Save the card the customer pays with. Use with tokens.customerUniqueToken."
+          },
+          "tokens": {
+            "$ref": "#/components/schemas/Tokens"
+          },
+          "customerExtraData": {
+            "type": "string",
+            "description": "Any user-defined data (UDF)."
+          },
+          "extraMerchantData": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExtraMerchantData"
+            },
+            "description": "Mandatory for multi-merchant only."
+          },
+          "plugin": {
+            "type": "object",
+            "properties": {
+              "src": {
+                "type": "string",
+                "maxLength": 11,
+                "description": "opencart, cscart, woocommerce, magento, ecwid, android-sdk or ios-sdk."
+              }
+            }
+          },
+          "paymentLinkExpiryInMinutes": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 30,
+            "description": "Minutes before the payment link expires. Ignored for whitelabel KNET (7 minutes)."
+          }
+        }
+      },
+      "AuthorizeRequest": {
+        "type": "object",
+        "required": [
+          "order",
+          "language",
+          "reference",
+          "returnUrl",
+          "cancelUrl",
+          "notificationUrl"
+        ],
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Product"
+            }
+          },
+          "order": {
+            "$ref": "#/components/schemas/Order"
+          },
+          "paymentGateway": {
+            "$ref": "#/components/schemas/PaymentGateway"
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 2,
+            "description": "en or ar.",
+            "enum": [
+              "en",
+              "ar"
+            ]
+          },
+          "reference": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/Customer"
+          },
+          "returnUrl": {
+            "type": "string",
+            "maxLength": 250,
+            "description": "Where the customer is sent after a successful payment.",
+            "format": "uri"
+          },
+          "cancelUrl": {
+            "type": "string",
+            "maxLength": 250,
+            "description": "Where the customer is sent after a cancelled or failed payment.",
+            "format": "uri"
+          },
+          "notificationUrl": {
+            "type": "string",
+            "maxLength": 250,
+            "description": "Your webhook endpoint.",
+            "format": "uri"
+          },
+          "tokens": {
+            "type": "object",
+            "properties": {
+              "customerUniqueToken": {
+                "type": "integer",
+                "minimum": 10000000,
+                "maximum": 999999999999999999,
+                "description": "Customer unique token, 8–18 digits. Create it with POST /create-customer-unique-token."
+              }
+            }
+          },
+          "AuthorizationExpiryInMinutes": {
+            "type": "integer",
+            "description": "Minutes before the authorization expires."
+          }
+        }
+      },
+      "CaptureRequest": {
+        "type": "object",
+        "required": [
+          "order"
+        ],
+        "properties": {
+          "order": {
+            "$ref": "#/components/schemas/Order",
+            "description": "order.id must be the order.id sent to POST /authorize. amount is the amount to capture, up to the authorized amount."
+          },
+          "extraMerchantData": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExtraMerchantData"
+            },
+            "description": "Split the captured amount between sub-merchants; amounts must add up to order.amount."
+          }
+        }
+      },
+      "VoidRequest": {
+        "type": "object",
+        "required": [
+          "order"
+        ],
+        "properties": {
+          "order": {
+            "$ref": "#/components/schemas/Order",
+            "description": "order.id must be the order.id sent to POST /authorize. Void always releases the full authorized amount."
+          }
+        }
+      },
+      "AutoDeductRequest": {
+        "type": "object",
+        "required": [
+          "order",
+          "language",
+          "reference",
+          "customer",
+          "card"
+        ],
+        "properties": {
+          "order": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Order"
+              },
+              {
+                "required": [
+                  "reference"
+                ]
+              }
+            ]
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 2,
+            "description": "en or ar.",
+            "enum": [
+              "en",
+              "ar"
+            ]
+          },
+          "reference": {
+            "$ref": "#/components/schemas/Reference"
+          },
+          "customer": {
+            "type": "object",
+            "required": [
+              "name",
+              "email",
+              "mobile",
+              "uniqueToken"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 50,
+                "description": "Customer name."
+              },
+              "email": {
+                "type": "string",
+                "maxLength": 50,
+                "description": "Customer email.",
+                "format": "email"
+              },
+              "mobile": {
+                "type": "string",
+                "maxLength": 15,
+                "description": "Customer mobile number."
+              },
+              "uniqueToken": {
+                "type": "integer",
+                "minimum": 10000000,
+                "maximum": 999999999999999999,
+                "description": "Customer unique token, 8–18 digits. Create it with POST /create-customer-unique-token."
+              }
+            }
+          },
+          "card": {
+            "type": "object",
+            "required": [
+              "token"
+            ],
+            "properties": {
+              "token": {
+                "type": "string",
+                "description": "Saved card token."
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -207,7 +740,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object"
+                "$ref": "#/components/schemas/ChargeRequest"
               },
               "examples": {
                 "TestChargeExample": {
@@ -218,7 +751,8 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "201": {
@@ -298,7 +832,22 @@
             "$ref": "#/components/parameters/XSignature"
           }
         ],
-        "summary": "Authorize"
+        "summary": "Authorize",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorizeRequest"
+              },
+              "examples": {
+                "AuthorizeExample": {
+                  "$ref": "#/components/examples/AuthorizeExample"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/authorize/{order_id}/capture": {
@@ -379,7 +928,22 @@
             "$ref": "#/components/parameters/XSignature"
           }
         ],
-        "summary": "Capture"
+        "summary": "Capture",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaptureRequest"
+              },
+              "examples": {
+                "CaptureExample": {
+                  "$ref": "#/components/examples/CaptureExample"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/authorize/{order_id}/void": {
@@ -460,7 +1024,22 @@
             "$ref": "#/components/parameters/XSignature"
           }
         ],
-        "summary": "Void"
+        "summary": "Void",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VoidRequest"
+              },
+              "examples": {
+                "VoidExample": {
+                  "$ref": "#/components/examples/VoidExample"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/authorize/{order_id}/authorize-incremental": {
@@ -527,14 +1106,17 @@
         "requestBody": {
           "content": {
             "application/json": {
-              "schema": {},
+              "schema": {
+                "$ref": "#/components/schemas/AutoDeductRequest"
+              },
               "examples": {
                 "AutoDeductExample": {
                   "$ref": "#/components/examples/AutoDeductExample"
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "200": {
@@ -760,7 +1342,9 @@
                   "customerUniqueToken": {
                     "type": "string",
                     "description": "Insert your own Customer Unique Token",
-                    "default": "9904917379121"
+                    "default": "9904917379121",
+                    "minLength": 8,
+                    "maxLength": 18
                   },
                   "returnUrl": {
                     "type": "string",
@@ -847,7 +1431,9 @@
                   "customerUniqueToken": {
                     "type": "string",
                     "description": "Insert your own Customer Unique Token",
-                    "default": "9904917379121"
+                    "default": "9904917379121",
+                    "minLength": 8,
+                    "maxLength": 18
                   }
                 }
               },
@@ -953,7 +1539,8 @@
                   },
                   "customerEmail": {
                     "type": "string",
-                    "default": "refund@upayment.com"
+                    "default": "refund@upayment.com",
+                    "maxLength": 255
                   },
                   "customerMobileNumber": {
                     "type": "string",

@@ -1,6 +1,6 @@
 ---
 title: Magento
-excerpt: ''
+excerpt: 'Install and configure the UPayments payment module for Magento 2.4.x.'
 deprecated: false
 hidden: false
 metadata:

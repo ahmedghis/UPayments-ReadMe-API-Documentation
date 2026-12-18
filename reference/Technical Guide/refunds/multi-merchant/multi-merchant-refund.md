@@ -1,5 +1,5 @@
 ---
-title: Create Refund
+title: 'Create Multi-merchant Refund'
 excerpt: Creating Refund for Multi-merchant is done on 2 steps
 deprecated: false
 hidden: false

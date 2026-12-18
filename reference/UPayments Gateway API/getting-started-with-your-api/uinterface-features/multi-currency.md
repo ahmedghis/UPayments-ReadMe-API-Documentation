@@ -1,6 +1,6 @@
 ---
 title: Multi-Currency
-excerpt: ''
+excerpt: 'Accept payments in several currencies by setting order.currency in the charge request.'
 deprecated: false
 hidden: false
 metadata:

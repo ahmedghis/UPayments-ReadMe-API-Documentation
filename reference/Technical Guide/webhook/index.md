@@ -1,6 +1,6 @@
 ---
 title: Webhook
-excerpt: ''
+excerpt: 'How UPayments notifies your notificationUrl about payment results, the body format, fields, terminal status and how to handle duplicates.'
 deprecated: false
 hidden: false
 metadata:

@@ -1,6 +1,6 @@
 ---
 title: CS-Cart
-excerpt: ''
+excerpt: 'Install and configure the UPayments payment plugin for CS-Cart 4.17.1 or later.'
 deprecated: false
 hidden: false
 metadata:

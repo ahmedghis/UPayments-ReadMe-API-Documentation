@@ -1,6 +1,6 @@
 ---
-title: Opencart
-excerpt: ''
+title: 'OpenCart'
+excerpt: 'Install and configure the UPayments payment extension for OpenCart 4.0.2.2.'
 deprecated: false
 hidden: false
 metadata:

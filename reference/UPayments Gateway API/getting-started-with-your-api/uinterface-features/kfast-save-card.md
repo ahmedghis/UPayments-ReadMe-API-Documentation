@@ -1,6 +1,6 @@
 ---
 title: KFAST Save Card (KNET Integration)
-excerpt: ''
+excerpt: 'Let returning KNET customers pay without re-entering card details; card data stays with KNET.'
 deprecated: false
 hidden: false
 metadata:

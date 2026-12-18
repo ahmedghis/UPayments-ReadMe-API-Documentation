@@ -1,6 +1,6 @@
 ---
 title: Whitelabel
-excerpt: ''
+excerpt: 'Use your own checkout and send the payment method (paymentGateway.src) in the charge request.'
 deprecated: false
 hidden: false
 metadata:

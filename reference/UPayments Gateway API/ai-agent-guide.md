@@ -1,0 +1,65 @@
+---
+title: Guide for AI Coding Agents
+excerpt: Rules an AI coding agent (or developer) must follow when generating a UPayments integration.
+deprecated: false
+hidden: false
+metadata:
+  title: UPayments Integration Rules for AI Coding Agents
+  description: Mandatory rules for generating UPayments integration code - server-side credentials, HMAC signing, payment confirmation, webhook validation and idempotency, retries, amounts and limits.
+  robots: index
+next:
+  description: ''
+---
+Follow these rules when you generate or review code that integrates with the UPayments API. Each rule matches how the API works today and links to the page that documents it.
+
+## Machine-readable sources
+
+* Page index: [llms.txt](https://developers.upayments.com/llms.txt). Add `.md` to any page URL to get it as Markdown.
+* API definition (OpenAPI 3.1): `upayments-api.json`, rendered in the [API reference](https://developers.upayments.com/reference/addcharge).
+* MCP server: `https://developers.upayments.com/mcp`.
+* Terms: [Terminology](https://developers.upayments.com/reference/terminology).
+
+## Credentials
+
+1. **Call UPayments only from your server.** Send every API request from server-side code. Never put the API Key or the Secret Key (HMAC) in browser JavaScript, a mobile app bundle, or any other client-side code. Load them from environment variables or a secrets vault. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication).
+2. **Use the right key for the environment.** Sandbox keys work only with `https://sandboxapi.upayments.com/api/v1`; production keys only with `https://uapi.upayments.com/api/v1`. Never use production keys in tests.
+3. **Use a whitelabel or a non-whitelabel key, not both.** One API Key supports one mode. Whitelabel requests must send `paymentGateway.src`.
+
+## Signing every request
+
+4. Send these headers on every request: `Authorization: Bearer {API Key}`, `X-Timestamp` (Unix time in UTC seconds), `X-Signature`, `Content-Type: application/json`, `Accept: application/json`.
+5. Build `X-Signature` as `Base64(HMAC-SHA256(timestamp + HTTP_METHOD + path + rawBody, Secret Key (HMAC)))`:
+   * `path` is the part after `/api/v1/` with no domain, e.g. `charge` or `get-payment-status/{track_id}`.
+   * `rawBody` is the exact JSON string you send. Serialize the body once and use the same string for signing and sending. For `GET` requests use an empty string.
+   * Generate a new timestamp and signature for each request. A signature is valid for 1 minute.
+
+## Confirming a payment
+
+6. **A redirect is not confirmation.** Never mark an order as paid because the customer reached `returnUrl`. The redirect can be skipped, repeated or edited by the customer.
+7. **Confirm on the server.** Treat a payment as paid only when a signed webhook or [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) (`GET /get-payment-status/{track_id}`) shows `result` = `CAPTURED`.
+8. **Act only on terminal results.** A result is final only when `isTerminalStatus` is `1` (webhook) or `true` (Get Payment Status). Do not treat `PENDING`, an empty result or an intermediate result such as `AUTHENTICATION_INITIATED` as a failure; KNET results can take up to 13 minutes to be finalized.
+9. **Reconcile missing webhooks.** UPayments does not resend a webhook that fails. If you have no terminal result, call Get Payment Status with the `track_id`.
+10. **Late captures.** If a `CAPTURED` result arrives for an order you already closed, refund it with [Create Refund](https://developers.upayments.com/reference/refund) instead of ignoring it.
+
+## Handling webhooks
+
+11. **Validate the signature before anything else.** Read the raw body before any body parser runs. Compute `Base64(HMAC-SHA256(X-Timestamp + "POST" + full notification URL + raw body, Secret Key (HMAC)))` and compare it with `X-Signature` using a constant-time comparison. Reject the request if they differ. The full URL starts with `https://` (unlike request signing, which uses the relative path). See [Validating Incoming Webhook Signatures](https://developers.upayments.com/reference/validating-incoming-webhook-signatures).
+12. **Parse the body as URL-encoded form data, not JSON.** `gateway_response` inside it is a JSON string.
+13. **Make the handler idempotent.** The same transaction can be notified more than once. Store each `track_id` + `order_id` you process, skip fulfilment for one you already processed, and never let an older or non-terminal notification overwrite a terminal result.
+14. **Respond with HTTP 200** once the notification is stored, including for a duplicate you already processed.
+
+## Retries and duplicates
+
+15. **The API has no idempotency key.** Every request is processed as new.
+16. **Do not retry a charge automatically.** Each `POST /charge` creates a new payment. If a request times out (25 seconds), do not resend it in a loop; create a new payment only when the customer starts payment again.
+17. **Never retry Auto Deduct blindly.** `POST /auto-deduct` charges the saved card immediately, so a repeated request can charge the customer twice.
+18. **Check before retrying a refund.** A payment can be refunded more than once (partial refunds), so a repeated refund request can refund twice. Check the refund with [Get Single Refund Status](https://developers.upayments.com/reference/checkrefund) before retrying. The total refunded can't be more than the original payment.
+19. **Respect the rate limit.** All APIs share 800 requests per minute. Retry rate-limited requests with exponential backoff and do not poll in tight loops.
+
+## Amounts and data
+
+20. Send amounts as JSON numbers. KWD amounts accept up to 3 decimal places (e.g. `2.500`).
+21. Send `customerUniqueToken` as an integer of 8–18 digits.
+22. Follow the field lengths in the API reference; for example `order.id` max 50, `reference.id` max 35, `language` `en` or `ar`.
+23. For a multi-merchant payment, the `extraMerchantData[].amount` values must add up to `order.amount`.
+24. For whitelabel checkouts, call [Check Payment Button Availability](https://developers.upayments.com/reference/paymentbuttonavailabilitystatus) and show only the payment methods that are available.

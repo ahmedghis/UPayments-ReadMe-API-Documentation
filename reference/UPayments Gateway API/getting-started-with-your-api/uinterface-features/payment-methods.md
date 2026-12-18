@@ -1,6 +1,6 @@
 ---
 title: Payment Methods Toggle
-excerpt: ''
+excerpt: 'Choose which payment methods your customers see, from the UPayments Dashboard.'
 deprecated: false
 hidden: false
 metadata:

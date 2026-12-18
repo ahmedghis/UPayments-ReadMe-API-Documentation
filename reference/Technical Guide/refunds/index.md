@@ -1,5 +1,5 @@
 ---
-title: Refund
+title: 'Refunds'
 excerpt: Refund payments for single-merchant and multi-merchant accounts, one by one or in bulk.
 deprecated: false
 hidden: false

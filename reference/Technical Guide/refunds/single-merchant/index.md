@@ -1,5 +1,5 @@
 ---
-title: Single-merchant
+title: 'Single-merchant Refunds'
 excerpt: Create and cancel refunds for single-merchant payments.
 deprecated: false
 hidden: false

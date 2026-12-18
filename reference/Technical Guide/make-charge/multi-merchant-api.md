@@ -1,5 +1,5 @@
 ---
-title: Multi-merchant
+title: 'Multi-merchant Payment'
 excerpt: >-
   Merchants who manage multiple sub-merchants can streamline payments using
   UPay’s charge API and passing Multi-merchant parameter. This feature allows a

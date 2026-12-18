@@ -1,5 +1,5 @@
 ---
-title: Delete Refund
+title: 'Delete Multi-merchant Refund'
 excerpt: ''
 api:
   file: upayments-api.json

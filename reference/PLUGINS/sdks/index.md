@@ -1,6 +1,6 @@
 ---
 title: SDKs
-excerpt: ''
+excerpt: 'Native UPayments SDKs for iOS and Android, and how to keep your keys out of the app.'
 deprecated: false
 hidden: false
 metadata:

@@ -1,6 +1,6 @@
 ---
 title: WooCommerce
-excerpt: ''
+excerpt: 'Install and configure the UPayments payment plugin for WooCommerce.'
 deprecated: false
 hidden: false
 metadata:

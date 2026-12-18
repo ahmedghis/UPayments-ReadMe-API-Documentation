@@ -1,6 +1,6 @@
 ---
 title: Go-live Checklist
-excerpt: ''
+excerpt: 'What to change and check before you accept real payments - production URL, keys, KYC, webhook signatures.'
 deprecated: false
 hidden: false
 metadata:

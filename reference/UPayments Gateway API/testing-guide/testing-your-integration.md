@@ -60,6 +60,8 @@ From [Test Cards](https://developers.upayments.com/reference/test-cards).
 
 **Credit cards (Mastercard)**
 
+Only the cards published here can be used; there are no Visa test cards.
+
 | Card number | 3-D Secure enrolled |
 | :---------- | :------------------ |
 | `5123450000000008` | Yes |
@@ -79,6 +81,8 @@ The **expiry date** you enter decides the gateway response:
 | `02/37` | `UNSPECIFIED_FAILURE` |
 | `05/37` | `UNKNOWN` |
 
+The test cards can produce every one of these gateway codes.
+
 The **CVV** decides the security-code check:
 
 | CVV | Response |
@@ -97,7 +101,7 @@ For every scenario, check three things: the webhook your endpoint received, the 
 | **Successful payment, card** | Pay with `5123450000000008`, expiry `01/39`, CVV `100` (complete the 3-D Secure step). Repeat with `5111111111111118` (no 3-D Secure). | Gateway code `APPROVED`; `result` `CAPTURED`, terminal; order **paid** once. |
 | **Failed payment, KNET** | KNET card `8888880000000001` with any expiry other than `09/30`. | `result` `NOT CAPTURED`; customer sent to `cancelUrl`; order not paid. On a whitelabel KNET payment the result is terminal. |
 | **Failed payment, card** | Card `5123450000000008` with expiry `05/39` (`DECLINED`), `04/27` (`EXPIRED_CARD`), `01/37`, `02/37` or `05/37`; or CVV `102` (`NO_MATCH`). | Not `CAPTURED`; customer sent to `cancelUrl`. On a non-whitelabel payment `isTerminalStatus` stays false (the customer can still pay), so your order must stay **awaiting payment**, not *failed*. |
-| **Pending payment** | There is no official test card that forces `PENDING`. Expiry `08/28` returns the gateway code `TIMED_OUT`; record which `result` you get. | Your code treats any non-terminal result (`PENDING`, `AUTHENTICATION_INITIATED`, empty) as **not final**: no fulfilment, no failure, and it checks again later. |
+| **Pending payment** | There is no official test card that forces `PENDING`. Expiry `08/28` returns the gateway code `TIMED_OUT`. `PENDING` is **never sent in a webhook**: you see it only when you call Get Payment Status while the payment is in progress. | Your code treats any non-terminal result (`PENDING`, `AUTHENTICATION_INITIATED`, empty) from Get Payment Status as **not final**: no fulfilment, no failure, and it checks again later. |
 | **Canceled payment** | On the KNET page, click **Cancel**. | `result` `CANCELED`; customer sent to `cancelUrl`; order not paid. Terminal on a whitelabel KNET payment; otherwise wait for a terminal result. |
 | **Expired payment link** | Create a non-whitelabel charge with `"paymentLinkExpiryInMinutes": 1` and don't pay. (Whitelabel KNET links always expire after 7 minutes.) | Webhook with `result` `NOT CAPTURED` and `isTerminalStatus` `1`; order **payment failed**. |
 | **Amount and currency** | Charge an amount with 3 decimals, e.g. `20.125` KWD. | `total_price` and `currency_type` in Get Payment Status match your order. Amounts must be greater than 0.050 KWD. |
@@ -154,8 +158,8 @@ Run these against the sandbox on purpose and check that your code logs the error
 | :--- | :-- | :---------------- |
 | Wrong API Key | Send any request with a changed API Key. | `401` |
 | Wrong Secret Key (HMAC) | Sign with a different secret. | `401` (`INVALID_SIGNATURE`) |
-| Missing signature headers | Leave out `X-Timestamp` or `X-Signature`. | `401` |
-| Expired signature | Sign with a timestamp more than 1 minute old. | `401` |
+| Missing signature headers | Leave out `X-Timestamp` or `X-Signature`. | `401` (`INVALID_SIGNATURE`) |
+| Expired signature | Sign with a timestamp more than 1 minute old. | `401` (`INVALID_SIGNATURE`) |
 | Timestamp in milliseconds | Send a 13-digit timestamp. | `401` |
 | Body changed after signing | Sign one JSON string and send a reformatted one (for example with different spacing). | `401` (`INVALID_SIGNATURE`) |
 | Wrong path in the signature | Sign `/api/v1/charge` or the full URL instead of `charge`. | `401` (`INVALID_SIGNATURE`) |

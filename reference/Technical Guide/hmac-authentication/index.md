@@ -125,9 +125,9 @@ signature = base64.b64encode(
 
 ## Common Errors
 
-* **Missing Signature Headers:** The request will be rejected if X-Signature or X-Timestamp are absent.
+* **Missing Signature Headers:** The request will be rejected with `401` `INVALID_SIGNATURE` if X-Signature or X-Timestamp are absent.
 
-* **Request Expired:** To prevent replay attacks, signatures are only valid for a **1-minute window** from the provided timestamp.
+* **Request Expired:** To prevent replay attacks, signatures are only valid for a **1-minute window** from the provided timestamp; an expired signature also returns `401` `INVALID_SIGNATURE`.
 
 * **Invalid Signature:** Usually caused by a mismatch in the payload string construction or an incorrect Secret Key (HMAC).
 

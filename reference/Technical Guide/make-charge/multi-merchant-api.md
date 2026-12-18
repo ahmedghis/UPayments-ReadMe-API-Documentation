@@ -13,6 +13,19 @@ metadata:
 next:
   description: ''
 ---
+
+## Required Headers
+
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
+
 <Callout icon="📘" theme="info">
   ### Test API Keys (Bearer Token)
 
@@ -468,6 +481,15 @@ The request is a POST request with the following parameters:
 
   Multi-merchant requests using `extraMerchantData` do not support `create-invoice` as a valid value for `paymentGateway.src`
 </Callout>
+
+### Multi-merchant compatibility
+
+| Feature | Supported with multi-merchant split? |
+| :--- | :--- |
+| Saved cards (`tokens.customerUniqueToken`) | Yes. The payer is one person, so they can save and use their cards. |
+| Authorization (hold and capture) | Yes, at capture: send `extraMerchantData` in [`POST /authorize/{order_id}/capture`](https://developers.upayments.com/reference/capture). |
+| Invoices (`create-invoice`) | No |
+| Auto Deduct | No. Auto Deduct payments can't be split between sub-merchants. |
 
 <Callout icon="📘" theme="info">
   ### Sub-Merchant Commission Limits

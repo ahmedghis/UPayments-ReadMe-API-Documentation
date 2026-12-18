@@ -10,6 +10,12 @@ metadata:
 next:
   description: ''
 ---
+<Callout icon="🚧" theme="warn">
+  ### Always use the latest plugin version
+
+  Only the latest versions of the UPayments plugins support HMAC request signing. Older versions are not supported and may stop working at any time, which would stop your transactions. Update to the latest version and turn on automatic updates where your platform allows it.
+</Callout>
+
 You can integrate UPayments Payment Gateway with your WooCommerce Store to accept payments from customers.<br />The UPayments Plugin enables merchants to accept payments via KNET, Cards, Samsung Pay, Apple Pay, and Google Pay.
 
 ## Prerequisites
@@ -59,8 +65,8 @@ Download the WooCommerce plugin (zip file) from our <Anchor target="_blank" href
 
 - **"Active" checkbox:** Activate the payment method by enabling it (if inactive)
 - **Description:** Fill with the instructions that the customer will see on checkout (Optional)
-- **API Key:** Copy the API key from the UPayments Web Dashboard under Settings > Payment Gateway > API Keys
-- **HMAC Secret Key:** Copy the Secret Key from the UPayments Web Dashboard under Settings > Payment Gateway > Secret Key
+- **API Key:** Copy the API key from the UPayments Dashboard under [Payment Gateway Details](https://my.upayments.com/api-service/plans) → **Merchant API Detail** (Non-whitelabeled API Key or Whitelabeled API Key, depending on your setup)
+- **HMAC Secret Key:** Copy **Secret Key (HMAC)** from the UPayments Dashboard under [Payment Gateway Details](https://my.upayments.com/api-service/plans) → **Merchant API Detail**. If you leave it empty, UPayments handles HMAC signing for you.
 - **Debug:**  Enable/disable debug mode, which logs the requests and responses of UPayments to the debug.log file located in the wp-content/plugins/UPayments/ directory.
 - **Test Mode:** Enable test mode to be able to test the plugin on sandbox environment.
 - **Show paid orders as "Completed"?:** If enabled, all paid orders will be marked as completed.

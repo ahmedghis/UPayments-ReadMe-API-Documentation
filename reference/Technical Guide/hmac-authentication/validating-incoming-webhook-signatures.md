@@ -14,7 +14,7 @@ metadata:
 
 To verify an incoming webhook, follow the exact same steps used for generating outbound request signatures:
 
-1. **Extract Headers & Body:** Retrieve the `X-Timestamp` (timestamp in UTC seconds) and `X-Signature` headers, along with the raw, unparsed JSON request body sent by UPayments.
+1. **Extract Headers & Body:** Retrieve the `X-Timestamp` (timestamp in UTC seconds) and `X-Signature` headers, along with the raw, unparsed request body sent by UPayments (a URL-encoded `key=value&...` string, not JSON).
 2. **Reconstruct the Payload String:** Build the string-to-sign using the timestamp, HTTP method (`POST`), webhook URL, and raw request body.
 3. **Generate the Expected Signature:** Calculate the HMAC SHA-256 hash using your **API Secret Key** and Base64-encode the result.
 4. **Compare Signatures:** Compare your generated signature against the `X-Signature` header value received in the request. If they match, the request is authentic.
@@ -38,7 +38,7 @@ timestamp + HTTP_METHOD + FULL_NOTIFICATION_URL + RAW_REQUEST_BODY
 * `timestamp`: The value from the `X-Timestamp` header.
 * `HTTP_METHOD`: Always `POST` for webhooks.
 * `FULL_NOTIFICATION_URL`: The complete, absolute webhook URL configured in your request (e.g., `https://yourdomain.com/api/v1/webhook`).
-* `RAW_REQUEST_BODY`: The exact raw JSON body received in the HTTP request.
+* `RAW_REQUEST_BODY`: The exact raw body received in the HTTP request (URL-encoded string). Do not parse and re-encode it.
 
 ***
 
@@ -85,8 +85,9 @@ function verifyWebhookSignature(req, apiSecret) {
     // Full notification URL (e.g., https://yourdomain.com/api/v1/webhook)
     const fullUrl = `${req.protocol}://${req.get('host')}${req.originalUrl}`;
 
-    // Raw unparsed JSON string
-    const rawBody = typeof req.body === 'string' ? req.body : JSON.stringify(req.body);
+    // Raw, unparsed body string. Read it before any body parser runs,
+    // e.g. app.post('/webhook', express.text({ type: '*/*' }), handler)
+    const rawBody = req.body;
 
     // Payload: timestamp + HTTP_METHOD + FULL_NOTIFICATION_URL + RAW_REQUEST_BODY
     const payload = timestamp + httpMethod + fullUrl + rawBody;

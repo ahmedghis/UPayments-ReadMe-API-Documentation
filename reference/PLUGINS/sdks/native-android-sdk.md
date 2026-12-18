@@ -10,7 +10,14 @@ metadata:
 next:
   description: ''
 ---
-The UPayments Android SDK is a versatile SDK designed to simplify the integration of user interface components and payment processing features into your Android applications. It includes a comprehensive PaymentSDK module that facilitates seamless payment processing across multiple projects. The below Github guide will walk you through the steps to integrate and use the SDK in your project from the Maven link below.
+The UPayments Android SDK is a versatile SDK designed to simplify the integration of user interface components and payment processing features into your Android applications. It includes a comprehensive PaymentSDK module that facilitates seamless payment processing across multiple projects. The SDK supports all the features available in a direct API integration. The below Github guide will walk you through the steps to integrate and use the SDK in your project from the Maven link below.
+
+<Callout icon="🔐" theme="info">
+  ### Keep your credentials safe
+
+  Store your API Key and Secret Key (HMAC) in a secure secrets vault and load them at runtime. Never hard-code them in your app's source code or bundle.
+</Callout>
+
 
 ## UInterface Android SDK Example app
 

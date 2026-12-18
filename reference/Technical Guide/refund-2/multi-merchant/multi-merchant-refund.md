@@ -10,13 +10,26 @@ metadata:
 next:
   description: ''
 ---
+
+## Required Headers
+
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
+
 ## Multi-merchants can create refunds on behalf of a sub-merchant
 
 * Multi-merchant refunds are made from the respective sub-merchant accounts (Sub-merchant IBAN will identify the sub-vendor account from which the refund must be made)
 * Multi-merchant refunds are possible only if there is sufficient 'Balance in Hand' in the sub-merchant's account
 * If the balance is not sufficient in the Sub-merchant's UPay account, the Sub-merchant will have to top up their balance to process the refunds successfully
 * The top up amount will be used for refund purposes only, and the remaining amount, if any, will be returned to the account within the next Deposit cycle.
-* The refund will automatically reach your customer's account within 1 working day for K-NET transactions and up to 10 working days for Credit Card, Apple Pay, Samsung Pay, Google Pay, and all other payment methods
+* The refund will automatically reach your customer's account within 4 hours for K-NET transactions and up to 14 days for Credit Card, Apple Pay, Samsung Pay, Google Pay, and all other payment methods
 
 <br />
 
@@ -130,7 +143,7 @@ The response will return a `refundPayload `object containing the IBANs for each 
 
 If `isMultivendorRefund` is true in the single refund response, call the create-multivendor-refund API and pass the refund payload that was received in that response.
 
-**Endpoint:** `POST https://sandboxapi.upayments.com/api/v1/create-multivendor-refund` (production: `POST https://uapi.upayments.com/api/v1/create-multivendor-refund`)
+**Endpoint:** `POST https://sandboxapi.upayments.com/api/v1/create-multivendor-refund` (production: `POST https://uapi.upayments.com/api/v1/create-multivendor-refund`). The `multivendor_refund_end_point` field in the step 1 response always returns the URL for the environment you are calling: sandbox in sandbox, production in production.
 
 The request takes the following parameters:
 
@@ -148,9 +161,9 @@ The request takes the following parameters:
 | receiptId                     | string, optional  | 255    | You can pass the receipt ID here for your reference                                                                                                      |
 | customerFirstName             | string, optional  | 255    | Pass customer first name                                                                                                                                 |
 | customerEmail                 | string, optional  | 255    | Pass customer email address                                                                                                                              |
-| customerMobileNumber          | string, optional  | 255    | Pass customer mobile number                                                                                                                              |
+| customerMobileNumber          | string, optional  | 15     | Pass customer mobile number                                                                                                                              |
 | reference                     | string, optional  | 255    | You can pass the reference here                                                                                                                          |
-| notifyUrl                     | string, optional  | 255    | You will get webhook data on this URL                                                                                                                    |
+| notifyUrl                     | string, optional  | 250     | You will get webhook data on this URL                                                                                                                    |
 
 # Request Model
 

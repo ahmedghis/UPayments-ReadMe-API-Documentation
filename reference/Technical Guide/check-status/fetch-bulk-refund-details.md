@@ -8,6 +8,19 @@ hidden: false
 metadata:
   robots: index
 ---
+
+## Required Headers
+
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
+
 ## Fetch Bulk Refund Details (`/fetch-bulk-refund-by-reference`)
 
 * **URL:** `https://sandboxapi.upayments.com/api/v1/fetch-bulk-refund-by-reference`
@@ -55,7 +68,7 @@ metadata:
           "active": false
         },
         {
-          "url": "https://apiv2api.upayments.com/api/v1/fetch-bulk-refund-by-reference?page=1",
+          "url": "https://sandboxapi.upayments.com/api/v1/fetch-bulk-refund-by-reference?page=1",
           "label": "1",
           "active": true
         },

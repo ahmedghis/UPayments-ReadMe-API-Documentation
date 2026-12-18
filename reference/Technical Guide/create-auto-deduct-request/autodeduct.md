@@ -1,6 +1,6 @@
 ---
 api:
-  file: upayment-api-documentation-6.json
+  file: upayments-api.json
   operationId: AutoDeduct
 deprecated: false
 hidden: false
@@ -11,9 +11,25 @@ metadata:
 next:
   description: ''
 ---
-> 📘 Request Header
->
-> Add "Authorization": "Bearer \{Token}" to the request header.
+## Required Headers
+
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
+
+<Callout icon="📘" theme="info">
+  ### Before you use Auto Deduct
+
+  * **Activation required:** Auto Deduct must be enabled for your merchant account from the UPayments admin portal by your UPayments Account Manager. Otherwise the API returns: `"Auto deduct is disabled for your account, Kindly contact support."`
+  * **Saved credit cards only:** Auto Deduct charges cards saved with UPayments (Visa, Mastercard). KNET and KFAST cards can't be auto-deducted.
+  * **No multi-merchant split:** Auto Deduct payments can't be split between sub-merchants.
+</Callout>
 
 ## Request Model
 
@@ -47,7 +63,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        array, mandatory
+        object, mandatory
       </td>
 
       <td style={{ textAlign: "left" }}>
@@ -145,7 +161,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        The amount you are seeking to charge the customer accepts decimal values e.g. 2.50.
+        The amount to charge, sent as a string, e.g. `"2.500"`.
       </td>
     </tr>
 
@@ -174,7 +190,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        array, mandatory
+        object, mandatory
       </td>
 
       <td style={{ textAlign: "left" }}>
@@ -210,7 +226,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        array, mandatory
+        object, mandatory
       </td>
 
       <td style={{ textAlign: "left" }}>
@@ -290,7 +306,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        Pass customer unique token here. you will get [saved card](https://developers.upayments.com/reference/createtokenfromcard) on payment page.
+        Pass customer unique token here. you will get [saved cards](https://developers.upayments.com/reference/retrievecustomercards) on payment page.
       </td>
     </tr>
 
@@ -300,7 +316,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        array, mandatory
+        object, mandatory
       </td>
 
       <td style={{ textAlign: "left" }}>
@@ -377,5 +393,15 @@ The request is a POST request with the following parameters:
             "transactionDate": "2023-01-26 11:54:11"
         }
     }
+}
+```
+
+## Error when Auto Deduct is not enabled
+
+```json
+{
+    "status": false,
+    "message": "Auto deduct is disabled for your account, Kindly contact support.",
+    "data": []
 }
 ```

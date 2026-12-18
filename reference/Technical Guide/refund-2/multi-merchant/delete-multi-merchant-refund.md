@@ -2,7 +2,7 @@
 title: Delete Refund
 excerpt: ''
 api:
-  file: sandbox-api-base-url.json
+  file: upayments-api.json
   operationId: delete-multi-merchant-refund
 deprecated: false
 hidden: false
@@ -13,14 +13,29 @@ metadata:
 next:
   description: ''
 ---
+
+> ❗️ A multi-merchant refund can be deleted (cancelled) only while its status is **initiated**. Once it is refunded, it can't be cancelled.
+
+## Required Headers
+
+Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
+
+| Header          | Value                                          |
+| :-------------- | :--------------------------------------------- |
+| `Authorization` | `Bearer {API Key}`                             |
+| `X-Timestamp`   | Unix timestamp in UTC seconds                  |
+| `X-Signature`   | Base64-encoded HMAC-SHA256 signature           |
+| `Content-Type`  | `application/json`                             |
+| `Accept`        | `application/json`                             |
+
 The request is a POST request with the following parameters:
 
 | Input Parameter    | Type              | Length | Description                                                                                                                             |
 | :----------------- | :---------------- | :----- | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| generatedInvoiceId | string, mandatory | 255    | Pass Generated Invoice Id received in [Create Multi Vendor Refund](https://developers.upayments.com/reference/multi-vendor-refund) API. |
-| orderId            | string, mandatory | 255    | Pass Order Id received in [Create Multi Vendor Refund](https://developers.upayments.com/reference/multi-vendor-refund) API.             |
-| refundOrderId      | string, mandatory | 255    | Pass Refund Order Id received in [Create Multi Vendor Refund](https://developers.upayments.com/reference/multi-vendor-refund) API.      |
-| refundArn          | string, mandatory | 255    | Pass Refund Arn received in [Create Multi Vendor Refund](https://developers.upayments.com/reference/multi-vendor-refund) API.           |
+| generatedInvoiceId | string, mandatory | 255    | Pass Generated Invoice Id received in [Create Multi Vendor Refund](https://developers.upayments.com/reference/multi-merchant-refund) API. |
+| orderId            | string, mandatory | 255    | Pass Order Id received in [Create Multi Vendor Refund](https://developers.upayments.com/reference/multi-merchant-refund) API.             |
+| refundOrderId      | string, mandatory | 255    | Pass Refund Order Id received in [Create Multi Vendor Refund](https://developers.upayments.com/reference/multi-merchant-refund) API.      |
+| refundArn          | string, mandatory | 255    | Pass Refund Arn received in [Create Multi Vendor Refund](https://developers.upayments.com/reference/multi-merchant-refund) API.           |
 
 # Request Model
 

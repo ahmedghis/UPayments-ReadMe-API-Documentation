@@ -15,6 +15,7 @@ Webhooks (Web Callback) provide payment information to your application in real 
 - a payment is successful
 - a payment fails
 - error in payment
+- a refund is processed (sent to the `notifyUrl` you passed in the refund request)
 
 Defining a webhook is **mandatory** and can be done using the `notificationUrl` parameter while creating a [charge request](https://developers.upayments.com/reference/addcharge). The notification URL will receive the webhook data.
 
@@ -62,25 +63,32 @@ Webhook data can be saved in your database for future reference in the [getpayme
 - transaction_date
 - trn_udf
 
-<Callout icon="📘" theme="info">
-  ### Terminal Webhook Notification
+## Webhook delivery format
 
-  The system dispatches a webhook to the merchant's notificationUrl/notifyURL when the payment link is expired.<br />The webhook includes the isTerminalStatus: true boolean field indicating no<br />further state transitions will occur.
+UPayments sends the webhook as an HTTP `POST` to your `notificationUrl`. The body is a raw, URL-encoded string of `key=value` pairs joined with `&` (not JSON). Read the raw body before parsing it, because you need it unchanged to [validate the signature](https://developers.upayments.com/reference/validating-incoming-webhook-signatures).
 
-  {
-    "result": "NOT CAPTURED",
-    "isTerminalStatus": true,
-    "payment_id": "101621057000329981",
-    "tran_id": "621059009157123",
-    "track_id": "019fae40e18cb133e9ef60fcf15eddfe",
-    "order_id": "019fae40e18cb133e9ef60fcf15eddff",
-    "transaction_date": "2026-08-31 13:45:12"
-  }
+```text Raw webhook body (example)
+payment_id=100634810000011880&result=CANCELED&post_date=&tran_id=&ref=&track_id=01a2745aa38a88a034ff31bb30639a1bv2&auth=&order_id=01a2745aa38a88a034ff31bb30639a1a&requested_order_id=202210101255255144669&refund_order_id=01a2745aa38a88a034ff31bb30639a1a&invoice_id=6135011&payment_type=knet&payment_method=knet&transaction_date=2026-12-14 14:40:39&receipt_id=01a2745aa38a88a034ff31bb30639a1a&gateway_response={"result":"CANCELED","responseCode":null,"gatewayCode":"CANCELED","acquirerCode":null,"acquirerMessage":"CANCELED","gatewayRecommendation":null}&gateway_source=KNET&trn_udf=User define data&isTerminalStatus=0
+```
 
-  Merchants can safely release inventory or mark orders as cancelled<br />immediately upon receiving "result": "NOT CAPTURED" with "isTerminalStatus": true, rather<br />than waiting indefinitely or polling
+* `isTerminalStatus` is sent as `1` (terminal) or `0` (not terminal). The Get Payment Status API returns the same flag as `true` or `false`.
+* `gateway_response` is a JSON string inside the body.
+* **No retries:** UPayments does not resend a webhook that fails. If you don't receive one, call [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) to get the current status.
+* The webhook status always matches what Get Payment Status returns, unless the status has changed since the webhook was sent.
 
-  Merchants no longer need to run continuous GET inquiry polling for late captures once<br />isTerminalStatus: true is received.
-</Callout>
+## Terminal status (`isTerminalStatus`)
+
+`isTerminalStatus` tells you that the transaction will not change any more, so you can stop polling and safely update the order.
+
+| Situation | `isTerminalStatus` |
+| :--- | :--- |
+| `result` is `CAPTURED` | `1` / `true` |
+| The payment was refunded | `1` / `true` |
+| The payment link expired (sent with `result` = `NOT CAPTURED`) | `1` / `true` |
+| **Whitelabel KNET**, any result | `1` / `true`. A KNET payment link can be opened only once, so every KNET result is final. |
+| Any other result | `0` / `false`. The customer may still complete the payment. |
+
+When you receive a terminal `NOT CAPTURED` (for example after the link expires), you can release inventory or cancel the order right away instead of polling.
 
 # Webhook examples
 

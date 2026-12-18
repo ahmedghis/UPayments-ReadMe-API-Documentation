@@ -43,8 +43,8 @@ next:
 ### How do I get my Merchant ID and API credentials from the UPayments Dashboard?
 
 1. Log in to the UPayments Dashboard.
-2. Open the **Payment Gateway Details** page.
-3. Retrieve the credentials required for your integration, such as your Merchant ID, API Key, and HMAC Secret Key. HMAC authentication is required for all authenticated API requests.
+2. Open **Payment Gateway Details** in the side menu ([Payment Gateway Details](https://my.upayments.com/api-service/plans)).
+3. In the **Merchant API Detail** section, copy the credentials required for your integration, such as your Merchant ID, API Key, and HMAC Secret Key. HMAC authentication is required for all authenticated API requests.
 
 Keep your API credentials confidential. Never expose the API Key or HMAC Secret Key in a browser, mobile application, or other client-side code. Store server-side secrets in environment variables or a secure secrets manager.
 
@@ -71,6 +71,10 @@ The Whitelabel feature allows merchants to display payment methods directly on t
 UPayments V2 supports KNET, Credit Card, Apple Pay, Samsung Pay, and Google Pay with the Whitelabel feature, subject to the merchant account configuration and payment-method eligibility.
 
 For more details, refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/addcharge">Whitelabel and Non-Whitelabel API documentation</Anchor>.
+
+### Can a whitelabel KNET payment link be opened more than once?
+
+No. KNET allows each payment link to be opened only once. This is a KNET rule that UPayments cannot change. If the same KNET link is opened again, by the same payer or a different one, the payment fails with the error `duplicate merchant track ID`. Create a new charge for every payment attempt. Because of this rule, every whitelabel KNET result is final (`isTerminalStatus` = `1`).
 
 ***
 
@@ -329,7 +333,6 @@ Refer to the <Anchor target="_blank" href="https://developers.upayments.com/refe
 Multiple notifications can occur because:
 
 - Intermediate statuses, such as `AUTHENTICATION_INITIATED`, may be sent before the final payment status.
-- Network interruptions or unsuccessful webhook deliveries may result in notification retries.
 - Payment processing can involve asynchronous status updates.
 
 Merchants must implement idempotent webhook handling:
@@ -371,7 +374,7 @@ Yes. More than one partial refund can be created for a single transaction until 
 The published refund limits differ by payment method:
 
 - **KNET:** Refunds can be initiated up to 6 months after the original payment.
-- **Credit Cards:** The current policy does not specify the same 6-month restriction; refunds may be possible beyond 2 years, subject to transaction eligibility and acquiring-bank rules.
+- **Credit Cards:** There is no time restriction on card refunds.
 
 Merchants should confirm eligibility through the refund API and contact UPayments Support if a transaction is outside the expected period.
 
@@ -385,7 +388,7 @@ The merchant must top up the UPayments account balance before the refund can be 
 
 ### Will I receive a webhook notification after a refund is created?
 
-For the standard single-refund flow, merchants receive the immediate API response when the refund request is submitted; a separate refund-created webhook is not generally sent. Merchants should use the Refund Status API to check the final result.
+Yes. Pass a `notifyUrl` in the refund request (single, multi-merchant or bulk refund) and UPayments sends refund webhooks to that URL. You can also use the Refund Status API to check the result at any time.
 
 The Multi-Merchant Refund flow has its own request options and notification behaviour. Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/multi-merchant-refund">Multi-Merchant Refund API documentation</Anchor> for the supported `notifyUrl` configuration.
 
@@ -431,11 +434,9 @@ The webhook request includes the `X-Timestamp` and `X-Signature` headers. Refer 
 
 No custom coding is required when using the supported official UPayments plugins and applications.
 
-- **WooCommerce:** Update the official UPayments plugin to version **3.2.0 or later**.
-- **Shopify:** Update the official UPayments application to the latest supported version.
-- Retrieve the API Key and HMAC Secret Key from the **Payment Gateway Details** page in the UPayments Dashboard and enter the credentials in the plugin or application settings where requested.
-
-The supported plugin or application handles HMAC signature generation for the merchant.
+- **Use the latest version** of the official UPayments plugin or app. Only the latest versions support HMAC; older versions may stop working at any time, which would stop your transactions.
+- **WooCommerce:** Enter the API Key and Secret Key (HMAC) from **Payment Gateway Details → Merchant API Detail** in the plugin settings. If you leave the Secret Key empty, UPayments handles HMAC signing for you.
+- **Shopify, Magento, OpenCart, CS-Cart and Odoo:** Enter your API Key only. UPayments handles HMAC signing for you.
 
 ### What causes a 401 Unauthorized (`INVALID_SIGNATURE`) or Missing Signature Headers error?
 
@@ -513,10 +514,10 @@ Refund requests are queued for batch processing. Batches are processed every 4 h
 
 ### How long does it take for a customer to receive refunded funds?
 
-The general refund-processing estimates currently published in the FAQ are:
+Refund processing times are:
 
-- **KNET:** Approximately 4 business days.
-- **Visa/Mastercard:** Up to a maximum of 14 days.
+- **KNET:** Within 4 hours.
+- **Visa/Mastercard:** Up to 14 days.
 
 Actual crediting times may vary depending on the payment method, issuing bank, and processing rules.
 
@@ -605,7 +606,7 @@ Merchants can initiate a pre-authorization using:
 POST /api/v1/authorize
 ```
 
-The authorization temporarily reserves the specified amount on the customer's payment method without immediately capturing the funds.
+For cards and digital wallets, the authorization temporarily reserves the amount on the customer's card without capturing it. For **KNET**, the customer is charged the full amount at authorization; any amount you don't capture is refunded. See <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#how-authorization-works">How Authorization Works</Anchor>.
 
 The maximum authorization validity period is:
 
@@ -638,14 +639,14 @@ UPayments supports foreign-currency transactions for eligible payment methods, s
 - Standard Apple Pay (`apple-pay`).
 - Google Pay.
 
-Eligible foreign-currency transactions are settled in KWD using the applicable transaction exchange rate.
+All payments are converted to KWD when the customer pays and are deposited to the merchant in KWD on the next business day (T+1).
 
 **KWD-only payment methods:**
 
 - KNET.
 - Apple Pay KNET (`apple-pay-knet`).
 
-KNET and Apple Pay KNET accept KWD only. Attempts to process a non-KWD transaction through these payment methods will fail.
+KNET and Apple Pay KNET charge the customer in KWD only. You can still create the payment in another currency: the amount is converted to KWD when the customer pays. For example, a whitelabel KNET charge for 20 USD opens the KNET page showing the KWD equivalent (about 6.100 KWD). The merchant is paid in KWD on the next business day (T+1).
 
 Merchants requiring multi-currency processing must ensure the feature is enabled on their account and that the requested currency is supported. Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/multi-currency">Multi-Currency API documentation</Anchor> for details.
 
@@ -683,7 +684,7 @@ Enable plugin auto-updates where possible so that the store receives supported f
 
 #### Do WooCommerce merchants need custom development to implement HMAC authentication?
 
-No. Merchants using the official UPayments WooCommerce plugin do not need to implement HMAC signing themselves. Update the plugin to version **3.2.0 or later** and enter the API Key and HMAC Secret Key from the **Payment Gateway Details** page in the UPayments Dashboard in the plugin settings.
+No. Merchants using the official UPayments WooCommerce plugin do not need to implement HMAC signing themselves. Update the plugin to the **latest version** and enter the API Key and HMAC Secret Key from **Payment Gateway Details → Merchant API Detail** in the UPayments Dashboard in the plugin settings.
 
 #### What causes the WooCommerce checkout error "Sorry, it seems that there are no available payment methods" or "Not a valid API request"?
 
@@ -719,7 +720,7 @@ This depends on the integration mode:
 
 #### Do Shopify merchants need custom development to implement HMAC authentication?
 
-No custom HMAC development is required when using the official supported UPayments Shopify application. Update the application to the latest supported version and enter the API Key and HMAC Secret Key from the **Payment Gateway Details** page in the UPayments Dashboard in the application settings where requested.
+No custom HMAC development is required when using the official supported UPayments Shopify application. Update the application to the latest supported version and enter the API Key and HMAC Secret Key from **Payment Gateway Details → Merchant API Detail** in the UPayments Dashboard in the application settings where requested.
 
 #### How can Shopify merchants force the hosted payment page to display in Arabic?
 

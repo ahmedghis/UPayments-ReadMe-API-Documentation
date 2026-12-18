@@ -56,7 +56,7 @@ The following objects are used across one or more API requests.
 
 | Input Parameter | Type   | Max Length | Description                                                                      |
 | :-------------- | :----- | :--------- | :------------------------------------------------------------------------------- |
-| src             | String | 14         | Specifies the payment source (knet, apple-pay, samsung-pay, google-pay, and cc). |
+| src             | String | 14         | Specifies the payment source (knet, apple-pay, samsung-pay, google-pay, and cc). Required with a whitelabel API key; leave `paymentGateway` out with a non-whitelabel key to show the UPayments hosted page. |
 
 <br />
 
@@ -64,10 +64,10 @@ The following objects are used across one or more API requests.
 
 | Input Parameter | Type   | Max Length | Description                                           |
 | :-------------- | :----- | :--------- | :---------------------------------------------------- |
-| uniqueId        | String | 100        | Unique identifier for the customer.                   |
+| uniqueId        | String | 50         | Unique identifier for the customer.                   |
 | name            | String | 100        | Customer's full name.                                 |
 | email           | String | 100        | Customer's email address.                             |
-| mobile          | String | 20         | Customer's mobile number, including the country code. |
+| mobile          | String | 15         | Customer's mobile number, including the country code. |
 
 <br />
 
@@ -83,3 +83,33 @@ We have expanded our Authorization capabilities to support complex merchant work
 2. **Multi-Merchant Support in Capture API**<br />Process multi-merchant payouts directly during the capture step for marketplace and platform businesses.<br />Use Cases: E-commerce marketplaces, delivery platforms, and booking portals where funds need to be split across sub-merchants.<br />How it Works: Include the extraMerchantData array in your POST request to /authorize/{order_id}/capture to specify IBANs, sub-merchant settlement amounts, and platform commission rates.
 3. **Expanded Digital Wallet Support**<br />You can now authorize holds using KNET and digital wallets in addition to credit cards by setting the payment source in paymentGateway.src<br />Supported Sources: knet, apple-pay, samsung-pay, google-pay, and cc.
 4. **Automated Authorization Expiration & Cleanup**<br />Automatically track and expire authorizations that have passed their valid time window.<br />The backend computes an explicit expiration timestamp (expires_at) at transaction creation time based on **AuthorizationExpiryInMinutes&#x20;**(or default fallback values).<br />A scheduled system job runs to sweep and automatically expire any active Authorization transactions that have expired.
+
+## How Authorization Works
+
+### Before you start
+
+* **Activation:** Authorization must be enabled for your merchant account from the UPayments admin portal by your UPayments Account Manager. If it is not enabled, the API returns a validation error asking you to contact customer support.
+* **Checkout type:** Authorization works with both API key types. With a **whitelabel** key you host the checkout and must send `paymentGateway.src`. With a **non-whitelabel** key the customer is sent to the UPayments hosted checkout page.
+* **Order ID:** The `{order_id}` in the Capture and Void paths is the `order.id` you sent in `POST /authorize`. `order.id` is required in the Authorize, Capture and Void requests.
+
+### What happens to the customer's money
+
+| Action | Credit/debit cards and digital wallets | KNET |
+| :--- | :--- | :--- |
+| Authorize | The amount is held on the card. | The customer is charged the full amount. |
+| Full capture | The held amount is collected. | Nothing further happens; no amount is refunded. |
+| Partial capture | The captured amount is collected and the remaining balance is released automatically (a partial void). | The captured amount is kept and the difference is refunded to the customer. |
+| Void | The full held amount is released. | The full amount is refunded to the customer. |
+| Expiry (no capture or void in time) | The held amount is released. | The amount is refunded automatically. |
+
+### Void rules
+
+* Void supports **full void only**: it releases the whole authorized amount.
+* To release part of a hold, capture the lower amount. The remaining balance is voided automatically.
+* After a partial capture, a void request is refused with `Transaction is partially captured. We can not proceed for VOID`.
+
+### Combining Authorization with other features
+
+* **Saved cards:** Supported. Send `tokens.customerUniqueToken` in `POST /authorize` to offer saved cards and card saving.
+* **Multi-merchant split:** Supported at capture. Send the `extraMerchantData` array in `POST /authorize/{order_id}/capture`, the same as in the [Multi-merchant API](https://developers.upayments.com/reference/multi-merchant-api).
+* **Invoices:** Not supported. `paymentGateway.src` cannot be `create-invoice` in `POST /authorize`.

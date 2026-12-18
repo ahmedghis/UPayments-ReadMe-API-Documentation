@@ -1,5 +1,5 @@
 ---
-title: Native IOS SDK
+title: iOS SDK
 excerpt: >-
   The Native iOS SDK (uInterfaceSDK) allows you to integrate UPayments payment
   processing directly into your iOS applications . It handles checkout UI
@@ -14,6 +14,22 @@ metadata:
 next:
   description: ''
 ---
+## Integration options
+
+| Option | What the customer sees | Availability |
+| :--- | :--- | :--- |
+| **Standard integration** (this page) | The SDK shows the UPayments checkout inside your app, including 3D Secure pages in an in-app web view. | Available |
+| [**Native iOS integration**](https://developers.upayments.com/reference/native-ios-integration) | The card sheet and Apple Pay sheet appear natively on the device, with no intermediate checkout page. | Available for native iOS apps |
+| [**Native integration for web apps**](https://developers.upayments.com/reference/native-web-integration) | The same native experience for web apps opened on iOS devices. | Coming soon |
+
+The SDK supports all the features available in a direct API integration.
+
+<Callout icon="🔐" theme="info">
+  ### Keep your credentials safe
+
+  Store your API Key and Secret Key (HMAC) in a secure secrets vault and load them at runtime. Never hard-code them in your app's source code or bundle.
+</Callout>
+
 ## 🚀 Key Features & Supported Payment Methods
 
 * **Supported Payment Methods (iOS):&#x20;**&#x4B;NET (Kuwait Debit), Credit/Debit Cards (Visa, Mastercard, Amex), and Apple Pay (Native PassKit or Hosted). (Note: Google Pay and Samsung Pay are not supported on iOS).

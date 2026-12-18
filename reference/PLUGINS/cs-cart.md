@@ -23,7 +23,7 @@ next:
 
 ## Installation
 
-Download your UInterface CS-Cart plugin from here  [GitHub repository.](https://github.com/upaymentskw/cs-cart) and follow the below steps in order to get started
+Download your UInterface CS-Cart plugin from here  [GitHub repository.](https://github.com/upaymentskwt/cs-cart) and follow the below steps in order to get started
 
 In CS-Cart Admin, Root administrator can upload the UPayments plugin/Add-on.
 

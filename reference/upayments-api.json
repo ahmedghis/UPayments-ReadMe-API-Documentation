@@ -316,7 +316,8 @@
             "type": "number",
             "description": "The amount to charge. KWD amounts must be greater than 0.050 and accept up to 3 decimal places, e.g. 2.500."
           }
-        }
+        },
+        "description": "Order details: your order ID (`order.id`), reference, description, currency and amount."
       },
       "Reference": {
         "type": "object",
@@ -329,7 +330,8 @@
             "maxLength": 35,
             "description": "Your own reference ID for this request."
           }
-        }
+        },
+        "description": "Your own reference for this request. `reference.id` is returned as `reference` in Get Payment Status, so you can match the result to your order."
       },
       "Customer": {
         "type": "object",
@@ -394,7 +396,8 @@
             "maxLength": 25,
             "description": "Whitelabel only. Saved card token from Retrieve Customer Cards."
           }
-        }
+        },
+        "description": "Saved-card tokens. Send `customerUniqueToken` to show the customer's saved cards at checkout and let them save a new card."
       },
       "ExtraMerchantData": {
         "type": "object",
@@ -460,7 +463,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Product"
-            }
+            },
+            "description": "Items being purchased, shown on the checkout page and receipt."
           },
           "order": {
             "$ref": "#/components/schemas/Order"
@@ -538,7 +542,8 @@
                 "maxLength": 11,
                 "description": "opencart, cscart, woocommerce, magento, ecwid, android-sdk or ios-sdk."
               }
-            }
+            },
+            "description": "Set only when the request comes from a UPayments plugin or SDK. `plugin.src` names it."
           },
           "paymentLinkExpiryInMinutes": {
             "type": "integer",
@@ -563,7 +568,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Product"
-            }
+            },
+            "description": "Items being purchased, shown on the checkout page and receipt."
           },
           "order": {
             "$ref": "#/components/schemas/Order"
@@ -613,7 +619,8 @@
                 "maximum": 999999999999999999,
                 "description": "Customer unique token, 8–18 digits. Create it with POST /create-customer-unique-token."
               }
-            }
+            },
+            "description": "Saved-card tokens. Send `customerUniqueToken` to show the customer's saved cards at checkout."
           },
           "AuthorizationExpiryInMinutes": {
             "type": "integer",
@@ -669,10 +676,12 @@
               },
               {
                 "required": [
+                  "description",
                   "reference"
                 ]
               }
-            ]
+            ],
+            "description": "Order details. All fields are mandatory for Auto Deduct, including `order.reference` and `order.description`."
           },
           "language": {
             "type": "string",
@@ -717,7 +726,8 @@
                 "maximum": 999999999999999999,
                 "description": "Customer unique token, 8–18 digits. Create it with POST /create-customer-unique-token."
               }
-            }
+            },
+            "description": "The customer the card was saved for. Mandatory for Auto Deduct."
           },
           "card": {
             "type": "object",
@@ -727,9 +737,10 @@
             "properties": {
               "token": {
                 "type": "string",
-                "description": "Saved card token."
+                "description": "Token of the saved card to charge. Get it from `data.customerCards[].token` in Retrieve Cards."
               }
-            }
+            },
+            "description": "The saved card to charge."
           }
         }
       },
@@ -845,12 +856,14 @@
             "type": "integer",
             "minimum": 10,
             "maximum": 100,
-            "default": 10
+            "default": 10,
+            "description": "Number of records per page. Default `10`."
           },
           "page": {
             "type": "integer",
             "minimum": 1,
-            "default": 1
+            "default": 1,
+            "description": "Page number to retrieve. Default `1`."
           }
         }
       },
@@ -930,16 +943,19 @@
           },
           "customerFirstName": {
             "type": "string",
-            "maxLength": 255
+            "maxLength": 255,
+            "description": "Customer's first name."
           },
           "customerEmail": {
             "type": "string",
             "maxLength": 255,
-            "format": "email"
+            "format": "email",
+            "description": "Customer's email address."
           },
           "customerMobileNumber": {
             "type": "string",
-            "maxLength": 15
+            "maxLength": 15,
+            "description": "Customer's mobile number."
           },
           "reference": {
             "type": "string",

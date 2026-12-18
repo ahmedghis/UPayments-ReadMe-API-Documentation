@@ -1004,7 +1004,25 @@
             "description": "Successful operation",
             "content": {
               "application/json": {
-                "schema": {},
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "link": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
                 "examples": {
                   "TestChargeResponse": {
                     "$ref": "#/components/examples/TestChargeResponse"
@@ -1067,7 +1085,25 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {}
+                  "properties": {
+                    "status": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "link": {
+                          "type": "string"
+                        },
+                        "trackId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
                 },
                 "examples": {
                   "Created": {
@@ -1126,7 +1162,44 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {}
+                  "properties": {
+                    "status": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "payMit": {
+                          "type": "object",
+                          "properties": {
+                            "result": {
+                              "type": "string"
+                            },
+                            "order": {
+                              "type": "object",
+                              "properties": {
+                                "status": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "updateSessionTokenMitData": {},
+                        "transactionData": {
+                          "type": "object",
+                          "properties": {
+                            "redirect_url": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 },
                 "examples": {
                   "Created": {
@@ -1221,7 +1294,44 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "properties": {}
+                  "properties": {
+                    "status": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "payMit": {
+                          "type": "object",
+                          "properties": {
+                            "result": {
+                              "type": "string"
+                            },
+                            "order": {
+                              "type": "object",
+                              "properties": {
+                                "status": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "updateSessionTokenMitData": {},
+                        "transactionData": {
+                          "type": "object",
+                          "properties": {
+                            "redirect_url": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 },
                 "examples": {
                   "Created": {
@@ -3892,6 +4002,28 @@
             "description": "Refunds created, or a business error with `status: false` (already fully refunded, insufficient balance).",
             "content": {
               "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "reference": {
+                          "type": "string"
+                        },
+                        "totalRefunds": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                },
                 "examples": {
                   "Success": {
                     "value": {
@@ -3969,6 +4101,109 @@
             "description": "Refund records for the reference.",
             "content": {
               "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "pagination": {
+                          "type": "object",
+                          "properties": {
+                            "current_page": {
+                              "type": "integer"
+                            },
+                            "last_page": {
+                              "type": "integer"
+                            },
+                            "per_page": {
+                              "type": "integer"
+                            },
+                            "from": {
+                              "type": "integer"
+                            },
+                            "to": {
+                              "type": "integer"
+                            },
+                            "total": {
+                              "type": "integer"
+                            },
+                            "path": {
+                              "type": "string"
+                            },
+                            "links": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "url": {
+                                    "type": [
+                                      "null",
+                                      "string"
+                                    ]
+                                  },
+                                  "label": {
+                                    "type": "string"
+                                  },
+                                  "active": {
+                                    "type": "boolean"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "refund": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "orderId": {
+                                "type": "string"
+                              },
+                              "invoiceId": {
+                                "type": "integer"
+                              },
+                              "reference": {
+                                "type": "string"
+                              },
+                              "amount": {
+                                "type": "number"
+                              },
+                              "totalPrice": {
+                                "type": "number"
+                              },
+                              "currency": {
+                                "type": "string"
+                              },
+                              "result": {
+                                "type": "string"
+                              },
+                              "status": {
+                                "type": "string"
+                              },
+                              "notifyUrl": {
+                                "type": "string"
+                              },
+                              "transactionDate": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
                 "examples": {
                   "Success": {
                     "value": {
@@ -4143,6 +4378,62 @@
             "description": "Refunds generated per merchant in `data.responseData.generated`.",
             "content": {
               "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "responseData": {
+                          "type": "object",
+                          "properties": {
+                            "generated": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "generatedInvoiceId": {
+                                    "type": "string"
+                                  },
+                                  "amount": {
+                                    "type": "integer"
+                                  },
+                                  "orderId": {
+                                    "type": "string"
+                                  },
+                                  "refundOrderId": {
+                                    "type": "string"
+                                  },
+                                  "refundArn": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "dataTempered": {
+                              "type": "array",
+                              "items": {}
+                            },
+                            "refundIssue": {
+                              "type": "array",
+                              "items": {}
+                            },
+                            "insufficientBalance": {
+                              "type": "array",
+                              "items": {}
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
                 "examples": {
                   "Success": {
                     "value": {

@@ -76,8 +76,7 @@ Endpoint to create a payment request: `https://sandboxapi.upayments.com/api/v1/c
   **Secret Key:&#x20;**&#x73;k_test_01a0a4b450b4c4738b586d7f33134d44
 </Callout>
 
-4. In the **Body**, copy and paste the sample code from '[Create a payment request](https://developers.upayments.com/reference/addcharge)' page using the copy icon. If the sample code works fine, replace the it with your own code or request to generate a new payment request.
-
+4. In the **Body**, copy and paste the sample code from '[Create a payment request](https://developers.upayments.com/reference/addcharge)' page using the copy icon. If the sample code works fine, replace it with your own code or request to generate a new payment request.
 
 <Image src="https://files.readme.io/ab5d21a-image.png" align="center" width="50% " border={true} />
 
@@ -90,58 +89,32 @@ If the sample code works fine, replace the it with your own code or request to g
   Your production API keys and Secret Key (HMAC) are in the UPayments Dashboard under <Anchor target="_blank" href="https://my.upayments.com/api-service/plans">Payment Gateway Details</Anchor> → **Merchant API Detail**. If you can't see them, contact [support@upayments.com](mailto:support@upayments.com) or [+965 1809888](https://wa.me/9651809888).
 </Callout>
 
-**Passing Non Whitelabel API Token**
+## **Non-Whitelabel API&#x20;**
+
+<Image src="https://files.readme.io/1311348bbce3af8715937f7b0fa4dc5b0cd13fa48e929b2196768e9cb36e73e7-Screenshot_2026-12-18_030328.png" align="center" width="50% " />
 
 
-<Image src="https://files.readme.io/3eb833f-image.png" alt="Passing non-whitelabel API token " align="center" width="75% " />
+## **Whitelabel API**
+
+### **KNET**
+
+<Image src="https://files.readme.io/ba26d83b169d10688a14b8867a56b400f4ac5a7c452aa8f4ae12379a49558bbd-Screenshot_2026-12-18_025911.png" alt="Passing Whitelabel API Token" align="center" width="75% " />
 
 
-**Response**
+### **Credit Cards**
 
-
-<Image src="https://files.readme.io/86caa9d-image.png" align="center" width="75% " />
-
-
-Non-whitelabel API page shows the below page with all enabled Payment Methods
-
-
-<Image src="https://files.readme.io/c81a4d5-image.png" align="center" width="50% " />
-
-
-## **Whitelabele API**
-
-
-<Image src="https://files.readme.io/eca8923-image.png" alt="Passing Whitelabel API Token" align="center" width="75% " />
-
-
-**Response**
-
-
-<Image src="https://files.readme.io/d7d8385-image.png" alt="Response when passing Whitelabel API Token (with payment gateway.src = knet)" align="center" width="75% " />
-
-
-Whitelabeled API allows you to host the payment methods of your choice on your own checkout page.
-
-
-<Image src="https://files.readme.io/3717153-image.png" align="center" width="50% " />
-
+<Image src="https://files.readme.io/04ad350a069a01f8ee052f040df1eba08402e607dce19bbfb1b5567d7a3558b4-Screenshot_2026-12-18_030043.png" alt="Response when passing Whitelabel API Token (with payment gateway.src = knet)" align="center" width="75% " />
 
 ## How to use Test cards
 
 Test Cards will work only with Test API credentials and will not work with Production API credentials.
 
-Test transactions can be made using the Test Cards found at this [link](https://developers.upayments.com/reference/test-cards)
+Test transactions can be made using the Test Cards found on the [test cards page](https://developers.upayments.com/reference/test-cards)
+
+To verify your integration, simulate transactions in test mode using specific values before moving to Production.
 
 <Callout icon="🚧" theme="warn">
   ### Note
 
   Test cards are compatible exclusively with KNET and Credit Cards and are not supported by Apple Pay, Samsung Pay, or Google Pay.
-</Callout>
-
-To verify your integration, simulate transactions in test mode using specific values without any real transactions before moving to Production.
-
-<Callout icon="📘" theme="info">
-  ### Further enquiries:
-
-  In case of any further technical queries, email us at [api.support@upayments.com](mailto:api.support@upayments.com)
 </Callout>

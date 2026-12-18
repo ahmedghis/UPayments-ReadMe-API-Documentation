@@ -56,6 +56,8 @@ Refunds can only be requested for transactions within the following historical w
 * **Eligible for Cancellation:** Refunds can only be deleted (cancelled) if the status is Initiated.
 * **Non-Cancellable:** Once the status changes to Refunded, the action is final and cannot be reversed.
 
+> 🚧 You can send more than one refund for the same payment only as partial refunds, and the total of all refunds can't be more than the original payment amount. Refund amounts in KWD accept up to 3 decimal places.
+
 > 🚧 KNET refunds are done within 4 hours of refund initiation
 
 > 🚧 CC refunds are done within 14 days.

@@ -525,6 +525,19 @@ Actual crediting times may vary depending on the payment method, issuing bank, a
 
 All UPayments APIs share the same rate limit: **800 requests per minute**. If you exceed it, your API client is temporarily blocked, so implement retry logic with exponential backoff and avoid unnecessary polling.
 
+### How long can a request take before it times out?
+
+Requests time out after **25 seconds**. If a charge times out, check its result with [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) before you send it again.
+
+### How many decimal places can amounts have?
+
+KWD amounts accept up to **3 decimal places**, e.g. `2.500`.
+
+### What happens if I send the same request twice?
+
+- **Charge:** each request creates a new charge, so a repeated request charges the customer again.
+- **Refund:** you can refund the same payment more than once only with partial refunds. The total of all refunds can't be more than the original payment amount.
+
 ***
 
 ## Reporting

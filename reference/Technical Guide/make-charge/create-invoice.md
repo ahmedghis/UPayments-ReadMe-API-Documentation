@@ -265,7 +265,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        The amount you are seeking to charge the customer accepts decimal values e.g. 2.50.
+        The amount to charge. KWD amounts accept up to 3 decimal places, e.g. 2.500.
       </td>
     </tr>
 

@@ -2385,6 +2385,270 @@
         ]
       }
     },
+    "/get-payment-status": {
+      "get": {
+        "summary": "Get Payment Status by Session or Invoice ID",
+        "description": "Returns the current state of a payment by its `session_id` or, for payments created with the `create-invoice` Charge API, by its `encrypted_invoice_id`. Pass one of the two query parameters. `session_id` comes from the response of the charge request; you can query by it straight after creating the payment link, even before the customer opens it. Until the customer selects a payment method the API returns `201` with `result: \"NOT CAPTURED\"`, `status: \"PENDING\"` and `error_message: \"Not Processed\"`, and `track_id` is `null`: treat this as pending, not failed. To look a payment up by `track_id`, use Get Payment Status.",
+        "operationId": "checkpaymentstatusbyquery",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The `session_id` from the response of the charge request. Pass this or `invoice_id`."
+          },
+          {
+            "name": "invoice_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The `encrypted_invoice_id` from the response of the `create-invoice` Charge API. Pass this or `session_id`."
+          },
+          {
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Before the customer pays (by session_id)": {
+                    "value": "{\n    \"status\": true,\n    \"message\": \"Response received successfully\",\n    \"data\": {\n        \"transaction\": {\n            \"order_id\": \"202210101255255144669\",\n            \"refund_order_id\": null,\n            \"payment_id\": null,\n            \"invoice_id\": null,\n            \"result\": \"NOT CAPTURED\",\n            \"error_message\": \"Not Processed\",\n            \"payment_type\": null,\n            \"payment_method\": null,\n            \"track_id\": null,\n            \"tran_id\": null,\n            \"auth\": null,\n            \"ref\": null,\n            \"post_date\": null,\n            \"transaction_date\": null,\n            \"payment_date\": null,\n            \"is_save_card\": false,\n            \"from_plugin\": false,\n            \"product_details\": null,\n            \"reference\": \"202210101202210101\",\n            \"total_paid_non_kwd\": \"20.000\",\n            \"total_price\": \"20.000\",\n            \"currency_type\": \"KWD\",\n            \"status\": \"PENDING\",\n            \"session_id\": \"20260106001812470055613795903918492112333204655473\",\n            \"error_url\": \"https://error.com\",\n            \"success_url\": \"https://upayments.com/en/\",\n            \"redirect_url\": \"https://error.com\",\n            \"notify_url\": \"https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216\",\n            \"notify_url_called\": null,\n            \"notify_url_response\": null,\n            \"whitelabled\": null,\n            \"customer_id\": null,\n            \"customer_unique_id\": \"2129879kjbljg767881\",\n            \"merchant_requested_order_id\": \"202210101255255144669\",\n            \"extra_merchants_data\": null,\n            \"is_paid_from_knet\": null,\n            \"is_paid_from_cc\": null,\n            \"is_from_nbk\": null,\n            \"customer_extra_data\": \"User define data\",\n            \"created_at\": \"2026-12-17T22:06:00.000000Z\",\n            \"customer\": {\n                \"name\": \"John Smith\",\n                \"email\": \"john.smith@example.com\",\n                \"mobile_number\": \"+96512345678\"\n            }\n        }\n    }\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "boolean",
+                      "example": true,
+                      "default": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Response received successfully"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "transaction": {
+                          "type": "object",
+                          "properties": {
+                            "order_id": {
+                              "type": "string",
+                              "example": "9bf8387beea04c368be502649d3fcbc8"
+                            },
+                            "refund_order_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "9bf8387beea04c368be502649d3fcbc8"
+                            },
+                            "payment_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "100412610000005799"
+                            },
+                            "result": {
+                              "type": "string",
+                              "example": "CAPTURED",
+                              "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, Partially Captured, REFUND, Partially Refunded and REFUND CANCELLED. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
+                            },
+                            "payment_type": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "knet"
+                            },
+                            "track_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "9bf8387bd32d45dda56f6c1c009eca4f"
+                            },
+                            "transaction_date": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "2024-05-05 13:14:01"
+                            },
+                            "is_save_card": {
+                              "type": "boolean",
+                              "example": false,
+                              "default": true
+                            },
+                            "from_plugin": {
+                              "type": "boolean",
+                              "example": false,
+                              "default": true
+                            },
+                            "product_details": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "{\"title\":[\"Logitech K380\",\"Logitech M171 Wireless Optical Mouse\"],\"name\":[\"Logitech K380 \\/ Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\"],\"price\":[10,10],\"qty\":[1,1],\"more_details\":\"\"}"
+                            },
+                            "reference": {
+                              "type": "string",
+                              "example": "202210101202210101"
+                            },
+                            "total_paid_non_kwd": {
+                              "type": "string",
+                              "example": "20.000"
+                            },
+                            "total_price": {
+                              "type": "string",
+                              "example": "20.000"
+                            },
+                            "currency_type": {
+                              "type": "string",
+                              "example": "KWD"
+                            },
+                            "status": {
+                              "type": "string",
+                              "example": "done"
+                            },
+                            "session_id": {
+                              "type": "string",
+                              "example": "de561c446f23ff03884dde2c81707219"
+                            },
+                            "error_url": {
+                              "type": "string",
+                              "example": "https://error.com"
+                            },
+                            "success_url": {
+                              "type": "string",
+                              "example": "https://upayments.com/en/"
+                            },
+                            "redirect_url": {
+                              "type": "string",
+                              "example": "https://upayments.com/en/?payment_id=100412610000005799&result=CAPTURED&post_date=&tran_id=&ref=&track_id=9bf8387bd32d45dda56f6c1c009eca4f&auth=&order_id=9bf8387beea04c368be502649d3fcbc8&requested_order_id=202210101255255144669&refund_order_id=9bf8387beea04c368be502649d3fcbc8&payment_type=knet&invoice_id=5973181&transaction_date=2024-05-05 01:05:14&receipt_id=9bf8387beea04c368be502649d3fcbc8&trn_udf=User define data"
+                            },
+                            "notify_url": {
+                              "type": "string",
+                              "example": "https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216"
+                            },
+                            "notify_url_called": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ],
+                              "example": true,
+                              "default": true
+                            },
+                            "notify_url_response": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "{\"success\":true,\"message\":\"Success\",\"data\":null}"
+                            },
+                            "whitelabled": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ],
+                              "example": true,
+                              "default": true
+                            },
+                            "customer_id": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 2962509,
+                              "default": 0
+                            },
+                            "customer_unique_id": {
+                              "type": "string",
+                              "example": "2129879kjbljg767881"
+                            },
+                            "merchant_requested_order_id": {
+                              "type": "string",
+                              "example": "202210101255255144669"
+                            },
+                            "extra_merchants_data": {},
+                            "is_paid_from_knet": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ],
+                              "example": true,
+                              "default": true
+                            },
+                            "is_paid_from_cc": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ],
+                              "example": false,
+                              "default": true
+                            },
+                            "is_from_nbk": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ],
+                              "example": false,
+                              "default": true
+                            },
+                            "customer_extra_data": {
+                              "type": "string",
+                              "example": "User define data"
+                            },
+                            "created_at": {
+                              "type": "string",
+                              "example": "2024-05-05 13:14:01"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-readme": {
+          "code-samples": [
+            {
+              "language": "text",
+              "name": "By session_id",
+              "code": "https://sandboxapi.upayments.com/api/v1/get-payment-status?session_id=2025133235031228373483523989923251714885916179872"
+            },
+            {
+              "language": "text",
+              "name": "By invoice_id",
+              "code": "https://sandboxapi.upayments.com/api/v1/get-payment-status?invoice_id=R9kA7oMzL4"
+            }
+          ],
+          "samples-languages": [
+            "text"
+          ]
+        },
+        "tags": [
+          "Status"
+        ]
+      }
+    },
     "/check-refund/{order_id}": {
       "get": {
         "summary": "Get Single Refund Status",

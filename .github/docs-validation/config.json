@@ -113,13 +113,8 @@
   "known_gaps": [
     {
       "check": "error-docs",
-      "match": "POST /authorize no 4xx|/add-card|/retrieve-customer-cards|/delete-multivendor-refund|/check-payment-button-status|/get-currency-rate-list|/fetch-bulk-refund-by-reference|/create-multivendor-refund",
+      "match": "POST /authorize no 4xx|/add-card|/retrieve-customer-cards|/delete-multivendor-refund|/check-payment-button-status|/get-currency-rate-list|/fetch-bulk-refund-by-reference|/create-multivendor-refund|GET /get-payment-status no 4xx",
       "reason": "error responses for this endpoint are not confirmed. Not confirmed by engineering yet; see the open engineering questions"
-    },
-    {
-      "check": "endpoint-urls",
-      "match": "get-payment-status\\?(session_id|invoice_id)",
-      "reason": "the session_id and invoice_id lookups are documented on the Check Payment Status page but are not in the API file yet. Not confirmed by engineering yet; see the open engineering questions"
     }
   ]
 }

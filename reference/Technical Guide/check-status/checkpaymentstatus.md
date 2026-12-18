@@ -48,7 +48,7 @@ The `get-payment-status` API can be utilized in three different ways, depending 
 - **By&#x20;**`session_id`**&#x20;(Query Parameter)**
   The `session_id `is a system-generated identifier for the transaction session.
   - **How to get the&#x20;**`session_id`**:** It can be fetched from the response of the charge request.
-  - **API Endpoint Format:** The merchant should pass the `session_id` as a Query Parameter.
+  - **API Endpoint Format:** The merchant should pass the `session_id` as a Query Parameter. Try it on [Get Payment Status by Session or Invoice ID](https://developers.upayments.com/reference/checkpaymentstatusbyquery).
 
 | Method | Endpoint Format                                                                                                                                                            | Example                                                                                                                                                                                                                                             |
 | :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -118,7 +118,7 @@ The `get-payment-status` API can be utilized in three different ways, depending 
 - **By&#x20;**`invoice_id`**&#x20;(Query Parameter)**
   This method is specifically used for transactions initiated via the `create-invoice` `Charge `API
   - **How to get the&#x20;**`encrypted_invoice_id`**:** The `encrypted_invoice_id `is returned in the response of the `create-invoice` API.
-  - **API Endpoint Format:** The merchant should pass the `encrypted_invoice_id` as a Query Parameter.
+  - **API Endpoint Format:** The merchant should pass the `encrypted_invoice_id` as a Query Parameter. Try it on [Get Payment Status by Session or Invoice ID](https://developers.upayments.com/reference/checkpaymentstatusbyquery).
 
 | Method | Endpoint Format                                                                                                                                                                               | Example                                                                                                                                                               |
 | :----- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

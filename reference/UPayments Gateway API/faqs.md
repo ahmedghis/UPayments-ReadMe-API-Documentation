@@ -106,7 +106,7 @@ Also verify that the Bearer API Key belongs to the correct merchant account and 
 After the customer completes the payment journey, UPayments redirects the customer's browser to the URLs supplied in the charge request:
 
 - `returnUrl`: Used for a successfully captured payment (`CAPTURED`).
-- `cancelUrl`: Used for unsuccessful, failed, or cancelled payment attempts (for example, `NOT CAPTURED`).
+- `cancelUrl`: Used for unsuccessful, failed, or canceled payment attempts (for example, `NOT CAPTURED`).
 
 The redirect URL may include transaction information such as `payment_id`, `result`, `tran_id`, `track_id`, `order_id`, `payment_type`, and `transaction_date`.
 
@@ -281,7 +281,7 @@ Yes. You must use the <Anchor target="_blank" href="https://developers.upayments
 
 These details are available in the webhook payload and, where applicable, in the redirect URL query parameters. Merchants can also retrieve transaction details using the Get Payment Status API.
 
-Successful transactions normally redirect to the `returnUrl`. Unsuccessful, failed, or cancelled payment attempts redirect to the `cancelUrl`. The redirect should be used for the customer experience, while the merchant's backend should reconcile the final payment status using the webhook or status API.
+Successful transactions normally redirect to the `returnUrl`. Unsuccessful, failed, or canceled payment attempts redirect to the `cancelUrl`. The redirect should be used for the customer experience, while the merchant's backend should reconcile the final payment status using the webhook or status API.
 
 ### What is the recommended approach for implementing a payment inquiry?
 
@@ -293,7 +293,7 @@ The recommended approach is to:
 4. Use the Get Payment Status API when a webhook is missed, when a response is unclear, or when the merchant needs to reconcile a transaction.
 5. Update the merchant's internal order status based on the verified payment status.
 
-### How can I detect and handle successful, failed, or cancelled payments?
+### How can I detect and handle successful, failed, or canceled payments?
 
 Use the following three mechanisms together:
 
@@ -339,7 +339,7 @@ Merchants must implement idempotent webhook handling:
 
 - Identify transactions using `track_id` and/or `order_id`.
 - Check whether a notification or business operation has already been processed.
-- Do not repeat fulfilment, invoicing, or other business operations for a transaction that has already been completed.
+- Do not repeat fulfillment, invoicing, or other business operations for a transaction that has already been completed.
 - Return HTTP 200 after successfully handling a notification, including a duplicate notification that has already been safely processed.
 - Do not allow an intermediate or outdated notification to overwrite a previously confirmed terminal payment status.
 
@@ -390,7 +390,7 @@ The merchant must top up the UPayments account balance before the refund can be 
 
 Yes. Pass a `notifyUrl` in the refund request (single, multi-merchant or bulk refund) and UPayments sends refund webhooks to that URL. You can also use the Refund Status API to check the result at any time.
 
-The Multi-Merchant Refund flow has its own request options and notification behaviour. Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/multi-merchant-refund">Multi-Merchant Refund API documentation</Anchor> for the supported `notifyUrl` configuration.
+The Multi-Merchant Refund flow has its own request options and notification behavior. Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/multi-merchant-refund">Multi-Merchant Refund API documentation</Anchor> for the supported `notifyUrl` configuration.
 
 ### How do I check the final status of a refund?
 
@@ -673,7 +673,7 @@ Merchants requiring multi-currency processing must ensure the feature is enabled
 
 The latest UPayments WooCommerce plugin supports the WooCommerce Checkout Block (WooCommerce 8.3+) for standard product orders. See <Anchor target="_blank" href="https://developers.upayments.com/reference/woocommerce-core-block-checkout-support">Core Block Checkout Support</Anchor>. First update to the latest plugin version.
 
-Use the classic checkout shortcode instead if you sell subscriptions (Auto Deduction), if your checkout is heavily customised, or if UPayments still does not appear in the Checkout Block:
+Use the classic checkout shortcode instead if you sell subscriptions (Auto Deduction), if your checkout is heavily customized, or if UPayments still does not appear in the Checkout Block:
 
 1. Open the WordPress Admin Dashboard.
 2. Navigate to **Pages → Checkout → Edit**.

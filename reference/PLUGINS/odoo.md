@@ -16,7 +16,7 @@ next:
   Only the latest versions of the UPayments plugins support HMAC request signing. Older versions are not supported and may stop working at any time, which would stop your transactions. Update to the latest version and turn on automatic updates where your platform allows it.
 </Callout>
 
-# Installation and Setup of Odoo Version 17
+## Installation and Setup of Odoo Version 17
 
 Latest version of UPayments Plugin is now available [https://apps.odoo.com/apps/modules/17.0/odoo_upayments](https://apps.odoo.com/apps/modules/17.0/odoo_upayments "https://apps.odoo.com/apps/modules/17.0/odoo_upayments")
 
@@ -32,17 +32,17 @@ Latest version of UPayments Plugin is now available [https://apps.odoo.com/apps/
 
 <br />
 
-### Accounting
+#### Accounting
 
 <Image alt="Screenshot: Accounting" align="center" width="60% " src="https://files.readme.io/a0238963176c107baae701a5c3225c27cc2b4229e34f71a8c15cae53a27bd59c-image.png" />
 
 <br />
 
-### Invoicing
+#### Invoicing
 
 <Image alt="Screenshot: Invoicing" align="center" width="60% " src="https://files.readme.io/265e526cc7e0b86b93f96d3546c54d62a8bdf792a209927da7de67e775128d5c-image.png" />
 
-### Settings
+#### Settings
 
 1. Payment Acquirers>UPayments
 
@@ -76,9 +76,9 @@ Latest version of UPayments Plugin is now available [https://apps.odoo.com/apps/
 
 <br />
 
-# Functional Features
+## Functional Features
 
-### Sales Module > Odoo 17
+#### Sales Module > Odoo 17
 
 1. ### Select Sales Module
 
@@ -136,7 +136,7 @@ Latest version of UPayments Plugin is now available [https://apps.odoo.com/apps/
 
 10. Click on Check payment status, and the System will return the payment status
 
-## Refund
+### Refund
 
 1. In case of a refund, go to the invoice of the payment
 
@@ -164,7 +164,7 @@ Latest version of UPayments Plugin is now available [https://apps.odoo.com/apps/
 
 <br />
 
-## Partial or full Refund
+### Partial or full Refund
 
 1. Click on Refund Smart Button
 
@@ -172,7 +172,7 @@ Latest version of UPayments Plugin is now available [https://apps.odoo.com/apps/
 
 <br />
 
-## Subscription Module >Odoo 17
+### Subscription Module >Odoo 17
 
 1. Click on Subscription Module
 
@@ -210,7 +210,7 @@ Latest version of UPayments Plugin is now available [https://apps.odoo.com/apps/
 
 ![Screenshot: Subscription Module >Odoo 17](https://files.readme.io/76e93d6dfb66b4744d4fb3a72ac5d7b2116c21fce3d12778895b1771ecb55d41-image.png)
 
-## E-Commerce Module - Odoo 17
+### E-Commerce Module - Odoo 17
 
 1. Click on the Website module
 2. Click on Shop and select the product

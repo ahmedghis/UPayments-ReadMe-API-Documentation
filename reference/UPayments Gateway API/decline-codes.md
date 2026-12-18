@@ -427,7 +427,7 @@ next:
       </td>
 
       <td>
-        The customer’s bank (Card Issuer) does not recognise the credit card details. The customer should check the credit card information and try processing the transaction again.
+        The customer’s bank (Card Issuer) does not recognize the credit card details. The customer should check the credit card information and try processing the transaction again.
       </td>
     </tr>
 
@@ -445,7 +445,7 @@ next:
       </td>
 
       <td>
-        The customer’s bank (Card Issuer) does not recognise the transaction details. The customer should check the transaction information and try processing the transaction again. Usually due to an incorrect TID.
+        The customer’s bank (Card Issuer) does not recognize the transaction details. The customer should check the transaction information and try processing the transaction again. Usually due to an incorrect TID.
       </td>
     </tr>
 
@@ -1095,7 +1095,7 @@ next:
       </td>
 
       <td>
-        The customer’s bank is unable to be contacted to authorise the transaction. The customer should attempt to process this transaction again.
+        The customer’s bank is unable to be contacted to authorize the transaction. The customer should attempt to process this transaction again.
       </td>
     </tr>
 

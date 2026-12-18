@@ -148,7 +148,7 @@ A valid webhook could be captured and sent to you again. Combine these protectio
 You can receive more than one webhook for the same payment, for example an intermediate status (`AUTHENTICATION_INITIATED`) and then the final one. You can also receive the same event twice.
 
 * Don't treat `track_id` alone as the event identity: the final result arrives with the same `track_id` as the intermediate one. Use `track_id` + `result` + `isTerminalStatus`.
-* Make every business action idempotent: fulfil an order once, send one confirmation email, and so on.
+* Make every business action idempotent: fulfill an order once, send one confirmation email, and so on.
 
 ## Ordering
 
@@ -181,7 +181,7 @@ UPayments waits **25 seconds** for your response, then times out. Aim to respond
 | Late or out-of-order event | Non-terminal event after a terminal one | Ignore it; return `200`. |
 | Webhook says one thing, redirect another | Redirect to `cancelUrl`, webhook `CAPTURED` | The verified webhook or Get Payment Status wins. |
 | Webhook arrives, customer never returns | No redirect | Nothing extra; the verified webhook is enough. |
-| `CAPTURED` for an order you already cancelled | Late capture | Refund with `requireApproval: 0`. |
+| `CAPTURED` for an order you already canceled | Late capture | Refund with `requireApproval: 0`. |
 | Your processing fails after you returned 200 | Event stored, order not updated | Retry the background job from the stored event; it is idempotent. |
 | Body parsed before verification | Signature always fails | Read the raw body before any form parser. |
 | Values decoded with a form parser | `+` turns into a space, `%` sequences change | Split on `&` and the first `=` without decoding. |
@@ -201,7 +201,7 @@ flowchart LR
     C -- No --> N[Record only]
     C -- Yes --> G["Optional: confirm with<br/>GET /get-payment-status/{track_id}"]
     G --> O[("Orders<br/>state machine, terminal guard")]
-    O --> F[Fulfil once]
+    O --> F[Fulfill once]
     J[Reconciliation job] -- "orders without a terminal result" --> G
 ```
 
@@ -637,7 +637,7 @@ When you receive a terminal `NOT CAPTURED` (for example after the link expires),
 ## After payment: redirects
 
 * Successful payments redirect the customer to `returnUrl`.
-* All other results (failed, cancelled, and so on) redirect to `cancelUrl`.
+* All other results (failed, canceled, and so on) redirect to `cancelUrl`.
 
 Redirects are for the customer's screen only. Update your backend from the verified webhook or Get Payment Status, never from the redirect. See [Payment Lifecycle](https://developers.upayments.com/reference/payment-lifecycle).
 

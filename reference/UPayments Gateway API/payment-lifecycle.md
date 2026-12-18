@@ -21,8 +21,8 @@ UPayments gives you five signals about a payment. They are not equally reliable.
 | **API response** to `POST /charge` or `POST /authorize` | Your server's call to UPayments | Getting `data.link` and starting checkout | **No.** It only means the payment was created. |
 | **Browser redirect** to `returnUrl` / `cancelUrl` | The customer's browser | Showing the customer a result page | **No.** The customer can close the browser, repeat or edit the redirect. |
 | **Webhook** to `notificationUrl` | UPayments server → your server, signed with `X-Signature` | Updating your order as soon as the result is known | **Yes**, after you validate the signature and `isTerminalStatus` is `1`. |
-| **Get Payment Status** (`GET /get-payment-status/{track_id}`) | Your server's call to UPayments | Confirming before fulfilment, and when a webhook is missing or unclear | **Yes**, when `isTerminalStatus` is `true`. |
-| **Your internal order status** | Your database | Your own fulfilment and customer service | Only reflects what you recorded from the two signals above. |
+| **Get Payment Status** (`GET /get-payment-status/{track_id}`) | Your server's call to UPayments | Confirming before fulfillment, and when a webhook is missing or unclear | **Yes**, when `isTerminalStatus` is `true`. |
+| **Your internal order status** | Your database | Your own fulfillment and customer service | Only reflects what you recorded from the two signals above. |
 
 **Rule:** change an order to *paid* only from a signed webhook or a Get Payment Status response that shows `result` = `CAPTURED` and a terminal status. If the two ever disagree, call Get Payment Status again and use its latest answer.
 
@@ -55,7 +55,7 @@ sequenceDiagram
     end
     M->>U: GET /get-payment-status/{track_id}
     U-->>M: result + isTerminalStatus
-    M->>M: CAPTURED and terminal → mark order paid and fulfil
+    M->>M: CAPTURED and terminal → mark order paid and fulfill
     M-->>C: Show order status from your database
 ```
 
@@ -139,12 +139,12 @@ Map the verified payment result to your own order status. A simple mapping:
 
 | Verified payment result | Suggested internal order status | What to do |
 | :---------------------- | :------------------------------ | :--------- |
-| No terminal result yet | Awaiting payment | Wait for the webhook; check Get Payment Status later. Don't fulfil. |
-| `CAPTURED`, terminal | Paid | Fulfil the order once. |
+| No terminal result yet | Awaiting payment | Wait for the webhook; check Get Payment Status later. Don't fulfill. |
+| `CAPTURED`, terminal | Paid | Fulfill the order once. |
 | `AUTHORIZED` / `APPROVED` (Authorization flow) | Payment held | Capture or void before the authorization expires. |
 | `FAILED`, `CANCELED`, `ERROR` or `NOT CAPTURED`, **not** terminal | Awaiting payment | Don't fail the order yet; the customer can still pay until the link expires. |
 | `NOT CAPTURED` terminal (link expired), or any terminal failure of a whitelabel KNET payment | Payment failed | Release stock; let the customer start a new payment. |
-| `Partially Captured` (Authorization flow) | Partly paid | Fulfil for the captured amount. |
+| `Partially Captured` (Authorization flow) | Partly paid | Fulfill for the captured amount. |
 | `REFUND` / `Partially Refunded` | Refunded / partly refunded | Update the order after your refund request. |
 | `CAPTURED` for an order you already closed | Late payment | Refund it (step 9) or reopen the order. |
 
@@ -160,7 +160,7 @@ sequenceDiagram
     Note over U: Refunds are processed in batches every 4 hours
     opt Before processing (status still Initiated)
         M->>U: POST /delete-refund
-        U-->>M: Refund cancelled
+        U-->>M: Refund canceled
     end
     U->>B: Refund sent to issuer
     U->>M: Refund webhook to notifyUrl
@@ -171,7 +171,7 @@ sequenceDiagram
 * Your UPayments balance must cover the refund; otherwise you need a top-up.
 * A payment can be refunded more than once only with partial refunds, and the total can't be more than the original amount. Check the refund status before you retry a refund request.
 * `requireApproval: 1` holds the refund for approval in the UPayments Dashboard; `0` (default) processes it directly.
-* A refund can be cancelled only while it is **Initiated**. Once it is **Refunded** it is final.
+* A refund can be canceled only while it is **Initiated**. Once it is **Refunded** it is final.
 * Customers receive KNET refunds within 4 hours and card refunds within 14 days. KNET payments can be refunded for 6 months.
 * Multi-merchant payments use a two-step flow: [Create Refund](https://developers.upayments.com/reference/refund), then [Create Multi-merchant Refund](https://developers.upayments.com/reference/multi-merchant-refund). To refund every payment with one reference, use [Bulk Refund by Reference](https://developers.upayments.com/reference/bulk-refund-by-reference-api).
 

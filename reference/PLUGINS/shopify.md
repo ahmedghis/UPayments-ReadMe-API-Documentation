@@ -18,7 +18,7 @@ next:
   UPayments handles HMAC signing for the Shopify app, so there is no Secret Key (HMAC) to enter.
 </Callout>
 
-# Installing Shopify App
+## Installing Shopify App
 
 Please follow the steps mentioned in the video
 
@@ -84,9 +84,9 @@ Or you can follow the steps below
 
 </Callout>
 
-# Configuring your Shopify App
+## Configuring your Shopify App
 
-## Configure for Test Payments
+### Configure for Test Payments
 
 <br />
 
@@ -121,7 +121,7 @@ Or you can follow the steps below
   - This Shopify plugin works for Non whitelabeled API users only
 </Callout>
 
-## Configure for Real Payments
+### Configure for Real Payments
 
 1. Once Shopify feature is enabled from UPayments, go to Shopify Admin > Settings > Payments > UPayments
 
@@ -148,7 +148,7 @@ Or you can follow the steps below
 9. Choose the desired payment method
 10. Complete payment
 
-# Shopify Multi-vendor
+## Shopify Multi-vendor
 
 **Steps**:
 

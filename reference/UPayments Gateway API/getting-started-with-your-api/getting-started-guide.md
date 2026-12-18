@@ -195,7 +195,7 @@ UPayments does **not** retry a failed webhook, so step 9 is also your safety net
 
 ## 9. Verify payment status
 
-Before you fulfil an order, confirm it on your server with [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus):
+Before you fulfill an order, confirm it on your server with [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus):
 
 ```text
 GET /get-payment-status/{track_id}     (sign with path "get-payment-status/{track_id}" and an empty body)

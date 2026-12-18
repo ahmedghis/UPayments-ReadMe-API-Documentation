@@ -160,7 +160,7 @@ The `result` or `status` field in your API response or Webhook payload will indi
       </td>
 
       <td>
-        An authorized (APPROVED) transaction has been **cancelled** before the capture process was initiated
+        An authorized (APPROVED) transaction has been **canceled** before the capture process was initiated
       </td>
     </tr>
 

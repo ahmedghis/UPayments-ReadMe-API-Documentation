@@ -18,6 +18,7 @@ Follow these rules when you generate or review code that integrates with the UPa
 * API definition (OpenAPI 3.1): `upayments-api.json`, rendered in the [API reference](https://developers.upayments.com/reference/addcharge).
 * MCP server: `https://developers.upayments.com/mcp`.
 * Terms: [Terminology](https://developers.upayments.com/reference/terminology).
+* Going live: [Go-live Checklist](https://developers.upayments.com/reference/go-live-checklist).
 * Testing and errors: [Testing Your Integration](https://developers.upayments.com/reference/testing-your-integration) and [Troubleshooting](https://developers.upayments.com/reference/troubleshooting).
 * Flow and states: [Payment Lifecycle](https://developers.upayments.com/reference/payment-lifecycle) and [Payment State Reference](https://developers.upayments.com/reference/payment-states).
 

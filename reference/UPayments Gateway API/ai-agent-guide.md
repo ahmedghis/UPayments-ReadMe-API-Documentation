@@ -14,7 +14,7 @@ Follow these rules when you generate or review code that integrates with the UPa
 
 ## Machine-readable sources
 
-* Page index: [llms.txt](https://developers.upayments.com/llms.txt). Add `.md` to any page URL to get it as Markdown.
+* Page index: [llms.txt](https://developers.upayments.com/llms.txt) and the [Documentation Index](https://developers.upayments.com/reference/documentation-index). Add `.md` to any page URL to get it as Markdown.
 * API definition (OpenAPI 3.1): `upayments-api.json`, rendered in the [API reference](https://developers.upayments.com/reference/addcharge).
 * MCP server: `https://developers.upayments.com/mcp`.
 * Terms: [Terminology](https://developers.upayments.com/reference/terminology).

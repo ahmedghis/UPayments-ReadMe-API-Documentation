@@ -156,7 +156,7 @@ Alert your team when:
 Live transactions can be verified by referring to the Invoices on the <Anchor target="_blank" href="https://my.upayments.com/invoice/normal-invoices">UPayments Dashboard</Anchor>.
 
 
-<Image src="https://files.readme.io/b2e8be2-image.png" align="center" width="75% " />
+<Image alt="Screenshot: Invoices for your live transactions" src="https://files.readme.io/b2e8be2-image.png" align="center" width="75% " />
 
 
 Invoices can be found on your UPayments Portal -> **Invoices** section for successful and failed transactions.
@@ -164,5 +164,5 @@ Invoices can be found on your UPayments Portal -> **Invoices** section for succe
 Payment details, including payment time, payment status, payment method, unique order ID, and unique track ID, can be found inside the invoices
 
 
-<Image src="https://files.readme.io/4a02ef5-image.png" align="center" width="75% " border={true} />
+<Image alt="Screenshot: Invoices for your live transactions" src="https://files.readme.io/4a02ef5-image.png" align="center" width="75% " border={true} />
 

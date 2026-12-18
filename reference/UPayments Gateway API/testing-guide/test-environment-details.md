@@ -58,27 +58,11 @@ Endpoint to create a payment request: `https://sandboxapi.upayments.com/api/v1/c
 2. Go to **Authorization** -> Pass the API Token in '**Bearer Token**'
 3. Sign every request with HMAC: add `X-Signature` and `X-Timestamp` headers with empty values, then add the pre-request script from [HMAC Authentication → Testing with Postman](https://developers.upayments.com/reference/hmac-authentication#testing-with-postman). It fills both headers automatically.
 
-<Callout icon="📘" theme="info">
-  ### Test API Keys (Bearer Token)
-
-  * [Non-whitelabeled ](https://developers.upayments.com/reference/whitelabel-api)API: **NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL**
-
-  (or)
-
-  * [Whitelabeled](https://developers.upayments.com/reference/whitelabel-api) API: **Wty6udt79cf75fba327ff718jht5ns6gfgst7hsy6T**
-
-  Your API Key is either Non whitelabel or Whitelabel. Both features cannot be used simultaneously with the same API Key
-
-  ### Secret Key (HMAC)
-
-  For generating the HMAC Signature, use the Secret Key (HMAC) as explained <Anchor target="_blank" href="https://developers.upayments.com/reference/hmac-authentication">here </Anchor>
-
-  **Secret Key:&#x20;**&#x73;k_test_01a0a4b450b4c4738b586d7f33134d44
-</Callout>
+Use the test API Key and Secret Key (HMAC) shown at the top of this page.
 
 4. In the **Body**, copy and paste the sample code from '[Create a payment request](https://developers.upayments.com/reference/addcharge)' page using the copy icon. If the sample code works fine, replace it with your own code or request to generate a new payment request.
 
-<Image src="https://files.readme.io/ab5d21a-image.png" align="center" width="50% " border={true} />
+<Image alt="Screenshot: Try it yourself from Postman" src="https://files.readme.io/ab5d21a-image.png" align="center" width="50% " border={true} />
 
 
 If the sample code works fine, replace the it with your own code or request to generate a new payment request.
@@ -89,19 +73,19 @@ If the sample code works fine, replace the it with your own code or request to g
   Your production API keys and Secret Key (HMAC) are in the UPayments Dashboard under <Anchor target="_blank" href="https://my.upayments.com/api-service/plans">Payment Gateway Details</Anchor> → **Merchant API Detail**. If you can't see them, contact [support@upayments.com](mailto:support@upayments.com) or [+965 1809888](https://wa.me/9651809888).
 </Callout>
 
-## **Non-Whitelabel API&#x20;**
+## Non-Whitelabel API
 
-<Image src="https://files.readme.io/1311348bbce3af8715937f7b0fa4dc5b0cd13fa48e929b2196768e9cb36e73e7-Screenshot_2026-12-18_030328.png" align="center" width="50% " />
+<Image alt="Screenshot: Non-Whitelabel API" src="https://files.readme.io/1311348bbce3af8715937f7b0fa4dc5b0cd13fa48e929b2196768e9cb36e73e7-Screenshot_2026-12-18_030328.png" align="center" width="50% " />
 
 
-## **Whitelabel API**
+## Whitelabel API
 
-### **KNET**
+### KNET
 
 <Image src="https://files.readme.io/ba26d83b169d10688a14b8867a56b400f4ac5a7c452aa8f4ae12379a49558bbd-Screenshot_2026-12-18_025911.png" alt="Passing Whitelabel API Token" align="center" width="75% " />
 
 
-### **Credit Cards**
+### Credit Cards
 
 <Image src="https://files.readme.io/04ad350a069a01f8ee052f040df1eba08402e607dce19bbfb1b5567d7a3558b4-Screenshot_2026-12-18_030043.png" alt="Response when passing Whitelabel API Token (with payment gateway.src = knet)" align="center" width="75% " />
 

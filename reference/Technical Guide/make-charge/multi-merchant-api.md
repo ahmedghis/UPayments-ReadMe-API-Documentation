@@ -233,7 +233,7 @@ The request is a POST request with the following parameters:
     "products": [
         {
             "name": "Logitech K380",
-            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar ",
+            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboard",
             "price": 10,
             "quantity": 1
         },
@@ -290,7 +290,7 @@ The request is a POST request with the following parameters:
     "products": [
         {
             "name": "Logitech K380",
-            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar ",
+            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboard",
             "price": 10,
             "quantity": 1
         },
@@ -432,7 +432,7 @@ The request is a POST request with the following parameters:
 
 ## Explanation
 
-```json Example
+```json Example (fragment of the request body)
 "extraMerchantData": [
         {
             "amount": 100,

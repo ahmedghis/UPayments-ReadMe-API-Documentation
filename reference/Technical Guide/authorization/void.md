@@ -35,7 +35,7 @@ The request is a POST request with the following parameters:
 
 | Input Parameter | Type                                                                                                                                               | Length | Description                                                                                                              |
 | :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- | :----- | :----------------------------------------------------------------------------------------------------------------------- |
-| order           | <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#order-model-used-in-all-apis">Object (Order Model)</Anchor> | \-     | Required. `order.id` must be the `order.id` sent in `POST /authorize`. Void always releases the full authorized amount. |
+| order           | <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#order-model">Object (Order Model)</Anchor> | \-     | Required. `order.id` must be the `order.id` sent in `POST /authorize`. Void always releases the full authorized amount. |
 
 ```json Body Request
 {    

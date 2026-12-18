@@ -34,7 +34,7 @@ This API is designed for businesses that want a seamless, on-brand checkout flow
     "products": [
         {
             "name": "Logitech K380",
-            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar ",
+            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboard",
             "price": 10,
             "quantity": 1
         },
@@ -76,7 +76,7 @@ This API is designed for businesses that want a seamless, on-brand checkout flow
     "products": [
         {
             "name": "Logitech K380",
-            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar ",
+            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboard",
             "price": 10,
             "quantity": 1
         },
@@ -118,7 +118,7 @@ This API is designed for businesses that want a seamless, on-brand checkout flow
     "products": [
         {
             "name": "Logitech K380",
-            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar ",
+            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboard",
             "price": 10.00,
             "quantity": 1
         },
@@ -160,7 +160,7 @@ This API is designed for businesses that want a seamless, on-brand checkout flow
     "products": [
         {
             "name": "Logitech K380",
-            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar ",
+            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboard",
             "price": 10.00,
             "quantity": 1
         },
@@ -202,7 +202,7 @@ This API is designed for businesses that want a seamless, on-brand checkout flow
     "products": [
         {
             "name": "Logitech K380",
-            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar ",
+            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboard",
             "price": 10.00,
             "quantity": 1
         },
@@ -286,7 +286,7 @@ This API is designed for businesses that want a seamless, on-brand checkout flow
     "products": [
         {
             "name": "Logitech K380",
-            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar ",
+            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboard",
             "price": 10,
             "quantity": 1
         },
@@ -309,7 +309,7 @@ This API is designed for businesses that want a seamless, on-brand checkout flow
     },
     "tokens" : {
         "creditCard" : "9738184142972217",
-        "customerUniqueToken" : "9904917379121"
+        "customerUniqueToken" : 9904917379121
     },
     "language": "en",
     "reference": {

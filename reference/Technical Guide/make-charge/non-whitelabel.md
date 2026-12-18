@@ -34,7 +34,7 @@ Using this API, you can generate payment links, define order and customer detail
     "products": [
         {
             "name": "Logitech K380",
-            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar ",
+            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboard",
             "price": 10.00,
             "quantity": 1
         },

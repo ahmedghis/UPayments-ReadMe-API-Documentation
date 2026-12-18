@@ -39,7 +39,7 @@ The request is a POST request with the following parameters:
 
 # Request Model
 
-```json Multi Vendor Request
+```json Multi-merchant Request
 {
     "generatedInvoiceId": "bHo0SmxubGE2dg==",
     "orderId": "k4eJmnNR8pME3OdxVO6m20221010125525514466916880191941658236257649d20fa014b0HGHHDwCEVkIzdHmYmvbE1zg3SEytjmWS",
@@ -50,7 +50,7 @@ The request is a POST request with the following parameters:
 
 # Response Model
 
-```json Multi Vendor Delete Response
+```json Multi-merchant Delete Response
 {
     "status": true,
     "message": "Refund invoice delete successfully",

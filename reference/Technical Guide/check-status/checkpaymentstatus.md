@@ -26,11 +26,11 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 
 This API is designed to retrieve the status and details of a previously initiated transaction. Its primary function is to allow the client to update their internal transaction records with the most current information.
 
-## **Rate Limiting Policy**
+## Rate Limiting Policy
 
 To ensure system stability and fair usage, clients are restricted to a maximum of 800 requests per minute to this endpoint, the same as all UPayments APIs. If this rate limit is exceeded, the client's access will be temporarily blocked from making further requests. Retry a rate-limited request with exponential backoff (for example after 1, 2, 4 and 8 seconds), and poll no more often than you need to.
 
-## **Usage - Three Ways to Check Status**
+## Usage - Three Ways to Check Status
 
 The `get-payment-status` API can be utilized in three different ways, depending on the unique identifier you have available:
 
@@ -47,7 +47,7 @@ The `get-payment-status` API can be utilized in three different ways, depending 
 
 - **By&#x20;**`session_id`**&#x20;(Query Parameter)**
   The `session_id `is a system-generated identifier for the transaction session.
-  - **How to get the&#x20;**`session_id`**:** It can be fetched from the reponse of the charge request.
+  - **How to get the&#x20;**`session_id`**:** It can be fetched from the response of the charge request.
   - **API Endpoint Format:** The merchant should pass the `session_id` as a Query Parameter.
 
 | Method | Endpoint Format                                                                                                                                                            | Example                                                                                                                                                                                                                                             |

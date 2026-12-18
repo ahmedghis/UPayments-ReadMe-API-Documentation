@@ -356,14 +356,14 @@ The request is a POST request with the following parameters:
         "reference": "202210101",
         "description": "Merchant Order description",
         "currency": "KWD",
-        "amount": "50.000"
+        "amount": 50.000
     },
     "language": "en",
     "reference": {
         "id": "202210101202210101"
     },
     "customer": {
-        "uniqueToken": "94771608",
+        "uniqueToken": 94771608,
         "name": "John Smith",
         "email": "john.smith@upayments.com",
         "mobile": "+96512345678"
@@ -382,7 +382,7 @@ The request is a POST request with the following parameters:
         "transaction": {
             "invoiceId": 72620,
             "trackId": "20231154052601721123315963438",
-            "amount": "50.000",
+            "amount": 50.000,
             "currency": "KWD",
             "sessionId": "SESSION0002843470869L91576269G8",
             "status": "done",

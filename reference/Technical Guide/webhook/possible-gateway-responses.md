@@ -14,7 +14,7 @@ metadata:
 
 This guide provides a comprehensive overview of the transaction statuses and response codes you may encounter when integrating with the UPayments Gateway. These responses are categorized by payment method (KNET vs. Credit Card) and include technical reasons for each state.
 
-### **Transaction Status Overview**
+### Transaction Status Overview
 
 The `result` or `status` field in your API response or Webhook payload will indicate the final outcome of the transaction.
 
@@ -182,9 +182,9 @@ The `result` or `status` field in your API response or Webhook payload will indi
 
 ***
 
-### **Common Status Scenarios and Reasons**
+### Common Status Scenarios and Reasons
 
-#### **1. KNET (Local Debit Cards)**
+#### 1. KNET (Local Debit Cards)
 
 - **CAPTURED:**
   - **Reason:** The customer successfully completed the payment on the KNET portal.
@@ -195,7 +195,7 @@ The `result` or `status` field in your API response or Webhook payload will indi
 - **CANCELED:**
   - **Reason:** The customer clicked "Cancel" on the KNET page.
 
-#### **2. Credit Cards (Mastercard / Visa / Digital Wallets)**
+#### 2. Credit Cards (Mastercard / Visa / Digital Wallets)
 
 - **FAILED:**
   - **Reason (Decline):** The bank rejected the charge (e.g., Response Code `05: Do not honour`).
@@ -204,7 +204,7 @@ The `result` or `status` field in your API response or Webhook payload will indi
 
 ***
 
-### **Gateway Response Codes & Explanations**
+### Gateway Response Codes & Explanations
 
 For common error response codes, when a transaction is not successful, the gateway provides specific codes to help diagnose the failure, for more details go to <Anchor target="_blank" href="https://developers.upayments.com/reference/decline-codes">Full Error Code page</Anchor>
 
@@ -224,7 +224,7 @@ For common error response codes, when a transaction is not successful, the gatew
 
 ***
 
-### **Integration Best Practices**
+### Integration Best Practices
 
 1. **Webhook as Source of Truth:** Always rely on your `notificationUrl`**&#x20;(webhook)** to receive the final terminal status, as it captures the result even if the customer closes their browser before redirection.
 2. **Status Inquiry Fallback:** Use the **Get Payment Status API** to reconcile transactions if a webhook is delayed or not received.

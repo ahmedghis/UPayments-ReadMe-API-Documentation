@@ -273,4 +273,4 @@ The request takes the following parameters:
 
 **Data flow diagram for Multi-merchant refunds**
 
-![](https://files.readme.io/015708e-image.png)
+![Screenshot: Response Model](https://files.readme.io/015708e-image.png)

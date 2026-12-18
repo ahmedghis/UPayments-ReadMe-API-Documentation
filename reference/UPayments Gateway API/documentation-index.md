@@ -107,6 +107,8 @@ Sandbox base URL: `https://sandboxapi.upayments.com/api/v1`. Production base URL
 
 ## Integration guides
 
+* Section overviews: [Initiate Payment](https://developers.upayments.com/reference/make-charge), [Check Status](https://developers.upayments.com/reference/check-status), [Tokens](https://developers.upayments.com/reference/tokens), [Reports](https://developers.upayments.com/reference/reports), [Getting Started](https://developers.upayments.com/reference/getting-started-with-your-api).
+* Ready-made integration: [Plug-and-Play Integration](https://developers.upayments.com/reference/plugandplay-integration). Security: [PCI-DSS Level 1 Compliance](https://developers.upayments.com/reference/pcidss-level-1-compliance).
 * Hosted or own checkout: [Whitelabel & Non-Whitelabel](https://developers.upayments.com/reference/whitelabel-api), [Non-Whitelabel](https://developers.upayments.com/reference/non-whitelabel), [Whitelabel](https://developers.upayments.com/reference/whitelabel).
 * Saved cards: [Create Customer Unique Token](https://developers.upayments.com/reference/createcustomeruniquetoken), [Add Card](https://developers.upayments.com/reference/addcard), [With Retrieving Saved Cards](https://developers.upayments.com/reference/retrieve-saved-cards), [KFAST Save Card (KNET Integration)](https://developers.upayments.com/reference/kfast-save-card).
 * Hold then charge: [Authorization](https://developers.upayments.com/reference/authorization).

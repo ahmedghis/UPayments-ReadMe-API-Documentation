@@ -104,7 +104,7 @@ Allow returning customers to check out faster with saved payment methods:
 
 # Get Started
 
-New to UPayments? Follow the [Getting Started Guide](https://developers.upayments.com/reference/getting-started-guide) from sandbox keys to production, step by step.
+New to UPayments? Follow the [Getting Started Guide](https://developers.upayments.com/reference/getting-started-guide) from sandbox keys to production, step by step. To find any page quickly, use the [Documentation Index](https://developers.upayments.com/reference/documentation-index).
 
 ### 🚧 Test Environment
 

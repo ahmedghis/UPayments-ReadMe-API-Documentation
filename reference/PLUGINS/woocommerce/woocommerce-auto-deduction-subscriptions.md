@@ -8,7 +8,7 @@ hidden: false
 metadata:
   robots: index
 ---
-## **Merchants & Admins Guide**
+## Merchants & Admins Guide
 
 - **Enabling Subscriptions:** Navigate to WooCommerce → Settings → Payments → UPayments and toggle on "Enable Subscriptions". Ensure this feature is also activated on your main UPayments merchant dashboard.
 - **Product Setup:** Products must be assigned the "Subscription Product" type and tagged with "subscription".

@@ -10,7 +10,7 @@ hidden: false
 metadata:
   robots: index
 ---
-#### **How Webhook Validation Works**
+#### How Webhook Validation Works
 
 To verify an incoming webhook, follow the exact same steps used for generating outbound request signatures:
 
@@ -30,9 +30,9 @@ To verify an incoming webhook, follow the exact same steps used for generating o
   > However, for **incoming Webhook signature validation**, the payload string must contain the **full notification URL** starting with `https://` or `http://`.
 </Callout>
 
-#### **Webhook Payload Format**
+#### Webhook Payload Format
 
-```
+```text
 timestamp + HTTP_METHOD + FULL_NOTIFICATION_URL + RAW_REQUEST_BODY
 ```
 
@@ -43,7 +43,7 @@ timestamp + HTTP_METHOD + FULL_NOTIFICATION_URL + RAW_REQUEST_BODY
 
 ***
 
-#### **Webhook Verification Examples**
+#### Webhook Verification Examples
 
 Each function takes the raw body and the exact `notificationUrl` you sent, and uses a constant-time comparison. All six were tested against the test vector below. They check the signature only; also apply the 1-minute timestamp check from step 4, as the complete handlers do (the test vector uses a fixed past timestamp, so leave the age check out when testing with it). For complete endpoints (raw body, storing the event, responses), see [Webhook](https://developers.upayments.com/reference/webhook#handler-examples).
 
@@ -156,7 +156,7 @@ def verify_webhook_signature(secret_key, notification_url, timestamp, signature,
 end
 ```
 
-#### **Test vector**
+#### Test vector
 
 Use these values to check your implementation. Your function must return `true` for this input, and `false` if you change any character of the body.
 

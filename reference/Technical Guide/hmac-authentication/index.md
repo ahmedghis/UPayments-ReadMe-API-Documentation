@@ -227,6 +227,12 @@ For example, the string signed for the last row is:
 
   </Callout>
 
+<Callout icon="📘" theme="info">
+  ### Testing from the API pages ("Try It")
+
+  The **Try It** panel on the API pages can't create `X-Signature` for you. It sends the `X-Timestamp` and `X-Signature` values you type, and the signature expires after 1 minute. Try It also builds the JSON body itself, so a signature you calculated for a differently formatted body won't match. To send signed test requests, use Postman with the script below, or your own code with one of the [signing functions](#code-implementation-examples).
+</Callout>
+
 ## Testing with Postman
 
 You can call the API from Postman by letting a pre-request script sign each request for you.

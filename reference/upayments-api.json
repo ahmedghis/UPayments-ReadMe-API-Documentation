@@ -724,6 +724,226 @@
             }
           }
         }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "description": "Error body. Every documented error has `message`; most also have `status: false` and `data`, and validation errors list `errors` per field.",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "status": {
+            "type": "boolean",
+            "const": false
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable error."
+          },
+          "errors": {
+            "description": "Validation errors. An object of field name to messages, or a list of messages.",
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "data": {
+            "description": "Empty array on error, or an object with details such as `error_code`.",
+            "oneOf": [
+              {
+                "type": "array",
+                "maxItems": 0
+              },
+              {
+                "type": "object"
+              }
+            ]
+          }
+        }
+      },
+      "BulkRefundRequest": {
+        "type": "object",
+        "required": [
+          "reference"
+        ],
+        "properties": {
+          "reference": {
+            "type": "string",
+            "maxLength": 35,
+            "description": "The `reference.id` sent when the payments were created. Every CAPTURED payment with this reference is refunded."
+          },
+          "requireApproval": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "default": 0,
+            "description": "0 = refund now. 1 = create a request that waits for approval in the UPayments dashboard."
+          },
+          "refundReason": {
+            "type": "string",
+            "description": "Reason for the refund.",
+            "default": "Bulk Reference initiated by the merchant - UAPI"
+          },
+          "notifyUrl": {
+            "type": "string",
+            "maxLength": 250,
+            "description": "Webhook URL for refund notifications.",
+            "format": "uri"
+          },
+          "customerEmail": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Customer email for the refund records.",
+            "format": "email"
+          },
+          "customerMobileNumber": {
+            "type": "string",
+            "maxLength": 15,
+            "description": "Customer mobile number for the refund records."
+          },
+          "customerName": {
+            "type": "string",
+            "description": "Customer name for the refund records."
+          }
+        }
+      },
+      "FetchBulkRefundRequest": {
+        "type": "object",
+        "required": [
+          "reference"
+        ],
+        "properties": {
+          "reference": {
+            "type": "string",
+            "maxLength": 35,
+            "description": "The reference used in Bulk Refund by Reference."
+          },
+          "perPage": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 100,
+            "default": 10
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          }
+        }
+      },
+      "RefundPayloadItem": {
+        "type": "object",
+        "required": [
+          "refundRequestId",
+          "ibanNumber",
+          "totalPaid",
+          "refundedAmount",
+          "remainingLimit",
+          "amountToRefund",
+          "merchantType"
+        ],
+        "properties": {
+          "refundRequestId": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "From the Create Refund response."
+          },
+          "ibanNumber": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Sub-merchant IBAN, from the Create Refund response."
+          },
+          "totalPaid": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Total paid, from the Create Refund response."
+          },
+          "refundedAmount": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Already refunded amount, from the Create Refund response."
+          },
+          "remainingLimit": {
+            "type": "number",
+            "description": "Remaining refundable amount, from the Create Refund response."
+          },
+          "amountToRefund": {
+            "type": "number",
+            "description": "Amount to refund from this merchant. Up to 3 decimal places for KWD."
+          },
+          "merchantType": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Merchant type, from the Create Refund response."
+          }
+        }
+      },
+      "MultiMerchantRefundRequest": {
+        "type": "object",
+        "required": [
+          "orderId",
+          "refundPayload"
+        ],
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "The `orderId` returned by Create Refund."
+          },
+          "refundPayload": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RefundPayloadItem"
+            },
+            "description": "The `refundPayload` returned by Create Refund, with `amountToRefund` set."
+          },
+          "receiptId": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Your receipt ID."
+          },
+          "customerFirstName": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "customerEmail": {
+            "type": "string",
+            "maxLength": 255,
+            "format": "email"
+          },
+          "customerMobileNumber": {
+            "type": "string",
+            "maxLength": 15
+          },
+          "reference": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Your reference."
+          },
+          "notifyUrl": {
+            "type": "string",
+            "maxLength": 250,
+            "description": "Webhook URL for refund notifications.",
+            "format": "uri"
+          }
+        }
       }
     }
   },
@@ -731,10 +951,10 @@
     "/charge": {
       "post": {
         "tags": [
-          "Create Payment Request"
+          "Payments"
         ],
-        "summary": "Make charge",
-        "description": "It will return payment link",
+        "summary": "Make Charge",
+        "description": "Creates a payment and returns a payment link in `data.link`. Redirect the customer to `data.link`.\n\nThe result is sent to `notificationUrl` as a webhook. A redirect to `returnUrl` does not confirm the payment: confirm it from the signed webhook or with Get Payment Status (`GET /get-payment-status/{track_id}`) before you fulfil the order.\n\nSending the same request twice creates two payments.",
         "operationId": "addCharge",
         "requestBody": {
           "content": {
@@ -772,13 +992,34 @@
             }
           },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "401": {
-            "description": "Unauthenticated"
+            "description": "Unauthenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "403": {
-            "description": "Forbidden"
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "parameters": [
@@ -793,7 +1034,7 @@
     },
     "/authorize": {
       "post": {
-        "description": "The Authorize API is used to reserve a specified amount of funds on the customer's payment method. It returns a payment link for the customer to complete the card details and confirms the authorization request.",
+        "description": "Holds (reserves) the amount on the customer's card without charging it. Returns a payment link in `data.link` and a `data.trackId`. After the customer completes the link, capture the held amount with Capture or release it with Void.",
         "operationId": "authorize",
         "responses": {
           "200": {
@@ -847,12 +1088,15 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Authorization"
+        ]
       }
     },
     "/authorize/{order_id}/capture": {
       "post": {
-        "description": "The Charge API with operationType: \"capture\" is used to capture funds previously reserved by an authorization. The captured amount can be equal to or less than the authorized amount.",
+        "description": "Charges an amount that was held with Authorize. `order.amount` can be equal to or less than the held amount; any remaining balance is released automatically. `{order_id}` is the `order.id` you sent to Authorize. Returns `403` if the full held amount was already captured.",
         "operationId": "captureAuthorization",
         "responses": {
           "200": {
@@ -894,8 +1138,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {}
+                  "$ref": "#/components/schemas/ErrorResponse"
                 },
                 "examples": {
                   "Forbidden": {
@@ -943,12 +1186,15 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Authorization"
+        ]
       }
     },
     "/authorize/{order_id}/void": {
       "post": {
-        "description": "",
+        "description": "Releases the full held amount of an authorization without charging it. `{order_id}` is the `order.id` you sent to Authorize. Returns `403` if the authorization was already partially captured.",
         "operationId": "voidAuthorization",
         "responses": {
           "200": {
@@ -990,8 +1236,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {}
+                  "$ref": "#/components/schemas/ErrorResponse"
                 },
                 "examples": {
                   "Forbidden": {
@@ -1039,7 +1284,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Authorization"
+        ]
       }
     },
     "/authorize/{order_id}/authorize-incremental": {
@@ -1092,16 +1340,19 @@
         ],
         "summary": "Authorize Incremental",
         "operationId": "authorizeIncremental",
-        "x-internal": true
+        "x-internal": true,
+        "tags": [
+          "Authorization"
+        ]
       }
     },
     "/auto-deduct": {
       "post": {
         "tags": [
-          "Create Auto Deduct Request"
+          "Auto Deduct"
         ],
         "summary": "Create Auto Deduct Request",
-        "description": "Auto Deduction API enables merchants to securely automate recurring billing and on-demand charges via payment tokenization. By safely saving a customer’s payment method during their initial authorized transaction, your system can trigger subsequent background payments without requiring manual re-entry or customer intervention. This streamlined API reduces churn, simplifies PCI-DSS compliance, and is ideal for subscription models, utility billing, and scheduled memberships.",
+        "description": "Charges a saved card without sending the customer to a checkout page. Requires the customer unique token (`customer.uniqueToken`) and the saved card token (`card.token`) from Retrieve Cards. The result is returned in the response (`data.transaction.result`).",
         "operationId": "AutoDeduct",
         "requestBody": {
           "content": {
@@ -1136,7 +1387,9 @@
             "description": "Unauthorized",
             "content": {
               "application/json": {
-                "schema": {},
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
                 "examples": {
                   "UnauthorizedAutoDeductResponse": {
                     "$ref": "#/components/examples/UnauthorizedAutoDeductResponse"
@@ -1149,7 +1402,9 @@
             "description": "Unprocessable Entity",
             "content": {
               "application/json": {
-                "schema": {},
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
                 "examples": {
                   "UnprocessableEntityAutoDeductResponse": {
                     "$ref": "#/components/examples/UnprocessableEntityAutoDeductResponse"
@@ -1172,7 +1427,7 @@
     "/create-customer-unique-token": {
       "post": {
         "summary": "Create Customer Unique Token",
-        "description": "Users can create customer unique token for saving Credit/Debit cards",
+        "description": "Registers a customer unique token (an integer of 8–18 digits) that you choose for one of your customers. Saved cards belong to this token. Returns `422` if the token already exists.",
         "operationId": "createcustomeruniquetoken",
         "parameters": [
           {
@@ -1244,7 +1499,7 @@
             }
           },
           "401": {
-            "description": "401",
+            "description": "Unauthorized",
             "content": {
               "application/json": {
                 "examples": {
@@ -1253,19 +1508,13 @@
                   }
                 },
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string",
-                      "example": "Unauthorized"
-                    }
-                  }
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
           },
           "403": {
-            "description": "403",
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "examples": {
@@ -1274,19 +1523,13 @@
                   }
                 },
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string",
-                      "example": "Not a valid API request"
-                    }
-                  }
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
           },
           "422": {
-            "description": "422",
+            "description": "Validation error",
             "content": {
               "application/json": {
                 "examples": {
@@ -1295,36 +1538,21 @@
                   }
                 },
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string",
-                      "example": "Customer unique token already exist"
-                    },
-                    "errors": {
-                      "type": "object",
-                      "properties": {
-                        "customerUniqueToken": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "example": "Customer unique token already exist"
-                          }
-                        }
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Tokens and Cards"
+        ]
       }
     },
     "/add-card": {
       "post": {
         "summary": "Add Card",
-        "description": "User card details are stored securely and easily accessible for future transactions.",
+        "description": "Returns a link in `data.link` to a secure page where the customer saves a new card against their customer unique token.",
         "operationId": "addcard",
         "parameters": [
           {
@@ -1406,13 +1634,16 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Tokens and Cards"
+        ]
       }
     },
     "/retrieve-customer-cards": {
       "post": {
         "summary": "Retrieve Cards",
-        "description": "Retrieve customer's cards from token",
+        "description": "Lists the cards saved for a customer unique token. Each card has a `token` that you pass as `card.token` to Auto Deduct or as `tokens.creditCard` to Make Charge (whitelabel).",
         "operationId": "retrievecustomercards",
         "parameters": [
           {
@@ -1502,13 +1733,16 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Tokens and Cards"
+        ]
       }
     },
     "/create-refund": {
       "post": {
         "summary": "Create Refund",
-        "description": "Single refund from order id",
+        "description": "Creates a refund for a captured payment. `orderId` is the `order_id` returned for the payment. A payment can be refunded more than once only with partial refunds, and the total refunded can't exceed the original amount. For multi-merchant payments the response has `isMultivendorRefund: true`; then call Create Multi-merchant Refund.",
         "operationId": "refund",
         "parameters": [
           {
@@ -1529,8 +1763,8 @@
                     "default": "202210101255255144669"
                   },
                   "totalPrice": {
-                    "type": "string",
-                    "default": "1"
+                    "type": "number",
+                    "description": "Refund amount. Up to 3 decimal places for KWD."
                   },
                   "customerFirstName": {
                     "type": "string",
@@ -1637,28 +1871,25 @@
             }
           },
           "400": {
-            "description": "400",
+            "description": "Bad request",
             "content": {
               "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": "{}"
-                  }
-                },
                 "schema": {
-                  "type": "object",
-                  "properties": {}
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Refunds"
+        ]
       }
     },
     "/delete-refund": {
       "post": {
-        "summary": "Delete Refund (Cancel Refund)",
-        "description": "Single Delete Refund (Cancel Refund) by order id",
+        "summary": "Delete Refund",
+        "description": "Cancels a single-merchant refund by its order ID.",
         "operationId": "delete-refund",
         "parameters": [
           {
@@ -1736,29 +1967,26 @@
             }
           },
           "400": {
-            "description": "400",
+            "description": "Bad request",
             "content": {
               "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": "{}"
-                  }
-                },
                 "schema": {
-                  "type": "object",
-                  "properties": {}
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
           }
         },
-        "deprecated": false
+        "deprecated": false,
+        "tags": [
+          "Refunds"
+        ]
       }
     },
     "/delete-multivendor-refund": {
       "post": {
-        "summary": "Delete Refund",
-        "description": "",
+        "summary": "Delete Multi-merchant Refund",
+        "description": "Cancels a multi-merchant refund while its status is still initiated. A refund that has already been refunded can't be cancelled.",
         "operationId": "delete-multi-merchant-refund",
         "parameters": [
           {
@@ -1852,13 +2080,16 @@
             }
           }
         },
-        "deprecated": false
+        "deprecated": false,
+        "tags": [
+          "Refunds"
+        ]
       }
     },
     "/get-payment-status/{track_id}": {
       "get": {
         "summary": "Get Payment Status",
-        "description": "",
+        "description": "Returns the current state of a payment by its `track_id` (sent in the webhook and in the `returnUrl` / `cancelUrl` query string). Use it to confirm a payment before fulfilment and when a webhook was not received; UPayments does not resend failed webhooks. `data.transaction.result` holds the result and `isTerminalStatus` tells you whether it can still change.",
         "operationId": "checkpaymentstatus",
         "parameters": [
           {
@@ -1983,7 +2214,20 @@
                             },
                             "result": {
                               "type": "string",
-                              "example": "CAPTURED"
+                              "example": "CAPTURED",
+                              "enum": [
+                                "CAPTURED",
+                                "AUTHORIZED",
+                                "APPROVED",
+                                "PENDING",
+                                "NOT CAPTURED",
+                                "CANCELED",
+                                "FAILED",
+                                "REFUND",
+                                "VOIDED",
+                                "ERROR"
+                              ],
+                              "description": "Transaction result. See Possible Gateway Responses."
                             },
                             "payment_type": {
                               "type": "string",
@@ -2112,7 +2356,7 @@
             }
           },
           "404": {
-            "description": "404",
+            "description": "Not found",
             "content": {
               "application/json": {
                 "examples": {
@@ -2121,25 +2365,7 @@
                   }
                 },
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "boolean",
-                      "example": false,
-                      "default": true
-                    },
-                    "message": {
-                      "type": "string",
-                      "example": "Transaction not found"
-                    },
-                    "data": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {}
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -2155,13 +2381,16 @@
           "samples-languages": [
             "text"
           ]
-        }
+        },
+        "tags": [
+          "Status"
+        ]
       }
     },
     "/check-refund/{order_id}": {
       "get": {
         "summary": "Get Single Refund Status",
-        "description": "This API is designed for checking the specific refund status of a transaction based on the orderId received after successfully creating a refund.",
+        "description": "Returns whether a single-merchant refund has been refunded (`data.is_refunded`) and when (`data.refunded_date`). `{order_id}` is the `orderId` returned by Create Refund.",
         "operationId": "checkrefund",
         "parameters": [
           {
@@ -2218,8 +2447,11 @@
                           "default": true
                         },
                         "refunded_date": {
-                          "type": "string",
-                          "example": "2024-06-11 17:16:51"
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "Refund date (YYYY-MM-DD HH:MM:SS), or null if not refunded yet."
                         }
                       }
                     }
@@ -2229,7 +2461,7 @@
             }
           },
           "404": {
-            "description": "404",
+            "description": "Not found",
             "content": {
               "application/json": {
                 "examples": {
@@ -2238,25 +2470,7 @@
                   }
                 },
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "boolean",
-                      "example": false,
-                      "default": true
-                    },
-                    "message": {
-                      "type": "string",
-                      "example": "Transaction not found"
-                    },
-                    "data": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {}
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -2273,13 +2487,16 @@
           "samples-languages": [
             "text"
           ]
-        }
+        },
+        "tags": [
+          "Status"
+        ]
       }
     },
     "/check-refund-status/{order_id}": {
       "get": {
         "summary": "Get Multi-merchant Refund Status",
-        "description": "This API is designed for checking the refund status of a transaction based on the order_id received after successful payment.",
+        "description": "Returns the refund state of a multi-merchant payment, including the per-sub-merchant `refundPayload`, by the payment's `order_id`.",
         "operationId": "checkrefundstatus",
         "parameters": [
           {
@@ -2383,7 +2600,7 @@
             }
           },
           "404": {
-            "description": "404",
+            "description": "Not found",
             "content": {
               "application/json": {
                 "examples": {
@@ -2392,25 +2609,7 @@
                   }
                 },
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "boolean",
-                      "example": false,
-                      "default": true
-                    },
-                    "message": {
-                      "type": "string",
-                      "example": "Refund not found"
-                    },
-                    "data": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {}
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -2427,13 +2626,16 @@
           "samples-languages": [
             "text"
           ]
-        }
+        },
+        "tags": [
+          "Status"
+        ]
       }
     },
     "/check-payment-button-status": {
       "get": {
         "summary": "Check Payment Button Availability",
-        "description": "The rate-limited Check Payment Button Availability endpoint provides whitelabel API users with the current status of all enabled payment options.",
+        "description": "Whitelabel only. Returns which payment options (`data.payButtons`) are available right now, so you show only working options. Rate-limited.",
         "operationId": "paymentbuttonavailabilitystatus",
         "parameters": [
           {
@@ -2532,13 +2734,16 @@
           "samples-languages": [
             "text"
           ]
-        }
+        },
+        "tags": [
+          "Status"
+        ]
       }
     },
     "/get-deposit-status/{track_id}": {
       "get": {
         "summary": "Get Deposit Status",
-        "description": "This API allows you to retrieve the deposit status of a transaction using the trackId obtained from a successful payment.",
+        "description": "Returns whether a captured payment has been deposited (settled) to your bank account (`data.transaction.deposited`) and when.",
         "operationId": "checkdepositstatus",
         "parameters": [
           {
@@ -2608,7 +2813,7 @@
             }
           },
           "404": {
-            "description": "404",
+            "description": "Not found",
             "content": {
               "application/json": {
                 "examples": {
@@ -2617,37 +2822,22 @@
                   }
                 },
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "boolean",
-                      "example": false,
-                      "default": true
-                    },
-                    "message": {
-                      "type": "string",
-                      "example": "Transaction not found"
-                    },
-                    "data": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {}
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
           }
         },
-        "deprecated": false
+        "deprecated": false,
+        "tags": [
+          "Status"
+        ]
       }
     },
     "/get-currency-rate-list": {
       "get": {
         "summary": "Currency Rate List",
-        "description": "This API can be used to fetch the currency rate in KWD for the list of other currencies. Using the get-currency-rate-list API, you can get KWD rate for the currency you want to process.",
+        "description": "Returns the KWD exchange rate (`kwd_rate`) for each supported currency.",
         "operationId": "currency-rate-list",
         "parameters": [
           {
@@ -2706,13 +2896,16 @@
             }
           }
         },
-        "deprecated": false
+        "deprecated": false,
+        "tags": [
+          "Currency"
+        ]
       }
     },
     "/reports/sales": {
       "get": {
         "summary": "Sales Report",
-        "description": "Retrieve detailed sales data and related store activity. ",
+        "description": "Returns paginated sales records with customer, products, totals and deposit details, filtered by date range and keyword.",
         "operationId": "sales-report",
         "parameters": [
           {
@@ -3289,7 +3482,7 @@
             }
           },
           "404": {
-            "description": "404",
+            "description": "Not found",
             "content": {
               "application/json": {
                 "examples": {
@@ -3298,32 +3491,7 @@
                   }
                 },
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "boolean",
-                      "example": false,
-                      "default": true
-                    },
-                    "message": {
-                      "type": "string",
-                      "example": "Not Found"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "items": {
-                        "type": "string",
-                        "example": "Not Found"
-                      }
-                    },
-                    "data": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {}
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -3335,6 +3503,346 @@
                 "examples": {
                   "Result": {
                     "value": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"robots\" content=\"noindex,nofollow,noarchive\" />\n    <title>An Error Occurred: Method Not Allowed</title>\n    <link rel=\"icon\"\n        href=\"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>❌</text></svg>\" />\n    <style>\n        body {\n            background-color: #fff;\n            color: #222;\n            font: 16px/1.5 -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;\n            margin: 0;\n        }\n\n        .container {\n            margin: 30px;\n            max-width: 600px;\n        }\n\n        h1 {\n            color: #dc3545;\n            font-size: 24px;\n        }\n\n        h2 {\n            font-size: 18px;\n        }\n    </style>\n</head>\n\n<body>\n    <div class=\"container\">\n        <h1>Oops! An Error Occurred</h1>\n        <h2>The server returned a \"405 Method Not Allowed\".</h2>\n\n        <p>\n            Something is broken. Please let us know what you were doing when this error occurred.\n            We will fix it as soon as possible. Sorry for any inconvenience caused.\n        </p>\n    </div>\n</body>\n\n</html>"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
+    "/bulk-refund-by-reference": {
+      "post": {
+        "operationId": "bulkRefundByReference",
+        "tags": [
+          "Refunds"
+        ],
+        "summary": "Bulk Refund by Reference",
+        "description": "Refunds every CAPTURED single-merchant payment that has the given `reference`. Refunds are processed in the background in batches of 50. Not available for multi-merchant payments. Check the created refunds with Fetch Bulk Refund Details.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkRefundRequest"
+              },
+              "examples": {
+                "Request": {
+                  "value": {
+                    "reference": "ORD_REF_892341",
+                    "requireApproval": 0,
+                    "refundReason": "Customer returned multiple items from order",
+                    "notifyUrl": "https://merchant.example.com/webhooks/refunds",
+                    "customerEmail": "someone@example.com",
+                    "customerName": "Some One",
+                    "customerMobileNumber": "+96598765432"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Refunds created, or a business error with `status: false` (already fully refunded, insufficient balance).",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "status": true,
+                      "message": "Refund invoice generated successfully",
+                      "data": {
+                        "reference": "ORD_REF_892341",
+                        "totalRefunds": 2
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No CAPTURED payment has this reference.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Not found": {
+                    "value": {
+                      "status": false,
+                      "message": "Transaction not found",
+                      "data": []
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fetch-bulk-refund-by-reference": {
+      "post": {
+        "operationId": "fetchBulkRefundByReference",
+        "tags": [
+          "Status"
+        ],
+        "summary": "Fetch Bulk Refund Details",
+        "description": "Lists the refunds created by Bulk Refund by Reference for a reference, with pagination.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FetchBulkRefundRequest"
+              },
+              "examples": {
+                "Request": {
+                  "value": {
+                    "reference": "ORD_REF_892341",
+                    "perPage": 20,
+                    "page": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Refund records for the reference.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "status": true,
+                      "message": "Response received successfully",
+                      "data": {
+                        "pagination": {
+                          "current_page": 1,
+                          "last_page": 1,
+                          "per_page": 20,
+                          "from": 1,
+                          "to": 2,
+                          "total": 2,
+                          "path": "https://sandboxapi.upayments.com/api/v1/fetch-bulk-refund-by-reference",
+                          "links": [
+                            {
+                              "url": null,
+                              "label": "&laquo; Previous",
+                              "active": false
+                            },
+                            {
+                              "url": "https://sandboxapi.upayments.com/api/v1/fetch-bulk-refund-by-reference?page=1",
+                              "label": "1",
+                              "active": true
+                            },
+                            {
+                              "url": null,
+                              "label": "Next &raquo;",
+                              "active": false
+                            }
+                          ]
+                        },
+                        "refund": [
+                          {
+                            "id": 894120,
+                            "orderId": "rfd_928174910283",
+                            "invoiceId": 74120,
+                            "reference": "ORD_REF_892341",
+                            "amount": 15.5,
+                            "totalPrice": 15.5,
+                            "currency": "KWD",
+                            "result": "REFUND",
+                            "status": "paid",
+                            "notifyUrl": "https://merchant.example.com/webhooks/refunds",
+                            "transactionDate": "2026-11-30 13:20:15"
+                          },
+                          {
+                            "id": 894121,
+                            "orderId": "rfd_928174910284",
+                            "invoiceId": 74121,
+                            "reference": "ORD_REF_892341",
+                            "amount": 15.5,
+                            "totalPrice": 15.5,
+                            "currency": "KWD",
+                            "result": "REFUND",
+                            "status": "paid",
+                            "notifyUrl": "https://merchant.example.com/webhooks/refunds",
+                            "transactionDate": "2026-11-30 13:20:16"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/create-multivendor-refund": {
+      "post": {
+        "operationId": "createMultiMerchantRefund",
+        "tags": [
+          "Refunds"
+        ],
+        "summary": "Create Multi-merchant Refund",
+        "description": "Step 2 of a multi-merchant refund. Call it when Create Refund returns `isMultivendorRefund: true`, passing the `orderId` and the `refundPayload` from that response with `amountToRefund` set for each merchant.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/XSignature"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MultiMerchantRefundRequest"
+              },
+              "examples": {
+                "Sub-merchants only": {
+                  "value": {
+                    "orderId": "01a1e868c86812c342a028f54e4235d2",
+                    "refundPayload": [
+                      {
+                        "refundRequestId": "WEVsTGo0ZTlOMg==",
+                        "ibanNumber": "KW91KFHO0000000000051010173254",
+                        "totalPaid": "10.000",
+                        "refundedAmount": 0,
+                        "remainingLimit": 10,
+                        "amountToRefund": 1,
+                        "merchantType": "vendor"
+                      },
+                      {
+                        "refundRequestId": "cThkdnYyWUJaMw==",
+                        "ibanNumber": "KW31NBOK0000000000002010177457",
+                        "totalPaid": "10.000",
+                        "refundedAmount": 0,
+                        "remainingLimit": 10,
+                        "amountToRefund": 1,
+                        "merchantType": "vendor"
+                      }
+                    ],
+                    "receiptId": "NHDBC55214",
+                    "customerFirstName": "Jhon Smith",
+                    "customerEmail": "jhonsmith@upayments.com",
+                    "customerMobileNumber": "+96512345678",
+                    "reference": "HCNHD1425KSM",
+                    "notifyUrl": "https://upayments.com"
+                  }
+                },
+                "Sub-merchants and main merchant": {
+                  "value": {
+                    "orderId": "01a1e868c86812c342a028f54e4235d2",
+                    "refundPayload": [
+                      {
+                        "refundRequestId": "YTlLNTBueDFMQQ==",
+                        "ibanNumber": "KW74BBYN0000000000000222964021",
+                        "totalPaid": "10.000",
+                        "refundedAmount": "2.000",
+                        "remainingLimit": 8,
+                        "amountToRefund": 2,
+                        "merchantType": "main_vendor"
+                      },
+                      {
+                        "refundRequestId": "WEVsTGo0ZTlOMg==",
+                        "ibanNumber": "KW91KFHO0000000000051010173254",
+                        "totalPaid": "10.000",
+                        "refundedAmount": 0,
+                        "remainingLimit": 10,
+                        "amountToRefund": 1,
+                        "merchantType": "sub_vendor"
+                      },
+                      {
+                        "refundRequestId": "cThkdnYyWUJaMw==",
+                        "ibanNumber": "KW31NBOK0000000000002010177457",
+                        "totalPaid": "10.000",
+                        "refundedAmount": 0,
+                        "remainingLimit": 10,
+                        "amountToRefund": 1,
+                        "merchantType": "sub_vendor"
+                      }
+                    ],
+                    "receiptId": "NHDBC55214",
+                    "customerFirstName": "Jhon Smith",
+                    "customerEmail": "jhonsmith@upayments.com",
+                    "customerMobileNumber": "+96512345678",
+                    "reference": "HCNHD1425KSM",
+                    "notifyUrl": "https://upayments.com"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Refunds generated per merchant in `data.responseData.generated`.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "status": true,
+                      "message": "success",
+                      "data": {
+                        "responseData": {
+                          "generated": [
+                            {
+                              "generatedInvoiceId": "bHo0SmxubGE2dg==",
+                              "amount": 1,
+                              "orderId": "k4eJmnNR8pME3OdxVO6m20221010125525514466916880191941658236257649d20fa014b0HGHHDwCEVkIzdHmYmvbE1zg3SEytjmWS",
+                              "refundOrderId": "HGHHDwCEVkIzdHmYmvbE1zg3SEytjmWS",
+                              "refundArn": "20230613132906948529208806612"
+                            },
+                            {
+                              "generatedInvoiceId": "eUtZUjBNOWFxOQ==",
+                              "amount": 1,
+                              "orderId": "k4eJmnNR8pk4eJmnNR8pME3OdxVO6m20221010125525514466916880191941658236257649d20fa014b0HGHHDwCEVkIzdHmYmvbE1zg3SEytjmWSBUxEwUOEGGrGEyBs18p1HfX4LY4MGBvc",
+                              "refundOrderId": "BUxEwUOEGGrGEyBs18p1HfX4LY4MGBvc",
+                              "refundArn": "20230613132906948529208806612"
+                            }
+                          ],
+                          "dataTempered": [],
+                          "refundIssue": [],
+                          "insufficientBalance": []
+                        }
+                      }
+                    }
                   }
                 }
               }
@@ -3357,5 +3865,175 @@
         "value": "application/json"
       }
     ]
+  },
+  "tags": [
+    {
+      "name": "Payments",
+      "description": "Create payments and payment links."
+    },
+    {
+      "name": "Authorization",
+      "description": "Hold funds, then capture or void them."
+    },
+    {
+      "name": "Auto Deduct",
+      "description": "Charge a saved card without the customer present."
+    },
+    {
+      "name": "Tokens and Cards",
+      "description": "Customer unique tokens and saved cards."
+    },
+    {
+      "name": "Refunds",
+      "description": "Create, cancel and bulk-create refunds."
+    },
+    {
+      "name": "Status",
+      "description": "Read-only checks for payments, refunds, deposits and payment buttons."
+    },
+    {
+      "name": "Reports",
+      "description": "Sales data."
+    },
+    {
+      "name": "Currency",
+      "description": "Currency rates."
+    }
+  ],
+  "webhooks": {
+    "paymentNotification": {
+      "post": {
+        "summary": "Payment webhook",
+        "description": "UPayments sends this `POST` to the `notificationUrl` you passed when a payment succeeds, fails or errors. The body is URL-encoded `key=value` pairs, not JSON.\n\nBefore you process it: validate `X-Signature` (HMAC-SHA256 of `X-Timestamp` + `POST` + full notification URL + raw body, signed with your Secret Key (HMAC), Base64); ignore a `track_id` + `order_id` you have already processed; and only treat `isTerminalStatus` = `1` as final. Failed deliveries are not retried, so reconcile with Get Payment Status.",
+        "parameters": [
+          {
+            "name": "X-Timestamp",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unix timestamp in UTC seconds."
+          },
+          {
+            "name": "X-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Base64 HMAC-SHA256 signature to validate."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "result",
+                  "track_id",
+                  "order_id",
+                  "isTerminalStatus"
+                ],
+                "properties": {
+                  "auth": {
+                    "type": "string"
+                  },
+                  "gateway_response": {
+                    "type": "string",
+                    "description": "Gateway response, as a JSON string."
+                  },
+                  "gateway_source": {
+                    "type": "string"
+                  },
+                  "invoice_id": {
+                    "type": "string",
+                    "description": "UPayments invoice ID."
+                  },
+                  "isTerminalStatus": {
+                    "type": "string",
+                    "description": "1 if the result will not change any more, 0 if it can still change.",
+                    "enum": [
+                      "0",
+                      "1"
+                    ]
+                  },
+                  "order_id": {
+                    "type": "string",
+                    "description": "UPayments order ID."
+                  },
+                  "payment_id": {
+                    "type": "string",
+                    "description": "Gateway payment ID."
+                  },
+                  "payment_method": {
+                    "type": "string"
+                  },
+                  "payment_type": {
+                    "type": "string"
+                  },
+                  "post_date": {
+                    "type": "string"
+                  },
+                  "receipt_id": {
+                    "type": "string"
+                  },
+                  "ref": {
+                    "type": "string"
+                  },
+                  "refund_order_id": {
+                    "type": "string",
+                    "description": "Order ID to use for refunds."
+                  },
+                  "requested_order_id": {
+                    "type": "string",
+                    "description": "The `order.id` you sent."
+                  },
+                  "result": {
+                    "type": "string",
+                    "description": "Transaction result.",
+                    "enum": [
+                      "CAPTURED",
+                      "AUTHORIZED",
+                      "APPROVED",
+                      "PENDING",
+                      "NOT CAPTURED",
+                      "CANCELED",
+                      "FAILED",
+                      "REFUND",
+                      "VOIDED",
+                      "ERROR"
+                    ]
+                  },
+                  "track_id": {
+                    "type": "string",
+                    "description": "Track ID. Pass it to Get Payment Status."
+                  },
+                  "tran_id": {
+                    "type": "string",
+                    "description": "Gateway transaction ID."
+                  },
+                  "transaction_date": {
+                    "type": "string",
+                    "description": "Transaction date."
+                  },
+                  "trn_udf": {
+                    "type": "string",
+                    "description": "The `customerExtraData` you sent."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Your server's response. UPayments does not retry a delivery that fails."
+          }
+        }
+      }
+    }
   }
 }

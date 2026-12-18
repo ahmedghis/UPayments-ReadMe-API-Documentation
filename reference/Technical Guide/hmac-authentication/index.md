@@ -180,7 +180,8 @@ const apiName = pathname.replace(/^\/api\/v1\//, '');
 var body = '';
 
 if (pm.request.body && pm.request.body.mode === 'raw') {
-    body = pm.request.body.raw || '';
+    // Resolve {{variables}} so the signed body matches the body Postman sends
+    body = pm.variables.replaceIn(pm.request.body.raw || '');
 }
 
 // EXACT payload

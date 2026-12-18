@@ -2757,5 +2757,19 @@
         }
       }
     }
+  },
+  "x-readme": {
+    "explorer-enabled": false,
+    "proxy-enabled": true,
+    "headers": [
+      {
+        "key": "Accept",
+        "value": "application/json"
+      },
+      {
+        "key": "Content-Type",
+        "value": "application/json"
+      }
+    ]
   }
 }

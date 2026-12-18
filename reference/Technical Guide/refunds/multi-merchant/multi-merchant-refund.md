@@ -25,7 +25,7 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 
 ## Multi-merchants can create refunds on behalf of a sub-merchant
 
-* Multi-merchant refunds are made from the respective sub-merchant accounts (Sub-merchant IBAN will identify the sub-vendor account from which the refund must be made)
+* Multi-merchant refunds are made from the respective sub-merchant accounts (Sub-merchant IBAN will identify the sub-merchant account from which the refund must be made)
 * Multi-merchant refunds are possible only if there is sufficient 'Balance in Hand' in the sub-merchant's account
 * If the balance is not sufficient in the Sub-merchant's UPay account, the Sub-merchant will have to top up their balance to process the refunds successfully
 * The top up amount will be used for refund purposes only, and the remaining amount, if any, will be returned to the account within the next Deposit cycle.
@@ -141,7 +141,7 @@ The response will return a `refundPayload `object containing the IBANs for each 
 
 ## Step 2:
 
-If `isMultivendorRefund` is true in the single refund response, call the create-multivendor-refund API and pass the refund payload that was received in that response.
+If `isMultivendorRefund` is true in the single refund response, call the Create Multi-merchant Refund API (`POST /create-multivendor-refund`) and pass the refund payload that was received in that response.
 
 **Endpoint:** `POST https://sandboxapi.upayments.com/api/v1/create-multivendor-refund` (production: `POST https://uapi.upayments.com/api/v1/create-multivendor-refund`). The `multivendor_refund_end_point` field in the step 1 response always returns the URL for the environment you are calling: sandbox in sandbox, production in production.
 

@@ -18,7 +18,7 @@ next:
 
 ## Prerequisites
 
-* Upayments account
+* UPayments account
 * At Least CS-Cart 4.17.1
 
 ## Installation

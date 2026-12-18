@@ -26,6 +26,6 @@ Prefer a no‑code option? UInterface ships official plugins for the major comme
 | **[Shopify](https://developers.upayments.com/reference/shopify)**                   | Shopify App Store                  | OAuth‑based install         |
 | **[Magento](https://developers.upayments.com/reference/magento)**                   | [GitHub](https://github.com/upaymentskwt/magento/tree/main) module (app/code) | Magento 2.4.x               |
 | **[OpenCart](https://developers.upayments.com/reference/opencart)**                 | [GitHub](https://github.com/upaymentskwt/opencart) | OpenCart 4.0.2.2 |
-| **[CS-Cart](https://developers.upayments.com/reference/cs-cart)**                   | [GitHub](https://github.com/upaymentskwt/cs-cart) add-on archive | Multi‑vendor friendly       |
+| **[CS-Cart](https://developers.upayments.com/reference/cs-cart)**                   | [GitHub](https://github.com/upaymentskwt/cs-cart) add-on archive | Multi‑Vendor friendly       |
 | **[Odoo](https://developers.upayments.com/reference/odoo)**                         | [Odoo Apps](https://apps.odoo.com/apps/modules/17.0/odoo_upayments) | Odoo 17.0 |
 | **[iOS / Android SDKs](https://developers.upayments.com/reference/native-ios-sdk)** | Swift Package Manager (iOS v2.0+) / Maven (Android) | Native tokenization helpers |

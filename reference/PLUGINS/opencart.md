@@ -18,7 +18,7 @@ next:
 
 ## Prerequisites
 
-* Upayments account
+* UPayments account
 * OpenCart 4.0.2.2
 
 ## Installation

@@ -600,7 +600,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        - _Main vendor Knet charge rate_\* for the sub vendor. This is the merchant's (main vendor) commission for each transaction from the sub-vendor. This amount is credited to the main vendor
+        - _Main merchant Knet charge rate_\* for the sub-merchant. This is the merchant's (main merchant) commission for each transaction from the sub-merchant. This amount is credited to the main merchant
       </td>
     </tr>
 
@@ -636,7 +636,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        - _Main vendor Credit Card charge rate_\* for the sub-vendor.  This is the merchants' (main vendor) commission for each transaction from the sub-vendor. (Includes MasterCard, Visa, Samsung Pay, Google Pay, and Apple Pay). This amount is credited to the main vendor
+        - _Main merchant Credit Card charge rate_\* for the sub-merchant.  This is the merchants' (main merchant) commission for each transaction from the sub-merchant. (Includes MasterCard, Visa, Samsung Pay, Google Pay, and Apple Pay). This amount is credited to the main merchant
       </td>
     </tr>
 
@@ -672,7 +672,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Sub-vendor IBAN Numbers. Defines which Sub vendor Bank account to deposit the Order amount after commisions are deducted.
+        Sub-merchant IBAN Numbers. Defines which Sub-merchant Bank account to deposit the Order amount after commisions are deducted.
       </td>
     </tr>
 

@@ -26,7 +26,7 @@ This functionality allows you to process a single transaction and allocate funds
 UPay’s Multi-Merchant capability enables platforms to:
 
 - **Process one charge request for multiple sub-merchants**
-- **Split funds across vendors within a single transaction**
+- **Split funds across merchants within a single transaction**
 - **Assign dynamic fees per sub-merchant based on payment method**
 - **Simplify settlement and reconciliation**
 
@@ -50,9 +50,9 @@ To enable multi-merchant functionality, include the `extraMerchantData` array in
 
 Example use cases:
 
-- Allocate KD 50 to Vendor A and KD 25 to Vendor B
-- Charge a 2% processing fee from Vendor C for Visa transactions
-- Route all Apple Pay payments to Vendor D, minus a flat KD 1 fee
+- Allocate KD 50 to Merchant A and KD 25 to Merchant B
+- Charge a 2% processing fee from Merchant C for Visa transactions
+- Route all Apple Pay payments to Merchant D, minus a flat KD 1 fee
 
 ***
 

@@ -18,7 +18,7 @@ next:
 
 ## Prerequisites
 
-* Upayments account
+* UPayments account
 * Magento 2.4.x
 
 ## Installation
@@ -49,7 +49,7 @@ By default and after installing the module, it will be activated. To Disable/Ena
 4. Enter the primary credentials
    * **Enable Live Mode:** Set to Yes after finish sandbox testing
    * **Token:** Enter your API key
-   * **Enable Debugging:** If set to "Yes", it will log all Upayments requests and save it to the log file. Please disable it after finishing your debug to save your disk space
+   * **Enable Debugging:** If set to "Yes", it will log all UPayments requests and save it to the log file. Please disable it after finishing your debug to save your disk space
 5. Click Save Config
 
 <Image border={false} src="https://files.readme.io/e305835-image.png" />

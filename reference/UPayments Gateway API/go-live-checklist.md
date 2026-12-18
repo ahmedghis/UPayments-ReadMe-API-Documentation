@@ -31,7 +31,7 @@ Once your test transactions are well tested and your application is ready to sta
 
 Before accepting live payments, also make sure that:
 
-- **HMAC Secret Key:** Your server uses the **production** Secret Key (HMAC) from **Payment Gateway Details → Merchant API Detail** in the UPayments Dashboard to sign requests. Sandbox and production secrets are different. See <Anchor target="_blank" href="https://developers.upayments.com/reference/hmac-authentication">HMAC Authentication</Anchor>.
+- **Secret Key (HMAC):** Your server uses the **production** Secret Key (HMAC) from **Payment Gateway Details → Merchant API Detail** in the UPayments Dashboard to sign requests. Sandbox and production secrets are different. See <Anchor target="_blank" href="https://developers.upayments.com/reference/hmac-authentication">HMAC Authentication</Anchor>.
 - **Webhook signatures:** Your `notificationUrl` handler verifies the `X-Timestamp` and `X-Signature` headers on every notification before updating an order. See <Anchor target="_blank" href="https://developers.upayments.com/reference/validating-incoming-webhook-signatures">Validating Incoming Webhook Signatures</Anchor>.
 - **Notification URL:** Your production `notificationUrl` is publicly reachable over HTTPS.
 - **Whitelabel:** If you use a whitelabel checkout, whitelabel is activated for your **production** API key by your UPayments Account Manager.
@@ -40,7 +40,7 @@ Before accepting live payments, also make sure that:
 
 ## Invoices for your live transactions
 
-Live transactions can be verified by referring to the Invoices on the <Anchor target="_blank" href="https://my.upayments.com/invoice/normal-invoices">UPayment Dashboard</Anchor>.
+Live transactions can be verified by referring to the Invoices on the <Anchor target="_blank" href="https://my.upayments.com/invoice/normal-invoices">UPayments Dashboard</Anchor>.
 
 
 <Image src="https://files.readme.io/b2e8be2-image.png" align="center" width="75% " />

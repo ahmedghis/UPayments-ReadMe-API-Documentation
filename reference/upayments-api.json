@@ -44,7 +44,7 @@
         "name": "X-Signature",
         "in": "header",
         "required": true,
-        "description": "Base64-encoded HMAC-SHA256 of timestamp + HTTP method + API path (after /api/v1/) + raw request body, signed with your Secret Key (HMAC). See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication).",
+        "description": "Base64-encoded HMAC-SHA256 of timestamp + HTTP method + API path (everything after /api/v1/, including path parameters and the query string) + raw request body, signed with your Secret Key (HMAC). See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication).",
         "schema": {
           "type": "string"
         }
@@ -1766,7 +1766,9 @@
                 "properties": {
                   "orderId": {
                     "type": "string",
-                    "default": "202210101255255144669"
+                    "default": "202210101255255144669",
+                    "description": "The refund order ID received in Get Payment Status.",
+                    "maxLength": 255
                   },
                   "totalPrice": {
                     "type": "number",
@@ -1774,24 +1776,33 @@
                   },
                   "customerFirstName": {
                     "type": "string",
-                    "default": "Refund"
+                    "default": "Refund",
+                    "description": "Customer's first name.",
+                    "maxLength": 255
                   },
                   "customerEmail": {
                     "type": "string",
                     "default": "refund@upayment.com",
-                    "maxLength": 255
+                    "maxLength": 255,
+                    "description": "Customer's email."
                   },
                   "customerMobileNumber": {
                     "type": "string",
-                    "default": "+96512345678"
+                    "default": "+96512345678",
+                    "description": "Customer's mobile number.",
+                    "maxLength": 15
                   },
                   "reference": {
                     "type": "string",
-                    "default": "11223344"
+                    "default": "11223344",
+                    "description": "Order reference.",
+                    "maxLength": 255
                   },
                   "notifyUrl": {
                     "type": "string",
-                    "default": "https://webhook.site/b2098235-3dc0-4ec2-b8dd-52983c51cae9"
+                    "default": "https://webhook.site/b2098235-3dc0-4ec2-b8dd-52983c51cae9",
+                    "description": "URL that receives refund webhooks.",
+                    "maxLength": 250
                   },
                   "requireApproval": {
                     "type": "integer",
@@ -1805,8 +1816,17 @@
                   "refundFromMainMerchant": {
                     "type": "boolean",
                     "description": "Multi-merchant refunds only. Pass `true` to also refund from the main merchant, not only the sub-merchants."
+                  },
+                  "refundReason": {
+                    "type": "string",
+                    "maxLength": 255,
+                    "description": "Reason for the refund. Required when `requireApproval` is `1`."
                   }
-                }
+                },
+                "required": [
+                  "orderId",
+                  "totalPrice"
+                ]
               },
               "examples": {
                 "Request Example": {
@@ -1917,13 +1937,21 @@
                 "properties": {
                   "orderId": {
                     "type": "string",
-                    "default": "202210101255255144669"
+                    "default": "202210101255255144669",
+                    "description": "Order ID received in the Create Refund response.",
+                    "maxLength": 255
                   },
                   "refundOrderId": {
                     "type": "string",
-                    "default": "9bf8396c78ea404cbe376e3ec6c9c577"
+                    "default": "9bf8396c78ea404cbe376e3ec6c9c577",
+                    "description": "Refund order ID received in the Create Refund response.",
+                    "maxLength": 255
                   }
-                }
+                },
+                "required": [
+                  "orderId",
+                  "refundOrderId"
+                ]
               },
               "examples": {
                 "Request Example": {
@@ -2014,19 +2042,27 @@
                 "properties": {
                   "orderId": {
                     "type": "string",
-                    "default": "Zl1a64XJx3mv1GZnrG2l1670058921116463366638b13a9ef214rjSUPbzflGBK955Z6dh45W2ptuOyqkVd"
+                    "default": "Zl1a64XJx3mv1GZnrG2l1670058921116463366638b13a9ef214rjSUPbzflGBK955Z6dh45W2ptuOyqkVd",
+                    "description": "Order ID received in the Create Multi-Merchant Refund response.",
+                    "maxLength": 255
                   },
                   "refundOrderId": {
                     "type": "string",
-                    "default": "rjSUPbzflGBK955Z6dh45W2ptuOyqkVd"
+                    "default": "rjSUPbzflGBK955Z6dh45W2ptuOyqkVd",
+                    "description": "Refund order ID received in the Create Multi-Merchant Refund response.",
+                    "maxLength": 255
                   },
                   "generatedInvoiceId": {
                     "type": "string",
-                    "default": "WVIwcXlvQndhcQ=="
+                    "default": "WVIwcXlvQndhcQ==",
+                    "description": "Generated invoice ID received in the Create Multi-Merchant Refund response.",
+                    "maxLength": 255
                   },
                   "refundArn": {
                     "type": "string",
-                    "default": "20230613132906948529208806612"
+                    "default": "20230613132906948529208806612",
+                    "description": "Refund ARN received in the Create Multi-Merchant Refund response.",
+                    "maxLength": 255
                   }
                 },
                 "required": [

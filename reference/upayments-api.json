@@ -1046,9 +1046,6 @@
         "description": "Holds (reserves) the amount on the customer's card without charging it. Returns a payment link in `data.link` and a `data.trackId`. After the customer completes the link, capture the held amount with Capture or release it with Void.",
         "operationId": "authorize",
         "responses": {
-          "200": {
-            "description": ""
-          },
           "201": {
             "content": {
               "application/json": {
@@ -1108,9 +1105,6 @@
         "description": "Charges an amount that was held with Authorize. `order.amount` can be equal to or less than the held amount; any remaining balance is released automatically. `{order_id}` is the `order.id` you sent to Authorize. Returns `403` if the full held amount was already captured.",
         "operationId": "captureAuthorization",
         "responses": {
-          "200": {
-            "description": ""
-          },
           "201": {
             "content": {
               "application/json": {
@@ -1206,9 +1200,6 @@
         "description": "Releases the full held amount of an authorization without charging it. `{order_id}` is the `order.id` you sent to Authorize. Returns `403` if the authorization was already partially captured.",
         "operationId": "voidAuthorization",
         "responses": {
-          "200": {
-            "description": ""
-          },
           "201": {
             "content": {
               "application/json": {
@@ -1303,9 +1294,6 @@
       "post": {
         "description": "Increase the held authorization amount on an active transaction without requiring the customer to perform a new checkout session",
         "responses": {
-          "200": {
-            "description": ""
-          },
           "201": {
             "content": {
               "application/json": {
@@ -1587,6 +1575,15 @@
                     "type": "string",
                     "description": "Pass the redirect URL here",
                     "default": "https://webhook.site/d7c6e1c8-b98b-4f77-8b51-b487540df336"
+                  },
+                  "language": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "ar"
+                    ],
+                    "maxLength": 2,
+                    "description": "Language of the card page: `en` for English, `ar` for Arabic."
                   }
                 }
               },
@@ -1804,6 +1801,10 @@
                     ],
                     "default": 0,
                     "description": "1 = the refund needs approval; 0 = process directly."
+                  },
+                  "refundFromMainMerchant": {
+                    "type": "boolean",
+                    "description": "Multi-merchant refunds only. Pass `true` to also refund from the main merchant, not only the sub-merchants."
                   }
                 }
               },

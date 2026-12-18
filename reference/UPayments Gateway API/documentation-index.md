@@ -16,6 +16,8 @@ Use this page to find the right page without browsing the whole site. AI agents 
 
 * [Welcome](https://developers.upayments.com/reference/overview): what UInterface is and which payment methods it supports.
 * [Terminology](https://developers.upayments.com/reference/terminology): what each payment term, ID and credential means.
+* [Payment Lifecycle](https://developers.upayments.com/reference/payment-lifecycle): the full flow from payment creation to refund and reconciliation, with diagrams, and which signal to trust for each decision.
+* [Payment State Reference](https://developers.upayments.com/reference/payment-states): every payment, authorization, refund and deposit state, how it can change, and what to do.
 * [Testing Guide](https://developers.upayments.com/reference/testing-guide): sandbox URL, test keys ([Test Mode](https://developers.upayments.com/reference/test-environment-details)) and [Test Cards](https://developers.upayments.com/reference/test-cards).
 * [Go-live Checklist](https://developers.upayments.com/reference/go-live-checklist): what to change before accepting real payments.
 

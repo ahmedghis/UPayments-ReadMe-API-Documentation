@@ -1361,7 +1361,7 @@
           "Auto Deduct"
         ],
         "summary": "Create Auto Deduct Request",
-        "description": "Charges a saved card without sending the customer to a checkout page. Requires the customer unique token (`customer.uniqueToken`) and the saved card token (`card.token`) from Retrieve Cards. The result is returned in the response (`data.transaction.result`).",
+        "description": "Charges a saved card without sending the customer to a checkout page. Requires the customer unique token (`customer.uniqueToken`) and the saved card token (`card.token`) from Retrieve Cards. The result is returned in the response (`data.transaction.result`), and the same payment webhook is also sent.",
         "operationId": "AutoDeduct",
         "requestBody": {
           "content": {
@@ -2224,7 +2224,7 @@
                             "result": {
                               "type": "string",
                               "example": "CAPTURED",
-                              "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, NOT CAPTURED, CANCELED, FAILED, REFUND, VOIDED and ERROR; intermediate values such as AUTHENTICATION_INITIATED can also appear. See Possible Gateway Responses. Treat the result as final only when isTerminalStatus is true."
+                              "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, Partially Captured, REFUND, Partially Refunded and REFUND CANCELLED. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
                             },
                             "payment_type": {
                               "type": "string",
@@ -3901,7 +3901,7 @@
     "paymentNotification": {
       "post": {
         "summary": "Payment webhook",
-        "description": "UPayments sends this `POST` to the `notificationUrl` you passed when a payment succeeds, fails or errors. The body is URL-encoded `key=value` pairs, not JSON.\n\nBefore you process it: validate `X-Signature` (HMAC-SHA256 of `X-Timestamp` + `POST` + full notification URL + raw body, signed with your Secret Key (HMAC), Base64); ignore a `track_id` + `order_id` you have already processed; and only treat `isTerminalStatus` = `1` as final. Failed deliveries are not retried, so reconcile with Get Payment Status.",
+        "description": "UPayments sends this `POST` to the `notificationUrl` you passed when a payment succeeds, fails or errors. Auto Deduct payments send the same webhook. The body is URL-encoded `key=value` pairs, not JSON.\n\nBefore you process it: validate `X-Signature` (HMAC-SHA256 of `X-Timestamp` + `POST` + full notification URL + raw body, signed with your Secret Key (HMAC), Base64); ignore a `track_id` + `order_id` you have already processed; and only treat `isTerminalStatus` = `1` as final. Failed deliveries are not retried, so reconcile with Get Payment Status.",
         "parameters": [
           {
             "name": "X-Timestamp",
@@ -3951,7 +3951,7 @@
                   },
                   "isTerminalStatus": {
                     "type": "string",
-                    "description": "1 if the result will not change any more, 0 if it can still change.",
+                    "description": "1 when the result is final (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment), 0 when it can still change.",
                     "enum": [
                       "0",
                       "1"
@@ -3990,7 +3990,7 @@
                   },
                   "result": {
                     "type": "string",
-                    "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, NOT CAPTURED, CANCELED, FAILED, REFUND, VOIDED and ERROR; intermediate values such as AUTHENTICATION_INITIATED can also appear. See Possible Gateway Responses. Treat the result as final only when isTerminalStatus is true."
+                    "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, Partially Captured, REFUND, Partially Refunded and REFUND CANCELLED. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
                   },
                   "track_id": {
                     "type": "string",

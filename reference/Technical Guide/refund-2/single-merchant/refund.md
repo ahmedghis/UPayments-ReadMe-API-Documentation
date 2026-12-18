@@ -65,7 +65,7 @@ Refunds can only be requested for transactions within the following historical w
 | orderId                | string, mandatory | 255        | Pass **refund order ID**, which is received in[ Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) API. |
 | totalPrice             | float, mandatory  | 10,2       | Enter refund amount                                                                                                                     |
 | customerFirstName      | string, optional  | 255        | Pass the customer's first name                                                                                                          |
-| customerEmail          | string, optional  | 250        | Pass the customer's email                                                                                                               |
+| customerEmail          | string, optional  | 255        | Pass the customer's email                                                                                                               |
 | customerMobileNumber   | string, optional  | 15         | Pass the customer's mobile number                                                                                                       |
 | reference              | string, optional  | 255        | Pass order reference                                                                                                                    |
 | notifyUrl              | string, optional  | 250        | You will receive refund webhooks on this URL                                                                                                                   |

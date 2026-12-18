@@ -87,7 +87,7 @@ The request is a POST request with the following parameters:
 
     <tr>
       <td>
-        products. name
+        products.name
       </td>
 
       <td>
@@ -96,6 +96,7 @@ The request is a POST request with the following parameters:
 
       <td>
 
+      255
       </td>
 
       <td>
@@ -114,6 +115,7 @@ The request is a POST request with the following parameters:
 
       <td>
 
+      255
       </td>
 
       <td>
@@ -132,6 +134,7 @@ The request is a POST request with the following parameters:
 
       <td>
 
+      6
       </td>
 
       <td>
@@ -150,6 +153,7 @@ The request is a POST request with the following parameters:
 
       <td>
 
+      18
       </td>
 
       <td>
@@ -441,7 +445,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        150
+        35
       </td>
 
       <td>
@@ -455,7 +459,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        object, mandatory
+        object, optional
       </td>
 
       <td>
@@ -473,7 +477,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        string, mandatory
+        string, optional
       </td>
 
       <td>
@@ -491,7 +495,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        string, mandatory
+        string, optional
       </td>
 
       <td>
@@ -509,7 +513,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        string, mandatory
+        string, optional (required when notificationType is email or all)
       </td>
 
       <td>
@@ -527,7 +531,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        string, mandatory
+        string, optional (required when notificationType is sms or all)
       </td>
 
       <td>

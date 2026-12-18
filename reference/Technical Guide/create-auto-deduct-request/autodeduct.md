@@ -153,7 +153,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        string, mandatory
+        float, mandatory
       </td>
 
       <td style={{ textAlign: "left" }}>
@@ -161,7 +161,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        The amount to charge, sent as a string, e.g. `"2.500"`.
+        The amount you are seeking to charge the customer. Accepts decimal values, e.g. 2.500.
       </td>
     </tr>
 
@@ -212,7 +212,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        150
+        35
       </td>
 
       <td style={{ textAlign: "left" }}>
@@ -303,6 +303,7 @@ The request is a POST request with the following parameters:
 
       <td style={{ textAlign: "left" }}>
 
+      8–18
       </td>
 
       <td style={{ textAlign: "left" }}>

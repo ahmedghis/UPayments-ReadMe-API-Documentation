@@ -59,7 +59,7 @@
             "reference": "202210101",
             "description": "Test token",
             "currency": "KWD",
-            "amount": "50.000"
+            "amount": 50.0
           },
           "language": "en",
           "reference": {

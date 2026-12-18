@@ -30,4 +30,4 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 
 A **deposit** is when the sales amount collected by UPayments for a transaction has been transferred to the merchant's bank account. Use this endpoint with the transaction's `track_id` (for example `01a286542e2f8742f2d611678d6e4399v2`) to check whether that payment has been deposited.
 
-> ❗️ Rate Limiting: This endpoint is rate-limited to 30 requests per minute. Exceeding this limit will result in your API client being temporarily blocked.
+> ❗️ Rate Limiting: This endpoint is rate-limited to 800 requests per minute, the same as all UPayments APIs. Exceeding this limit will result in your API client being temporarily blocked.

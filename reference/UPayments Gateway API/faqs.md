@@ -392,7 +392,7 @@ All of these return `401` `INVALID_SIGNATURE`:
 1. `X-Timestamp` or `X-Signature` is missing.
 2. The timestamp is not Unix time in seconds (10 digits), or it is more than 1 minute old.
 3. The signature was made with the API Key instead of the Secret Key (HMAC).
-4. The signed path or body doesn't match the request: sign `timestamp + METHOD + path after /api/v1/ + exact raw body` (empty body for `GET`).
+4. The signed path or body doesn't match the request: sign `timestamp + METHOD + path after /api/v1/ + exact raw body` (empty body for `GET`). The path includes path parameters and the query string, e.g. `get-payment-status?session_id={session_id}`.
 
 Fixes and examples: [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) and [Troubleshooting](https://developers.upayments.com/reference/troubleshooting).
 
@@ -431,7 +431,7 @@ Both use HMAC-SHA256 with the Secret Key (HMAC), Base64-encoded, with a 1-minute
 
 | Direction | String to sign |
 | :-------- | :------------- |
-| Your request to UPayments | `X-Timestamp` + HTTP method + path after `/api/v1/` + raw JSON body |
+| Your request to UPayments | `X-Timestamp` + HTTP method + path after `/api/v1/` (with path parameters and query string) + raw JSON body |
 | Webhook from UPayments | `X-Timestamp` + `POST` + full `notificationUrl` + raw body (`key=value` pairs, not JSON, not URL-encoded) |
 
 Verify the webhook on the raw body before any parsing. Details: [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) and [Validating Incoming Webhook Signatures](https://developers.upayments.com/reference/validating-incoming-webhook-signatures).

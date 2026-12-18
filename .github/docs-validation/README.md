@@ -28,7 +28,7 @@ You need Python 3.9+ and Node 22. The code-example check also uses PHP, Ruby, Go
 | Invalid JSON examples | `validate_docs.py` | A `json` code block that doesn't parse, or a request example with a field that isn't a parameter of that endpoint |
 | Inconsistent parameter names | `validate_docs.py` | The same parameter spelled two ways (for example `orderId` and `order_id`) is a warning, unless it is an allowed pair in `config.json` |
 | Outdated references | `validate_docs.py` | Endpoint URLs that aren't in the API file, URLs without `/api/v1`, old hosts and page slugs, old names such as "HMAC Secret Key" or "multi-vendor", the removed Postman collection, and live keys pasted into a page |
-| Code examples | `code_examples.py` | A JavaScript, Python, PHP, Ruby, Go or Bash block that doesn't parse. The six webhook verify functions are also run against the test vector on the signature page: each must return `true` for the vector and `false` for a changed body, and the expected signature in the table must be correct |
+| Code examples | `code_examples.py` | A JavaScript, Python, PHP, Ruby, Go or Bash block that doesn't parse. The six webhook verify functions are also run against the test vector on the signature page: each must return `true` for the vector and `false` for a changed body, and the expected signature in the table must be correct. The request-signing test vectors on HMAC Authentication are recalculated too |
 | Mermaid diagrams | `mermaid/check_mermaid.mjs` | A diagram the Mermaid parser rejects |
 
 Warnings are printed but don't fail the run.

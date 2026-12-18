@@ -24,7 +24,7 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 | `Content-Type`  | `application/json`                             |
 | `Accept`        | `application/json`                             |
 
-Use this endpoint when you don't have the `track_id` yet. Pass **one** of the two query parameters. To look a payment up by `track_id`, use [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus).
+Use this endpoint when you don't have the `track_id` yet. Pass **one** of the two query parameters. When you sign the request, the signed path includes the query string, for example `get-payment-status?session_id={session_id}` (see [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication#signed-path-examples)). To look a payment up by `track_id`, use [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus).
 
 | Query parameter | Where it comes from | Example |
 | :-------------- | :------------------ | :------ |
@@ -34,5 +34,7 @@ Use this endpoint when you don't have the `track_id` yet. Pass **one** of the tw
 ## Before the customer pays
 
 You can query by `session_id` straight after creating the payment link, even before the customer opens it. The API returns `201` with `result: "NOT CAPTURED"`, `status: "PENDING"` and `error_message: "Not Processed"`, and `track_id` stays `null` until the customer selects a payment method. Treat this as pending, not failed.
+
+If no payment matches the `session_id` or `invoice_id`, the API returns `404` with `"message": "Transaction not found"`.
 
 The response has the same fields as [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus). See [Payment States](https://developers.upayments.com/reference/payment-states) for what each status means.

@@ -5,6 +5,7 @@
 2. Webhook signature: the six verify functions on "Validating Incoming Webhook Signatures" are run
    against the test vector on that page. Each must return true for the vector and false when one
    character of the body changes. The expected signature in the table is also recomputed.
+3. Request signing: the test vectors on "HMAC Authentication" are recomputed.
 
 Python 3.9+ standard library only. Toolchains that aren't installed are skipped with a warning,
 unless --require-all is passed (CI does this). Run from the repository root:
@@ -241,6 +242,29 @@ def check_webhook_signature(repo, require_all, tmp):
     return ran
 
 
+def check_request_vectors(repo):
+    """Recomputes the request-signing test vectors on the HMAC Authentication page."""
+    page = find_page(repo, os.path.join("hmac-authentication", "index.md"))
+    rel = os.path.relpath(page, repo)
+    text = read(page)
+    section = text.split("### Test vectors", 1)
+    if len(section) < 2:
+        errors.append(f"{rel}: no 'Test vectors' section")
+        return 0
+    secret = re.search(r"`([^`]+)` as the Secret Key", section[1]).group(1)
+    ts = re.search(r"`(\d+)` as `X-Timestamp`", section[1]).group(1)
+    n = 0
+    for m in re.finditer(r"^\| `(GET|POST|PUT|PATCH|DELETE)` \| `([^`]+)` \| (?:`([^`]*)`|\(empty\)) \| `([^`]+)` \|", section[1], re.M):
+        method, path, body, sig = m.group(1), m.group(2), m.group(3) or "", m.group(4)
+        expected = base64.b64encode(hmac.new(secret.encode(), (ts + method + path + body).encode(), hashlib.sha256).digest()).decode()
+        if expected != sig:
+            errors.append(f"{rel}: request test vector for {method} {path} should be {expected}")
+        n += 1
+    if n == 0:
+        errors.append(f"{rel}: no request test vectors found")
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=".")
@@ -251,11 +275,12 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         n_syntax = check_syntax(repo, cfg, args.require_all, tmp)
         n_run = check_webhook_signature(repo, args.require_all, tmp)
+    n_vec = check_request_vectors(repo)
     for e in errors:
         print("ERROR", e)
     for w in sorted(set(warnings)):
         print("WARNING", w)
-    print(f"\n{n_syntax} code blocks parsed, {n_run} webhook verify examples run: {len(errors)} error(s), {len(set(warnings))} warning(s)")
+    print(f"\n{n_syntax} code blocks parsed, {n_run} webhook verify examples run, {n_vec} request-signing vectors checked: {len(errors)} error(s), {len(set(warnings))} warning(s)")
     return 1 if errors else 0
 
 

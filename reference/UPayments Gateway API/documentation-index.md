@@ -20,7 +20,7 @@ Use this page to find the right page without browsing the whole site. AI agents 
 * [Payment Lifecycle](https://developers.upayments.com/reference/payment-lifecycle): the full flow from payment creation to refund and reconciliation, with diagrams, and which signal to trust for each decision.
 * [Payment State Reference](https://developers.upayments.com/reference/payment-states): every payment, authorization, refund and deposit state, how it can change, and what to do.
 * [Testing Guide](https://developers.upayments.com/reference/testing-guide): sandbox URL, test keys ([Test Mode](https://developers.upayments.com/reference/test-environment-details)) and [Test Cards](https://developers.upayments.com/reference/test-cards).
-* [Go-live Checklist](https://developers.upayments.com/reference/go-live-checklist): what to change before accepting real payments.
+* [Go-live Checklist](https://developers.upayments.com/reference/go-live-checklist): production readiness checklist (credentials, secrets, HTTPS, authentication, webhooks, idempotency, retries, logging, monitoring, errors, reconciliation, data protection, alerts) and sandbox vs production differences.
 
 ## Authentication
 

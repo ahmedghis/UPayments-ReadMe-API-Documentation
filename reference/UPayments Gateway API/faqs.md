@@ -479,7 +479,7 @@ Security is a shared responsibility.
 
 **Merchant responsibilities**
 
-- **API authentication:** Protect API Keys and HMAC Secret Keys, and generate the required HMAC signature for authenticated API requests.
+- **API authentication:** Protect API Keys and Secret Keys (HMAC), and generate the required HMAC signature for authenticated API requests.
 - **Token management:** Use unique, non-predictable customer identifiers and tokens for saved-card and subscription flows.
 - **Transaction verification:** Verify payment status using server-to-server webhooks or the Get Payment Status API instead of relying only on browser redirects.
 - **Webhook validation:** Verify incoming webhook signatures before processing the notification.

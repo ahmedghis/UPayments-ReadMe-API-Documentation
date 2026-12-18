@@ -32,7 +32,7 @@ Follow these rules when you generate or review code that integrates with the UPa
 
 4. Send these headers on every request: `Authorization: Bearer {API Key}`, `X-Timestamp` (Unix time in UTC seconds), `X-Signature`, `Content-Type: application/json`, `Accept: application/json`.
 5. Build `X-Signature` as `Base64(HMAC-SHA256(timestamp + HTTP_METHOD + path + rawBody, Secret Key (HMAC)))`:
-   * `path` is the part after `/api/v1/` with no domain, e.g. `charge` or `get-payment-status/{track_id}`.
+   * `path` is everything after `/api/v1/` with no domain, including path parameters and the query string, e.g. `charge`, `get-payment-status/{track_id}` or `get-payment-status?session_id={session_id}`.
    * `rawBody` is the exact JSON string you send. Serialize the body once and use the same string for signing and sending. For `GET` requests use an empty string.
    * Generate a new timestamp and signature for each request. A signature is valid for 1 minute.
 

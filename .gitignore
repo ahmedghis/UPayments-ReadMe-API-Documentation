@@ -1,2 +1,5 @@
 .DS_Store
 Thumbs.db
+# docs-validation tooling
+.github/docs-validation/mermaid/node_modules/
+__pycache__/

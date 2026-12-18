@@ -97,9 +97,36 @@ signature = base64.b64encode(
 
 > 📘 Sandbox API Keys and the sandbox Secret Key (HMAC) are listed on [Test Mode](https://developers.upayments.com/reference/test-environment-details).
 
+## Signed path examples
+
+The API path is everything in the request URL after `/api/v1/`, including path parameters and the query string.
+
+| Request | API path to sign |
+| :------ | :--------------- |
+| `POST https://sandboxapi.upayments.com/api/v1/charge` | `charge` |
+| `GET https://sandboxapi.upayments.com/api/v1/get-payment-status/019ae3cc7da914644b7efd5638cdc83fv2` | `get-payment-status/019ae3cc7da914644b7efd5638cdc83fv2` |
+| `GET https://sandboxapi.upayments.com/api/v1/get-payment-status?session_id=2025133235031228373483523989923251714885916179872` | `get-payment-status?session_id=2025133235031228373483523989923251714885916179872` |
+| `GET https://sandboxapi.upayments.com/api/v1/get-payment-status?invoice_id=R9kA7oMzL4` | `get-payment-status?invoice_id=R9kA7oMzL4` |
+
+### Test vectors
+
+Use these values to check your signing code. They use the test value `test_secret_123` as the Secret Key (HMAC) and `1766059200` as `X-Timestamp`.
+
+| Method | API path | Request body | Expected `X-Signature` |
+| :----- | :------- | :----------- | :--------------------- |
+| `POST` | `charge` | `{"amount":100,"currency":"USD","order_id":"ORD123"}` | `feKuwX7ZctMvsrGEYZT4poQ3LGHZQ8dkHr2jTT7ObZM=` |
+| `GET` | `get-payment-status/019ae3cc7da914644b7efd5638cdc83fv2` | (empty) | `SCpJAA4ee7wDxjB7lh6Rz04+ir+Nyhx5OpoghVqdm88=` |
+| `GET` | `get-payment-status?session_id=2025133235031228373483523989923251714885916179872` | (empty) | `UVa4bxzEm2FcL2HWlBs3r5RTogjtTKRtuH1xt7jDPvM=` |
+
+For example, the string signed for the last row is:
+
+```text Payload for a lookup by session_id
+1766059200GETget-payment-status?session_id=2025133235031228373483523989923251714885916179872
+```
+
 ## Important Notes for Developers
 
-* **Endpoint Path:** Use the path immediately following /api/v1/ when generating the signature (e.g., use `charge `for the Charge endpoint)  .
+* **Endpoint Path:** Sign everything in the URL after `/api/v1/`: the API name, any path parameters, and the query string including the `?`, exactly as they appear in the request URL. For example, sign `charge` for Charge, `get-payment-status/{track_id}` for Get Payment Status, and `get-payment-status?session_id={session_id}` for a lookup by `session_id`. See [Signed path examples](#signed-path-examples).
 
 * **No Domain:** Do not include the domain name (e.g., `sandboxapi.upayments.com`) in the payload string.
 
@@ -153,12 +180,12 @@ const timestamp = Math.floor(Date.now() / 1000).toString();
 
 const method = pm.request.method.toUpperCase();
 
-// FULL PATH
+// FULL PATH, including path parameters and the query string
 const rawUrl = pm.variables.replaceIn(pm.request.url.toString());
 
-const pathname = new URL(rawUrl).pathname;
+const url = new URL(rawUrl);
 
-const apiName = pathname.replace(/^\/api\/v1\//, '');
+const apiName = (url.pathname + url.search).replace(/^\/api\/v1\//, '');
 
 var body = '';
 

@@ -95,7 +95,7 @@ Every request needs these headers:
 | `Content-Type` | `application/json` |
 | `Accept` | `application/json` |
 
-* `path` is the part after `/api/v1/`, with no domain: `charge`, `get-payment-status/{track_id}`.
+* `path` is everything after `/api/v1/`, with no domain, including path parameters and the query string: `charge`, `get-payment-status/{track_id}`, `get-payment-status?session_id={session_id}`.
 * `body` is the exact JSON string you send. Serialize the body **once** and use that same string to sign and to send. For `GET` requests it is an empty string.
 * Create a new timestamp and signature for every request. A signature expires after 1 minute.
 

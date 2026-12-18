@@ -1,4 +1,5 @@
 - checkpaymentstatus
+- checkpaymentstatusbyquery
 - checkrefund
 - checkrefundstatus
 - paymentbuttonavailabilitystatus

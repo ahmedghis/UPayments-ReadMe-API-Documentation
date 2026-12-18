@@ -120,7 +120,7 @@ The request is a POST request with the following parameters:
 
 ```json Add Card Request
 {
-  "customerUniqueToken":"8866268287",
+  "customerUniqueToken":8866268287,
   "language": "en",
   "returnUrl":"https://upayments.com/en/"
 }

@@ -29,7 +29,7 @@ For Swift code samples and data models, see the [uInterface-iOS GitHub repositor
 <Callout icon="far fa-triangle-exclamation" theme="warn">
   ### Confirm every payment on your server
 
-  The completion callback in your app does not mean the payment was captured. Rely on your webhook (`notificationUrl`) as the source of truth, and call `GET /api/v1/get-payment-status/{track_id}` from your backend if the webhook is delayed. Only fulfil orders whose result is `CAPTURED`.
+  The completion callback in your app does not mean the payment was captured. Rely on your webhook (`notificationUrl`) as the source of truth, and call `GET /api/v1/get-payment-status/{track_id}` from your backend if the webhook is delayed. Only fulfill orders whose result is `CAPTURED`.
 </Callout>
 
 ## Testing and going live

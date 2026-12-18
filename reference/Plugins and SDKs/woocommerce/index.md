@@ -32,7 +32,7 @@ You can integrate UPayments Payment Gateway with your WooCommerce Store to accep
 Download the WooCommerce plugin (zip file) from our <Anchor target="_blank" href="https://github.com/upaymentskwt/woocommerce/tree/main">GitHub repository.</Anchor>
 
 
-<Image src="https://files.readme.io/b9e44cb-image.png" align="center" width="40% " />
+<Image alt="GitHub Code menu with the Download ZIP option for the UPayments WooCommerce plugin" src="https://files.readme.io/b9e44cb-image.png" align="center" width="40% " />
 
 
 ### 2- Uploading to WordPress Dashboard
@@ -44,7 +44,7 @@ Download the WooCommerce plugin (zip file) from our <Anchor target="_blank" href
 5. Activate the plugin in the Plugin dashboard.
 6. Enable auto-updates to get the latest plugin updates seamlessly.
 
-![](https://files.readme.io/ffee7489d4305cfb40a07b3a5fc1706cfa5f273d597df48f33b54b57a07445f9-image.png)
+![WordPress Plugins list showing the UPayments plugin](https://files.readme.io/ffee7489d4305cfb40a07b3a5fc1706cfa5f273d597df48f33b54b57a07445f9-image.png)
 
 ### OR Using FTP
 
@@ -54,14 +54,14 @@ Download the WooCommerce plugin (zip file) from our <Anchor target="_blank" href
 4. Activate the plugin in the Plugin dashboard.
 5. Enable auto-updates to get the latest plugin updates seamlessly.
 
-![](https://files.readme.io/ffee7489d4305cfb40a07b3a5fc1706cfa5f273d597df48f33b54b57a07445f9-image.png)
+![WordPress Plugins list showing the UPayments plugin](https://files.readme.io/ffee7489d4305cfb40a07b3a5fc1706cfa5f273d597df48f33b54b57a07445f9-image.png)
 
 ### 3- Plugin Configuration
 
 - Navigate to Settings under WooCommerce
 - Click on "Payments" under Settings, then click the "Manage" button.
 
-![](https://files.readme.io/e324c6390594942d5fca81d1a0496a5001f7309b0e8f72b13c95db9a73448f0b-image.png)
+![WooCommerce Settings, Payments tab with UPayments and the Manage button](https://files.readme.io/e324c6390594942d5fca81d1a0496a5001f7309b0e8f72b13c95db9a73448f0b-image.png)
 
 - **"Active" checkbox:** Activate the payment method by enabling it (if inactive)
 - **Description:** Fill with the instructions that the customer will see on checkout (Optional)
@@ -78,8 +78,7 @@ Download the WooCommerce plugin (zip file) from our <Anchor target="_blank" href
 
 <br />
 
-![](https://files.readme.io/7339ddec387bb79c2bf8715fbd7e3cbd0c1ecc2fb4c84c06523468fd7beb3088-image_8.png)
+![UPayments WooCommerce plugin settings with the Payment Page Language field highlighted](https://files.readme.io/7339ddec387bb79c2bf8715fbd7e3cbd0c1ecc2fb4c84c06523468fd7beb3088-image_8.png)
 
 <br />
 
-##

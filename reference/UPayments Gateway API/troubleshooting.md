@@ -45,7 +45,7 @@ If a problem isn't listed, contact [support@upayments.com](mailto:support@upayme
 | :------ | :------------- | :-------- | :------- |
 | KNET link fails with `duplicate merchant track ID` | The same KNET payment link was opened twice. | Check whether the customer refreshed or reused the link. | Create a new charge for every attempt. |
 | Payment method missing on the hosted page | The method isn't enabled for your account, or you use whitelabel and send a single method. | Check your key mode and the methods enabled in the Dashboard (Payment Methods Toggle). | Enable the method, or, for whitelabel, call [Check Payment Button Availability](https://developers.upayments.com/reference/paymentbuttonavailabilitystatus) and show only available methods. |
-| Customer pays in another currency but is charged in KWD | KNET and Apple Pay KNET charge in KWD only; all payments are converted to KWD. | Check `currency_type` and `total_price` in Get Payment Status. | Expected behaviour; see [Multi-Currency](https://developers.upayments.com/reference/multi-currency). |
+| Customer pays in another currency but is charged in KWD | KNET and Apple Pay KNET charge in KWD only; all payments are converted to KWD. | Check `currency_type` and `total_price` in Get Payment Status. | Expected behavior; see [Multi-Currency](https://developers.upayments.com/reference/multi-currency). |
 | Payment link no longer works | The link expired (default 30 minutes; whitelabel KNET 7 minutes). | Check `paymentLinkExpiryInMinutes` and when the link was created. | Create a new charge. |
 
 ## Redirects and payment status
@@ -57,7 +57,7 @@ If a problem isn't listed, contact [support@upayments.com](mailto:support@upayme
 | Payment stuck on `PENDING`, empty or `Processing` (seen in Get Payment Status; `PENDING` is never sent in a webhook) | Payment still being confirmed (KNET can take up to 13 minutes) or 3-D Secure not finished. | Call Get Payment Status and check `isTerminalStatus`. | Wait and check again with backoff; don't treat it as failed. |
 | `FAILED` or `CANCELED`, but the customer pays later | Non-whitelabel results are final only when captured, refunded or expired. | Check `isTerminalStatus`. | Keep the order *awaiting payment* until the result is terminal. |
 | `404 Transaction not found` on Get Payment Status | Wrong ID, for example your own `order.id` instead of `track_id`. | Check you pass `track_id` from the redirect, webhook or status response. | Use `track_id`. On non-whitelabel, a `track_id` exists only after the customer selects a payment method on the payment page. |
-| Paid amount doesn't match the order | Different amount or currency than expected. | Compare `total_price` and `currency_type` with your order. | Don't fulfil automatically; review the order. |
+| Paid amount doesn't match the order | Different amount or currency than expected. | Compare `total_price` and `currency_type` with your order. | Don't fulfill automatically; review the order. |
 
 ## Webhooks
 
@@ -67,7 +67,7 @@ If a problem isn't listed, contact [support@upayments.com](mailto:support@upayme
 | Webhook signature never matches | URL rebuilt from the request behind a proxy; body parsed before verification; wrong secret; string to sign uses the relative path. | Log the string you sign and compare it with `X-Timestamp` + `POST` + full URL + raw body. | Use the exact `notificationUrl` you sent, the raw body, and the Secret Key (HMAC). Test with the [test vector](https://developers.upayments.com/reference/validating-incoming-webhook-signatures#test-vector). |
 | Genuine webhooks rejected as expired | Your server clock is off, or webhooks are queued before verification. | Compare `X-Timestamp` with your server time when the request arrives. | Sync your clock (NTP) and verify on arrival; the window is 1 minute. |
 | Values look wrong after parsing (`+` became a space) | Body parsed with a URL-decoding form parser; values are not URL-encoded. | Compare the raw body with your parsed values. | Split on `&` and the first `=` without decoding. |
-| Order fulfilled twice | Duplicate webhooks, or webhook and return page both fulfil. | Look for two events with the same `track_id`. | Store events under `track_id` + `result` + `isTerminalStatus` and fulfil with a conditional update. |
+| Order fulfilled twice | Duplicate webhooks, or webhook and return page both fulfill. | Look for two events with the same `track_id`. | Store events under `track_id` + `result` + `isTerminalStatus` and fulfill with a conditional update. |
 | Final result lost after an intermediate one | Events de-duplicated by `track_id` (or `track_id` + `order_id`) only. | Check whether a second event with a different `result` was skipped. | Use `track_id` + `result` + `isTerminalStatus` as the event key. |
 | Paid order changed back to pending or failed | A late or non-terminal webhook overwrote a terminal result. | Check the order's status history. | Never move an order out of a terminal state. |
 
@@ -77,7 +77,7 @@ If a problem isn't listed, contact [support@upayments.com](mailto:support@upayme
 | :------ | :------------- | :-------- | :------- |
 | Refund rejected for balance | UPayments balance too low (for example after settlement). | Check your balance in the Dashboard. | Top up, then check the refund status before retrying. |
 | Refund request returns `201` but `status: false` | A business error, such as insufficient balance or an already refunded payment. | Read `message` and `data.error_code`. | Fix the cause; a `201` alone doesn't mean success. |
-| Refund can't be cancelled | It is already **Refunded**. | Check Get Single Refund Status (`is_refunded`). | Only Initiated refunds can be cancelled. |
+| Refund can't be canceled | It is already **Refunded**. | Check Get Single Refund Status (`is_refunded`). | Only Initiated refunds can be canceled. |
 | Refunded twice | Refund request repeated after a timeout. | List refunds for the payment. | Check the refund status before retrying; partial refunds are allowed, so a repeat is a second refund. |
 | KNET refund not possible | Payment older than 6 months. | Check the payment date. | KNET payments can be refunded for 6 months. |
 | Customer hasn't received the refund | Processing time. | Check `refunded_date`. | KNET: within 4 hours; cards: up to 14 days. |
@@ -105,5 +105,5 @@ If a problem isn't listed, contact [support@upayments.com](mailto:support@upayme
 | Problem | Possible cause | Diagnosis | Solution |
 | :------ | :------------- | :-------- | :------- |
 | WooCommerce: "Sorry, it seems that there are no available payment methods" or "Not a valid API request" | Test Mode with live keys (or the reverse), wrong keys, account not activated, or an old plugin. | Check Test Mode and the keys in the plugin settings. | Match the mode and keys; update the plugin. |
-| UPayments missing in the WooCommerce Checkout Block | Old plugin version, subscriptions, or a heavily customised checkout. | Check the plugin and WooCommerce (8.3+) versions. | Update the plugin, or use the classic `[woocommerce_checkout]` shortcode. |
+| UPayments missing in the WooCommerce Checkout Block | Old plugin version, subscriptions, or a heavily customized checkout. | Check the plugin and WooCommerce (8.3+) versions. | Update the plugin, or use the classic `[woocommerce_checkout]` shortcode. |
 | Plugin asks for HMAC set-up | Old plugin version. | Check the plugin version. | Update the plugin: WooCommerce needs the API Key and Secret Key (HMAC); Shopify needs only the API Key. |

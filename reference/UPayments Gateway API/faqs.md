@@ -48,7 +48,6 @@ next:
 
 Keep your API credentials confidential. Never expose the API Key or Secret Key (HMAC) in a browser or other client-side code. For mobile apps, see [Protecting your keys in mobile apps](https://developers.upayments.com/reference/sdks#protecting-your-keys-in-mobile-apps). Store server-side secrets in environment variables or a secure secrets manager.
 
-![](https://files.readme.io/6b163fef109c90fe098377d4e1eeeeae6ec5a5317f79fa339b6c9603ea5cc6a5-image.png)
 
 ### What is the difference between the API Key and the Secret Key (HMAC)?
 
@@ -106,7 +105,7 @@ Also verify that the Bearer API Key belongs to the correct merchant account and 
 After the customer completes the payment journey, UPayments redirects the customer's browser to the URLs supplied in the charge request:
 
 - `returnUrl`: Used for a successfully captured payment (`CAPTURED`).
-- `cancelUrl`: Used for unsuccessful, failed, or cancelled payment attempts (for example, `NOT CAPTURED`).
+- `cancelUrl`: Used for unsuccessful, failed, or canceled payment attempts (for example, `NOT CAPTURED`).
 
 The redirect URL may include transaction information such as `payment_id`, `result`, `tran_id`, `track_id`, `order_id`, `payment_type`, and `transaction_date`.
 
@@ -265,89 +264,37 @@ For request and response details, refer to the <Anchor target="_blank" href="htt
 
 ### What is the payment response, and how can I receive it?
 
-Payment response fields can be received through:
-
-- The `returnUrl` or `cancelUrl` redirect after the customer's payment attempt.
-- The asynchronous payment notification sent to the merchant's `notificationUrl` webhook.
-- The <Anchor target="_blank" href="https://developers.upayments.com/reference/checkpaymentstatus">Get Payment Status API</Anchor>, which retrieves the current status and details of a previously initiated transaction.
-
-Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/webhook">Webhook documentation</Anchor> for the notification fields and payload details.
+In three ways: the `returnUrl` / `cancelUrl` redirect (for the customer's screen), the signed [webhook](https://developers.upayments.com/reference/webhook) to your `notificationUrl`, and [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus). Only the webhook (after signature validation) and Get Payment Status confirm a payment. See [Payment Lifecycle](https://developers.upayments.com/reference/payment-lifecycle).
 
 ### Is there an endpoint to check whether a payment has been successfully captured?
 
-Yes. You must use the <Anchor target="_blank" href="https://developers.upayments.com/reference/checkpaymentstatus">Get Payment Status API</Anchor> as a Fallback mechanism to retrieve the latest transaction status. Merchants should also configure a webhook to receive asynchronous payment updates.
+Yes: [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) (`GET /get-payment-status/{track_id}`). Use it with a webhook, not instead of one.
 
 ### How can we get the payment ID, transaction ID, order ID, payment status, and transaction time?
 
-These details are available in the webhook payload and, where applicable, in the redirect URL query parameters. Merchants can also retrieve transaction details using the Get Payment Status API.
-
-Successful transactions normally redirect to the `returnUrl`. Unsuccessful, failed, or cancelled payment attempts redirect to the `cancelUrl`. The redirect should be used for the customer experience, while the merchant's backend should reconcile the final payment status using the webhook or status API.
+From the webhook, from the `returnUrl` / `cancelUrl` query string (where included), or from Get Payment Status. Field list: [Webhook](https://developers.upayments.com/reference/webhook).
 
 ### What is the recommended approach for implementing a payment inquiry?
 
-The recommended approach is to:
+Create the charge with `returnUrl`, `cancelUrl` and `notificationUrl`; redirect the customer to the payment link; update your order from the verified webhook; and call Get Payment Status when a webhook is missing or unclear, or to reconcile. Step by step: [Payment Lifecycle](https://developers.upayments.com/reference/payment-lifecycle).
 
-1. Initiate the payment request and provide the required `returnUrl`, `cancelUrl`, and `notificationUrl` values.
-2. Redirect the customer to the payment link returned by UPayments.
-3. Receive payment updates through the webhook.
-4. Use the Get Payment Status API when a webhook is missed, when a response is unclear, or when the merchant needs to reconcile a transaction.
-5. Update the merchant's internal order status based on the verified payment status.
+### How can I detect and handle successful, failed, or canceled payments?
 
-### How can I detect and handle successful, failed, or cancelled payments?
-
-Use the following three mechanisms together:
-
-1. **Redirect URLs (**`returnUrl`**&#x20;and&#x20;**`cancelUrl`**):** These return the customer to the merchant's website or application and provide immediate feedback for the checkout experience.
-2. **Webhook notifications (**`notificationUrl`**):** UPayments sends asynchronous server-to-server notifications containing payment status and transaction details. Webhooks are recommended for updating the merchant's backend because they do not depend on the customer's browser completing the redirect.
-3. **Get Payment Status API:** Merchants can query a transaction using its unique identifier to verify its current status. This is particularly useful for reconciliation or when a webhook notification may have been missed.
+Use the redirect for the customer's screen, the webhook to update your backend, and Get Payment Status to verify. Mark an order final only when `isTerminalStatus` is true. Every result and what to do: [Payment State Reference](https://developers.upayments.com/reference/payment-states).
 
 ### How should our system confirm whether an order is genuinely paid or expired?
 
-Merchants should implement server-to-server reconciliation instead of relying solely on the browser redirect.
+Reconcile on the server, never from the redirect: receive the webhook, call `GET /get-payment-status/{track_id}` when needed (the endpoint also supports the documented `session_id` and `invoice_id` lookups), and treat a status as final only when `isTerminalStatus` is true.
 
-1. Configure a `notificationUrl` to receive asynchronous payment webhooks.
-2. Use `GET /api/v1/get-payment-status/{track_id}` to retrieve and reconcile the transaction status when needed. The endpoint also supports the documented `session_id` and `invoice_id` lookup methods for their respective transaction flows.
-3. Inspect the `isTerminalStatus` field in the payment response.
-
-Treat a payment status as final only when `isTerminalStatus: true`.
-
-**Payment-link expiration**
-
-The default payment-link expiry is **30 minutes**. For a Non-Whitelabel charge, merchants can configure `paymentLinkExpiryInMinutes` with a positive integer value in minutes.
-
-When a payment link expires, UPayments sends a webhook notification to the merchant's `notificationUrl` with a terminal unsuccessful result, including:
-
-```json
-{
-  "isTerminalStatus": true,
-  "result": "NOT CAPTURED"
-}
-```
-
-**Whitelabel KNET exception:** The `paymentLinkExpiryInMinutes` parameter is not supported for Whitelabel KNET payments. The Whitelabel KNET payment session uses a 7-minute expiry.
-
-Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/addcharge">Charge API documentation</Anchor> for the current payment-link expiry rules.
+Payment links expire after **30 minutes** by default (`paymentLinkExpiryInMinutes`, non-whitelabel). Whitelabel KNET links always expire after 7 minutes. On expiry, UPayments sends a webhook with `result` `NOT CAPTURED` and `isTerminalStatus` true.
 
 ### Why does our endpoint receive multiple webhook notifications for the same transaction?
 
-Multiple notifications can occur because:
-
-- Intermediate statuses, such as `AUTHENTICATION_INITIATED`, may be sent before the final payment status.
-- Payment processing can involve asynchronous status updates.
-
-Merchants must implement idempotent webhook handling:
-
-- Identify transactions using `track_id` and/or `order_id`.
-- Check whether a notification or business operation has already been processed.
-- Do not repeat fulfilment, invoicing, or other business operations for a transaction that has already been completed.
-- Return HTTP 200 after successfully handling a notification, including a duplicate notification that has already been safely processed.
-- Do not allow an intermediate or outdated notification to overwrite a previously confirmed terminal payment status.
+An intermediate status (such as `AUTHENTICATION_INITIATED`) can be sent before the final one, and the same event can arrive twice. Store each event under `track_id` + `result` + `isTerminalStatus`, fulfill each order once, return HTTP 200 for duplicates, and never let an older or non-terminal notification overwrite a terminal result. Details: [Webhook](https://developers.upayments.com/reference/webhook).
 
 ### How should we verify the final payment status if a webhook is delayed or missed?
 
-Use the Get Payment Status API to retrieve the latest status from UPayments. Do not mark an order as paid based only on an intermediate status, and do not treat a browser redirect as the definitive payment record.
-
-The Get Payment Status endpoint is rate-limited to 800 requests per minute, the same as all UPayments APIs. Implement controlled retries with exponential backoff and avoid unnecessary polling.
+Call Get Payment Status. Webhooks are not retried, so run a reconciliation job for orders still waiting, with exponential backoff (800 requests per minute for all APIs). Don't mark an order paid from an intermediate status or a redirect.
 
 ***
 
@@ -390,7 +337,7 @@ The merchant must top up the UPayments account balance before the refund can be 
 
 Yes. Pass a `notifyUrl` in the refund request (single, multi-merchant or bulk refund) and UPayments sends refund webhooks to that URL. You can also use the Refund Status API to check the result at any time.
 
-The Multi-Merchant Refund flow has its own request options and notification behaviour. Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/multi-merchant-refund">Multi-Merchant Refund API documentation</Anchor> for the supported `notifyUrl` configuration.
+The Multi-Merchant Refund flow has its own request options and notification behavior. Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/multi-merchant-refund">Multi-Merchant Refund API documentation</Anchor> for the supported `notifyUrl` configuration.
 
 ### How do I check the final status of a refund?
 
@@ -440,25 +387,17 @@ No custom coding is required when using the supported official UPayments plugins
 
 ### What causes a 401 Unauthorized (`INVALID_SIGNATURE`) or Missing Signature Headers error?
 
-These errors are commonly caused by one or more of the following:
+All of these return `401` `INVALID_SIGNATURE`:
 
-1. The request is missing the `X-Timestamp` or `X-Signature` header.
-2. The timestamp is not a Unix epoch timestamp in seconds. Do not send an ISO 8601 date-time string instead. Use the current Unix timestamp in seconds (normally a 10-digit value).
-3. The HMAC signature was generated using the API Key instead of the Secret Key (HMAC).
-4. The signed API path or raw request body does not exactly match the request sent to UPayments.
-5. The timestamp is outside the allowed validity window.
+1. `X-Timestamp` or `X-Signature` is missing.
+2. The timestamp is not Unix time in seconds (10 digits), or it is more than 1 minute old.
+3. The signature was made with the API Key instead of the Secret Key (HMAC).
+4. The signed path or body doesn't match the request: sign `timestamp + METHOD + path after /api/v1/ + exact raw body` (empty body for `GET`).
 
-For outgoing API requests, generate a fresh signature for each request. The signature payload is constructed by concatenating:
+Fixes and examples: [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) and [Troubleshooting](https://developers.upayments.com/reference/troubleshooting).
 
-```text
-Unix timestamp + HTTP method + API path + raw request body
-```
+***
 
-Use the API path after `/api/v1/` (for example, `charge`) and do not include the API domain. The request body used for signing must exactly match the raw JSON body sent in the request, including whitespace and formatting. For GET requests, use an empty string for the request-body portion of the payload.
-
-The signature is generated using HMAC-SHA256 with the Secret Key (HMAC) and then Base64-encoded. Signatures are time-limited; the HMAC guide specifies a one-minute validity window.
-
-Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/hmac-authentication">HMAC Authentication documentation</Anchor> for the complete algorithm and implementation examples.
 
 ### What is UPayments' PCI-DSS compliance status, and how does it affect our PCI scope?
 
@@ -488,23 +427,17 @@ Security is a shared responsibility.
 
 ### How does HMAC verification work for incoming webhooks versus outgoing API requests?
 
-HMAC is used in both directions, but the payload construction differs according to the relevant UPayments documentation.
+Both use HMAC-SHA256 with the Secret Key (HMAC), Base64-encoded, with a 1-minute window. Only the signed string differs:
 
-**Outgoing API requests (Merchant → UPayments)**
+| Direction | String to sign |
+| :-------- | :------------- |
+| Your request to UPayments | `X-Timestamp` + HTTP method + path after `/api/v1/` + raw JSON body |
+| Webhook from UPayments | `X-Timestamp` + `POST` + full `notificationUrl` + raw body (`key=value` pairs, not JSON, not URL-encoded) |
 
-- Generate the HMAC-SHA256 signature using the Secret Key (HMAC).
-- Concatenate the Unix timestamp, HTTP method, API path (the path after `/api/v1/`), and exact raw request body.
-- Base64-encode the signature and send it in the `X-Signature` header together with `X-Timestamp` and the standard Bearer API Key.
-
-**Incoming webhooks (UPayments → Merchant)**
-
-- UPayments sends the `X-Signature` and `X-Timestamp` headers with the notification to the merchant's configured `notificationUrl`.
-- The merchant should reconstruct the webhook signature payload using the timestamp, HTTP method (`POST`), full webhook URL, and exact raw request body, as described in the webhook signature validation guide.
-- Generate the expected HMAC-SHA256 signature using the Secret Key (HMAC), Base64-encode it, and compare it securely with the received signature before processing the notification.
-
-Do not parse and re-serialize the webhook JSON before signature verification. Verify the exact raw request body received over HTTPS.
+Verify the webhook on the raw body before any parsing. Details: [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) and [Validating Incoming Webhook Signatures](https://developers.upayments.com/reference/validating-incoming-webhook-signatures).
 
 ***
+
 
 ## Performance and Processing
 
@@ -611,36 +544,13 @@ Once enabled, merchants can save eligible customer cards and initiate permitted 
 
 ### Does UPayments support temporary authorization holds and partial capture, for example for catch-weight grocery items or rentals?
 
-Yes. UPayments supports pre-authorization, capture, and void operations.
+Yes. Hold the amount with `POST /authorize`, then capture it (fully or partly) with `POST /authorize/{order_id}/capture`, or release it with `POST /authorize/{order_id}/void`.
 
-Merchants can initiate a pre-authorization using:
+* **Cards and wallets:** the amount is held, not charged. After a partial capture the rest is released.
+* **KNET:** the customer is charged the full amount at authorization; any amount you don't capture is refunded.
+* **Maximum hold:** 24 hours for KNET, 7 days for cards.
 
-```http
-POST /api/v1/authorize
-```
-
-For cards and digital wallets, the authorization temporarily reserves the amount on the customer's card without capturing it. For **KNET**, the customer is charged the full amount at authorization; any amount you don't capture is refunded. See <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#how-authorization-works">How Authorization Works</Anchor>.
-
-The maximum authorization validity period is:
-
-- **KNET:** Up to 24 hours.
-- **Credit Cards:** Up to 7 days.
-
-Once the final order amount is known, the merchant can capture the required amount using:
-
-```http
-POST /api/v1/authorize/{order_id}/capture
-```
-
-The merchant can use the Void API for an eligible authorization:
-
-```http
-POST /api/v1/authorize/{order_id}/void
-```
-
-For a supported partial-capture flow, the final amount is captured and the unused authorized balance is released or reversed according to the payment method, acquirer rules, and transaction state. Merchants should follow the documented Capture and Void sequence and should not assume that a separate void can be submitted after capture in every transaction state.
-
-Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/authorize">Authorize</Anchor>, <Anchor target="_blank" href="https://developers.upayments.com/reference/capture">Capture</Anchor>, and <Anchor target="_blank" href="https://developers.upayments.com/reference/void">Void</Anchor> API documentation for implementation details.
+Rules and examples: [Authorization](https://developers.upayments.com/reference/authorization).
 
 ### Which payment methods support foreign currencies such as USD, SAR, AED, and EUR?
 
@@ -673,7 +583,7 @@ Merchants requiring multi-currency processing must ensure the feature is enabled
 
 The latest UPayments WooCommerce plugin supports the WooCommerce Checkout Block (WooCommerce 8.3+) for standard product orders. See <Anchor target="_blank" href="https://developers.upayments.com/reference/woocommerce-core-block-checkout-support">Core Block Checkout Support</Anchor>. First update to the latest plugin version.
 
-Use the classic checkout shortcode instead if you sell subscriptions (Auto Deduction), if your checkout is heavily customised, or if UPayments still does not appear in the Checkout Block:
+Use the classic checkout shortcode instead if you sell subscriptions (Auto Deduction), if your checkout is heavily customized, or if UPayments still does not appear in the Checkout Block:
 
 1. Open the WordPress Admin Dashboard.
 2. Navigate to **Pages → Checkout → Edit**.

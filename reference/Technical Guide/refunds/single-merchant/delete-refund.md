@@ -14,7 +14,7 @@ next:
   description: ''
 ---
 
-## Required Headers
+### Required Headers
 
 Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
 
@@ -26,9 +26,9 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 | `Content-Type`  | `application/json`                             |
 | `Accept`        | `application/json`                             |
 
-> ❗️ Refunds can be deleted (cancelled) if they are 'initiated' and not "refunded".
+> ❗️ Refunds can be deleted (canceled) if they are 'initiated' and not "refunded".
 >
-> Once the refund request is refunded, it cannot be deleted (cancelled).
+> Once the refund request is refunded, it cannot be deleted (canceled).
 
 The request is a POST request with the following parameters:
 
@@ -37,7 +37,7 @@ The request is a POST request with the following parameters:
 | orderId         | string, mandatory | 255    | Pass order ID which is received in [Create Single Refund](https://developers.upayments.com/reference/refund) API.        |
 | refundOrderId   | string, mandatory | 255    | Pass refund order ID which is received in [Create Single Refund](https://developers.upayments.com/reference/refund) API. |
 
-# Request Model
+## Request Model
 
 ```json Single Delete Refund Request
 {
@@ -46,7 +46,7 @@ The request is a POST request with the following parameters:
 }
 ```
 
-# Response Model
+## Response Model
 
 ```json Single Delete Refund Response
 {

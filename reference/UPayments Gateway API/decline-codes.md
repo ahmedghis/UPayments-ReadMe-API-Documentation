@@ -427,7 +427,7 @@ next:
       </td>
 
       <td>
-        The customer’s bank (Card Issuer) does not recognise the credit card details. The customer should check the credit card information and try processing the transaction again.
+        The customer’s bank (Card Issuer) does not recognize the credit card details. The customer should check the credit card information and try processing the transaction again.
       </td>
     </tr>
 
@@ -445,7 +445,7 @@ next:
       </td>
 
       <td>
-        The customer’s bank (Card Issuer) does not recognise the transaction details. The customer should check the transaction information and try processing the transaction again. Usually due to an incorrect TID.
+        The customer’s bank (Card Issuer) does not recognize the transaction details. The customer should check the transaction information and try processing the transaction again. Usually due to an incorrect TID.
       </td>
     </tr>
 
@@ -1095,7 +1095,7 @@ next:
       </td>
 
       <td>
-        The customer’s bank is unable to be contacted to authorise the transaction. The customer should attempt to process this transaction again.
+        The customer’s bank is unable to be contacted to authorize the transaction. The customer should attempt to process this transaction again.
       </td>
     </tr>
 
@@ -1173,7 +1173,7 @@ next:
   </tbody>
 </Table>
 
-## **Error Handling**
+## Error Handling
 
 Common errors faced while creating a payment request or while initiating the transaction.
 
@@ -1183,11 +1183,11 @@ Common errors faced while creating a payment request or while initiating the tra
 | Not a valid API request                                           | The API Key is incorrect. Use test API Keys in [Sandbox ](https://developers.upayments.com/reference/test-environment-details)mode and Live keys (non-encrypted) in Production. Also ensure that the request is being sent to the latest API version |
 | Unauthorized access                                               | Pass the correct API Key (Bearer Token) provided for your Production environment or Sandbox environment                                                                                                                                              |
 | You are not white label user. To enable please contact to support | Contact your UPayments Account Manager to enable Whitelabeled API feature                                                                                                                                                                            |
-| Transaction not found                                             | Incorrrect `track_id `was passed while trying to fetch payment status                                                                                                                                                                                |
+| Transaction not found                                             | Incorrect `track_id `was passed while trying to fetch payment status                                                                                                                                                                                |
 
 <br />
 
-## **Payment Restrictions**
+## Payment Restrictions
 
 Due to regulatory and risk factors, UPayments imposes payment restrictions based on the cardholder's country and the issuing bank's location.
 

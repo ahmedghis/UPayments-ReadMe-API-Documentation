@@ -95,23 +95,7 @@ signature = base64.b64encode(
 ).decode()
 ```
 
-<Callout icon="📘" theme="info">
-  ### Test API Keys (Bearer Token)
-
-  * [Non-whitelabeled ](https://developers.upayments.com/reference/whitelabel-api)API: **NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL**
-
-  (or)
-
-  * [Whitelabeled](https://developers.upayments.com/reference/whitelabel-api) API: **Wty6udt79cf75fba327ff718jht5ns6gfgst7hsy6T**
-
-  Your API Key is either Non whitelabel or Whitelabel. Both features cannot be used simultaneously with the same API Key
-
-  ### Secret Key (HMAC)
-
-  For generating the HMAC Signature, use the Secret Key (HMAC)
-
-  **Secret Key:&#x20;**&#x73;k_test_01a0a4b450b4c4738b586d7f33134d44
-</Callout>
+> 📘 Sandbox API Keys and the sandbox Secret Key (HMAC) are listed on [Test Mode](https://developers.upayments.com/reference/test-environment-details).
 
 ## Important Notes for Developers
 
@@ -144,8 +128,7 @@ signature = base64.b64encode(
 
   In the UPayments Dashboard, open **Payment Gateway Details** in the side menu ([Payment Gateway Details](https://my.upayments.com/api-service/plans)). Your Secret Key (HMAC) is shown as **Secret Key (HMAC)** in the **Merchant API Detail** section.
 
-  ![](https://files.readme.io/c675f36e148278e3fab2f351eaa71c53b3602c09ff9273343ec5b8f45b345bee-image.png)
-</Callout>
+  </Callout>
 
 ## Testing with Postman
 

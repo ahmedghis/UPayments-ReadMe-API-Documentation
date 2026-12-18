@@ -672,7 +672,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        Sub-merchant IBAN Numbers. Defines which Sub-merchant Bank account to deposit the Order amount after commisions are deducted.
+        Sub-merchant IBAN Numbers. Defines which Sub-merchant Bank account to deposit the Order amount after commissions are deducted.
       </td>
     </tr>
 
@@ -692,7 +692,7 @@ The request is a POST request with the following parameters:
       <td>
         The return URL you like to have the successful payment, example:\\
 
-        ```
+        ```text
         https://upayments.com/en/?payment_id=100527020000000598&result=CAPTURED&post_date=0927
         &tran_id=527020000293353&ref=527020000040&track_id=019988a5066a999800a57eb83d309bafv2
         &auth=B54978&order_id=019988a5066a999800a57eb83d309bae&requested_order_id=202210101255255144669

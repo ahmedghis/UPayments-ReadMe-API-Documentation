@@ -11,7 +11,7 @@ next:
   description: ''
 ---
 
-## Required Headers
+### Required Headers
 
 Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
 
@@ -23,9 +23,9 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 | `Content-Type`  | `application/json`                             |
 | `Accept`        | `application/json`                             |
 
-### Refund Management
+#### Refund Management
 
-#### Funding & Balance
+##### Funding & Balance
 
 To successfully process a refund, your UPayments account must have a sufficient Balance.
 
@@ -41,7 +41,7 @@ Processing TimelinesOnce processed, funds are typically credited to the custome
 
 * Cards (MPGS/Cybersource): up to 14 days.
 
-#### Gateway Retention Limits
+##### Gateway Retention Limits
 
 Refunds can only be requested for transactions within the following historical windows:
 
@@ -51,9 +51,9 @@ Refunds can only be requested for transactions within the following historical w
 | MPGS               | No restriction   |
 | Cybersource (CYBS) | No restriction   |
 
-#### Cancellation Policy
+##### Cancellation Policy
 
-* **Eligible for Cancellation:** Refunds can only be deleted (cancelled) if the status is Initiated.
+* **Eligible for Cancellation:** Refunds can only be deleted (canceled) if the status is Initiated.
 * **Non-Cancellable:** Once the status changes to Refunded, the action is final and cannot be reversed.
 
 > 🚧 You can send more than one refund for the same payment only as partial refunds, and the total of all refunds can't be more than the original payment amount. Refund amounts in KWD accept up to 3 decimal places.
@@ -75,7 +75,7 @@ Refunds can only be requested for transactions within the following historical w
 | refundReason           | string, optional  | 255        | Pass the refund reason<br />**Note:** required only when requireApproval is `1`                                                        |
 | refundFromMainMerchant | boolean, optional | true/false | Pass this field only for multimerchant Refund if you want to refund from the main merchant also not only the sub merchants              |
 
-# Request Model
+## Request Model
 
 ```json Single Refund Request
 {
@@ -89,7 +89,7 @@ Refunds can only be requested for transactions within the following historical w
 }
 ```
 
-# Response Model
+## Response Model
 
 ```json Single Refund Response
 {
@@ -103,6 +103,6 @@ Refunds can only be requested for transactions within the following historical w
 }
 ```
 
-## Data flow diagram for refunds
+### Data flow diagram for refunds
 
-![](https://files.readme.io/d9894b3-image.png)
+![Diagram of the refund flow for normal and multi-merchant invoices](https://files.readme.io/d9894b3-image.png)

@@ -26,23 +26,7 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 | `Content-Type`  | `application/json`                             |
 | `Accept`        | `application/json`                             |
 
-<Callout icon="📘" theme="info">
-  ### Test API Keys (Bearer Token)
-
-  * [Non-whitelabeled ](https://developers.upayments.com/reference/whitelabel-api)API: **NWty8gdjt79cf756hdtyu6u8jht5ns6gfhgy8hdjL**
-
-  (or)
-
-  * [Whitelabeled](https://developers.upayments.com/reference/whitelabel-api) API: **Wty6udt79cf75fba327ff718jht5ns6gfgst7hsy6T**
-
-  Your API Key is either Non whitelabel or Whitelabel. Both features cannot be used simultaneously with the same API Key
-
-  ### Secret Key (HMAC)
-
-  For generating the HMAC Signature, use the Secret Key (HMAC) as explained <Anchor target="_blank" href="https://developers.upayments.com/reference/hmac-authentication">here </Anchor>
-
-  **Secret Key:&#x20;**&#x73;k_test_01a0a4b450b4c4738b586d7f33134d44
-</Callout>
+> 📘 Sandbox API Keys and the sandbox Secret Key (HMAC) are listed on [Test Mode](https://developers.upayments.com/reference/test-environment-details).
 
 ## Steps to Enable Multi-merchant API
 
@@ -233,7 +217,7 @@ The request is a POST request with the following parameters:
     "products": [
         {
             "name": "Logitech K380",
-            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar ",
+            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboard",
             "price": 10,
             "quantity": 1
         },
@@ -290,7 +274,7 @@ The request is a POST request with the following parameters:
     "products": [
         {
             "name": "Logitech K380",
-            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar ",
+            "description": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboard",
             "price": 10,
             "quantity": 1
         },
@@ -432,7 +416,7 @@ The request is a POST request with the following parameters:
 
 ## Explanation
 
-```json Example
+```json Example (fragment of the request body)
 "extraMerchantData": [
         {
             "amount": 100,

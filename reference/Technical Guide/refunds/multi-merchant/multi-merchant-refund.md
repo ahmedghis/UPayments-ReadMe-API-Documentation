@@ -11,7 +11,7 @@ next:
   description: ''
 ---
 
-## Required Headers
+### Required Headers
 
 Send these headers with every request. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication) for how to build `X-Signature`.
 
@@ -23,7 +23,7 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 | `Content-Type`  | `application/json`                             |
 | `Accept`        | `application/json`                             |
 
-## Multi-merchants can create refunds on behalf of a sub-merchant
+### Multi-merchants can create refunds on behalf of a sub-merchant
 
 * Multi-merchant refunds are made from the respective sub-merchant accounts (Sub-merchant IBAN will identify the sub-merchant account from which the refund must be made)
 * Multi-merchant refunds are possible only if there is sufficient 'Balance in Hand' in the sub-merchant's account
@@ -33,11 +33,11 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 
 <br />
 
-## Step 1:
+### Step 1:
 
 To process a multi-merchant refund, initiate a [single refund](https://developers.upayments.com/reference/refund) API call.
 
-### Request Model
+#### Request Model
 
 ```json Refund Request from sub merchants only
 {
@@ -65,7 +65,7 @@ To process a multi-merchant refund, initiate a [single refund](https://developer
 
 The response will return a `refundPayload `object containing the IBANs for each sub-merchant. To refund one or more sub-merchants, pass this same `refundPayload `object into your subsequent request and update the `totalPaid `values to reflect the desired refund amounts.
 
-### Response Model
+#### Response Model
 
 ```json Response of Refund Request from sub merchants only
 {
@@ -139,7 +139,7 @@ The response will return a `refundPayload `object containing the IBANs for each 
 }
 ```
 
-## Step 2:
+### Step 2:
 
 If `isMultivendorRefund` is true in the single refund response, call the Create Multi-merchant Refund API (`POST /create-multivendor-refund`) and pass the refund payload that was received in that response.
 
@@ -165,7 +165,7 @@ The request takes the following parameters:
 | reference                     | string, optional  | 255    | Your reference. Stored with the refund.                                                                                                                          |
 | notifyUrl                     | string, optional  | 250     | URL that receives the refund webhook                                                                                                                    |
 
-# Request Model
+## Request Model
 
 ```json Multi Merchant Refund Request from sub merchants only
 {
@@ -239,7 +239,7 @@ The request takes the following parameters:
 }
 ```
 
-# Response Model
+## Response Model
 
 ```json Multi Merchant Refund Response
 {
@@ -273,4 +273,4 @@ The request takes the following parameters:
 
 **Data flow diagram for Multi-merchant refunds**
 
-![](https://files.readme.io/015708e-image.png)
+![Diagram of the refund flow for normal and multi-merchant invoices](https://files.readme.io/015708e-image.png)

@@ -22,7 +22,7 @@ To use multi-currency support, simply pass the desired currency code via the `or
 
 UInterfaceV2 currently supports the following ISO currency codes:
 
-```json
+```text Supported currencies
 KWD, SAR, USD, BHD, EUR, OMR, QAR, AED, INR, GBP, JOD
 ```
 
@@ -60,7 +60,7 @@ Here’s a sample request to charge a customer in USD:
     "id": "202210101255255144669",
     "reference": "11111991",
     "description": "Purchase order received for Logitech K380 Keyboard",
-    "currency": "USD", // Pass your preferred currency here
+    "currency": "USD",
     "amount": 20
   },
   "language": "en",

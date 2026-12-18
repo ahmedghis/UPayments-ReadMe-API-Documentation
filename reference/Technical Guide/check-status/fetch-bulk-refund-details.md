@@ -41,7 +41,7 @@ Send these headers with every request. See [HMAC Authentication](https://develop
     "reference": "ORD_REF_892341",
     "perPage": 20,
     "page": 1
-  }'
+}
 ```
 
 ### Success Response Payload

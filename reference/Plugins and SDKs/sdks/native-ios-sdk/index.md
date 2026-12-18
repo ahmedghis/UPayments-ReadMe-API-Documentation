@@ -73,7 +73,7 @@ The native iOS integration follows a streamlined three-phase workflow:
 <Callout icon="far fa-triangle-exclamation" theme="warn">
   ### CRITICAL: Inspecting Payment Status & Order Fulfillment
 
-  **🚨 IMPORTANT SECURITY WARNING:** Receiving a completion callback in your mobile app does NOT automatically mean the payment was captured or paid.<br />The SDK returns a callback whenever the checkout interaction completes (including when a payment is declined or cancelled by the user). Merchants MUST inspect the transaction status field to confirm whether the status is CAPTURED versus DECLINED or CANCELED.
+  **🚨 IMPORTANT SECURITY WARNING:** Receiving a completion callback in your mobile app does NOT automatically mean the payment was captured or paid.<br />The SDK returns a callback whenever the checkout interaction completes (including when a payment is declined or canceled by the user). Merchants MUST inspect the transaction status field to confirm whether the status is CAPTURED versus DECLINED or CANCELED.
 </Callout>
 
 ## 🔒 Verification & Security Best Practices

@@ -25,7 +25,7 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 
 This API allows you to retrieve the Card details saved by customers. You can list the details according to the merchant's design in your browser.
 
-![](https://files.readme.io/db2820d71eddfa9a8e2fecfc9ccfa12bf858c0883d22d3043ea0fffc4e585eec-image.png)
+![UPayments payment page offering a saved card ending in 8726](https://files.readme.io/db2820d71eddfa9a8e2fecfc9ccfa12bf858c0883d22d3043ea0fffc4e585eec-image.png)
 
 ## Request Model
 
@@ -84,4 +84,4 @@ The request is a POST request with the following parameters:
 
 **Flow of Add Card and Retrieve card**
 
-![](https://files.readme.io/03c2ac8-image.png)
+![Diagram of the save card and retrieve cards flow between the merchant website, UInterface and the MPGS portal](https://files.readme.io/03c2ac8-image.png)

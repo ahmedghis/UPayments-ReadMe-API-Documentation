@@ -45,36 +45,11 @@ Your customers can pay the way they prefer—with confidence and ease.
 
 ## How It Works: The Payment Flow
 
-Integrating payment functionality is more than just capturing money—it's about ensuring trust, speed, and smooth operation. Here’s a simplified look at how transactions are processed:
+1. Your server calls [Make Charge](https://developers.upayments.com/reference/addcharge) and sends the customer to the payment link it returns.
+2. The customer pays; UPayments redirects them to your `returnUrl` (paid) or `cancelUrl` (any other result) and sends a signed [webhook](https://developers.upayments.com/reference/webhook) to your server.
+3. Your server confirms the result with [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) before fulfilling the order.
 
-#### 1. Initiation
-
-* Your customer starts the payment journey and selects a payment method.
-* You call the [Add Charge](https://developers.upayments.com/reference/addcharge) endpoint to create a payment request.
-
-#### 2. Processing
-
-**a. Encryption & Transmission**\
-Payment details are securely encrypted and transmitted to our gateway for processing.
-
-**b. Authorization Flow**  
-
-* The acquiring bank routes the request through the card network.
-* The issuing bank verifies the account and either approves or declines the transaction.
-* This response flows back through the network to you.
-
-#### 3. Transaction Response
-
-* If the transaction is successful, your customer is redirected to the `returnUrl` you provided.
-* If the transaction fails, is canceled, or remains pending, the customer is redirected to your `cancelUrl`.
-
-<Callout icon="💡" theme="default">
-  ### **Tip:** For the most reliable updates, implement a [Webhook](https://developers.upayments.com/reference/webhook) to receive real-time server-to-server payment status notifications.
-</Callout>
-
-#### 4. Verifying Status
-
-In case of network issues or redirect failures, use the [Check Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) endpoint to verify the outcome at any time.
+The full flow, with diagrams and which signal to trust: [Payment Lifecycle](https://developers.upayments.com/reference/payment-lifecycle).
 
 ***
 

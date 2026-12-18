@@ -27,6 +27,14 @@ The Non-Whitelabel Charge API enables merchants to accept online payments throug
 
 Using this API, you can generate payment links, define order and customer details, configure return and cancel URLs, and let UPayments handle the rest — including payment processing, UI updates, and support for available payment methods. The Non-Whitelabel API is ideal for businesses that want a quick, low-maintenance integration with a reliable, ready-made checkout experience.
 
+## Good to know
+
+* The hosted page shows every payment method enabled for your account. Manage them in the UPayments Dashboard; see [Payment Methods Toggle](https://developers.upayments.com/reference/payment-methods).
+* No `paymentGateway` is needed in the request.
+* The `track_id` is created **only when the customer selects a payment method** on the hosted page. You receive it in the [webhook](https://developers.upayments.com/reference/webhook) and in the `returnUrl` / `cancelUrl` query string.
+* If the payment is interrupted (for example the browser is closed), you still receive a webhook with the result.
+* One API Key is either whitelabel or non-whitelabel. For your own checkout, see [Whitelabel](https://developers.upayments.com/reference/whitelabel).
+
 ## Non-Whitelabel Request Model
 
 ```json Charge request

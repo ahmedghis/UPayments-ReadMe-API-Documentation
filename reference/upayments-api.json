@@ -2224,7 +2224,7 @@
                             "result": {
                               "type": "string",
                               "example": "CAPTURED",
-                              "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, Partially Captured, REFUND and Partially Refunded. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
+                              "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, Partially Captured, REFUND, Partially Refunded and REFUND CANCELLED. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
                             },
                             "payment_type": {
                               "type": "string",
@@ -3990,7 +3990,7 @@
                   },
                   "result": {
                     "type": "string",
-                    "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, Partially Captured, REFUND and Partially Refunded. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
+                    "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, Partially Captured, REFUND, Partially Refunded and REFUND CANCELLED. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
                   },
                   "track_id": {
                     "type": "string",

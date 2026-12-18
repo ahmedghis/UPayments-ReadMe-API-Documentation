@@ -92,11 +92,11 @@ The query string can include `payment_id`, `result`, `tran_id`, `track_id`, `ord
 
 UPayments sends a `POST` to your `notificationUrl` when a payment succeeds, fails or errors. Your handler must:
 
-1. Read the raw body (URL-encoded `key=value` pairs, not JSON) before any parser runs.
-2. Validate `X-Signature` ([how](https://developers.upayments.com/reference/validating-incoming-webhook-signatures)) and reject the request if it does not match.
-3. Skip a `track_id` + `order_id` you have already processed.
+1. Read the raw body (`key=value` pairs, not URL-encoded, not JSON) before any parser runs.
+2. Reject it if `X-Timestamp` is more than 1 minute old, then validate `X-Signature` ([how](https://developers.upayments.com/reference/validating-incoming-webhook-signatures)) and reject the request if it does not match.
+3. Store the event once under the key `track_id` + `result` + `isTerminalStatus`, and skip one you already have. (`track_id` alone is not enough: the intermediate and final results share it.)
 4. Never let a non-terminal or older notification overwrite a terminal result you already stored.
-5. Return HTTP 200, including for duplicates.
+5. Return HTTP 200, including for duplicates, well within the 25-second timeout.
 
 The same payment can be notified more than once (for example an intermediate status before the final one). A failed delivery is **not retried**, so step 6 is your safety net.
 
@@ -188,7 +188,7 @@ sequenceDiagram
 | Webhook says `CAPTURED` but redirect went to `cancelUrl` | Signals disagree | Call Get Payment Status and use its terminal result. |
 | Result empty, `PENDING`, `AUTHENTICATION_INITIATED`, or a failure that is not terminal | Payment still in progress | Don't fail the order; check again (KNET up to 13 minutes) until it is captured or expires. |
 | `CAPTURED` after you closed the order | Late capture | Refund it with `requireApproval: 0`. |
-| Same webhook received twice | Duplicate or intermediate notification | Skip it by `track_id` + `order_id`; return HTTP 200. |
+| Same webhook received twice | Duplicate or intermediate notification | Skip it by its event key (`track_id` + `result` + `isTerminalStatus`); return HTTP 200. |
 | `POST /charge` timed out | Unknown whether a payment was created | Don't resend automatically; create a new payment when the customer retries. |
 | KNET link opened twice | `duplicate merchant track ID` | Create a new charge for each attempt. |
 | HTTP 429 | Over 800 requests per minute | Back off exponentially. |

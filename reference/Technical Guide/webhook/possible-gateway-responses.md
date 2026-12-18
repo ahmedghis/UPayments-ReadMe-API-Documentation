@@ -10,6 +10,8 @@ hidden: false
 metadata:
   robots: index
 ---
+> 📘 For how each result can change and what to do in each state, see [Payment State Reference](https://developers.upayments.com/reference/payment-states).
+
 This guide provides a comprehensive overview of the transaction statuses and response codes you may encounter when integrating with the UPayments Gateway. These responses are categorized by payment method (KNET vs. Credit Card) and include technical reasons for each state.
 
 ### **Transaction Status Overview**

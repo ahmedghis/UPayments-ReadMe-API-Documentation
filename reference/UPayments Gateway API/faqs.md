@@ -531,7 +531,7 @@ Requests time out after **25 seconds**. If a charge times out, check its result 
 
 ### How many decimal places can amounts have?
 
-KWD amounts accept up to **3 decimal places**, e.g. `2.500`.
+KWD amounts accept up to **3 decimal places**, e.g. `2.500`. A charge amount must be greater than **0.050 KWD**.
 
 ### What happens if I send the same request twice?
 

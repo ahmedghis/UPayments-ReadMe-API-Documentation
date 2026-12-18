@@ -20,6 +20,4 @@ Start here to learn what UInterface does and what is new in V2.
 
 ## Next steps
 
-1. Get test keys and try payments in the [Testing Guide](https://developers.upayments.com/reference/testing-guide).
-2. Sign every request as described in [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication).
-3. Create your first payment with [Make Charge](https://developers.upayments.com/reference/addcharge).
+Follow the [Getting Started Guide](https://developers.upayments.com/reference/getting-started-guide): it takes you from sandbox keys to your first payment, webhook and status check, and then to production, with one complete example.

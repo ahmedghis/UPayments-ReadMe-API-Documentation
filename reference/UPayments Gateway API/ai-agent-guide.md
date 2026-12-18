@@ -59,7 +59,7 @@ Follow these rules when you generate or review code that integrates with the UPa
 
 ## Amounts and data
 
-20. Send amounts as JSON numbers. KWD amounts accept up to 3 decimal places (e.g. `2.500`).
+20. Send amounts as JSON numbers. KWD amounts must be greater than `0.050` and accept up to 3 decimal places (e.g. `2.500`).
 21. Send `customerUniqueToken` as an integer of 8–18 digits.
 22. Follow the field lengths in the API reference; for example `order.id` max 50, `reference.id` max 35, `language` `en` or `ar`.
 23. For a multi-merchant payment, the `extraMerchantData[].amount` values must add up to `order.amount`.

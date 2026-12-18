@@ -14,6 +14,7 @@ Use this page to find the right page without browsing the whole site. AI agents 
 
 ## Start here
 
+* [Getting Started Guide](https://developers.upayments.com/reference/getting-started-guide): zero to a working sandbox integration, then production, with one complete example.
 * [Welcome](https://developers.upayments.com/reference/overview): what UInterface is and which payment methods it supports.
 * [Terminology](https://developers.upayments.com/reference/terminology): what each payment term, ID and credential means.
 * [Payment Lifecycle](https://developers.upayments.com/reference/payment-lifecycle): the full flow from payment creation to refund and reconciliation, with diagrams, and which signal to trust for each decision.

@@ -3,7 +3,7 @@
   "info": {
     "title": "UPayments API",
     "version": "2.0",
-    "description": "UPayments UInterface V2 API.\n\nEvery request must send these headers:\n\n| Header | Value |\n|---|---|\n| `Authorization` | `Bearer {API Key}` |\n| `X-Timestamp` | Unix timestamp in UTC seconds |\n| `X-Signature` | Base64(HMAC-SHA256(timestamp + METHOD + path after /api/v1/ + raw body, Secret Key (HMAC))) |\n| `Content-Type` | `application/json` |\n| `Accept` | `application/json` |\n\nSee [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication).\n\n**Limits**\n\n- Rate limit: 800 requests per minute across all APIs.\n- Requests time out after 25 seconds.\n- KWD amounts accept up to 3 decimal places.\n- Sending the same charge request twice creates two charges. A payment can be refunded more than once only with partial refunds, and the total refunded can't be more than the original amount."
+    "description": "UPayments UInterface V2 API.\n\nEvery request must send these headers:\n\n| Header | Value |\n|---|---|\n| `Authorization` | `Bearer {API Key}` |\n| `X-Timestamp` | Unix timestamp in UTC seconds |\n| `X-Signature` | Base64(HMAC-SHA256(timestamp + METHOD + path after /api/v1/ + raw body, Secret Key (HMAC))) |\n| `Content-Type` | `application/json` |\n| `Accept` | `application/json` |\n\nSee [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication).\n\n**Limits**\n\n- Rate limit: 800 requests per minute across all APIs.\n- Requests time out after 25 seconds.\n- KWD amounts must be greater than 0.050 and accept up to 3 decimal places.\n- Sending the same charge request twice creates two charges. A payment can be refunded more than once only with partial refunds, and the total refunded can't be more than the original amount."
   },
   "servers": [
     {
@@ -314,7 +314,7 @@
           },
           "amount": {
             "type": "number",
-            "description": "The amount to charge. KWD amounts accept up to 3 decimal places, e.g. 2.500."
+            "description": "The amount to charge. KWD amounts must be greater than 0.050 and accept up to 3 decimal places, e.g. 2.500."
           }
         }
       },

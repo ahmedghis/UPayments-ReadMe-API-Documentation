@@ -22,4 +22,4 @@ Moving forward, this page will be regularly updated with detailed information ab
 **Stay Tuned!**\
 We encourage you to check back frequently for the latest updates. We're constantly working to make our API even better, and this Changelog will be your primary source for all the developments.
 
-Thank you for being a part of our journey!
+Thank you for being a part of our journey!&#x20;

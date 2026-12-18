@@ -26,7 +26,7 @@ UPayments gives you five signals about a payment. They are not equally reliable.
 
 **Rule:** change an order to *paid* only from a signed webhook or a Get Payment Status response that shows `result` = `CAPTURED` and a terminal status. If the two ever disagree, call Get Payment Status again and use its latest answer.
 
-The **Auto Deduct** API is the exception: it charges a saved card with no checkout page, no redirect and no `notificationUrl`, and returns the result in its own response (`data.transaction.result`).
+The **Auto Deduct** API has no checkout page and no redirect: it charges a saved card, returns the result in its own response (`data.transaction.result`) and also sends the same payment webhook.
 
 ## The full flow
 
@@ -77,7 +77,7 @@ Send the customer to `data.link`.
 
 ## 3. Customer payment interaction
 
-The customer pays on the payment page. Depending on the method, this can include 3D Secure, a KNET PIN or a wallet approval. While this happens, the result can be empty (`NULL` / `Processing`), `PENDING` or an intermediate value such as `AUTHENTICATION_INITIATED`. None of these is a failure.
+The customer pays on the payment page. Depending on the method, this can include 3D Secure, a KNET PIN or a wallet approval. While this happens, the result can be empty (`NULL` / `Processing`), `PENDING`, `AUTHENTICATION_INITIATED`, or even `FAILED`, `CANCELED` or `ERROR`. None of these is final: until the payment is captured or the link expires, it can still change (except for whitelabel KNET, where every KNET result is final).
 
 ## 4. Return URL handling
 
@@ -108,7 +108,7 @@ Call [Get Payment Status](https://developers.upayments.com/reference/checkpaymen
 * when the webhook has not arrived;
 * when the webhook and the redirect disagree.
 
-Act only when `isTerminalStatus` is `true`. If it is `false`, wait and check again later; KNET results can take up to 13 minutes to be finalized. Respect the 800 requests per minute limit and use exponential backoff.
+Act only when `isTerminalStatus` is `true`. It is true only when the payment is captured, refunded or expired, and for every KNET result of a whitelabel KNET payment. If it is `false`, wait and check again later; KNET results can take up to 13 minutes to be finalized. Respect the 800 requests per minute limit and use exponential backoff.
 
 ```mermaid
 sequenceDiagram
@@ -130,7 +130,7 @@ sequenceDiagram
 
 A payment's `result` changes as it is processed. Only the changes documented for the API are listed in [Payment State Reference](https://developers.upayments.com/reference/payment-states). Two rules apply to every payment:
 
-* Treat a result as final only when `isTerminalStatus` is terminal.
+* Treat a result as final only when `isTerminalStatus` is `1` / `true`: captured, refunded or expired payments, and every result of a whitelabel KNET payment.
 * Never move an order back from a terminal state because of a later non-terminal notification.
 
 ## 8. Order confirmation
@@ -142,7 +142,10 @@ Map the verified payment result to your own order status. A simple mapping:
 | No terminal result yet | Awaiting payment | Wait for the webhook; check Get Payment Status later. Don't fulfil. |
 | `CAPTURED`, terminal | Paid | Fulfil the order once. |
 | `AUTHORIZED` / `APPROVED` (Authorization flow) | Payment held | Capture or void before the authorization expires. |
-| `NOT CAPTURED`, `CANCELED`, `FAILED`, `ERROR`, terminal | Payment failed | Release stock; let the customer start a new payment. |
+| `FAILED`, `CANCELED`, `ERROR` or `NOT CAPTURED`, **not** terminal | Awaiting payment | Don't fail the order yet; the customer can still pay until the link expires. |
+| `NOT CAPTURED` terminal (link expired), or any terminal failure of a whitelabel KNET payment | Payment failed | Release stock; let the customer start a new payment. |
+| `Partially Captured` (Authorization flow) | Partly paid | Fulfil for the captured amount. |
+| `REFUND` / `Partially Refunded` | Refunded / partly refunded | Update the order after your refund request. |
 | `CAPTURED` for an order you already closed | Late payment | Refund it (step 9) or reopen the order. |
 
 ## 9. Refund processing
@@ -183,11 +186,11 @@ sequenceDiagram
 | Redirect arrived, no webhook | Webhook delivery failed (not retried) | Call Get Payment Status with the `track_id` from the redirect. |
 | Webhook arrived, no redirect | Customer closed the browser | Nothing extra; the webhook is enough once verified. |
 | Webhook says `CAPTURED` but redirect went to `cancelUrl` | Signals disagree | Call Get Payment Status and use its terminal result. |
-| Result empty, `PENDING` or intermediate | Payment still processing | Don't fail the order; check again (KNET up to 13 minutes). |
+| Result empty, `PENDING`, `AUTHENTICATION_INITIATED`, or a failure that is not terminal | Payment still in progress | Don't fail the order; check again (KNET up to 13 minutes) until it is captured or expires. |
 | `CAPTURED` after you closed the order | Late capture | Refund it with `requireApproval: 0`. |
 | Same webhook received twice | Duplicate or intermediate notification | Skip it by `track_id` + `order_id`; return HTTP 200. |
 | `POST /charge` timed out | Unknown whether a payment was created | Don't resend automatically; create a new payment when the customer retries. |
 | KNET link opened twice | `duplicate merchant track ID` | Create a new charge for each attempt. |
 | HTTP 429 | Over 800 requests per minute | Back off exponentially. |
 | Refund rejected for balance | Insufficient balance | Top up, then retry after checking the refund status. |
-| Authorization not captured in time | Authorization expired | Funds are released or refunded automatically; create a new payment if you still need one. |
+| Authorization not captured in time | Authorization expired (`VOIDED`) | Funds are released or refunded automatically; create a new payment if you still need one. |

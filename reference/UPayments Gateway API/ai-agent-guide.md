@@ -38,7 +38,7 @@ Follow these rules when you generate or review code that integrates with the UPa
 
 6. **A redirect is not confirmation.** Never mark an order as paid because the customer reached `returnUrl`. The redirect can be skipped, repeated or edited by the customer.
 7. **Confirm on the server.** Treat a payment as paid only when a signed webhook or [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) (`GET /get-payment-status/{track_id}`) shows `result` = `CAPTURED`.
-8. **Act only on terminal results.** A result is final only when `isTerminalStatus` is `1` (webhook) or `true` (Get Payment Status). Do not treat `PENDING`, an empty result or an intermediate result such as `AUTHENTICATION_INITIATED` as a failure; KNET results can take up to 13 minutes to be finalized.
+8. **Act only on terminal results.** A result is final only when `isTerminalStatus` is `1` (webhook) or `true` (Get Payment Status). That happens only for captured, refunded and expired payments, and for every KNET result of a whitelabel KNET payment; `FAILED`, `CANCELED` and `ERROR` on other payments can still change. Do not treat `PENDING`, an empty result or an intermediate result such as `AUTHENTICATION_INITIATED` as a failure; KNET results can take up to 13 minutes to be finalized.
 9. **Reconcile missing webhooks.** UPayments does not resend a webhook that fails. If you have no terminal result, call Get Payment Status with the `track_id`.
 10. **Late captures.** If a `CAPTURED` result arrives for an order you already closed, refund it with [Create Refund](https://developers.upayments.com/reference/refund) instead of ignoring it.
 

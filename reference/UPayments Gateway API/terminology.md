@@ -37,7 +37,7 @@ Payment **result** values (`CAPTURED`, `NOT CAPTURED`, `FAILED`, and so on) are 
 | :--- | :------ |
 | **Webhook** | A server-to-server `POST` that UPayments sends to your `notificationUrl` (payments) or `notifyUrl` (refunds). It is signed with `X-Signature`. |
 | **Redirect** | The customer's browser is sent to `returnUrl` (successful payment) or `cancelUrl` (any other result). A redirect is not proof of payment. |
-| **Terminal status** | A result that will not change any more: `isTerminalStatus` is `1` / `true`. |
+| **Terminal status** | A result that will not change any more: `isTerminalStatus` is `1` / `true`. Only captured, refunded and expired payments are terminal, plus every KNET result of a whitelabel KNET payment. |
 
 ## IDs
 

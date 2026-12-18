@@ -95,7 +95,7 @@ Sandbox base URL: `https://sandboxapi.upayments.com/api/v1`. Production base URL
 
 ## Webhooks
 
-* [Webhook](https://developers.upayments.com/reference/webhook): when webhooks are sent, the body format (URL-encoded, not JSON), the fields, and `isTerminalStatus`.
+* [Webhook](https://developers.upayments.com/reference/webhook): when webhooks are sent, the body format (`key=value` pairs, not URL-encoded, not JSON), the fields, and `isTerminalStatus`.
 * [Validating Incoming Webhook Signatures](https://developers.upayments.com/reference/validating-incoming-webhook-signatures): signature check.
 * [Possible Gateway Responses](https://developers.upayments.com/reference/possible-gateway-responses): every `result` value and what it means.
 

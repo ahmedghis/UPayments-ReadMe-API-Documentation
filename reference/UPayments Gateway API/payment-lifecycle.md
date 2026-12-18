@@ -92,11 +92,11 @@ The query string can include `payment_id`, `result`, `tran_id`, `track_id`, `ord
 
 UPayments sends a `POST` to your `notificationUrl` when a payment succeeds, fails or errors. Your handler must:
 
-1. Read the raw body (URL-encoded `key=value` pairs, not JSON) before any parser runs.
-2. Validate `X-Signature` ([how](https://developers.upayments.com/reference/validating-incoming-webhook-signatures)) and reject the request if it does not match.
+1. Read the raw body (`key=value` pairs, not URL-encoded, not JSON) before any parser runs.
+2. Reject it if `X-Timestamp` is more than 1 minute old, then validate `X-Signature` ([how](https://developers.upayments.com/reference/validating-incoming-webhook-signatures)) and reject the request if it does not match.
 3. Store the event once under the key `track_id` + `result` + `isTerminalStatus`, and skip one you already have. (`track_id` alone is not enough: the intermediate and final results share it.)
 4. Never let a non-terminal or older notification overwrite a terminal result you already stored.
-5. Return HTTP 200, including for duplicates.
+5. Return HTTP 200, including for duplicates, well within the 25-second timeout.
 
 The same payment can be notified more than once (for example an intermediate status before the final one). A failed delivery is **not retried**, so step 6 is your safety net.
 

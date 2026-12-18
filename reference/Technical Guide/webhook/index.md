@@ -12,8 +12,8 @@ next:
 ---
 UPayments sends a webhook (a server-to-server `POST`) to your server when a payment's result changes. This page covers everything you need to receive it safely. The short version:
 
-1. Read the **raw** body, verify `X-Signature`, and reject anything that doesn't match.
-2. Store the event once, keyed on `track_id` + `result` + `isTerminalStatus`, and return **HTTP 200** quickly.
+1. Read the **raw** body, check that `X-Timestamp` is less than 1 minute old, verify `X-Signature`, and reject anything that doesn't match.
+2. Store the event once, keyed on `track_id` + `result` + `isTerminalStatus`, and return **HTTP 200** well within 25 seconds.
 3. Update your order in a separate step, only from a **terminal** result, and never move it backwards.
 4. UPayments does **not** retry, so reconcile with [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus).
 
@@ -23,7 +23,7 @@ UPayments webhooks have no separate event-type field. What happened is in `resul
 
 | Event | Sent to | When | Payload |
 | :---- | :------ | :--- | :------ |
-| **Payment notification** | The `notificationUrl` in your [Make Charge](https://developers.upayments.com/reference/addcharge) or [Authorize](https://developers.upayments.com/reference/authorize) request | A payment succeeds, fails or errors; an intermediate status (for example `AUTHENTICATION_INITIATED`) before the final one; the payment link expires (`NOT CAPTURED`, terminal). Auto Deduct payments send the same webhook. | Documented below. |
+| **Payment notification** | The `notificationUrl` in your [Make Charge](https://developers.upayments.com/reference/addcharge) or [Authorize](https://developers.upayments.com/reference/authorize) request | A payment succeeds, fails or errors; an intermediate status (for example `AUTHENTICATION_INITIATED`) before the final one; the payment link expires (`NOT CAPTURED`, terminal). [Capture](https://developers.upayments.com/reference/capture) and [Void](https://developers.upayments.com/reference/void) also send it, and so do Auto Deduct payments. | Documented below. |
 | **Refund notification** | The `notifyUrl` in your refund request (single, multi-merchant or bulk) | A refund is processed. | Not documented yet. Confirm the result with [Get Single Refund Status](https://developers.upayments.com/reference/checkrefund) or [Get Multi-merchant Refund Status](https://developers.upayments.com/reference/checkrefundstatus). |
 
 Every `result` value and how it can change is listed in [Payment State Reference](https://developers.upayments.com/reference/payment-states).
@@ -34,7 +34,8 @@ Every `result` value and how it can change is listed in [Payment State Reference
 | :--- | :---- |
 | Method | `POST` |
 | URL | Your `notificationUrl`, exactly as you sent it |
-| Body | A URL-encoded string of `key=value` pairs joined with `&`. **Not JSON.** |
+| Body | `key=value` pairs joined with `&`. Values are **not URL-encoded** (spaces and JSON appear as-is). **Not JSON.** |
+| Sent from | `upayments.com` subdomains. No fixed IP list is published, so rely on the signature, not on the source address. |
 | `X-Timestamp` header | Unix time in UTC seconds, used in the signature |
 | `X-Signature` header | Base64-encoded HMAC-SHA256 signature of the request |
 
@@ -70,7 +71,9 @@ The same body, parsed:
 
 ### Fields
 
-All values arrive as strings. Empty values are sent as `key=` (for example `post_date=`).
+All values arrive as plain strings and are **not URL-encoded**. Empty values are sent as `key=` (for example `post_date=`).
+
+**Parsing the body.** Because values aren't URL-encoded, don't use a standard form parser (`URLSearchParams`, `parse_qsl`, `parse_str`, `url.ParseQuery`, `decode_www_form`): it would turn a `+` into a space and decode `%` sequences. Split the body on `&`, then split each pair on the **first** `=` only, and keep the value exactly as received. The handler examples below do this. Avoid `&` in `customerExtraData`, because it is returned unencoded in `trn_udf`.
 
 | Field | Meaning |
 | :---- | :------ |
@@ -113,6 +116,7 @@ Base64( HMAC-SHA256( key = Secret Key (HMAC), message = string to sign ) )
 
 * **Rebuilding the URL from the request.** Behind a load balancer or proxy, the scheme, host or port your server sees can differ from the URL UPayments called. Use the exact `notificationUrl` you sent (including any query string), stored in configuration.
 * **Parsing the body first.** Frameworks that parse form bodies (`express.urlencoded()`, `$_POST`, `request.form`) can change the text. Read the raw body first.
+* **URL-decoding the values.** They aren't encoded; decoding changes `+` and `%` characters.
 * **Using the API Key.** Sign with the Secret Key (HMAC), not the API Key.
 * **Plain string comparison.** Use `timingSafeEqual`, `hmac.compare_digest`, `hash_equals`, `MessageDigest.isEqual`, `hmac.Equal` or `secure_compare`.
 
@@ -120,19 +124,20 @@ More detail and verification-only functions: [Validating Incoming Webhook Signat
 
 ## Timestamp validation
 
-`X-Timestamp` is part of the signed string, so it can't be changed without breaking the signature. UPayments does not document a maximum age for webhooks. If you add your own age check:
+`X-Timestamp` is the time UPayments signed the webhook, and it is part of the signed string, so it can't be changed without breaking the signature. **A webhook signature is valid for 1 minute.**
 
-* allow several minutes for clock differences between UPayments and your server;
-* log every rejected webhook, because UPayments does not resend it. Recover the result with Get Payment Status.
+* Reject a webhook whose `X-Timestamp` is more than 60 seconds away from your server's time, and return `401`.
+* Keep your server clock synchronized (NTP); a drifting clock rejects genuine webhooks.
+* Log every rejection. UPayments does not resend the webhook, so recover the result with Get Payment Status.
 
 ## Replay protection
 
 A valid webhook could be captured and sent to you again. Combine these protections:
 
-1. **Signature.** A replayed request can only repeat a genuine webhook; it can't change any field.
+1. **Signature.** A replayed request can only repeat a genuine webhook; it can't change any field or its timestamp.
 2. **Event key.** Store each event under a unique key `track_id` + `result` + `isTerminalStatus`. A replayed or duplicate event hits the same key and is ignored.
 3. **Terminal guard.** Once an order has a terminal result, ignore any later non-terminal or older event for it.
-4. **Optional age check**, as described above.
+4. **1-minute window.** A webhook older than 60 seconds is rejected, which stops replays after that window.
 
 ## Retries
 
@@ -156,18 +161,20 @@ Don't rely on webhooks arriving in order. Design your handler so that:
 ## Response requirements
 
 * Return **HTTP 200** once the event is stored, including for a duplicate you already processed.
-* Return **401** for an invalid or missing signature.
-* Keep the response fast: store the event and return. Do slow work (database updates, emails, calls to UPayments) in a background job.
+* Return **401** for an invalid or missing signature, or an expired `X-Timestamp`.
+* Respond well within **25 seconds**: store the event and return. Do slow work (database updates, emails, calls to UPayments) in a background job.
 
 ## Timeout expectations
 
-UPayments does not document how long it waits for your response. Respond within a few seconds by storing the event and processing it afterwards. Because there are no retries, a slow endpoint can lose the notification; your reconciliation job will then pick the result up from Get Payment Status.
+UPayments waits **25 seconds** for your response, then times out. Aim to respond within a few seconds by storing the event and processing it afterwards. A timed-out notification is not resent; your reconciliation job will pick the result up from Get Payment Status.
 
 ## Failure scenarios
 
 | Scenario | What you see | What to do |
 | :------- | :----------- | :--------- |
 | Your endpoint is down or returns an error | No webhook arrives; it is not resent | Reconcile with Get Payment Status (scheduled job). |
+| Your endpoint takes more than 25 seconds | UPayments times out; the webhook is not resent | Respond before processing; reconcile with Get Payment Status. |
+| `X-Timestamp` older than 1 minute | Your age check fails | Return `401`. Check your server clock (NTP), then get the result from Get Payment Status. |
 | Signature doesn't match | Your check fails | Return `401`. Check that you use the exact `notificationUrl`, the raw body and the Secret Key (HMAC). Get the real result from Get Payment Status. |
 | Same event received twice | Same event key | Return `200` and do nothing. |
 | Intermediate then final result | Two events, same `track_id` | Store both; only the terminal one changes the order. |
@@ -177,13 +184,14 @@ UPayments does not document how long it waits for your response. Respond within 
 | `CAPTURED` for an order you already cancelled | Late capture | Refund with `requireApproval: 0`. |
 | Your processing fails after you returned 200 | Event stored, order not updated | Retry the background job from the stored event; it is idempotent. |
 | Body parsed before verification | Signature always fails | Read the raw body before any form parser. |
+| Values decoded with a form parser | `+` turns into a space, `%` sequences change | Split on `&` and the first `=` without decoding. |
 
 ## Secure processing architecture
 
 ```mermaid
 flowchart LR
     U[UPayments] -- "POST notificationUrl<br/>X-Timestamp, X-Signature" --> R[Webhook endpoint]
-    R --> V{"Signature valid?"}
+    R --> V{"Timestamp < 1 min<br/>and signature valid?"}
     V -- No --> X[401, log]
     V -- Yes --> S[("Event store<br/>unique key: track_id + result + isTerminalStatus")]
     S --> A[200 OK]
@@ -227,7 +235,7 @@ Returning 200 only means you received the event. It does **not** mean the paymen
 
 ## Handler examples
 
-Each example verifies the signature on the raw body, stores the event once, and returns 200. Each one was tested with the example body above: a correctly signed request returns 200 (also when repeated), and a changed body, a wrong signature or missing headers return 401.
+Each example checks the 1-minute timestamp window, verifies the signature on the raw body, parses the body without URL-decoding, stores the event once, and returns 200. Each one was tested with the example body above: a correctly signed request returns 200 (also when repeated), and a changed body, a wrong signature, missing headers or a timestamp older than 1 minute return 401.
 
 Set two environment variables: `UPAYMENTS_SECRET_KEY` (your Secret Key (HMAC)) and `UPAYMENTS_NOTIFICATION_URL` (the exact `notificationUrl` you send in your requests).
 
@@ -239,13 +247,28 @@ const crypto = require('crypto');
 const SECRET = process.env.UPAYMENTS_SECRET_KEY;            // Secret Key (HMAC)
 const NOTIFICATION_URL = process.env.UPAYMENTS_NOTIFICATION_URL; // exactly the notificationUrl you sent
 
+const MAX_AGE_SECONDS = 60; // UPayments signatures are valid for 1 minute
+
 function isValidSignature(timestamp, signature, rawBody) {
   if (!timestamp || !signature) return false;
+  const age = Math.abs(Date.now() / 1000 - Number(timestamp));
+  if (!Number.isFinite(age) || age > MAX_AGE_SECONDS) return false;
   const payload = timestamp + 'POST' + NOTIFICATION_URL + rawBody;
   const expected = crypto.createHmac('sha256', SECRET).update(payload, 'utf8').digest('base64');
   const a = Buffer.from(expected);
   const b = Buffer.from(signature);
   return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+// Values are NOT URL-encoded, so don't use URLSearchParams (it turns '+' into a space).
+// Split on '&', then on the first '=' only.
+function parseBody(rawBody) {
+  const event = {};
+  for (const pair of rawBody.split('&')) {
+    const i = pair.indexOf('=');
+    if (i > 0) event[pair.slice(0, i)] = pair.slice(i + 1);
+  }
+  return event;
 }
 
 const app = express();
@@ -257,7 +280,7 @@ app.post('/webhooks/upayments', express.text({ type: '*/*' }), async (req, res) 
     return res.status(401).send('invalid signature');
   }
 
-  const event = Object.fromEntries(new URLSearchParams(rawBody));
+  const event = parseBody(rawBody);
   const eventKey = `${event.track_id}:${event.result}:${event.isTerminalStatus}`;
 
   // 1. Store the event once (unique index on eventKey). A duplicate is not an error.
@@ -277,22 +300,33 @@ app.listen(process.env.PORT || 3000);
 ```
 ```python Python (Flask)
 # pip install flask
-import base64, hashlib, hmac, os
-from urllib.parse import parse_qsl
+import base64, hashlib, hmac, os, time
 from flask import Flask, request
 
 SECRET = os.environ["UPAYMENTS_SECRET_KEY"]                 # Secret Key (HMAC)
 NOTIFICATION_URL = os.environ["UPAYMENTS_NOTIFICATION_URL"]  # exactly the notificationUrl you sent
+
+MAX_AGE_SECONDS = 60  # UPayments signatures are valid for 1 minute
 
 app = Flask(__name__)
 
 def is_valid_signature(timestamp: str, signature: str, raw_body: str) -> bool:
     if not timestamp or not signature:
         return False
+    try:
+        if abs(time.time() - int(timestamp)) > MAX_AGE_SECONDS:
+            return False
+    except ValueError:
+        return False
     payload = f"{timestamp}POST{NOTIFICATION_URL}{raw_body}"
     digest = hmac.new(SECRET.encode(), payload.encode(), hashlib.sha256).digest()
     expected = base64.b64encode(digest).decode()
     return hmac.compare_digest(expected, signature)
+
+def parse_body(raw_body: str) -> dict:
+    # Values are NOT URL-encoded, so don't use parse_qsl (it turns '+' into a space).
+    # Split on '&', then on the first '=' only.
+    return dict(pair.split("=", 1) for pair in raw_body.split("&") if "=" in pair)
 
 @app.post("/webhooks/upayments")
 def upayments_webhook():
@@ -301,7 +335,7 @@ def upayments_webhook():
                               request.headers.get("X-Signature", ""), raw_body):
         return "invalid signature", 401
 
-    event = dict(parse_qsl(raw_body, keep_blank_values=True))
+    event = parse_body(raw_body)
     event_key = f"{event.get('track_id')}:{event.get('result')}:{event.get('isTerminalStatus')}"
 
     if save_event_if_new(event_key, raw_body):  # unique index on event_key
@@ -329,6 +363,7 @@ $notificationUrl = getenv('UPAYMENTS_NOTIFICATION_URL');  // exactly the notific
 
 function isValidSignature(string $secret, string $url, string $timestamp, string $signature, string $rawBody): bool {
     if ($timestamp === '' || $signature === '') return false;
+    if (!ctype_digit($timestamp) || abs(time() - (int)$timestamp) > 60) return false; // valid for 1 minute
     $payload  = $timestamp . 'POST' . $url . $rawBody;
     $expected = base64_encode(hash_hmac('sha256', $payload, $secret, true));
     return hash_equals($expected, $signature);
@@ -343,7 +378,13 @@ if (!isValidSignature($secret, $notificationUrl, $timestamp, $signature, $rawBod
     exit('invalid signature');
 }
 
-parse_str($rawBody, $event);
+// Values are NOT URL-encoded, so don't use parse_str() (it turns '+' into a space).
+// Split on '&', then on the first '=' only.
+$event = [];
+foreach (explode('&', $rawBody) as $pair) {
+    $parts = explode('=', $pair, 2);
+    if (count($parts) === 2) $event[$parts[0]] = $parts[1];
+}
 $eventKey = ($event['track_id'] ?? '') . ':' . ($event['result'] ?? '') . ':' . ($event['isTerminalStatus'] ?? '');
 
 if (saveEventIfNew($eventKey, $rawBody)) {   // unique index on event_key
@@ -364,7 +405,6 @@ import com.sun.net.httpserver.HttpExchange;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import java.net.InetSocketAddress;
-import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.*;
@@ -377,6 +417,9 @@ public class Webhook {
 
     static boolean isValidSignature(String timestamp, String signature, String rawBody) throws Exception {
         if (timestamp == null || signature == null) return false;
+        long ts;
+        try { ts = Long.parseLong(timestamp); } catch (NumberFormatException e) { return false; }
+        if (Math.abs(System.currentTimeMillis() / 1000 - ts) > 60) return false; // valid for 1 minute
         String payload = timestamp + "POST" + NOTIFICATION_URL + rawBody;
         Mac mac = Mac.getInstance("HmacSHA256");
         mac.init(new SecretKeySpec(SECRET.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
@@ -384,13 +427,13 @@ public class Webhook {
         return MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8), signature.getBytes(StandardCharsets.UTF_8));
     }
 
+    // Values are NOT URL-encoded: split on '&', then on the first '=' only. Don't URL-decode.
     static Map<String, String> parseForm(String body) {
         Map<String, String> m = new HashMap<>();
         for (String pair : body.split("&")) {
             int i = pair.indexOf('=');
             if (i < 0) continue;
-            m.put(URLDecoder.decode(pair.substring(0, i), StandardCharsets.UTF_8),
-                  URLDecoder.decode(pair.substring(i + 1), StandardCharsets.UTF_8));
+            m.put(pair.substring(0, i), pair.substring(i + 1));
         }
         return m;
     }
@@ -438,9 +481,11 @@ import (
 	"encoding/base64"
 	"io"
 	"net/http"
-	"net/url"
 	"os"
+	"strconv"
+	"strings"
 	"sync"
+	"time"
 )
 
 var (
@@ -453,10 +498,29 @@ func isValidSignature(timestamp, signature, rawBody string) bool {
 	if timestamp == "" || signature == "" {
 		return false
 	}
+	ts, err := strconv.ParseInt(timestamp, 10, 64)
+	if err != nil {
+		return false
+	}
+	if age := time.Now().Unix() - ts; age > 60 || age < -60 { // valid for 1 minute
+		return false
+	}
 	mac := hmac.New(sha256.New, []byte(secret))
 	mac.Write([]byte(timestamp + "POST" + notificationURL + rawBody))
 	expected := base64.StdEncoding.EncodeToString(mac.Sum(nil))
 	return hmac.Equal([]byte(expected), []byte(signature))
+}
+
+// Values are NOT URL-encoded, so don't use url.ParseQuery (it turns '+' into a space).
+// Split on '&', then on the first '=' only.
+func parseBody(rawBody string) map[string]string {
+	event := map[string]string{}
+	for _, pair := range strings.Split(rawBody, "&") {
+		if k, v, ok := strings.Cut(pair, "="); ok {
+			event[k] = v
+		}
+	}
+	return event
 }
 
 func webhook(w http.ResponseWriter, r *http.Request) {
@@ -474,8 +538,8 @@ func webhook(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "invalid signature", http.StatusUnauthorized)
 		return
 	}
-	event, _ := url.ParseQuery(rawBody)
-	eventKey := event.Get("track_id") + ":" + event.Get("result") + ":" + event.Get("isTerminalStatus")
+	event := parseBody(rawBody)
+	eventKey := event["track_id"] + ":" + event["result"] + ":" + event["isTerminalStatus"]
 	if _, loaded := seen.LoadOrStore(eventKey, rawBody); !loaded {
 		// enqueue(eventKey): process outside the request
 	}
@@ -497,7 +561,6 @@ func main() {
 require 'sinatra'
 require 'openssl'
 require 'base64'
-require 'uri'
 require 'set'
 
 SECRET = ENV.fetch('UPAYMENTS_SECRET_KEY')                 # Secret Key (HMAC)
@@ -506,6 +569,7 @@ SEEN = Set.new                                              # replace with a dat
 
 def valid_signature?(timestamp, signature, raw_body)
   return false if timestamp.to_s.empty? || signature.to_s.empty?
+  return false unless timestamp.to_s.match?(/\A\d+\z/) && (Time.now.to_i - timestamp.to_i).abs <= 60 # valid for 1 minute
   payload = "#{timestamp}POST#{NOTIFICATION_URL}#{raw_body}"
   expected = Base64.strict_encode64(OpenSSL::HMAC.digest('SHA256', SECRET, payload))
   OpenSSL.secure_compare(expected, signature)
@@ -516,7 +580,8 @@ post '/webhooks/upayments' do
   unless valid_signature?(request.env['HTTP_X_TIMESTAMP'], request.env['HTTP_X_SIGNATURE'], raw_body)
     halt 401, 'invalid signature'
   end
-  event = URI.decode_www_form(raw_body).to_h
+  # Values are NOT URL-encoded: split on '&', then on the first '=' only. Don't URL-decode.
+  event = raw_body.split('&').filter_map { |pair| pair.split('=', 2) if pair.include?('=') }.to_h
   event_key = "#{event['track_id']}:#{event['result']}:#{event['isTerminalStatus']}"
   if SEEN.add?(event_key)                      # unique index on event_key in a real database
     # enqueue(event_key): process outside the request

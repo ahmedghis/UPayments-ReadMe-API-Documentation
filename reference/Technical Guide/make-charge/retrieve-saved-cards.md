@@ -56,7 +56,7 @@ This endpoint is designed to streamline returning-customer flows by reducing the
         "src": "knet"
     },
     "tokens":{
-        "customerUniqueToken":{{customerUniqueToken}}
+        "customerUniqueToken":90908986
     },
     "language": "en",
     "reference": {

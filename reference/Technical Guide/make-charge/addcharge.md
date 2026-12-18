@@ -81,7 +81,7 @@ The request is a POST request with the following parameters:
 
     <tr>
       <td>
-        products. name
+        products.name
       </td>
 
       <td>
@@ -125,7 +125,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        7
+        6
       </td>
 
       <td>
@@ -143,7 +143,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        7
+        18
       </td>
 
       <td>
@@ -179,7 +179,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        40
+        50
       </td>
 
       <td>
@@ -265,7 +265,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        object, (Mandatory if you are **White label user**)
+        object, mandatory for whitelabel and Create Invoice only
       </td>
 
       <td>
@@ -283,7 +283,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        string, (Mandatory if you are **White label user**)
+        string, mandatory for whitelabel and Create Invoice only
       </td>
 
       <td>
@@ -576,7 +576,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        float, optional
+        float, mandatory for multi-merchant
       </td>
 
       <td>
@@ -594,7 +594,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        float, optional
+        float, mandatory for multi-merchant
       </td>
 
       <td>
@@ -612,7 +612,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        string, optional
+        string, mandatory for multi-merchant
       </td>
 
       <td>
@@ -630,7 +630,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        float, optional
+        float, mandatory for multi-merchant
       </td>
 
       <td>
@@ -648,7 +648,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        string, optional
+        string, mandatory for multi-merchant
       </td>
 
       <td>
@@ -666,7 +666,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        string, optional
+        string, mandatory for multi-merchant
       </td>
 
       <td>

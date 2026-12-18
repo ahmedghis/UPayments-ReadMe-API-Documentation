@@ -33,10 +33,10 @@ The following objects are used across one or more API requests.
 
 | Input Parameter | Type    | Max Length | Description                               |
 | :-------------- | :------ | :--------- | :---------------------------------------- |
-| name            | String  | 100        | Name of the product or service.           |
+| name            | String  | 255        | Name of the product or service.           |
 | description     | String  | 255        | Detailed description of the product/item. |
-| price           | Decimal | \-         | Unit price of the product.                |
-| quantity        | Integer | \-         | Number of units purchased.                |
+| price           | Decimal | 6          | Unit price of the product.                |
+| quantity        | Integer | 18         | Number of units purchased.                |
 
 <br />
 
@@ -45,7 +45,7 @@ The following objects are used across one or more API requests.
 | Input Parameter | Type    | Max Length | Description                                                                                          |
 | :-------------- | :------ | :--------- | :--------------------------------------------------------------------------------------------------- |
 | id              | String  | 50         | Merchant's unique ID for the order (used to track the overall payment lifecycle).                    |
-| reference       | String  | 50         | Secondary internal reference number for the order.                                                   |
+| reference       | String  | 255        | Secondary internal reference number for the order.                                                   |
 | description     | String  | 255        | A brief description of the transaction's purpose.                                                    |
 | currency        | String  | 3          | The 3-letter currency code (e.g., "KWD").                                                            |
 | amount          | Decimal | \-         | The total amount for the current transaction (authorization amount, capture amount, or void amount). |

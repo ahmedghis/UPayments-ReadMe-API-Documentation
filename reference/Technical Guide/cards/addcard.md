@@ -71,7 +71,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        8 (minimum)
+        8–18
       </td>
 
       <td>

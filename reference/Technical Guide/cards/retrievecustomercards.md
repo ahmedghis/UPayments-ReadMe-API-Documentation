@@ -33,7 +33,7 @@ The request is a POST request with the following parameters:
 
 | Input Parameter     | Type               | Length      | Description                                                                                                                                                                                                            |
 | :------------------ | :----------------- | :---------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| customerUniqueToken | integer, mandatory | 8 (minimum) | Pass customer's unique token here. This unique token will retrieved all saved card. You will get **customerUniqueToken** from [Create Token](https://developers.upayments.com/reference/createcustomeruniquetoken) API |
+| customerUniqueToken | integer, mandatory | 8–18        | Pass customer's unique token here. This unique token will retrieved all saved card. You will get **customerUniqueToken** from [Create Token](https://developers.upayments.com/reference/createcustomeruniquetoken) API |
 
 ```json Retrieve Cards Request
 {

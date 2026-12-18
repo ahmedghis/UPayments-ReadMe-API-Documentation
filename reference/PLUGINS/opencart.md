@@ -23,7 +23,7 @@ next:
 
 ## Installation
 
-1. Download Opencart plugin from this [link](https://github.com/upaymentskw/opencart)
+1. Download Opencart plugin from this [link](https://github.com/upaymentskwt/opencart)
 2. Extract zip file.
 3. Sign in to your OpenCart 4 admin.
 4. Go to Extensions > Installer

@@ -105,4 +105,4 @@ Refunds can only be requested for transactions within the following historical w
 
 ### Data flow diagram for refunds
 
-![Screenshot: Data flow diagram for refunds](https://files.readme.io/d9894b3-image.png)
+![Diagram of the refund flow for normal and multi-merchant invoices](https://files.readme.io/d9894b3-image.png)

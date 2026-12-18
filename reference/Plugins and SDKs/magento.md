@@ -52,4 +52,4 @@ By default and after installing the module, it will be activated. To Disable/Ena
    * **Enable Debugging:** If set to "Yes", it will log all UPayments requests and save it to the log file. Please disable it after finishing your debug to save your disk space
 5. Click Save Config
 
-<Image alt="Screenshot: Configure the Plugin" border={false} src="https://files.readme.io/e305835-image.png" />
+<Image alt="Magento Configuration, Payment Methods, UPayments settings: language, tokenization, live mode, debugging, API token, currency and order statuses" border={false} src="https://files.readme.io/e305835-image.png" />

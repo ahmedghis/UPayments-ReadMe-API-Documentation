@@ -21,4 +21,4 @@ next:
 
 UPayments LLC has been validated for Payment Card Industry Data Security Standard (PCI DSS) 4.0 compliance by ControlCase on the date mentioned in this [certificate](https://seal.controlcase.com/index.php?page=showCert\&cId=2019760547)
 
-![Screenshot: PCI‑DSS Level 1 Compliance](https://files.readme.io/816c48f7db7c74e753cb33dda81eee4d5661b412315dd136406322d5d3e201bf-image.png)
+![PCI-DSS compliance certificate listing for UPayments](https://files.readme.io/816c48f7db7c74e753cb33dda81eee4d5661b412315dd136406322d5d3e201bf-image.png)

@@ -30,17 +30,17 @@ next:
 5. Click on the Upload icon, and then select the upay.ocmod.zip file from extracted folder.
 6. Click on the Install icon of UPayments in the list of installed extensions.
 
-<Image alt="Screenshot: Installation" align="center" className="border" border={true} src="https://files.readme.io/287cff0-image.png" />
+<Image alt="OpenCart Extension Installer page with the Upload button" align="center" className="border" border={true} src="https://files.readme.io/287cff0-image.png" />
 
 7. Click on the Install icon of 'UPayments' in the list of installed extensions.
 
-<Image alt="Screenshot: Installation" align="center" className="border" border={true} src="https://files.readme.io/85e6850-image.png" />
+<Image alt="OpenCart extensions list showing UPayments with the Install button" align="center" className="border" border={true} src="https://files.readme.io/85e6850-image.png" />
 
 6. Once installed, click on the Extensions option in the main menu.
 7. Select Extensions and then Payments inside the Choose the extension type.
 8. In the extensions list of Payments below, find UPay, and then click on the Install icon.
 
-<Image alt="Screenshot: Installation" align="center" className="border" border={true} src="https://files.readme.io/926df52-image.png" />
+<Image alt="OpenCart Payments list with UPayments disabled and the Install button" align="center" className="border" border={true} src="https://files.readme.io/926df52-image.png" />
 
 ### You need to make two specific extra actions in the OpenCart Admin
 
@@ -52,8 +52,8 @@ next:
 1. Sign in to your OpenCart Admin.
 2. Go to Extensions > Extensions > Payments > Upayments > Edit Icon.
 
-<Image alt="Screenshot: Configuration" align="center" className="border" border={true} src="https://files.readme.io/ab2a856-image.png" />
+<Image alt="OpenCart Payments list with UPayments installed and the Edit button" align="center" className="border" border={true} src="https://files.readme.io/ab2a856-image.png" />
 
 3. On the UPay configuration page enter all details & Click on save Button
 
-<Image alt="Screenshot: Configuration" align="center" className="border" border={true} src="https://files.readme.io/addbe2d-image.png" />
+<Image alt="OpenCart Edit UPayments settings: API key, order status, geo zone, status and sort order" align="center" className="border" border={true} src="https://files.readme.io/addbe2d-image.png" />

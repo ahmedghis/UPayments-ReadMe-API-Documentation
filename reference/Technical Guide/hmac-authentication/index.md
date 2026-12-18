@@ -128,8 +128,7 @@ signature = base64.b64encode(
 
   In the UPayments Dashboard, open **Payment Gateway Details** in the side menu ([Payment Gateway Details](https://my.upayments.com/api-service/plans)). Your Secret Key (HMAC) is shown as **Secret Key (HMAC)** in the **Merchant API Detail** section.
 
-  ![Screenshot: Security Best Practices](https://files.readme.io/c675f36e148278e3fab2f351eaa71c53b3602c09ff9273343ec5b8f45b345bee-image.png)
-</Callout>
+  </Callout>
 
 ## Testing with Postman
 

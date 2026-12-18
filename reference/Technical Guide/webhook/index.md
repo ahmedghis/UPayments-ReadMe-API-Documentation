@@ -643,8 +643,8 @@ Redirects are for the customer's screen only. Update your backend from the verif
 
 # Webhook examples
 
-![Screenshot: Webhook examples](https://files.readme.io/746fb0835c6c69587b4f65baa60480adac10d9b188e46f283f71fb15a574319d-image.png)
+![Captured webhook request showing the form values UPayments sends](https://files.readme.io/746fb0835c6c69587b4f65baa60480adac10d9b188e46f283f71fb15a574319d-image.png)
 
-![Screenshot: Webhook examples](https://files.readme.io/df005557bf9ba88434def5ef04134d7cfd994e224aed9c0e52ee9cde02e6aca3-Screenshot_2026-12-02_120501.png)
+![Captured webhook request showing the form values and the raw body](https://files.readme.io/df005557bf9ba88434def5ef04134d7cfd994e224aed9c0e52ee9cde02e6aca3-Screenshot_2026-12-02_120501.png)
 
-![Screenshot: Webhook examples](https://files.readme.io/9a092147b59716ba7b80fb2cd70ae2627a4b9c7651d3dbbdb8e3e0aa8396e546-Screenshot_2026-12-02_120526.png)
+![Captured webhook request for a canceled payment showing the form values and the raw body](https://files.readme.io/9a092147b59716ba7b80fb2cd70ae2627a4b9c7651d3dbbdb8e3e0aa8396e546-Screenshot_2026-12-02_120526.png)

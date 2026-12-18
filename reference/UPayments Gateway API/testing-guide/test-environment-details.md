@@ -48,7 +48,7 @@ Send test requests to `https://sandboxapi.upayments.com/api/v1` (for example `PO
 
 Postman needs a pre-request script to sign each request: follow the steps in [HMAC Authentication → Testing with Postman](https://developers.upayments.com/reference/hmac-authentication#testing-with-postman). For the body, copy an example from [Make Charge](https://developers.upayments.com/reference/addcharge), then replace it with your own request.
 
-<Image alt="Screenshot: Try it yourself from Postman" src="https://files.readme.io/ab5d21a-image.png" align="center" width="50% " border={true} />
+<Image alt="Charge request example in the documentation code panel" src="https://files.readme.io/ab5d21a-image.png" align="center" width="50% " border={true} />
 
 <Callout icon="📘" theme="info">
   ### Production API Keys
@@ -58,7 +58,7 @@ Postman needs a pre-request script to sign each request: follow the steps in [HM
 
 ## Non-Whitelabel API
 
-<Image alt="Screenshot: Non-Whitelabel API" src="https://files.readme.io/1311348bbce3af8715937f7b0fa4dc5b0cd13fa48e929b2196768e9cb36e73e7-Screenshot_2026-12-18_030328.png" align="center" width="50% " />
+<Image alt="UPayments sandbox hosted payment page (non-whitelabel) for a KWD 20.000 order" src="https://files.readme.io/1311348bbce3af8715937f7b0fa4dc5b0cd13fa48e929b2196768e9cb36e73e7-Screenshot_2026-12-18_030328.png" align="center" width="50% " />
 
 
 ## Whitelabel API

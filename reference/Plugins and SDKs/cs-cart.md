@@ -28,10 +28,10 @@ Download your UInterface CS-Cart plugin from here  [GitHub repository.](https://
 In CS-Cart Admin, Root administrator can upload the UPayments plugin/Add-on.
 
 1. Go to the Add-ons → Manage add-ons page in the admin panel. Click on the gear button and select Manual installation.\
-   ![Screenshot: Installation](https://files.readme.io/76d7c01-image.png)
+   ![CS-Cart Add-ons page with the gear menu open and Manual installation selected](https://files.readme.io/76d7c01-image.png)
 
 2. In the opened pop-up window select the UPayments zip file file. Upload the file in zip format from the local computer (Local) or the server file system (Server).\
-   ![Screenshot: Installation](https://files.readme.io/f7b6e1b-image.png)
+   ![CS-Cart Manual installation dialog for uploading the UPayments add-on archive](https://files.readme.io/f7b6e1b-image.png)
 
 3. Then click Upload & Install.
 
@@ -44,6 +44,6 @@ In CS-Cart Admin, Root administrator can upload the UPayments plugin/Add-on.
 
 1. Sign in to your CS-Cart Admin.
 2. Go to the Add-ons → Manage add-ons page ->Click on UPayments\
-   ![Screenshot: Configuration](https://files.readme.io/8c02c37-image.png)
+   ![CS-Cart add-ons list showing the UPayments add-on (version 2.0) with status Active](https://files.readme.io/8c02c37-image.png)
 3. Select settings tab enter details, Activate the addon and click on save button\
-   ![Screenshot: Configuration](https://files.readme.io/cd2a4ff-image.png)
+   ![CS-Cart UPayments add-on Settings tab with the API Key, Test mode and Description mode fields](https://files.readme.io/cd2a4ff-image.png)

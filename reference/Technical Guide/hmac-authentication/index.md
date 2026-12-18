@@ -62,37 +62,107 @@ The payload is a concatenated string formed as follows: timestamp + HTTP_METHOD 
 
 ## Signature Algorithm
 
-The signature is generated using the following logic: signature = Base64Encode(HMAC_SHA256(payload, API_SECRET))
+The signature is generated using the following logic: signature = Base64Encode(HMAC_SHA256(payload, Secret Key (HMAC)))
 
 ## Code Implementation Examples
 
-```node Node.js
+Each function returns the value to send in `X-Signature`. Use the same `timestamp` for `X-Timestamp`, and check your code against the [test vectors](#test-vectors).
+
+```javascript Node.js
 const crypto = require('crypto');
-const payload = timestamp + method + path + body;
 
-const signature = crypto
-  .createHmac('sha256', API_SECRET)
-  .update(payload)
-  .digest('base64');
-
+/**
+ * Builds X-Signature for a request to the UPayments API.
+ * @param {string} secretKey  Your Secret Key (HMAC)
+ * @param {string} timestamp  The X-Timestamp value (Unix time in seconds)
+ * @param {string} method     HTTP method, e.g. 'POST'
+ * @param {string} path       Everything after /api/v1/, including path parameters and the query string
+ * @param {string} body       The exact JSON string you send ('' for GET)
+ */
+function signRequest(secretKey, timestamp, method, path, body) {
+  const payload = timestamp + method.toUpperCase() + path + body;
+  return crypto.createHmac('sha256', secretKey).update(payload, 'utf8').digest('base64');
+}
 ```
-```php
-$payload = $timestamp . $method . $path . $body;
-
-$signature = base64_encode(
-    hash_hmac('sha256', $payload, $apiSecret, true)
-);
+```php PHP
+<?php
+/**
+ * Builds X-Signature for a request to the UPayments API.
+ * $path is everything after /api/v1/, including path parameters and the query string.
+ * $body is the exact JSON string you send ('' for GET).
+ */
+function signRequest(string $secretKey, string $timestamp, string $method, string $path, string $body): string {
+    $payload = $timestamp . strtoupper($method) . $path . $body;
+    return base64_encode(hash_hmac('sha256', $payload, $secretKey, true));
+}
 ```
-```python
-import hmac, hashlib, base64
+```python Python
+import base64
+import hashlib
+import hmac
 
-signature = base64.b64encode(
-    hmac.new(
-        api_secret.encode(),
-        payload.encode(),
-        hashlib.sha256
-    ).digest()
-).decode()
+
+def sign_request(secret_key: str, timestamp: str, method: str, path: str, body: str) -> str:
+    """Builds X-Signature for a request to the UPayments API.
+
+    path is everything after /api/v1/, including path parameters and the query string.
+    body is the exact JSON string you send ("" for GET).
+    """
+    payload = f"{timestamp}{method.upper()}{path}{body}"
+    digest = hmac.new(secret_key.encode("utf-8"), payload.encode("utf-8"), hashlib.sha256).digest()
+    return base64.b64encode(digest).decode("ascii")
+```
+```java Java
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+
+public final class RequestSignature {
+    /**
+     * Builds X-Signature for a request to the UPayments API.
+     * path is everything after /api/v1/, including path parameters and the query string;
+     * body is the exact JSON string you send ("" for GET).
+     */
+    public static String sign(String secretKey, String timestamp, String method,
+                              String path, String body) throws Exception {
+        String payload = timestamp + method.toUpperCase() + path + body;
+        Mac mac = Mac.getInstance("HmacSHA256");
+        mac.init(new SecretKeySpec(secretKey.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
+        return Base64.getEncoder().encodeToString(mac.doFinal(payload.getBytes(StandardCharsets.UTF_8)));
+    }
+}
+```
+```go Go
+package upayments
+
+import (
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/base64"
+	"strings"
+)
+
+// SignRequest builds X-Signature for a request to the UPayments API.
+// path is everything after /api/v1/, including path parameters and the query string;
+// body is the exact JSON string you send ("" for GET).
+func SignRequest(secretKey, timestamp, method, path, body string) string {
+	mac := hmac.New(sha256.New, []byte(secretKey))
+	mac.Write([]byte(timestamp + strings.ToUpper(method) + path + body))
+	return base64.StdEncoding.EncodeToString(mac.Sum(nil))
+}
+```
+```ruby Ruby
+require 'openssl'
+require 'base64'
+
+# Builds X-Signature for a request to the UPayments API.
+# path is everything after /api/v1/, including path parameters and the query string;
+# body is the exact JSON string you send ('' for GET).
+def sign_request(secret_key, timestamp, method, path, body)
+  payload = "#{timestamp}#{method.upcase}#{path}#{body}"
+  Base64.strict_encode64(OpenSSL::HMAC.digest('SHA256', secret_key, payload))
+end
 ```
 
 > 📘 Sandbox API Keys and the sandbox Secret Key (HMAC) are listed on [Test Mode](https://developers.upayments.com/reference/test-environment-details).

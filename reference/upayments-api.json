@@ -2215,19 +2215,7 @@
                             "result": {
                               "type": "string",
                               "example": "CAPTURED",
-                              "enum": [
-                                "CAPTURED",
-                                "AUTHORIZED",
-                                "APPROVED",
-                                "PENDING",
-                                "NOT CAPTURED",
-                                "CANCELED",
-                                "FAILED",
-                                "REFUND",
-                                "VOIDED",
-                                "ERROR"
-                              ],
-                              "description": "Transaction result. See Possible Gateway Responses."
+                              "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, NOT CAPTURED, CANCELED, FAILED, REFUND, VOIDED and ERROR; intermediate values such as AUTHENTICATION_INITIATED can also appear. See Possible Gateway Responses. Treat the result as final only when isTerminalStatus is true."
                             },
                             "payment_type": {
                               "type": "string",
@@ -3993,19 +3981,7 @@
                   },
                   "result": {
                     "type": "string",
-                    "description": "Transaction result.",
-                    "enum": [
-                      "CAPTURED",
-                      "AUTHORIZED",
-                      "APPROVED",
-                      "PENDING",
-                      "NOT CAPTURED",
-                      "CANCELED",
-                      "FAILED",
-                      "REFUND",
-                      "VOIDED",
-                      "ERROR"
-                    ]
+                    "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, NOT CAPTURED, CANCELED, FAILED, REFUND, VOIDED and ERROR; intermediate values such as AUTHENTICATION_INITIATED can also appear. See Possible Gateway Responses. Treat the result as final only when isTerminalStatus is true."
                   },
                   "track_id": {
                     "type": "string",
@@ -4030,7 +4006,7 @@
         },
         "responses": {
           "200": {
-            "description": "Your server's response. UPayments does not retry a delivery that fails."
+            "description": "Return HTTP 200 once you have handled the notification, including a duplicate you already processed. UPayments does not retry a delivery that fails."
           }
         }
       }

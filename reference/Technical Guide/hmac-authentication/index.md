@@ -22,6 +22,16 @@ metadata:
 
 5. **Validation:** The UPayments API validates the signature against the payload before processing the transaction.
 
+## Rollout and enforcement
+
+* **Enabled automatically:** HMAC validation is enabled for every merchant account. You don't need to ask UPayments to activate it. You only need your Secret Key (HMAC) from [Payment Gateway Details](https://my.upayments.com/api-service/plans) → **Merchant API Detail**.
+
+* **Sandbox:** HMAC is fully supported and validated in the sandbox. Use the sandbox Secret Key (HMAC) from [Test Mode](https://developers.upayments.com/reference/test-environment-details) to test your signing.
+
+* **Enforcement deadline:** December 31, 2026 (Kuwait Time, KWT). Until then, the production environment accepts both HMAC-signed requests and Bearer-token-only requests. From the deadline, every authenticated request must include valid HMAC headers.
+
+* **Invalid signatures are always rejected:** If a request includes `X-Timestamp` and `X-Signature` and the signature is invalid, it is rejected immediately with `401` `INVALID_SIGNATURE`, even before the deadline. Check your signing code against the [test vectors](#test-vectors) before you send signed requests to production.
+
 ## Prerequisites
 
 To implement HMAC, you must have the following credentials from your UPayments Dashboard:
@@ -40,7 +50,7 @@ To implement HMAC, you must have the following credentials from your UPayments D
 
 ## Required Headers
 
-All requests must include the standard authorization header plus the specific HMAC security headers
+From the enforcement deadline, all requests must include the standard authorization header plus the specific HMAC security headers. See [Rollout and enforcement](#rollout-and-enforcement).
 
 | Header        | Value                                                 |
 | :------------ | :---------------------------------------------------- |
@@ -206,15 +216,16 @@ For example, the string signed for the last row is:
 
 ## Common Errors
 
-* **Missing Signature Headers:** The request will be rejected with `401` `INVALID_SIGNATURE` if X-Signature or X-Timestamp are absent.
+* **Missing Signature Headers:** From the enforcement deadline, the request is rejected with `401` `INVALID_SIGNATURE` if X-Signature or X-Timestamp are absent. Before the deadline, production also accepts Bearer-token-only requests.
 
 * **Request Expired:** To prevent replay attacks, signatures are only valid for a **1-minute window** from the provided timestamp; an expired signature also returns `401` `INVALID_SIGNATURE`.
 
-* **Invalid Signature:** Usually caused by a mismatch in the payload string construction or an incorrect Secret Key (HMAC).
+* **Invalid Signature:** Usually caused by a mismatch in the payload string construction or an incorrect Secret Key (HMAC). The request is rejected immediately with `401` `INVALID_SIGNATURE`, before and after the enforcement deadline.
 
 ## Security Best Practices
 
-* **Secure Storage:** Store Secret Keys (HMAC) in environment variables or secure vault systems  .
+* **Secure Storage:** Store Secret Keys (HMAC) in environment variables or secure vault systems
+  .
 
 * **Dynamic Signatures:** Generate a fresh signature for every individual request.
 

@@ -26,7 +26,7 @@ Use this page to find the right page without browsing the whole site. AI agents 
 
 Every request needs `Authorization: Bearer {API Key}`, `X-Timestamp` and `X-Signature`.
 
-* [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication): how to sign requests with the Secret Key (HMAC), with code in several languages.
+* [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication): how to sign requests with the Secret Key (HMAC), with code in several languages, plus the rollout and enforcement rules (enabled automatically; enforcement deadline December 31, 2026 (Kuwait Time, KWT)).
 * [Validating Incoming Webhook Signatures](https://developers.upayments.com/reference/validating-incoming-webhook-signatures): how to verify webhooks from UPayments.
 
 Sandbox base URL: `https://sandboxapi.upayments.com/api/v1`. Production base URL: `https://uapi.upayments.com/api/v1`. Rate limit: 800 requests per minute across all APIs. Timeout: 25 seconds.

@@ -15,6 +15,7 @@ We're thrilled to introduce our brand-new Changelog page, this is where you'll f
 * **Improvements:** Learn about performance boosts, usability enhancements, and overall refinements.
 * **Bug Fixes:** See which issues have been resolved, making your experience smoother and more reliable.
 * **Deprecations:** Stay informed about any upcoming changes to ensure a seamless transition.
+* **Server Updates:&#x20;**&#x53;tay informed about infrastructure changes, runtime upgrades, maintenance windows, and regional deployments.
 
 <br />
 

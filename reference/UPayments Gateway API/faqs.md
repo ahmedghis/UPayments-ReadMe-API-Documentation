@@ -2,9 +2,10 @@
 title: Frequently Asked Questions (FAQ)
 excerpt: >-
   This page answers common questions about integrating and operating the
-  UPayments payment gateway, including authentication, payment processing,
-  payment status reconciliation, refunds, multi-merchant payments, plugins, and
-  supported payment methods.
+  UPayments payment gateway, including account activation and API keys,
+  authentication, the payment page and payment links, payment status and
+  webhooks, declines, refunds, multi-merchant payments, saved cards, plugins,
+  and how to get support.
 deprecated: false
 hidden: false
 metadata:
@@ -19,14 +20,17 @@ next:
 ## Table of Contents
 
 - [Merchant ID and API Credentials](#merchant-id-and-api-credentials)
+- [Account Activation and API Keys](#account-activation-and-api-keys)
 - [Whitelabel API](#whitelabel-api)
 - [Non-Whitelabel API](#non-whitelabel-api)
 - [Return URLs and Cancel URLs](#return-urls-and-cancel-urls)
+- [Payment Page and Payment Links](#payment-page-and-payment-links)
 - [Multi-Merchant API](#multi-merchant-api)
 - [Checking Payment Status and Webhooks](#checking-payment-status-and-webhooks)
 - [Testing, Test Cards, and Test Environment](#testing-test-cards-and-test-environment)
 - [Refund Process](#refund-process)
 - [Integration and Security](#integration-and-security)
+- [Security and Compliance](#security-and-compliance)
 - [Performance and Processing](#performance-and-processing)
 - [Reporting](#reporting)
 - [Apple Pay](#apple-pay)
@@ -35,6 +39,7 @@ next:
 - [Plugins](#plugins)
   - [WooCommerce](#woocommerce)
   - [Shopify](#shopify)
+- [Getting Help](#getting-help)
 
 ***
 
@@ -63,6 +68,34 @@ HMAC validation is enabled automatically for every merchant account, so there is
 
 ***
 
+## Account Activation and API Keys
+
+### My live (production) API key fields are empty in the Dashboard. What should I do?
+
+Your production API key has not been issued yet. Contact [UPayments Customer Support](https://developers.upayments.com/page/contact-upayments) to complete activation. Once it is issued, it appears under **Payment Gateway Details → Merchant API Detail**.
+
+### Does the Live/Test switch in the Dashboard turn my payment gateway on or off?
+
+No. The switch only changes which credentials (production or sandbox) the Dashboard displays. It does not activate or deactivate your gateway.
+
+### My API key was exposed. How do I get a new one?
+
+Contact UPayments Support and ask for the key to be rotated. Each merchant account has one production API key, so agree on a time for the switch: once the key is replaced, the old one stops working. Copy the new key from **Payment Gateway Details → Merchant API Detail** and update every system that uses it.
+
+### Can I have a second production API key for a staging or test website?
+
+No. Each account has one production API key. Test new websites in the sandbox with the keys on the [Test Mode](https://developers.upayments.com/reference/test-environment-details) page. If several systems use the production key, you can set a different `notificationUrl` on each charge request.
+
+### I'm a developer or agency building the integration. How do I get the merchant's API keys?
+
+The merchant copies the keys from **Payment Gateway Details → Merchant API Detail** in their Dashboard and shares them with you securely. Until then, build and test with the public sandbox keys on the [Test Mode](https://developers.upayments.com/reference/test-environment-details) page.
+
+### Does HMAC authentication cost extra? Do I need to do anything if a third-party platform integrates UPayments for me?
+
+HMAC authentication is included at no extra cost. If your store runs on a platform that integrates UPayments on your behalf, the platform signs the requests; you don't need to change anything. If you aren't sure, ask your platform provider. For the official UPayments plugins, see [Do merchants using the official WooCommerce or Shopify plugins need custom development to implement HMAC authentication?](#do-merchants-using-the-official-woocommerce-or-shopify-plugins-need-custom-development-to-implement-hmac-authentication)
+
+***
+
 ## Whitelabel API
 
 ### How do I activate the Whitelabel API feature?
@@ -75,7 +108,17 @@ The Whitelabel feature allows merchants to display payment methods directly on t
 
 UPayments V2 supports KNET, Credit Card, Apple Pay, Samsung Pay, and Google Pay with the Whitelabel feature, subject to the merchant account configuration and payment-method eligibility.
 
-For more details, refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/addcharge">Whitelabel and Non-Whitelabel API documentation</Anchor>.
+For more details, refer to the [Whitelabel and Non-Whitelabel API documentation](https://developers.upayments.com/reference/addcharge).
+
+### How do I show only KNET, or choose the payment method for each order?
+
+Use the Whitelabel API and send the method in `paymentGateway.src` (for example `knet` or `cc`). Your UPayments Account Manager enables whitelabel on your account. With a non-whitelabel key, the hosted page shows every method enabled on your account.
+
+To turn a payment method off for all payments, use the [Payment Methods Toggle](https://developers.upayments.com/reference/payment-methods) in the Dashboard.
+
+### Can I enable different payment methods for different countries or regions?
+
+No. The payment methods enabled on your account apply to all your payments. With the Whitelabel API you can decide in your own checkout which methods to offer each customer.
 
 ### Can a whitelabel KNET payment link be opened more than once?
 
@@ -119,6 +162,33 @@ The redirect URL may include transaction information such as `payment_id`, `resu
 
 ***
 
+## Payment Page and Payment Links
+
+### How do I open the hosted payment page in Arabic when I call the API directly?
+
+Send `"language": "ar"` in the [Make Charge](https://developers.upayments.com/reference/addcharge) request. Use `"en"` for English. For the plugins, see [How can merchants force the hosted payment page to display in Arabic instead of English?](#how-can-merchants-force-the-hosted-payment-page-to-display-in-arabic-instead-of-english)
+
+### Can UPayments send the payment link to my customer by email or SMS?
+
+Yes. Set `notificationType` in the [Make Charge](https://developers.upayments.com/reference/addcharge) request:
+
+- `email`: sends the link by email (requires `customer.email`).
+- `sms`: sends the link by SMS (requires `customer.mobile`).
+- `all`: sends the link by email and SMS.
+- `link`: returns the link in the response only.
+
+`notificationType` is required when `paymentGateway.src` is `create-invoice`, and optional otherwise.
+
+### Can I change the colours of the payment or invoice page, or the order of the payment methods?
+
+No. The look of the UPayments-hosted payment and invoice pages and the order of the payment methods can't be customized. To design your own checkout and choose which methods to show, use the [Whitelabel API](https://developers.upayments.com/reference/whitelabel).
+
+### Is there a UPayments SDK for Flutter, React Native, Capacitor or Cordova?
+
+No. Apps built with these frameworks call the UPayments API from the merchant's own server, never from the app. Native [iOS and Android SDKs](https://developers.upayments.com/reference/sdks) are available. Never put the Secret Key (HMAC) or API Key in a mobile app.
+
+***
+
 ## Multi-Merchant API
 
 ### How can sub-merchants receive deposits from transactions made on their platform?
@@ -132,7 +202,7 @@ The sub-merchant's IBAN must be registered with UPayments under the sub-merchant
 Yes. Merchants using UPayments can use the KFAST and Save Card features when the relevant functionality is enabled and the required parameters are configured in the API.
 
 - **KFAST** is designed for KNET and allows cardholders to tokenize and save their KNET debit card details for eligible future transactions.
-- **Save Card** allows customers to tokenize and save eligible credit card details. Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/createcustomeruniquetoken">create customer unique token documentation</Anchor> and <Anchor target="_blank" href="https://developers.upayments.com/reference/addcard">Tokenization documentation</Anchor> for more details.
+- **Save Card** allows customers to tokenize and save eligible credit card details. Refer to the [create customer unique token documentation](https://developers.upayments.com/reference/createcustomeruniquetoken) and [Tokenization documentation](https://developers.upayments.com/reference/addcard) for more details.
 
 ### How do I split a customer payment between multiple merchants while including a commission and delivery fee?
 
@@ -207,7 +277,7 @@ In this example, each sub-merchant receives 450 KWD after the 10% product commis
 - Each sub-merchant IBAN must be registered with UPayments under the relevant sub-merchant account.
 - The same approach supports multiple sub-merchants, variable product values, delivery fees, and commission rates.
 
-Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/multi-merchant-api">Multi-merchant API documentation</Anchor> for the full request model and integration details.
+Refer to the [Multi-merchant API documentation](https://developers.upayments.com/reference/multi-merchant-api) for the full request model and integration details.
 
 ### What distinguishes the KFAST feature from the Save Card feature?
 
@@ -217,6 +287,27 @@ Refer to the <Anchor target="_blank" href="https://developers.upayments.com/refe
 ### How do I configure payment methods for my sub-merchants?
 
 Payment methods are configured at the main merchant account level and apply to all sub-merchants. Payment methods cannot be configured individually for each sub-merchant.
+
+### Why does a split payment return `422 IBAN is invalid`?
+
+The `ibanNumber` must belong to a sub-merchant that has its own UPayments account, registered under your main account and verified. Verification usually takes 1 to 3 business days. `ibanNumber` can be at most 30 characters.
+
+### What does an error saying a sub-merchant has exceeded its daily payment limit mean?
+
+The sub-merchant has reached its daily payment limit. Contact UPayments Customer Support to review the limit.
+
+### Can split payments be used with invoices, Auto Deduct, saved cards or authorization?
+
+| Feature | Works with a split payment |
+| :------ | :------------------------- |
+| Saved cards | Yes |
+| Split at capture (Authorization) | Yes, send `extraMerchantData` with the capture |
+| Invoices (`create-invoice`) | No |
+| Auto Deduct | No |
+
+### Can I hide the KNET fee on the payment page?
+
+No. The KNET fee shown on the UPayments-hosted payment page can't be hidden.
 
 ### How are funds settled for marketplace or multi-merchant platforms using the Multi-Merchant API?
 
@@ -262,7 +353,7 @@ Use the refund payload returned by Step 1. The supported refund can cover:
 
 For this supported Multi-Merchant Refund flow, the standard 100-fils refund fee is waived.
 
-For request and response details, refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/multi-merchant-refund">Multi-Merchant Refund API documentation</Anchor>.
+For request and response details, refer to the [Multi-Merchant Refund API documentation](https://developers.upayments.com/reference/multi-merchant-refund).
 
 ***
 
@@ -274,7 +365,7 @@ In three ways: the `returnUrl` / `cancelUrl` redirect (for the customer's screen
 
 ### Is there an endpoint to check whether a payment has been successfully captured?
 
-Yes: [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) (`GET /get-payment-status/{track_id}`). Use it with a webhook, not instead of one.
+Yes: [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) (`GET /get-payment-status/{track_id}`). Use it with a webhook, not instead of one. Both work the same way in the sandbox and in production.
 
 ### How can we get the payment ID, transaction ID, order ID, payment status, and transaction time?
 
@@ -302,17 +393,32 @@ An intermediate status (such as `AUTHENTICATION_INITIATED`) can be sent before t
 
 Call Get Payment Status. Webhooks are not retried, so run a reconciliation job for orders still waiting, with exponential backoff (800 requests per minute for all APIs). Don't mark an order paid from an intermediate status or a redirect.
 
+### How do I match a webhook to my own order, or pass my own data with a payment?
+
+- The `order.id` you sent in the charge comes back as `requested_order_id` in the webhook and in Get Payment Status. Use it to find your order.
+- Any custom data you send in `customerExtraData` comes back as `trn_udf`. Avoid `&` in this value, because the webhook body is not URL-encoded.
+
+See the field list on [Webhook](https://developers.upayments.com/reference/webhook).
+
+### Is there a list of UPayments IP addresses to allow for webhooks?
+
+No. Webhooks are sent from `upayments.com` subdomains, and no IP list is published. Verify the webhook signature instead of the source address. See [Validating Incoming Webhook Signatures](https://developers.upayments.com/reference/validating-incoming-webhook-signatures).
+
+### Can UPayments check whether a webhook was sent to my server?
+
+Yes. Send the `track_id` and the payment time to [UPayments technical support](https://developers.upayments.com/page/contact-upayments). Support can check when the webhook was sent, what it contained, and how your server responded.
+
 ***
 
 ## Testing, Test Cards, and Test Environment
 
-### Is there an endpoint to check whether a payment has been successfully captured in the test environment?
-
-Yes. In the Sandbox environment, merchants can use the payment notification webhook and the Get Payment Status API to check the status of a test transaction.
-
 ### Are there test credit card credentials available for testing UPayments payment processing features?
 
-Yes. Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/test-cards">Test Cards documentation</Anchor> for the available test card details and testing instructions.
+Yes. Refer to the [Test Cards documentation](https://developers.upayments.com/reference/test-cards) for the available test card details and testing instructions.
+
+### Can I test Apple Pay, Google Pay or Samsung Pay in the sandbox?
+
+No. There are no test cards for wallets. Test KNET and cards in the sandbox, and test wallets with real cards in production. See [Can Apple Pay transactions be completed in the Sandbox environment?](#can-apple-pay-transactions-be-completed-in-the-sandbox-environment)
 
 ***
 
@@ -341,23 +447,31 @@ The merchant must top up the UPayments account balance before the refund can be 
 
 ### Will I receive a webhook notification after a refund is created?
 
-Yes. Pass a `notifyUrl` in the refund request (single, multi-merchant or bulk refund) and UPayments sends refund webhooks to that URL. You can also use the Refund Status API to check the result at any time.
+Yes. Pass a `notifyUrl` in the refund request (single, multi-merchant or bulk refund) and UPayments sends refund webhooks to that URL. The fields of the refund webhook are not published yet, so use the [Refund Status API](https://developers.upayments.com/reference/checkrefundstatus) as the source of truth for the refund result.
 
-The Multi-Merchant Refund flow has its own request options and notification behavior. Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/multi-merchant-refund">Multi-Merchant Refund API documentation</Anchor> for the supported `notifyUrl` configuration.
+The Multi-Merchant Refund flow has its own request options and notification behavior. Refer to the [Multi-Merchant Refund API documentation](https://developers.upayments.com/reference/multi-merchant-refund) for the supported `notifyUrl` configuration.
 
 ### How do I check the final status of a refund?
 
 Use the Refund Check Status API. The initial refund response does not necessarily represent the final outcome of the refund processing. Merchants should query the status endpoint periodically, using a controlled schedule such as a background job, until the final status is available.
 
-Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/checkrefundstatus">Refund Status documentation</Anchor>.
+Refer to the [Refund Status documentation](https://developers.upayments.com/reference/checkrefundstatus).
 
 ### Which ID should I use to trigger a refund?
 
-Use the `orderId`. This identifier is consistent across the supported payment methods, including KNET, Credit Cards, and Apple Pay.
+In the [Create Refund](https://developers.upayments.com/reference/refund) request, pass the refund order ID returned by [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) in the `orderId` field. The same field is used for every payment method, including KNET, Credit Cards and Apple Pay. See the Create Refund page for the full request.
 
 ### Are partial refunds supported?
 
 Yes. Partial refunds are supported across the payment methods available in the UPayments ecosystem, subject to the refundable balance and the applicable payment-method rules.
+
+### Why does Create Refund return `422` for `requireApproval`?
+
+`requireApproval` must be the number `0` or `1`, not `true` or `false`. With `0`, the refund is processed without approval in the Dashboard. With `1`, you must also send `refundReason`. `orderId` and `totalPrice` are always required. See [Create Refund](https://developers.upayments.com/reference/refund).
+
+### Can I cancel a refund?
+
+Yes, but only while its status is Initiated. Call [Delete Refund](https://developers.upayments.com/reference/delete-refund) (`POST`) with the `orderId` and the `refundOrderId` from the Create Refund response. The refund then shows `REFUND CANCELLED`. A refund that is already Refunded can't be canceled. For multi-merchant refunds, use [Delete Multi-Merchant Refund](https://developers.upayments.com/reference/delete-multi-merchant-refund).
 
 ### Does UPayments notify customers when a refund is issued?
 
@@ -381,14 +495,14 @@ Yes. The API credentials used for a Magento integration can also be used for dir
 
 UPayments includes HMAC signature information in server-to-server webhook notifications. Merchants should validate the incoming signature before trusting the notification or updating an order's payment status.
 
-The webhook request includes the `X-Timestamp` and `X-Signature` headers. Refer to <Anchor target="_blank" href="https://developers.upayments.com/reference/validating-incoming-webhook-signatures">Validating Incoming Webhook Signatures</Anchor> for the verification procedure and code examples.
+The webhook request includes the `X-Timestamp` and `X-Signature` headers. Refer to [Validating Incoming Webhook Signatures](https://developers.upayments.com/reference/validating-incoming-webhook-signatures) for the verification procedure and code examples.
 
 ### Do merchants using the official WooCommerce or Shopify plugins need custom development to implement HMAC authentication?
 
 No custom coding is required when using the supported official UPayments plugins and applications.
 
 - **Use the latest version** of the official UPayments plugin or app. Only the latest versions support HMAC; older versions may stop working at any time, which would stop your transactions.
-- **WooCommerce:** Enter the API Key and Secret Key (HMAC) from **Payment Gateway Details → Merchant API Detail** in the plugin settings. If you leave the Secret Key empty, UPayments handles HMAC signing for you.
+- **WooCommerce:** Enter the API Key from **Payment Gateway Details → Merchant API Detail** in the plugin settings. The Secret Key (HMAC) field is optional: if you leave it empty, UPayments handles HMAC signing for you.
 - **Shopify, Magento, OpenCart, CS-Cart and Odoo:** Enter your API Key only. UPayments handles HMAC signing for you.
 
 ### What causes a 401 Unauthorized (`INVALID_SIGNATURE`) or Missing Signature Headers error?
@@ -404,6 +518,7 @@ Fixes and examples: [HMAC Authentication](https://developers.upayments.com/refer
 
 ***
 
+## Security and Compliance
 
 ### What is UPayments' PCI-DSS compliance status, and how does it affect our PCI scope?
 
@@ -444,7 +559,6 @@ Verify the webhook on the raw body before any parsing. Details: [HMAC Authentica
 
 ***
 
-
 ## Performance and Processing
 
 ### Is the refund response synchronous or asynchronous?
@@ -466,7 +580,7 @@ All UPayments APIs share the same rate limit: **800 requests per minute**. If yo
 
 ### How long can a request take before it times out?
 
-Requests time out after **25 seconds**. If a charge times out, check its result with [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) before you send it again.
+Requests time out after **25 seconds**. If a charge times out, don't send it again automatically: a repeated charge creates a second payment. If you have a `track_id` (or the `session_id` from the charge response), check the result with [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus). If you have neither, contact UPayments technical support with your `order.id` and the time of the request before you create a new charge.
 
 ### How many decimal places can amounts have?
 
@@ -483,7 +597,7 @@ KWD amounts accept up to **3 decimal places**, e.g. `2.500`. A charge amount mus
 
 ### Can I get payout or deposit reports through an API?
 
-You can use the <Anchor target="_blank" href="https://developers.upayments.com/reference/sales-report">Sales Report API</Anchor> to retrieve transaction sales data. Detailed deposit and payout reports are currently available exclusively through the UPayments Merchant Dashboard.
+You can use the [Sales Report API](https://developers.upayments.com/reference/sales-report) to retrieve transaction sales data. Detailed deposit and payout reports are currently available exclusively through the UPayments Merchant Dashboard.
 
 ***
 
@@ -500,7 +614,7 @@ To use Apple's native payment sheet through PassKit, merchants must:
 3. Complete the Apple Pay Payment Processing Certificate setup using a CSR generated by UPayments.
 4. Complete the native integration and coordinate the required testing with UPayments.
 
-Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/native-ios-sdk">Native iOS SDK documentation</Anchor> for integration details, and for the go-live steps, check <Anchor target="_blank" href="https://developers.upayments.com/reference/native-apple-pay-integration-go-live-guide">native apple pay integration.</Anchor>
+Refer to the [Native iOS SDK documentation](https://developers.upayments.com/reference/native-ios-sdk) for integration details, and for the go-live steps, see the [Native Apple Pay Integration Go-Live Guide](https://developers.upayments.com/reference/native-apple-pay-integration-go-live-guide).
 
 ### What is the difference between `apple-pay` and `apple-pay-knet`?
 
@@ -520,6 +634,16 @@ Testing requires an eligible Apple device with a provisioned payment card and an
 ***
 
 ## Card Declines, Saved Cards, and Recurring Payments
+
+### Why are many of my customers' payments failing?
+
+Most failed payments are declined by the customer's bank or card network, not by UPayments. Common reasons are "Do Not Honour", insufficient funds, an incorrect PIN, a risk rule on the card, or a customer who left the payment page until it expired. Check the `result` and gateway response in Get Payment Status and look them up in [Decline Codes](https://developers.upayments.com/reference/decline-codes).
+
+If many customers are affected at once, contact [UPayments technical support](https://developers.upayments.com/page/contact-upayments) with the `track_id`s and times of the failed payments, and say whether all customers or only some are affected.
+
+### Why are cards issued in Europe or North America declined?
+
+UPayments blocks payments by cards whose issuing bank is in Europe or North America, and by cardholders in some countries. The full list is in [Payment Restrictions](https://developers.upayments.com/reference/decline-codes#payment-restrictions). Contact UPayments Customer Support if your business needs to accept these cards.
 
 ### Why do live card payments or subscription charges fail with HTTP 400 and the response `{"status": false, "message": "BLOCKED"}`?
 
@@ -543,6 +667,14 @@ Before using these features, merchants must:
 3. Obtain the required permissions for server-to-server Merchant-Initiated Transactions (MIT) when recurring billing is required.
 
 Once enabled, merchants can save eligible customer cards and initiate permitted server-to-server recurring charges using customer tokens.
+
+### Auto Deduct returns an error that it isn't enabled. Which cards can I charge with Auto Deduct?
+
+Auto Deduct must be enabled on your merchant account by your UPayments Account Manager. Once enabled, [Auto Deduct](https://developers.upayments.com/reference/autodeduct) charges **saved credit cards only**; KNET and KFAST cards can't be charged, and Auto Deduct payments can't be split between sub-merchants.
+
+### What format should `customerUniqueToken` have?
+
+Use an integer of 8 to 18 digits that is unique for each of your customers and not predictable. KFAST needs exactly 8 digits. Don't use the customer's phone number on its own. See [Create Customer Unique Token](https://developers.upayments.com/reference/createcustomeruniquetoken).
 
 ***
 
@@ -577,7 +709,7 @@ All payments are converted to KWD when the customer pays and are deposited to th
 
 KNET and Apple Pay KNET charge the customer in KWD only. You can still create the payment in another currency: the amount is converted to KWD when the customer pays. For example, a whitelabel KNET charge for 20 USD opens the KNET page showing the KWD equivalent (about 6.100 KWD). The merchant is paid in KWD on the next business day (T+1).
 
-Merchants requiring multi-currency processing must ensure the feature is enabled on their account and that the requested currency is supported. Refer to the <Anchor target="_blank" href="https://developers.upayments.com/reference/multi-currency">Multi-Currency API documentation</Anchor> for details.
+Merchants requiring multi-currency processing must ensure the feature is enabled on their account and that the requested currency is supported. Refer to the [Multi-Currency API documentation](https://developers.upayments.com/reference/multi-currency) for details.
 
 ***
 
@@ -587,7 +719,7 @@ Merchants requiring multi-currency processing must ensure the feature is enabled
 
 #### How do I resolve the issue where UPayments does not appear or function with the new WooCommerce Checkout Block?
 
-The latest UPayments WooCommerce plugin supports the WooCommerce Checkout Block (WooCommerce 8.3+) for standard product orders. See <Anchor target="_blank" href="https://developers.upayments.com/reference/woocommerce-core-block-checkout-support">Core Block Checkout Support</Anchor>. First update to the latest plugin version.
+The latest UPayments WooCommerce plugin supports the WooCommerce Checkout Block (WooCommerce 8.3+) for standard product orders. See [Core Block Checkout Support](https://developers.upayments.com/reference/woocommerce-core-block-checkout-support). First update to the latest plugin version.
 
 Use the classic checkout shortcode instead if you sell subscriptions (Auto Deduction), if your checkout is heavily customized, or if UPayments still does not appear in the Checkout Block:
 
@@ -607,13 +739,13 @@ If the issue persists, contact UPayments Support with the plugin version and rel
 
 #### What is the latest WooCommerce plugin version, and where can I download it?
 
-Download the latest UPayments WooCommerce plugin from the <Anchor target="_blank" href="https://github.com/upaymentskwt/woocommerce/tree/main">official WooCommerce Plugin GitHub repository</Anchor>.
+Download the latest UPayments WooCommerce plugin from the [official WooCommerce Plugin GitHub repository](https://github.com/upaymentskwt/woocommerce/tree/main).
 
 Enable plugin auto-updates where possible so that the store receives supported fixes and updates.
 
 #### Do WooCommerce merchants need custom development to implement HMAC authentication?
 
-No. Merchants using the official UPayments WooCommerce plugin do not need to implement HMAC signing themselves. Update the plugin to the **latest version** and enter the API Key and Secret Key (HMAC) from **Payment Gateway Details → Merchant API Detail** in the UPayments Dashboard in the plugin settings.
+No. Merchants using the official UPayments WooCommerce plugin do not need to implement HMAC signing themselves. Update the plugin to the **latest version** and enter the API Key from **Payment Gateway Details → Merchant API Detail** in the plugin settings. The Secret Key (HMAC) field is optional: if you leave it empty, UPayments handles HMAC signing for you.
 
 #### What causes the WooCommerce checkout error "Sorry, it seems that there are no available payment methods" or "Not a valid API request"?
 
@@ -645,6 +777,18 @@ This depends on the integration mode:
 - **Non-Whitelabel:** Customers are redirected to a unified UPayments-hosted payment page that displays the payment methods enabled for the merchant account. KNET and Credit Card are not displayed as separate payment radio buttons on the merchant's WooCommerce checkout page.
 - **Whitelabel:** Merchants can integrate and display individual payment methods directly on their own checkout page, allowing KNET and Credit Card to appear as separate choices. This requires the Whitelabel integration and the corresponding payment-method selection implementation.
 
+#### WooCommerce shows "UPayments: Something went wrong" or "An error occurred while initiating payment", for example after a PHP upgrade. What should I do?
+
+Install the latest UPayments WooCommerce plugin from the [official GitHub repository](https://github.com/upaymentskwt/woocommerce/tree/main) and check the API Key in the plugin settings. Older plugin versions can fail after a PHP upgrade and don't support HMAC. If the error continues, contact UPayments technical support with your plugin, WooCommerce and PHP versions.
+
+#### A payment is `CAPTURED` in UPayments, but the WooCommerce order shows cancelled or keeps changing status. Why?
+
+This happens with old plugin versions. Update to the latest plugin. To confirm what UPayments sent, give UPayments technical support the `track_id`: support can check the webhook that was sent to your store and your store's response.
+
+#### Why don't I see the customer's address in the UPayments Dashboard?
+
+The plugin sends payment details only, not the full order. You can see the customer's address in **WooCommerce → Orders**.
+
 ### Shopify
 
 #### Do Shopify merchants need custom development to implement HMAC authentication?
@@ -654,5 +798,35 @@ No custom HMAC development is required when using the official UPayments Shopify
 #### How can Shopify merchants force the hosted payment page to display in Arabic?
 
 In the latest supported version of the UPayments Shopify application, open the Payment Page Language setting and select `ar`. This forces the hosted payment page to display in Arabic regardless of the shopper's browser language preference.
+
+#### Why do I get `400 Bad Request` when installing the UPayments Shopify app or clicking Manage?
+
+The store's email address is already used by another Shopify store connected to UPayments. Each store needs a unique email. Change the store email to an alias, for example `name+storename@yourdomain.com`, then install the app again.
+
+#### Why do Shopify payments fail with "There was an issue processing your payment"?
+
+Check the following:
+
+- The Shopify feature is enabled on your UPayments account. Contact your UPayments Account Manager or [support@upayments.com](mailto:support@upayments.com) to enable it.
+- The production API Key is entered in the Shopify payment settings.
+- Your account uses the non-whitelabel (hosted page) mode. The Shopify app supports non-whitelabel only.
+
+***
+
+## Getting Help
+
+### How do I contact UPayments technical support, and what should I include?
+
+Use the channels on [Contact UPayments](https://developers.upayments.com/page/contact-upayments): email API support, message us on WhatsApp, or book a technical meeting. To get a faster answer, include:
+
+- Your Merchant ID, or your registered email or phone number.
+- How you integrated: direct API, WooCommerce (with the plugin version), Shopify, or another platform.
+- The environment: sandbox or production.
+- The full endpoint URL, the request body and the full response.
+- The `track_id`s (or invoice IDs) of the affected payments, with their date and time.
+- For failed payments: whether all customers or only some are affected, and since when.
+- For HMAC errors: the code that builds your signature.
+
+Never send your API Key or Secret Key (HMAC) in an open channel or a screenshot.
 
 <br />

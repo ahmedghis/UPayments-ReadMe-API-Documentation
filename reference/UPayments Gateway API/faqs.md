@@ -57,7 +57,7 @@ These credentials serve different purposes and must not be used interchangeably.
 
 ### When is HMAC authentication enforced, and do I need to activate it?
 
-The enforcement deadline is December 31, 2026 (Kuwait Time, KWT). Until then, the production environment accepts both HMAC-signed requests and Bearer-token-only requests. A request that includes HMAC headers with an invalid signature is rejected immediately with `401` `INVALID_SIGNATURE`, even before the deadline.
+The enforcement deadline is December 31, 2026 (Kuwait Time, KWT). Until then, the sandbox and production environments accept both HMAC-signed requests and Bearer-token-only requests. A request that includes HMAC headers with an invalid signature is rejected immediately with `401` `INVALID_SIGNATURE`, even before the deadline.
 
 HMAC validation is enabled automatically for every merchant account, so there is nothing to activate. Copy your Secret Key (HMAC) from **Payment Gateway Details → Merchant API Detail** and sign each request. HMAC is fully supported and validated in the sandbox, so test your signing there first. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication#rollout-and-enforcement).
 
@@ -395,7 +395,7 @@ No custom coding is required when using the supported official UPayments plugins
 
 All of these return `401` `INVALID_SIGNATURE`:
 
-1. `X-Timestamp` or `X-Signature` is missing (from the enforcement deadline; before it, production accepts Bearer-token-only requests).
+1. `X-Timestamp` or `X-Signature` is missing (from the enforcement deadline; before it, the sandbox and production accept Bearer-token-only requests).
 2. The timestamp is not Unix time in seconds (10 digits), or it is more than 1 minute old.
 3. The signature was made with the API Key instead of the Secret Key (HMAC).
 4. The signed path or body doesn't match the request: sign `timestamp + METHOD + path after /api/v1/ + exact raw body` (empty body for `GET`). The path includes path parameters and the query string, e.g. `get-payment-status?session_id={session_id}`.

@@ -230,7 +230,7 @@ Error bodies always have a `message`; validation errors also have `errors` per f
 | HTTP | Example `message` | Usual cause | What to do |
 | :--- | :---------------- | :---------- | :--------- |
 | `401` | `Unauthorized` | Missing or wrong API Key | Check `Authorization: Bearer {API Key}` and the environment. |
-| `401` | `INVALID_SIGNATURE`, missing signature headers | Signed with the wrong key, path or body; timestamp not in seconds; more than 1 minute old | Sign the exact body you send, with the path after `/api/v1/` and the Secret Key (HMAC). |
+| `401` | `INVALID_SIGNATURE`, missing signature headers (missing headers only from the enforcement deadline, December 31, 2026 (Kuwait Time, KWT)) | Signed with the wrong key, path or body; timestamp not in seconds; more than 1 minute old | Sign the exact body you send, with the path after `/api/v1/` and the Secret Key (HMAC). |
 | `403` | `Not a valid API request` | The request isn't allowed for your key or this transaction | Check the endpoint, your key's mode (whitelabel or not) and the transaction's state. |
 | `404` | `Transaction not found` | Wrong `track_id` or order ID | Use the `track_id` from the redirect, webhook or status response. |
 | `422` | field messages in `errors` | A field is missing or invalid | Fix the field named in `errors`, then create a new request. |

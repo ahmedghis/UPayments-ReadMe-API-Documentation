@@ -158,7 +158,7 @@ Run these against the sandbox on purpose and check that your code logs the error
 | :--- | :-- | :---------------- |
 | Wrong API Key | Send any request with a changed API Key. | `401` |
 | Wrong Secret Key (HMAC) | Sign with a different secret. | `401` (`INVALID_SIGNATURE`) |
-| Missing signature headers | Leave out `X-Timestamp` or `X-Signature`. | `401` (`INVALID_SIGNATURE`) |
+| Missing signature headers | Leave out `X-Timestamp` or `X-Signature`. | Accepted until the enforcement deadline (December 31, 2026 (Kuwait Time, KWT)). From the deadline: `401` (`INVALID_SIGNATURE`). |
 | Expired signature | Sign with a timestamp more than 1 minute old. | `401` (`INVALID_SIGNATURE`) |
 | Timestamp in milliseconds | Send a 13-digit timestamp. | `401` |
 | Body changed after signing | Sign one JSON string and send a reformatted one (for example with different spacing). | `401` (`INVALID_SIGNATURE`) |

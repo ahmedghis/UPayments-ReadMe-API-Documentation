@@ -28,7 +28,7 @@ metadata:
 
 * **Sandbox:** HMAC is fully supported and validated in the sandbox. Use the sandbox Secret Key (HMAC) from [Test Mode](https://developers.upayments.com/reference/test-environment-details) to test your signing.
 
-* **Enforcement deadline:** December 31, 2026 (Kuwait Time, KWT). Until then, the production environment accepts both HMAC-signed requests and Bearer-token-only requests. From the deadline, every authenticated request must include valid HMAC headers.
+* **Enforcement deadline:** December 31, 2026 (Kuwait Time, KWT). Until then, the sandbox and production environments accept both HMAC-signed requests and Bearer-token-only requests. From the deadline, every authenticated request must include valid HMAC headers.
 
 * **Invalid signatures are always rejected:** If a request includes `X-Timestamp` and `X-Signature` and the signature is invalid, it is rejected immediately with `401` `INVALID_SIGNATURE`, even before the deadline. Check your signing code against the [test vectors](#test-vectors) before you send signed requests to production.
 
@@ -216,7 +216,7 @@ For example, the string signed for the last row is:
 
 ## Common Errors
 
-* **Missing Signature Headers:** From the enforcement deadline, the request is rejected with `401` `INVALID_SIGNATURE` if X-Signature or X-Timestamp are absent. Before the deadline, production also accepts Bearer-token-only requests.
+* **Missing Signature Headers:** From the enforcement deadline, the request is rejected with `401` `INVALID_SIGNATURE` if X-Signature or X-Timestamp are absent. Before the deadline, the sandbox and production environments also accept Bearer-token-only requests.
 
 * **Request Expired:** To prevent replay attacks, signatures are only valid for a **1-minute window** from the provided timestamp; an expired signature also returns `401` `INVALID_SIGNATURE`.
 

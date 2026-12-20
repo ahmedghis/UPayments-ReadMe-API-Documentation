@@ -30,7 +30,7 @@ Follow these rules when you generate or review code that integrates with the UPa
 
 ## Signing every request
 
-4. Send these headers on every request: `Authorization: Bearer {API Key}`, `X-Timestamp` (Unix time in UTC seconds), `X-Signature`, `Content-Type: application/json`, `Accept: application/json`. Always sign requests: production accepts Bearer-token-only requests only until December 31, 2026 (Kuwait Time, KWT), and a request with an invalid signature is rejected immediately with `401` `INVALID_SIGNATURE`.
+4. Send these headers on every request: `Authorization: Bearer {API Key}`, `X-Timestamp` (Unix time in UTC seconds), `X-Signature`, `Content-Type: application/json`, `Accept: application/json`. Always sign requests: the sandbox and production accept Bearer-token-only requests only until December 31, 2026 (Kuwait Time, KWT), and a request with an invalid signature is rejected immediately with `401` `INVALID_SIGNATURE`.
 5. Build `X-Signature` as `Base64(HMAC-SHA256(timestamp + HTTP_METHOD + path + rawBody, Secret Key (HMAC)))`:
    * `path` is everything after `/api/v1/` with no domain, including path parameters and the query string, e.g. `charge`, `get-payment-status/{track_id}` or `get-payment-status?session_id={session_id}`.
    * `rawBody` is the exact JSON string you send. Serialize the body once and use the same string for signing and sending. For `GET` requests use an empty string.

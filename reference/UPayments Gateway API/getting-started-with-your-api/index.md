@@ -10,12 +10,6 @@ metadata:
 next:
   description: ''
 ---
-<Callout icon="far fa-triangle-exclamation" theme="warn">
-  ### Scheduled Sandbox Maintenance Today 20 Dec, 2027, 3:30 PM – 4:00 PM
-
-  We're rolling out enhancements to the test environment. API requests to the sandbox may experience brief latency or temporary failures.
-</Callout>
-
 Start here to learn what UInterface does and what is new in V2.
 
 | Page | What you'll find |

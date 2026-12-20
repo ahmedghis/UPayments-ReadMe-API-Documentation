@@ -38,7 +38,7 @@ The request is a POST request with the following parameters:
 | order           | <Anchor target="_blank" href="https://developers.upayments.com/reference/authorization#order-model">Object (Order Model)</Anchor> | \-     | Required. `order.id` must be the `order.id` sent in `POST /authorize`; the amount is the amount to capture (less than or equal to the authorized amount). |
 | extraMerchantData | Array of objects, optional | \- | Split the captured amount between sub-merchants. Same fields as in the [Multi-merchant API](https://developers.upayments.com/reference/multi-merchant-api); the amounts must add up to `order.amount`. |
 
-```json Body Request
+```json Single Merchant Example
 {
     "order": {
         "id": "202210101255255144669",
@@ -47,6 +47,36 @@ The request is a POST request with the following parameters:
         "currency": "KWD",
         "amount": 20
     }
+}
+```
+```json Multi Merchant Example
+{
+    "order": {
+        "id": "202210101255255144669",
+        "reference": "11111991",
+        "description": "Purchase order received for Logitech K380 Keyboard",
+        "currency": "KWD",
+        "amount": 50
+    }
+    ,
+    "extraMerchantData": [
+        {
+            "amount": 20,
+            "knetCharge": 4,
+            "knetChargeType": "fixed",
+            "ccCharge": 10,
+            "ccChargeType": "percentage",
+            "ibanNumber": "KW60NBOK0000000000002031464943"
+        },
+        {
+            "amount": 30,
+            "knetCharge": 2,
+            "knetChargeType": "fixed",
+            "ccCharge": 5,
+            "ccChargeType": "percentage",
+            "ibanNumber": "KW76BRGN0000000000007096421001"
+        }
+    ]
 }
 ```
 

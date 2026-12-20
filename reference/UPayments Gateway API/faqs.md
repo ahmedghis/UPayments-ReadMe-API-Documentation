@@ -44,7 +44,7 @@ next:
 
 1. Log in to the UPayments Dashboard.
 2. Open **Payment Gateway Details** in the side menu ([Payment Gateway Details](https://my.upayments.com/api-service/plans)).
-3. In the **Merchant API Detail** section, copy the credentials required for your integration, such as your Merchant ID, API Key, and Secret Key (HMAC). HMAC authentication is required for all authenticated API requests.
+3. In the **Merchant API Detail** section, copy the credentials required for your integration, such as your Merchant ID, API Key, and Secret Key (HMAC). HMAC authentication is required for all authenticated API requests from the enforcement deadline, December 31, 2026 (Kuwait Time, KWT). See [Rollout and enforcement](https://developers.upayments.com/reference/hmac-authentication#rollout-and-enforcement).
 
 Keep your API credentials confidential. Never expose the API Key or Secret Key (HMAC) in a browser or other client-side code. For mobile apps, see [Protecting your keys in mobile apps](https://developers.upayments.com/reference/sdks#protecting-your-keys-in-mobile-apps). Store server-side secrets in environment variables or a secure secrets manager.
 
@@ -54,6 +54,12 @@ Keep your API credentials confidential. Never expose the API Key or Secret Key (
 The **API Key** is used as the Bearer token in the `Authorization` request header. The **Secret Key (HMAC)** is used to generate and verify HMAC signatures.
 
 These credentials serve different purposes and must not be used interchangeably.
+
+### When is HMAC authentication enforced, and do I need to activate it?
+
+The enforcement deadline is December 31, 2026 (Kuwait Time, KWT). Until then, the production environment accepts both HMAC-signed requests and Bearer-token-only requests. A request that includes HMAC headers with an invalid signature is rejected immediately with `401` `INVALID_SIGNATURE`, even before the deadline.
+
+HMAC validation is enabled automatically for every merchant account, so there is nothing to activate. Copy your Secret Key (HMAC) from **Payment Gateway Details → Merchant API Detail** and sign each request. HMAC is fully supported and validated in the sandbox, so test your signing there first. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication#rollout-and-enforcement).
 
 ***
 
@@ -369,7 +375,7 @@ For webhook processing, merchants must also make their notification handler idem
 
 ### Can I reuse my Magento module credentials for direct API calls?
 
-Yes. The API credentials used for a Magento integration can also be used for direct server-to-server API calls, provided that the credentials belong to the correct merchant account and environment. Requests must include the Bearer token and the HMAC headers (`X-Timestamp` and `X-Signature`), which are required for all authenticated API requests.
+Yes. The API credentials used for a Magento integration can also be used for direct server-to-server API calls, provided that the credentials belong to the correct merchant account and environment. Requests must include the Bearer token and the HMAC headers (`X-Timestamp` and `X-Signature`), which are required for all authenticated API requests from December 31, 2026 (Kuwait Time, KWT).
 
 ### How are webhooks secured?
 
@@ -389,7 +395,7 @@ No custom coding is required when using the supported official UPayments plugins
 
 All of these return `401` `INVALID_SIGNATURE`:
 
-1. `X-Timestamp` or `X-Signature` is missing.
+1. `X-Timestamp` or `X-Signature` is missing (from the enforcement deadline; before it, production accepts Bearer-token-only requests).
 2. The timestamp is not Unix time in seconds (10 digits), or it is more than 1 minute old.
 3. The signature was made with the API Key instead of the Secret Key (HMAC).
 4. The signed path or body doesn't match the request: sign `timestamp + METHOD + path after /api/v1/ + exact raw body` (empty body for `GET`). The path includes path parameters and the query string, e.g. `get-payment-status?session_id={session_id}`.

@@ -56,6 +56,7 @@ Work through this checklist before you accept real payments. Each item matches h
 - [ ] The signature is `Base64(HMAC-SHA256(timestamp + METHOD + path + body))` with the Secret Key (HMAC): the path after `/api/v1/` (including path parameters and the query string), the exact JSON body you send, an empty body for `GET`. See [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication).
 - [ ] A new timestamp (Unix seconds) and signature are made for every request.
 - [ ] Your server clock is synchronized (NTP): signatures expire after 1 minute.
+- [ ] Signing is tested in the sandbox and live before the HMAC enforcement deadline (December 31, 2026 (Kuwait Time, KWT)); after it, Bearer-token-only requests are rejected.
 - [ ] All UPayments calls are made from your server only.
 
 ## 5. Webhook verification

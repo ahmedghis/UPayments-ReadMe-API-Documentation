@@ -1,7 +1,7 @@
 ---
 title: Scheduled Sandbox Maintenance Today, 3:30 PM – 5:00 PM
 author: Ahmed Hisham Ghis
-hidden: true
+hidden: false
 published_at: '2026-12-20T12:20:40.921Z'
 ---
 <Callout icon="far fa-triangle-exclamation" theme="warn">

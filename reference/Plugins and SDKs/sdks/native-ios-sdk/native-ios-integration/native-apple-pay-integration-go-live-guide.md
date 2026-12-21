@@ -17,6 +17,11 @@ metadata:
 
 We will schedule a call to complete the **Payment Processing Certificate** exchange for your Native Apple Pay iOS app:
 
+* **You (the merchant)** will share the following details with us:
+  * **Business name:** `[MerchantBusinessName]`
+  * **UPayments merchant ID:** `[Merchant ID]`
+  * **Apple Merchant ID:** `merchant.com.[MerchantBusinessName]`
+  * **Apple Developer Team ID:** for example, `8PXXXXXXWM`
 * **UPayments** will generate the private key and create the `.csr` file using your business name.
 * **You (the merchant)** will upload the `.csr` file to your Apple **Payment Processing Certificate**, then download and share `apple_pay.cer`.
 * **UPayments** will upload the `.cer` file to the portal and complete the server configuration.

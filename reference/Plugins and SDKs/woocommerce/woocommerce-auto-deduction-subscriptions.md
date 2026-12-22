@@ -10,7 +10,7 @@ metadata:
 ---
 ## Merchants & Admins Guide
 
-- **Enabling Subscriptions:** Navigate to WooCommerce → Settings → Payments → UPayments and toggle on "Enable Subscriptions". Ensure this feature is also activated on your main UPayments merchant dashboard.
+- **Enabling Subscriptions:** Navigate to WooCommerce → Settings → Payments → UPayments and toggle on "Enable Subscriptions". Auto Deduction must also be enabled on your UPayments merchant account: contact your UPayments Account Manager and share your completed SAQ A for PCI compliance. See [Enable Auto Deduction](https://developers.upayments.com/reference/create-auto-deduct-request#enable-auto-deduction).
 - **Product Setup:** Products must be assigned the "Subscription Product" type and tagged with "subscription".
 - **Customer Eligibility:** To purchase, customers must be logged into their account and have a valid Mobile Number in their profile.
 - **Checkout Constraints:&#x20;**&#x4E;o Mixed Carts: Subscription products cannot be in the cart with standard products simultaneously.

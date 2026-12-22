@@ -670,7 +670,9 @@ Once enabled, merchants can save eligible customer cards and initiate permitted 
 
 ### Auto Deduct returns an error that it isn't enabled. Which cards can I charge with Auto Deduct?
 
-Auto Deduct must be enabled on your merchant account by your UPayments Account Manager. Once enabled, [Auto Deduct](https://developers.upayments.com/reference/autodeduct) charges **saved credit cards only**; KNET and KFAST cards can't be charged, and Auto Deduct payments can't be split between sub-merchants.
+Auto Deduct must be enabled on your merchant account by your UPayments Account Manager. To enable it, contact them and share your completed SAQ A for PCI compliance. See [Enable Auto Deduction](https://developers.upayments.com/reference/create-auto-deduct-request#enable-auto-deduction).
+
+Once enabled, [Auto Deduct](https://developers.upayments.com/reference/autodeduct) charges **saved credit cards only**; KNET and KFAST cards can't be charged, and Auto Deduct payments can't be split between sub-merchants.
 
 ### What format should `customerUniqueToken` have?
 

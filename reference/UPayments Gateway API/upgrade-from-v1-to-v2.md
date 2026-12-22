@@ -177,7 +177,7 @@ If your store uses a UPayments V1 plugin, install the latest V2 version from its
 * [CS-Cart](https://developers.upayments.com/reference/cs-cart)
 * [Odoo](https://developers.upayments.com/reference/odoo)
 
-After you install it, enter your production API Key, and your Secret Key (HMAC) where the plugin asks for it. Shopify doesn't need a Secret Key (HMAC). Then make a small real payment to check that orders update correctly.
+After you install it, enter your production API Key in the plugin settings. You don't need to write any signing code. WooCommerce also has a **Secret Key (HMAC)** field, which is optional: if you leave it empty, UPayments handles HMAC signing for you. Then make a small real payment to check that orders update correctly.
 
 ## Common upgrade errors
 

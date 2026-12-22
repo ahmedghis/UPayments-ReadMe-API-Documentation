@@ -21,7 +21,7 @@ Auto Deduction charges a customer's saved card without sending them to a checkou
 
 Auto Deduction is not active by default. To enable it for your merchant account:
 
-1. Download the current version of **SAQ A** (PCI DSS Self-Assessment Questionnaire A) from the [PCI SSC document library](https://www.pcisecuritystandards.org/document_library/) and fill it in.
+1. Download [SAQ A for PCI DSS v4.0.1 (PDF)](https://docs-prv.pcisecuritystandards.org/SAQ%20%28Assessment%29/SAQ/PCI-DSS-v4_0_1-SAQ-A-r1.pdf), the PCI DSS Self-Assessment Questionnaire A, and fill it in. If the [PCI SSC document library](https://www.pcisecuritystandards.org/document_library/) lists a newer version, use that one.
 2. Contact your UPayments Account Manager, ask for Auto Deduction, and share the completed SAQ A for PCI compliance.
 
 Until it is enabled, the API returns: `"Auto deduct is disabled for your account, Kindly contact support."`

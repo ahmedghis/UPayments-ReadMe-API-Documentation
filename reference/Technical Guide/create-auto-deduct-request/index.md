@@ -17,6 +17,15 @@ Auto Deduction charges a customer's saved card without sending them to a checkou
 | :--- | :------- | :-------- |
 | [Create Auto Deduct Request](https://developers.upayments.com/reference/autodeduct) | `POST /auto-deduct` | Charge a saved card using the customer unique token and card token. |
 
+## Enable Auto Deduction
+
+Auto Deduction is not active by default. To enable it for your merchant account:
+
+1. Download [SAQ A for PCI DSS v4.0.1 (PDF)](https://docs-prv.pcisecuritystandards.org/SAQ%20%28Assessment%29/SAQ/PCI-DSS-v4_0_1-SAQ-A-r1.pdf), the PCI DSS Self-Assessment Questionnaire A, and fill it in. If the [PCI SSC document library](https://www.pcisecuritystandards.org/document_library/) lists a newer version, use that one.
+2. Contact your UPayments Account Manager, ask for Auto Deduction, and share the completed SAQ A for PCI compliance.
+
+Until it is enabled, the API returns: `"Auto deduct is disabled for your account, Kindly contact support."`
+
 ## Before you start
 
 * The customer must have a card saved against their **customer unique token**. See [Cards](https://developers.upayments.com/reference/cards) and [Create Customer Unique Token](https://developers.upayments.com/reference/createcustomeruniquetoken).

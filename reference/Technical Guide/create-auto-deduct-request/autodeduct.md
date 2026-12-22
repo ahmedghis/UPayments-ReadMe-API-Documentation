@@ -26,7 +26,7 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 <Callout icon="📘" theme="info">
   ### Before you use Auto Deduct
 
-  * **Activation required:** Auto Deduct must be enabled for your merchant account from the UPayments admin portal by your UPayments Account Manager. Otherwise the API returns: `"Auto deduct is disabled for your account, Kindly contact support."`
+  * **Activation required:** Auto Deduct must be enabled for your merchant account by your UPayments Account Manager. Contact them and share your completed SAQ A for PCI compliance. See [Enable Auto Deduction](https://developers.upayments.com/reference/create-auto-deduct-request#enable-auto-deduction). Otherwise the API returns: `"Auto deduct is disabled for your account, Kindly contact support."`
   * **Saved credit cards only:** Auto Deduct charges cards saved with UPayments (Visa, Mastercard). KNET and KFAST cards can't be auto-deducted.
   * **No multi-merchant split:** Auto Deduct payments can't be split between sub-merchants.
 </Callout>

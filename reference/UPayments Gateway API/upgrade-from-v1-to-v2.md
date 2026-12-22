@@ -11,9 +11,9 @@ next:
   description: ''
 ---
 <Callout icon="🚧" theme="warn">
-  ### Upgrade now if you are still on V1
+  ### V1 is switched off
 
-  V1 is deprecated, and the deadline to upgrade was **December 15, 2026**. Upgrade to V2 to continue processing payments.
+  The deadline to upgrade was **December 15, 2026**, and the V1 servers are now switched off. An integration that still calls V1 can't process payments until you upgrade it to V2.
 
   V2 requests must also be signed with HMAC from **December 31, 2026 (Kuwait Time, KWT)**, so add signing as part of this upgrade. See [Rollout and enforcement](https://developers.upayments.com/reference/hmac-authentication#rollout-and-enforcement).
 </Callout>
@@ -37,7 +37,8 @@ If you use a plugin for your store, go to [Upgrade a plugin](#upgrade-a-plugin).
 | Base URL | `https://api.upayments.com` | `https://uapi.upayments.com/api/v1` |
 | Test environment | `https://api.upayments.com/test-payment` with `test_mode` | Separate [sandbox](https://developers.upayments.com/reference/test-environment-details): `https://sandboxapi.upayments.com/api/v1` |
 | Authentication | Credentials in the request body | `Authorization: Bearer {API Key}` plus an HMAC signature in the headers |
-| API Key | Encrypted API key in production | The normal API Key, **not** the encrypted one |
+| API Key | Encrypted API key in production | The same production API Key, sent as it is, **not** encrypted |
+| Saved cards | Card tokens | The same card tokens work in V2 |
 | Request body | Flat fields | JSON with `order`, `reference`, `customer` and `products` blocks |
 | Payment link in the response | `paymentURL` | `data.link` |
 | Payment result | `success_url`, `error_url`, `notifyURL` | `returnUrl`, `cancelUrl`, `notificationUrl`, with [signed webhooks](https://developers.upayments.com/reference/webhook) |
@@ -58,7 +59,7 @@ You need two values:
 * **Sandbox:** use the shared test keys in [Test Mode](https://developers.upayments.com/reference/test-environment-details).
 * **Production:** open <Anchor target="_blank" href="https://my.upayments.com/api-service/plans">Payment Gateway Details</Anchor> → **Merchant API Detail** in the UPayments Dashboard.
 
-Don't reuse your V1 encrypted API key or your V1 secret key: neither works in V2. V2 doesn't use `merchant_id`, `username` or `password` in requests.
+Your production API Key is the same in V1 and V2, but V2 doesn't use the encrypted version of it. Send the key exactly as the Dashboard shows it. Don't use your V1 secret key either: sign with the Secret Key (HMAC). V2 doesn't use `merchant_id`, `username` or `password` in requests.
 
 ### 2. Replace the endpoints
 
@@ -79,6 +80,8 @@ Build and test against the sandbox first. Every V2 path below is the same in bot
 | [Delete a refund](https://developers.upayments.com/reference/delete-refund) | `https://api.upayments.com/delete-refund` | `POST /delete-refund` |
 | [Create a multi-merchant refund](https://developers.upayments.com/reference/multi-merchant-refund) | `https://api.upayments.com/create-multivendor-refund` | `POST /create-multivendor-refund` |
 | [Delete a multi-merchant refund](https://developers.upayments.com/reference/delete-multi-merchant-refund) | Not available | `POST /delete-multivendor-refund` |
+
+Cards saved in V1 carry over: the same card tokens work in V2, so customers don't need to save their cards again.
 
 ### 3. Authenticate and sign every request
 
@@ -157,11 +160,10 @@ Use the sandbox keys and [test cards](https://developers.upayments.com/reference
 ### 7. Switch to production
 
 - [ ] The base URL is `https://uapi.upayments.com/api/v1`.
-- [ ] The API Key and Secret Key (HMAC) are your production keys, not the sandbox keys or your V1 keys.
+- [ ] The API Key and Secret Key (HMAC) are your production keys, not the sandbox keys, the encrypted V1 API key or the V1 secret key.
 - [ ] Every request is signed.
 - [ ] The features you use (whitelabel, saved cards, multi-merchant, multi-currency) are enabled on your account.
 - [ ] No calls to `api.upayments.com` or `statusapi.upayments.com` are left in your code or scheduled jobs.
-- [ ] Your V1 `notifyURL` handler stays online until payments started on V1 are finished.
 - [ ] You made a small real payment and checked the webhook, the payment status and your order.
 
 Then work through the full [Go-live Checklist](https://developers.upayments.com/reference/go-live-checklist).
@@ -183,8 +185,7 @@ After you install it, enter your production API Key in the plugin settings. You 
 
 | What you see | Usual cause | Solution |
 | :----------- | :---------- | :------- |
-| `Unauthorized access. Please use our latest version of UInterface API.` | You are calling a V1 endpoint with an account that must use V2 | Move to the V2 endpoints in [step 2](#2-replace-the-endpoints). |
-| `404 Not Found` from `https://api.upayments.com/api/v1/charge` | V2 path on the V1 host | Use `https://uapi.upayments.com/api/v1/charge`. |
+| Requests to `api.upayments.com` or `statusapi.upayments.com` fail | The V1 servers are switched off | Move to the V2 endpoints in [step 2](#2-replace-the-endpoints). |
 | `Not a valid API request` | Often the V1 encrypted API key in the `Authorization` header | Use the normal API Key from the Dashboard. |
 | `401` `INVALID_SIGNATURE` | Signed with the V1 secret key or the API Key, or the body changed after signing | Sign the exact body you send with the V2 Secret Key (HMAC). |
 | `422` with field messages in `errors` | V1 field names, or a missing required field | Check the field names in [step 4](#4-convert-the-payment-request). |

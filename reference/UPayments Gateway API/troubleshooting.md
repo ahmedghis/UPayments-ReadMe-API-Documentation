@@ -37,7 +37,7 @@ If a problem isn't listed, contact [support@upayments.com](mailto:support@upayme
 | Whitelabel charge rejected | `paymentGateway.src` missing or invalid, or a non-whitelabel key used for whitelabel. | Check the key mode and `paymentGateway.src`. | Send one of `knet`, `cc`, `samsung-pay`, `apple-pay`, `apple-pay-knet`, `google-pay`, `create-invoice` with a whitelabel key. Amex uses `cc`. |
 | Two payments created for one order | The charge request was sent again after an error or timeout. | Look for two charges with the same `order.id` (it isn't rejected). | Never resend a charge automatically; create a new one only when the customer tries again. |
 | `429` responses | More than 800 requests per minute across all APIs. | Count your requests per minute, especially status polling. | Back off exponentially; rely on webhooks instead of tight polling. |
-| No response after 25 seconds | Network issue or UPayments timeout. | Check your client timeout and logs. | Make Charge: no payment link was returned, so create a new charge. Auto Deduct: don't resend; the card may already be charged. |
+| No response after 25 seconds | Network issue or UPayments timeout. | Check your client timeout and logs. | Make Charge: no payment link was returned, so create a new charge. |
 
 ## Payment page and checkout
 

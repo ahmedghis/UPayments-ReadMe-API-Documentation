@@ -80,7 +80,7 @@ The API has no idempotency key, and the same webhook can arrive more than once.
 
 ## 7. Retry policies
 
-- [ ] **Charges, Auto Deduct, captures and refunds are never retried automatically.** Each request is processed as new, so a retry can charge or refund twice. After an error or timeout, check the status first.
+- [ ] **Charges, Auto Deduct, captures and refunds are never retried automatically.** Each request is processed as new, so a retry can charge or refund twice. After an error, check the status first.
 - [ ] Read-only calls (Get Payment Status, Get Single Refund Status, Get Deposit Status) are retried with exponential backoff.
 - [ ] `429` responses (over 800 requests per minute) are retried with exponential backoff, and status polling is kept low.
 - [ ] Your HTTP client timeout matches UPayments' 25-second timeout.

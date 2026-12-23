@@ -582,8 +582,6 @@ All UPayments APIs share the same rate limit: **800 requests per minute**. If yo
 
 Requests time out after **25 seconds**. If a Make Charge request times out, you don't receive a payment link, so the customer can't pay that charge. Create a new charge and send the customer to the new link.
 
-**Auto Deduct is different:** it charges the saved card without a link, so a repeated request can charge the customer twice. Don't send it again automatically. If you have the `trackId`, check [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus). If you don't, contact UPayments technical support with your `order.id` and the time of the request first.
-
 ### How many decimal places can amounts have?
 
 KWD amounts accept up to **3 decimal places**, e.g. `2.500`. The minimum charge amount is **0.001 KWD**, and `order.amount` can't be more than 1,000,000. For other currencies, the minimum applies to the amount after conversion to KWD.

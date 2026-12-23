@@ -54,7 +54,7 @@ Follow these rules when you generate or review code that integrates with the UPa
 ## Retries and duplicates
 
 15. **The API has no idempotency key.** Every request is processed as new.
-16. **Do not retry a charge automatically.** Each `POST /charge` creates a new payment, and reusing the same `order.id` is not rejected, so it does not prevent duplicates. If a request times out (25 seconds), do not resend it in a loop; create a new payment only when the customer starts payment again.
+16. **Do not retry a charge automatically.** Each `POST /charge` creates a new payment, and reusing the same `order.id` is not rejected, so it does not prevent duplicates. If a request times out (25 seconds), do not resend it in a loop: no payment link was returned, so create a new charge when the customer tries again. Never resend a timed-out Auto Deduct request automatically: it charges the saved card without a link, so the customer could be charged twice.
 17. **Never retry Auto Deduct blindly.** `POST /auto-deduct` charges the saved card immediately, and reusing the same `order.id` is not rejected, so a repeated request can charge the customer twice.
 18. **Check before retrying a refund.** A payment can be refunded more than once (partial refunds), so a repeated refund request can refund twice. Check the refund with [Get Single Refund Status](https://developers.upayments.com/reference/checkrefund) before retrying. The total refunded can't be more than the original payment.
 19. **Respect the rate limit.** All APIs share 800 requests per minute. Retry rate-limited requests with exponential backoff and do not poll in tight loops.

@@ -29,7 +29,7 @@ Send these headers with every request. See [HMAC Authentication](https://develop
   * **Activation required:** Auto Deduct must be enabled for your merchant account by your UPayments Account Manager. Contact them and share your completed SAQ A for PCI compliance. See [Enable Auto Deduction](https://developers.upayments.com/reference/create-auto-deduct-request#enable-auto-deduction). Otherwise the API returns: `"Auto deduct is disabled for your account, Kindly contact support."`
   * **Saved credit cards only:** Auto Deduct charges cards saved with UPayments (Visa, Mastercard). KNET and KFAST cards can't be auto-deducted.
   * **No multi-merchant split:** Auto Deduct payments can't be split between sub-merchants.
-  * **Confirm the result:** The request has no webhook URL field. Use the `trackId` from the response to confirm each payment with [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus).
+  * **Confirm the result:** Auto Deduct doesn't send webhooks. Use the `trackId` from the response to confirm each payment with [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus).
 </Callout>
 
 ## Request Model

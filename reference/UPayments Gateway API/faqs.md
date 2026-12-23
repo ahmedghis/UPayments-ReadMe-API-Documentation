@@ -580,7 +580,9 @@ All UPayments APIs share the same rate limit: **800 requests per minute**. If yo
 
 ### How long can a request take before it times out?
 
-Requests time out after **25 seconds**. If a charge times out, don't send it again automatically: a repeated charge creates a second payment. If you have a `track_id` (or the `session_id` from the charge response), check the result with [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus). If you have neither, look for a webhook whose `requested_order_id` is your `order.id`: it carries the `track_id`. If there is none, contact UPayments technical support with your `order.id` and the time of the request before you create a new charge.
+Requests time out after **25 seconds**. If a Make Charge request times out, you don't receive a payment link, so the customer can't pay that charge. Create a new charge and send the customer to the new link.
+
+**Auto Deduct is different:** it charges the saved card without a link, so a repeated request can charge the customer twice. Don't send it again automatically. If you have the `trackId`, check [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus). If you don't, contact UPayments technical support with your `order.id` and the time of the request first.
 
 ### How many decimal places can amounts have?
 

@@ -2387,7 +2387,7 @@
                             "result": {
                               "type": "string",
                               "example": "CAPTURED",
-                              "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, PARTIAL_CAPTURE, REFUND, Partially Refunded and REFUND CANCELLED. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
+                              "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, PARTIAL_CAPTURE, REFUND and REFUND CANCELLED. A partly refunded payment stays CAPTURED until the full amount is refunded. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
                             },
                             "payment_type": {
                               "type": "string",
@@ -2627,7 +2627,7 @@
                             "result": {
                               "type": "string",
                               "example": "CAPTURED",
-                              "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, PARTIAL_CAPTURE, REFUND, Partially Refunded and REFUND CANCELLED. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
+                              "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, PARTIAL_CAPTURE, REFUND and REFUND CANCELLED. A partly refunded payment stays CAPTURED until the full amount is refunded. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
                             },
                             "payment_type": {
                               "type": [
@@ -4524,7 +4524,7 @@
     "paymentNotification": {
       "post": {
         "summary": "Payment webhook",
-        "description": "UPayments sends this `POST` to the `notificationUrl` you passed when a payment succeeds, fails or errors. Auto Deduct payments send the same webhook. The body is `key=value` pairs joined with `&`; values are not URL-encoded (split on `&` and the first `=`, without decoding). Not JSON. Capture and Void also send this webhook. Refund webhooks, sent to the refund request's `notifyUrl`, have the same format and signature. Webhooks come from upayments.com subdomains.\n\nBefore you process it: reject it if `X-Timestamp` is more than 1 minute old, validate `X-Signature` (HMAC-SHA256 of `X-Timestamp` + `POST` + full notification URL + raw body, signed with your Secret Key (HMAC), Base64); store each event once under `track_id` + `result` + `isTerminalStatus` and skip duplicates; and only treat `isTerminalStatus` = `1` as final. Failed deliveries are not retried, so reconcile with Get Payment Status.\n\nOrdering is not guaranteed. UPayments waits 25 seconds for your response: respond quickly with HTTP 200 after storing the event, process it in the background, and never let a non-terminal event overwrite a terminal result.",
+        "description": "UPayments sends this `POST` to the `notificationUrl` you passed when a payment succeeds, fails or errors. Auto Deduct payments don't send a webhook; use Get Payment Status. The body is `key=value` pairs joined with `&`; values are not URL-encoded (split on `&` and the first `=`, without decoding). Not JSON. Capture and Void also send this webhook. Refund webhooks, sent to the refund request's `notifyUrl`, have the same format and signature. Webhooks come from upayments.com subdomains.\n\nBefore you process it: reject it if `X-Timestamp` is more than 1 minute old, validate `X-Signature` (HMAC-SHA256 of `X-Timestamp` + `POST` + full notification URL + raw body, signed with your Secret Key (HMAC), Base64); store each event once under `track_id` + `result` + `isTerminalStatus` and skip duplicates; and only treat `isTerminalStatus` = `1` as final. Failed deliveries are not retried, so reconcile with Get Payment Status.\n\nOrdering is not guaranteed. UPayments waits 25 seconds for your response: respond quickly with HTTP 200 after storing the event, process it in the background, and never let a non-terminal event overwrite a terminal result.",
         "parameters": [
           {
             "name": "X-Timestamp",
@@ -4613,7 +4613,7 @@
                   },
                   "result": {
                     "type": "string",
-                    "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, PARTIAL_CAPTURE, REFUND, Partially Refunded and REFUND CANCELLED. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
+                    "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, PARTIAL_CAPTURE, REFUND and REFUND CANCELLED. A partly refunded payment stays CAPTURED until the full amount is refunded. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
                   },
                   "track_id": {
                     "type": "string",

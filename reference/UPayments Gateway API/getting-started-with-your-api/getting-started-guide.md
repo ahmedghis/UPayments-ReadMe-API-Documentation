@@ -235,7 +235,7 @@ Error bodies always have a `message`; validation errors also have `errors` per f
 | `404` | `Transaction not found` | Wrong `track_id` or order ID | Use the `track_id` from the redirect, webhook or status response. |
 | `422` | field messages in `errors` | A field is missing or invalid | Fix the field named in `errors`, then create a new request. |
 | `429` | | More than 800 requests per minute | Back off exponentially. |
-| No response | | Network error or 25-second timeout | Don't resend a charge automatically; check Get Payment Status with the `track_id` (also in the webhook) or `session_id`. |
+| No response | | Network error or 25-second timeout | No payment link was returned, so create a new charge when the customer tries again. |
 
 Card declines (wrong card, insufficient funds and so on) are not API errors: they arrive as a payment `result`. See [Decline codes](https://developers.upayments.com/reference/decline-codes) and [Possible Gateway Responses](https://developers.upayments.com/reference/possible-gateway-responses).
 

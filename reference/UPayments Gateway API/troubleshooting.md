@@ -37,14 +37,14 @@ If a problem isn't listed, contact [support@upayments.com](mailto:support@upayme
 | Whitelabel charge rejected | `paymentGateway.src` missing or invalid, or a non-whitelabel key used for whitelabel. | Check the key mode and `paymentGateway.src`. | Send one of `knet`, `cc`, `samsung-pay`, `apple-pay`, `apple-pay-knet`, `google-pay`, `create-invoice` with a whitelabel key. Amex uses `cc`. |
 | Two payments created for one order | The charge request was sent again after an error or timeout. | Look for two charges with the same `order.id` (it isn't rejected). | Never resend a charge automatically; create a new one only when the customer tries again. |
 | `429` responses | More than 800 requests per minute across all APIs. | Count your requests per minute, especially status polling. | Back off exponentially; rely on webhooks instead of tight polling. |
-| No response after 25 seconds | Network issue or UPayments timeout. | Check your client timeout and logs. | Don't resend a charge automatically; check Get Payment Status with the `track_id` (also in the webhook) or `session_id`. |
+| No response after 25 seconds | Network issue or UPayments timeout. | Check your client timeout and logs. | Make Charge: no payment link was returned, so create a new charge. Auto Deduct: don't resend; the card may already be charged. |
 
 ## Payment page and checkout
 
 | Problem | Possible cause | Diagnosis | Solution |
 | :------ | :------------- | :-------- | :------- |
 | KNET link fails with `duplicate merchant track ID` | The same KNET payment link was opened twice. | Check whether the customer refreshed or reused the link. | Create a new charge for every attempt. |
-| Payment method missing on the hosted page | The method isn't enabled for your account, or you use whitelabel and send a single method. | Check your key mode and the methods enabled in the Dashboard (Payment Methods Toggle). | Enable the method, or, for whitelabel, call [Check Payment Button Availability](https://developers.upayments.com/reference/paymentbuttonavailabilitystatus) and show only available methods. |
+| Payment method missing on the hosted page | The method isn't enabled for your account, or you use whitelabel and send a single method. | Check your key mode and the methods enabled in the Dashboard (Payment Methods Toggle). | Enable the method under **Account** → **Payment Methods** → **Payment Gateway**, or, for whitelabel, call [Check Payment Button Availability](https://developers.upayments.com/reference/paymentbuttonavailabilitystatus) and show only available methods. |
 | Customer pays in another currency but is charged in KWD | KNET and Apple Pay KNET charge in KWD only; all payments are converted to KWD. | Check `currency_type` and `total_price` in Get Payment Status. | Expected behavior; see [Multi-Currency](https://developers.upayments.com/reference/multi-currency). |
 | Payment link no longer works | The link expired (default 30 minutes; whitelabel KNET 7 minutes). | Check `paymentLinkExpiryInMinutes` and when the link was created. | Create a new charge. |
 

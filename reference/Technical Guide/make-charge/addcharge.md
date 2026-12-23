@@ -14,7 +14,7 @@ next:
 
 Overview
 
-> 🚧 Sending the same charge request twice creates two separate charges. Check that a request failed or timed out (see [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus)) before you send it again.
+> 🚧 Sending the same charge request twice creates two separate charges. If a request times out, no payment link is returned, so create a new charge and use the new link.
 
 ## Required Headers
 

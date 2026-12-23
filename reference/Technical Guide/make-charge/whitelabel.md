@@ -30,7 +30,7 @@ This API is designed for businesses that want a seamless, on-brand checkout flow
 ## Good to know
 
 * `paymentGateway.src` is **mandatory**. Send one of `knet`, `cc`, `samsung-pay`, `apple-pay`, `apple-pay-knet`, `google-pay` or `create-invoice`. Amex cards use `cc`.
-* You build the payment options on your own page. Show only the methods that are available: call [Check Payment Button Availability](https://developers.upayments.com/reference/paymentbuttonavailabilitystatus) so your checkout reflects methods disabled in the UPayments Dashboard.
+* You build the payment options on your own page. Show only the methods that are available: call [Check Payment Button Availability](https://developers.upayments.com/reference/paymentbuttonavailabilitystatus) so your checkout reflects methods disabled in the UPayments Dashboard (**Account** → **Payment Methods** → **Payment Gateway**).
 * The response gives a link that opens the chosen method directly (for example the KNET page).
 * One API Key is either whitelabel or non-whitelabel. For the hosted payment page, see [Non-Whitelabel](https://developers.upayments.com/reference/non-whitelabel).
 

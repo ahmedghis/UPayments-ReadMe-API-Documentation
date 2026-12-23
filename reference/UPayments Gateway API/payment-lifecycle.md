@@ -26,7 +26,7 @@ UPayments gives you five signals about a payment. They are not equally reliable.
 
 **Rule:** change an order to *paid* only from a signed webhook or a Get Payment Status response that shows `result` = `CAPTURED` and a terminal status. If the two ever disagree, call Get Payment Status again and use its latest answer.
 
-The **Auto Deduct** API has no checkout page and no redirect: it charges a saved card, returns the result in its own response (`data.transaction.result`) and also sends the same payment webhook.
+The **Auto Deduct** API has no checkout page and no redirect: it charges a saved card, returns the result in its own response (`data.transaction.result`) and doesn't send a webhook. Use [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) to confirm the result.
 
 ## The full flow
 
@@ -64,7 +64,7 @@ sequenceDiagram
 Your **server** calls [Make Charge](https://developers.upayments.com/reference/addcharge) (`POST /charge`) with the order, `returnUrl`, `cancelUrl` and `notificationUrl`, signed with your Secret Key (HMAC). Store the order first with your own `order.id` and `reference.id`, so you can match every later signal to it.
 
 * The response gives you `data.link`. Nothing has been charged yet.
-* Each request creates a new payment. Reusing `order.id` is not rejected, so do not resend a charge that timed out (25 seconds); start a new one only when the customer tries again.
+* Each request creates a new payment. Reusing `order.id` is not rejected, so do not resend a charge in an automatic loop. If it timed out (25 seconds) you never received a payment link, so the customer can't pay that charge; create a new one to get a new link.
 * For a hold-then-charge flow, call [Authorize](https://developers.upayments.com/reference/authorize) (`POST /authorize`) instead.
 
 ## 2. Customer redirection
@@ -145,7 +145,7 @@ Map the verified payment result to your own order status. A simple mapping:
 | `FAILED`, `CANCELED`, `ERROR` or `NOT CAPTURED`, **not** terminal | Awaiting payment | Don't fail the order yet; the customer can still pay until the link expires. |
 | `NOT CAPTURED` terminal (link expired), or any terminal failure of a whitelabel KNET payment | Payment failed | Release stock; let the customer start a new payment. |
 | `PARTIAL_CAPTURE` (Authorization flow) | Partly paid | Fulfill for the captured amount. |
-| `REFUND` / `Partially Refunded` | Refunded / partly refunded | Update the order after your refund request. |
+| `REFUND` | Refunded | The full amount was refunded. After a partial refund the result stays `CAPTURED`, so record partial refunds from your own refund requests. |
 | `CAPTURED` for an order you already closed | Late payment | Refund it (step 9) or reopen the order. |
 
 ## 9. Refund processing
@@ -189,7 +189,7 @@ sequenceDiagram
 | Result empty, `PENDING` (Get Payment Status only), `AUTHENTICATION_INITIATED`, or a failure that is not terminal | Payment still in progress | Don't fail the order; check again (KNET up to 13 minutes) until it is captured or expires. |
 | `CAPTURED` after you closed the order | Late capture | Refund it with `requireApproval: 0`. |
 | Same webhook received twice | Duplicate or intermediate notification | Skip it by its event key (`track_id` + `result` + `isTerminalStatus`); return HTTP 200. |
-| `POST /charge` timed out | Unknown whether a payment was created | Don't resend automatically. Check Get Payment Status with the `track_id` or `session_id`; a webhook for the payment carries the `track_id`, with your `order.id` in `requested_order_id`. Create a new payment when the customer retries. |
+| `POST /charge` timed out | No payment link was returned, so the customer couldn't pay | Create a new charge and redirect the customer to the new link. |
 | KNET link opened twice | `duplicate merchant track ID` | Create a new charge for each attempt. |
 | HTTP 429 | Over 800 requests per minute | Back off exponentially. |
 | Refund rejected for balance | Insufficient balance | Top up, then retry after checking the refund status. |

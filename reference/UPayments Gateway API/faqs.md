@@ -447,7 +447,7 @@ The merchant must top up the UPayments account balance before the refund can be 
 
 ### Will I receive a webhook notification after a refund is created?
 
-Yes. Pass a `notifyUrl` in the refund request (single, multi-merchant or bulk refund) and UPayments sends refund webhooks to that URL. The fields of the refund webhook are not published yet, so use the [Refund Status API](https://developers.upayments.com/reference/checkrefundstatus) as the source of truth for the refund result.
+Yes. Pass a `notifyUrl` in the refund request (single, multi-merchant or bulk refund) and UPayments sends refund webhooks to that URL. Refund webhooks have the same format, fields and signature as [payment webhooks](https://developers.upayments.com/reference/webhook); verify the signature with the `notifyUrl` you sent. Use the [Refund Status API](https://developers.upayments.com/reference/checkrefundstatus) as the source of truth for the refund result.
 
 The Multi-Merchant Refund flow has its own request options and notification behavior. Refer to the [Multi-Merchant Refund API documentation](https://developers.upayments.com/reference/multi-merchant-refund) for the supported `notifyUrl` configuration.
 
@@ -459,7 +459,7 @@ Refer to the [Refund Status documentation](https://developers.upayments.com/refe
 
 ### Which ID should I use to trigger a refund?
 
-In the [Create Refund](https://developers.upayments.com/reference/refund) request, pass the refund order ID returned by [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) in the `orderId` field. The same field is used for every payment method, including KNET, Credit Cards and Apple Pay. See the Create Refund page for the full request.
+In the [Create Refund](https://developers.upayments.com/reference/refund) request, pass the UPayments `order_id` from [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus) or the payment webhook in the `orderId` field. `refund_order_id` has the same value, so you can use either. Don't pass your own `order.id` (returned as `requested_order_id`). The same field is used for every payment method, including KNET, Credit Cards and Apple Pay. See the Create Refund page for the full request.
 
 ### Are partial refunds supported?
 
@@ -471,7 +471,7 @@ Yes. Partial refunds are supported across the payment methods available in the U
 
 ### Can I cancel a refund?
 
-Yes, but only while its status is Initiated. Call [Delete Refund](https://developers.upayments.com/reference/delete-refund) (`POST`) with the `orderId` and the `refundOrderId` from the Create Refund response. The refund then shows `REFUND CANCELLED`. A refund that is already Refunded can't be canceled. For multi-merchant refunds, use [Delete Multi-Merchant Refund](https://developers.upayments.com/reference/delete-multi-merchant-refund).
+Yes, but only while its status is Initiated, before it is refunded or deposited. Call [Delete Refund](https://developers.upayments.com/reference/delete-refund) (`POST`) with the `orderId` and the `refundOrderId` from the Create Refund response. The refund then shows `REFUND CANCELLED`. A refund that is already Refunded can't be canceled. A refund sent with `requireApproval: 1` can't be canceled through the API while it waits for approval, because it is created only after someone approves it in the UPayments Dashboard. For multi-merchant refunds, use [Delete Multi-Merchant Refund](https://developers.upayments.com/reference/delete-multi-merchant-refund).
 
 ### Does UPayments notify customers when a refund is issued?
 
@@ -580,11 +580,11 @@ All UPayments APIs share the same rate limit: **800 requests per minute**. If yo
 
 ### How long can a request take before it times out?
 
-Requests time out after **25 seconds**. If a charge times out, don't send it again automatically: a repeated charge creates a second payment. If you have a `track_id` (or the `session_id` from the charge response), check the result with [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus). If you have neither, contact UPayments technical support with your `order.id` and the time of the request before you create a new charge.
+Requests time out after **25 seconds**. If a charge times out, don't send it again automatically: a repeated charge creates a second payment. If you have a `track_id` (or the `session_id` from the charge response), check the result with [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus). If you have neither, look for a webhook whose `requested_order_id` is your `order.id`: it carries the `track_id`. If there is none, contact UPayments technical support with your `order.id` and the time of the request before you create a new charge.
 
 ### How many decimal places can amounts have?
 
-KWD amounts accept up to **3 decimal places**, e.g. `2.500`. A charge amount must be greater than **0.050 KWD**.
+KWD amounts accept up to **3 decimal places**, e.g. `2.500`. The minimum charge amount is **0.001 KWD**, and `order.amount` can't be more than 1,000,000. For other currencies, the minimum applies to the amount after conversion to KWD.
 
 ### What happens if I send the same request twice?
 

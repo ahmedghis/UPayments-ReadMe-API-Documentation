@@ -47,7 +47,7 @@ Payment **result** values (`CAPTURED`, `NOT CAPTURED`, `FAILED`, and so on) are 
 | `reference.id` | You | Your reference for the request. Returned as `reference` by Get Payment Status. Used by [Bulk Refund by Reference](https://developers.upayments.com/reference/bulk-refund-by-reference-api). |
 | `track_id` (`trackId` in some JSON responses) | UPayments | Looking up a payment with Get Payment Status and Get Deposit Status. |
 | `order_id` | UPayments | The UPayments order ID for the payment. |
-| `refund_order_id` | UPayments | Returned with the payment. In the documented examples it equals `order_id`. |
+| `refund_order_id` | UPayments | Returned with the payment. It has the same value as `order_id`. |
 | `invoice_id` | UPayments | The UPayments invoice ID. |
 | Customer unique token | You | An integer of 8–18 digits that identifies one of your customers. Saved cards belong to it. |
 | Card token | UPayments | Identifies one saved card. Returned by [Retrieve Cards](https://developers.upayments.com/reference/retrievecustomercards). |

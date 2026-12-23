@@ -104,7 +104,7 @@ Remove the V1 credentials from the request body and send these headers instead:
 | `merchant_id`, `username`, `password`, `api_key` | None | Replaced by the headers in step 3. |
 | `test_mode` | None | Use the sandbox or production base URL with the matching keys. |
 | `order_id` | `order.id` | Required. Your own order ID, up to 50 characters. |
-| `total_price` | `order.amount` | Required. Send a number, not a string. Must be more than 0.050 KWD. |
+| `total_price` | `order.amount` | Required. Send a number, not a string. The minimum is 0.001 KWD. |
 | `CurrencyCode` | `order.currency` | Required. For example `KWD`. |
 | `Reference` | `reference.id` | Required. Your own reference, up to 35 characters. |
 | `ProductTitle` | `order.description` | Required. |

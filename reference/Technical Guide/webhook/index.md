@@ -24,7 +24,7 @@ UPayments webhooks have no separate event-type field. What happened is in `resul
 | Event | Sent to | When | Payload |
 | :---- | :------ | :--- | :------ |
 | **Payment notification** | The `notificationUrl` in your [Make Charge](https://developers.upayments.com/reference/addcharge) or [Authorize](https://developers.upayments.com/reference/authorize) request | A payment succeeds, fails or errors; an intermediate status (for example `AUTHENTICATION_INITIATED`) before the final one (`PENDING` is never sent in a webhook; it appears only in Get Payment Status); the payment link expires (`NOT CAPTURED`, terminal). [Capture](https://developers.upayments.com/reference/capture) and [Void](https://developers.upayments.com/reference/void) also send it, and so do Auto Deduct payments. | Documented below. |
-| **Refund notification** | The `notifyUrl` in your refund request (single, multi-merchant or bulk) | A refund is processed. | Not documented yet. Confirm the result with [Get Single Refund Status](https://developers.upayments.com/reference/checkrefund) or [Get Multi-merchant Refund Status](https://developers.upayments.com/reference/checkrefundstatus). |
+| **Refund notification** | The `notifyUrl` in your refund request (single, multi-merchant or bulk) | A refund is processed. | Same format, fields and signature as the payment notification. When you verify the signature, use the `notifyUrl` you sent in place of `notificationUrl`. Confirm the result with [Get Single Refund Status](https://developers.upayments.com/reference/checkrefund) or [Get Multi-merchant Refund Status](https://developers.upayments.com/reference/checkrefundstatus). |
 
 Every `result` value and how it can change is listed in [Payment State Reference](https://developers.upayments.com/reference/payment-states).
 
@@ -82,7 +82,7 @@ All values arrive as plain strings and are **not URL-encoded**. Empty values are
 | `track_id` | UPayments track ID. Pass it to Get Payment Status. |
 | `order_id` | UPayments order ID. |
 | `requested_order_id` | The `order.id` you sent. Use it to find your order. |
-| `refund_order_id` | Returned with the payment. In the examples it equals `order_id`. |
+| `refund_order_id` | Same value as `order_id`. You can pass either as `orderId` in [Create Refund](https://developers.upayments.com/reference/refund). |
 | `invoice_id` | UPayments invoice ID. |
 | `payment_id` | Gateway payment ID. |
 | `tran_id` | Gateway transaction ID. |
@@ -95,7 +95,7 @@ All values arrive as plain strings and are **not URL-encoded**. Empty values are
 
 ## Signature verification
 
-Every payment webhook carries `X-Timestamp` and `X-Signature`. Verify the signature **before** you trust or store anything from the request.
+Every payment and refund webhook carries `X-Timestamp` and `X-Signature`. Verify the signature **before** you trust or store anything from the request.
 
 **Algorithm**
 
@@ -626,7 +626,7 @@ async function processEvent(event) {
 
 | Situation | `isTerminalStatus` |
 | :--- | :--- |
-| `result` is `CAPTURED` (or `Partially Captured`) | `1` / `true` |
+| `result` is `CAPTURED` (or `PARTIAL_CAPTURE`) | `1` / `true` |
 | The payment was refunded (`REFUND` or `Partially Refunded`) | `1` / `true` |
 | The payment link expired (sent with `result` = `NOT CAPTURED`) | `1` / `true` |
 | **Whitelabel KNET**, any result | `1` / `true`. A KNET payment link can be opened only once, so every KNET result is final. |

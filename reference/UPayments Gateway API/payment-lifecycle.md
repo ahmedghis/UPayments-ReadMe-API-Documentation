@@ -144,7 +144,7 @@ Map the verified payment result to your own order status. A simple mapping:
 | `AUTHORIZED` / `APPROVED` (Authorization flow) | Payment held | Capture or void before the authorization expires. |
 | `FAILED`, `CANCELED`, `ERROR` or `NOT CAPTURED`, **not** terminal | Awaiting payment | Don't fail the order yet; the customer can still pay until the link expires. |
 | `NOT CAPTURED` terminal (link expired), or any terminal failure of a whitelabel KNET payment | Payment failed | Release stock; let the customer start a new payment. |
-| `Partially Captured` (Authorization flow) | Partly paid | Fulfill for the captured amount. |
+| `PARTIAL_CAPTURE` (Authorization flow) | Partly paid | Fulfill for the captured amount. |
 | `REFUND` / `Partially Refunded` | Refunded / partly refunded | Update the order after your refund request. |
 | `CAPTURED` for an order you already closed | Late payment | Refund it (step 9) or reopen the order. |
 
@@ -171,7 +171,7 @@ sequenceDiagram
 * Your UPayments balance must cover the refund; otherwise you need a top-up.
 * A payment can be refunded more than once only with partial refunds, and the total can't be more than the original amount. Check the refund status before you retry a refund request.
 * `requireApproval: 1` holds the refund for approval in the UPayments Dashboard; `0` (default) processes it directly.
-* A refund can be canceled only while it is **Initiated**. Once it is **Refunded** it is final.
+* A refund can be canceled only while it is **Initiated**. Once it is **Refunded** it is final. With `requireApproval: 1`, there is nothing to cancel through the API until the refund is approved.
 * Customers receive KNET refunds within 4 hours and card refunds within 14 days. KNET payments can be refunded for 6 months.
 * Multi-merchant payments use a two-step flow: [Create Refund](https://developers.upayments.com/reference/refund), then [Create Multi-merchant Refund](https://developers.upayments.com/reference/multi-merchant-refund). To refund every payment with one reference, use [Bulk Refund by Reference](https://developers.upayments.com/reference/bulk-refund-by-reference-api).
 
@@ -189,7 +189,7 @@ sequenceDiagram
 | Result empty, `PENDING` (Get Payment Status only), `AUTHENTICATION_INITIATED`, or a failure that is not terminal | Payment still in progress | Don't fail the order; check again (KNET up to 13 minutes) until it is captured or expires. |
 | `CAPTURED` after you closed the order | Late capture | Refund it with `requireApproval: 0`. |
 | Same webhook received twice | Duplicate or intermediate notification | Skip it by its event key (`track_id` + `result` + `isTerminalStatus`); return HTTP 200. |
-| `POST /charge` timed out | Unknown whether a payment was created | Don't resend automatically; create a new payment when the customer retries. |
+| `POST /charge` timed out | Unknown whether a payment was created | Don't resend automatically. Check Get Payment Status with the `track_id` or `session_id`; a webhook for the payment carries the `track_id`, with your `order.id` in `requested_order_id`. Create a new payment when the customer retries. |
 | KNET link opened twice | `duplicate merchant track ID` | Create a new charge for each attempt. |
 | HTTP 429 | Over 800 requests per minute | Back off exponentially. |
 | Refund rejected for balance | Insufficient balance | Top up, then retry after checking the refund status. |

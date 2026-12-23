@@ -49,8 +49,8 @@ A typical card payment goes `PENDING` → `AUTHENTICATION_INITIATED` → `CAPTUR
 | `ERROR` | The cardholder took no further action while paying. | Payment created. | `CAPTURED`, or `NOT CAPTURED` when the link expires. | No (whitelabel KNET: Yes) | Wait for a terminal result. | **No**, until the payment is terminal. |
 | `NOT CAPTURED` | The payment was not completed: wrong card details or no confirmation from KNET in time, or the payment link **expired**. | Any non-final result. | Not final: `CAPTURED`, or `NOT CAPTURED` (expired). Final: none. | **Yes** when the link expired, or for whitelabel KNET. Otherwise No. | Once terminal: mark *payment failed* and let the customer start a new payment. | **Yes** once terminal. Create a new charge. |
 | `CAPTURED` | Payment successful; funds taken from the customer. | Any non-final result; for authorizations, `AUTHORIZED` or `APPROVED` after Capture. | `REFUND` or `Partially Refunded`, only when you request a refund. | **Yes** | Mark the order *paid* and fulfill it once. If the order was already closed, refund it with `requireApproval: 0`. | **No.** The customer has paid. |
-| `Partially Refunded` | Part of a captured payment was refunded. | `CAPTURED`, `Partially Captured`. | `REFUND` when you refund the rest. | **Yes** | Record the refunded amount. Further partial refunds are allowed up to the original amount. | Not applicable. |
-| `REFUND` | The payment was refunded; the refund was sent to the issuing bank. | `CAPTURED`, `Partially Refunded`, `Partially Captured`. | None. | **Yes** | Record the refund. | Not applicable. |
+| `Partially Refunded` | Part of a captured payment was refunded. | `CAPTURED`, `PARTIAL_CAPTURE`. | `REFUND` when you refund the rest. | **Yes** | Record the refunded amount. Further partial refunds are allowed up to the original amount. | Not applicable. |
+| `REFUND` | The payment was refunded; the refund was sent to the issuing bank. | `CAPTURED`, `Partially Refunded`, `PARTIAL_CAPTURE`. | None. | **Yes** | Record the refund. | Not applicable. |
 
 ## Authorization states (Authorize, Capture, Void)
 
@@ -61,7 +61,7 @@ stateDiagram-v2
     Held: AUTHORIZED / APPROVED
     Held --> CAPTURED: Full capture
     Held --> PartiallyCaptured: Partial capture
-    PartiallyCaptured: Partially Captured
+    PartiallyCaptured: PARTIAL_CAPTURE
     PartiallyCaptured --> REFUND: Merchant refunds
     PartiallyCaptured --> PartiallyRefunded2: Merchant refunds part
     PartiallyRefunded2: Partially Refunded
@@ -70,10 +70,10 @@ stateDiagram-v2
 
 | State | Meaning | Possible previous states | Allowed next states | Terminal | Recommended merchant action | Retry safe? |
 | :---- | :------ | :----------------------- | :------------------ | :------- | :-------------------------- | :---------- |
-| `AUTHORIZED` | The amount is held (KNET: the customer is charged in full) and waits for Capture or Void. | Authorization created. | `CAPTURED`, `Partially Captured`, `VOIDED`. | No | Capture (up to the held amount) or Void before `AuthorizationExpiryInMinutes` (default 24 hours KNET, 7 days card). | **No.** Funds are already held. |
-| `APPROVED` | Card authorization approved; the amount is held. | Authorization created. | `CAPTURED`, `Partially Captured`, `VOIDED`. | No | Same as `AUTHORIZED`. | **No.** |
+| `AUTHORIZED` | The amount is held (KNET: the customer is charged in full) and waits for Capture or Void. | Authorization created. | `CAPTURED`, `PARTIAL_CAPTURE`, `VOIDED`. | No | Capture (up to the held amount) or Void before `AuthorizationExpiryInMinutes` (default 24 hours KNET, 7 days card). | **No.** Funds are already held. |
+| `APPROVED` | Card authorization approved; the amount is held. | Authorization created. | `CAPTURED`, `PARTIAL_CAPTURE`, `VOIDED`. | No | Same as `AUTHORIZED`. | **No.** |
 | `CAPTURED` | The full held amount was collected. | `AUTHORIZED`, `APPROVED`. | `REFUND` or `Partially Refunded`, only when you request a refund. | **Yes** | Fulfill the order. | **No.** |
-| `Partially Captured` | Less than the held amount was collected; the rest was released (KNET: refunded). | `AUTHORIZED`, `APPROVED`. | `REFUND` or `Partially Refunded`, only when you request a refund. | **Yes** | Fulfill the order for the captured amount. A Void is now refused (`Transaction is partially captured`). | **No.** |
+| `PARTIAL_CAPTURE` | Less than the held amount was collected; the rest was released (KNET: refunded). | `AUTHORIZED`, `APPROVED`. | `REFUND` or `Partially Refunded`, only when you request a refund. | **Yes** | Fulfill the order for the captured amount. A Void is now refused (`Transaction is partially captured`). | **No.** |
 | `VOIDED` | The whole held amount was released without charging (KNET: refunded to the customer), by Void or because the authorization expired. | `AUTHORIZED`, `APPROVED`. | None documented. | Not marked terminal (`isTerminalStatus` is true only for captured, refunded and expired payments). | Cancel the order or start a new payment. | **Yes.** The hold no longer exists. |
 
 ## Refund states
@@ -104,7 +104,7 @@ stateDiagram-v2
 
 | State | Meaning | Possible previous states | Allowed next states | Terminal | Recommended merchant action | Retry safe? |
 | :---- | :------ | :----------------------- | :------------------ | :------- | :-------------------------- | :---------- |
-| **Not refunded yet** (`is_refunded: false`, `refunded_date: null`) | The refund request was received (status Initiated) and waits for processing. A refund sent with `requireApproval: 1` also waits for approval in the UPayments Dashboard; the API shows it the same way. | None (refund just created). | **Refunded**; **Canceled** with Delete Refund. | No | Wait for the refund webhook (`notifyUrl`) or check Get Single Refund Status. | **No.** Sending another refund creates a second (partial) refund. |
+| **Not refunded yet** (`is_refunded: false`, `refunded_date: null`) | The refund request was received (status Initiated) and waits for processing. A refund sent with `requireApproval: 1` first waits for approval in the UPayments Dashboard; the API shows it the same way. | None (refund just created). | **Refunded**; **Canceled** with Delete Refund (not while it waits for approval). | No | Wait for the refund webhook (`notifyUrl`) or check Get Single Refund Status. | **No.** Sending another refund creates a second (partial) refund. |
 | **Refunded** (`is_refunded: true`) | The refund was processed and sent to the customer's bank on `refunded_date`. KNET: credited within 4 hours; cards: up to 14 days. | Not refunded yet. | None. | **Yes** | Record the refund date. It can't be canceled. | Only for a new partial refund, within the remaining amount. |
 | **Canceled** (`REFUND CANCELLED`) | The refund was deleted while still Initiated; it shows `REFUND CANCELLED`. | Not refunded yet. | None documented. | Not documented. | Create a new refund if you still need one. | **Yes**, after checking the refund status. |
 

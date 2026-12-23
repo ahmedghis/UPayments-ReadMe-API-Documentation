@@ -25,7 +25,7 @@ Work through this checklist before you accept real payments. Each item matches h
 | Money | None moves | Real payments, refunds and deposits (KWD, next business day for converted currencies) |
 | Webhooks | Sent to any public `notificationUrl` | Sent to your production `notificationUrl` |
 | Transactions in the Dashboard | — | Under **Invoices** (see [below](#invoices-for-your-live-transactions)) |
-| Same in both | | HMAC signing (1-minute window), 25-second timeout, 800 requests per minute, webhooks signed and not retried, minimum amount over 0.050 KWD |
+| Same in both | | HMAC signing (1-minute window), 25-second timeout, 800 requests per minute, webhooks signed and not retried, minimum amount 0.001 KWD |
 
 ## 1. Production credentials
 
@@ -147,7 +147,7 @@ Alert your team when:
 
 ## First live transaction
 
-1. Make a small real payment (more than 0.050 KWD) with a real card.
+1. Make a small real payment (for example 0.100 KWD) with a real card.
 2. Check the webhook, Get Payment Status and your order status.
 3. Find the transaction under **Invoices** in the UPayments Dashboard.
 4. Refund it and check the refund status.

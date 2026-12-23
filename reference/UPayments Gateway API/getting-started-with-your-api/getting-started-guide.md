@@ -167,7 +167,7 @@ When the customer checks out, store the order first, then call [Make Charge](htt
 ```
 
 * `order.id` is your own ID (max 50 characters) and comes back as `merchant_requested_order_id` in Get Payment Status and `requested_order_id` in the webhook. `reference.id` (max 35) is also yours.
-* `amount` is a number greater than 0.050 KWD, with up to 3 decimal places.
+* `amount` is a number of at least 0.001 KWD, with up to 3 decimal places.
 * No `paymentGateway` is needed with a non-whitelabel key. With a whitelabel key, add `"paymentGateway": { "src": "knet" }` (or `cc`, `apple-pay`, and so on).
 * Nothing has been charged yet. The response only means the payment was created.
 * **Don't resend a charge automatically** if it fails or times out (25 seconds): every request creates a new payment, and a repeated `order.id` is not rejected.
@@ -235,7 +235,7 @@ Error bodies always have a `message`; validation errors also have `errors` per f
 | `404` | `Transaction not found` | Wrong `track_id` or order ID | Use the `track_id` from the redirect, webhook or status response. |
 | `422` | field messages in `errors` | A field is missing or invalid | Fix the field named in `errors`, then create a new request. |
 | `429` | | More than 800 requests per minute | Back off exponentially. |
-| No response | | Network error or 25-second timeout | Don't resend a charge automatically; check status later if you have a `track_id`. |
+| No response | | Network error or 25-second timeout | Don't resend a charge automatically; check Get Payment Status with the `track_id` (also in the webhook) or `session_id`. |
 
 Card declines (wrong card, insufficient funds and so on) are not API errors: they arrive as a payment `result`. See [Decline codes](https://developers.upayments.com/reference/decline-codes) and [Possible Gateway Responses](https://developers.upayments.com/reference/possible-gateway-responses).
 

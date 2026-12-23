@@ -104,7 +104,7 @@ For every scenario, check three things: the webhook your endpoint received, the 
 | **Pending payment** | There is no official test card that forces `PENDING`. Expiry `08/28` returns the gateway code `TIMED_OUT`. `PENDING` is **never sent in a webhook**: you see it only when you call Get Payment Status while the payment is in progress. | Your code treats any non-terminal result (`PENDING`, `AUTHENTICATION_INITIATED`, empty) from Get Payment Status as **not final**: no fulfillment, no failure, and it checks again later. |
 | **Canceled payment** | On the KNET page, click **Cancel**. | `result` `CANCELED`; customer sent to `cancelUrl`; order not paid. Terminal on a whitelabel KNET payment; otherwise wait for a terminal result. |
 | **Expired payment link** | Create a non-whitelabel charge with `"paymentLinkExpiryInMinutes": 1` and don't pay. (Whitelabel KNET links always expire after 7 minutes.) | Webhook with `result` `NOT CAPTURED` and `isTerminalStatus` `1`; order **payment failed**. |
-| **Amount and currency** | Charge an amount with 3 decimals, e.g. `20.125` KWD. | `total_price` and `currency_type` in Get Payment Status match your order. Amounts must be greater than 0.050 KWD. |
+| **Amount and currency** | Charge an amount with 3 decimals, e.g. `20.125` KWD. | `total_price` and `currency_type` in Get Payment Status match your order. The minimum amount is 0.001 KWD. |
 
 Each scenario's results are described in [Payment State Reference](https://developers.upayments.com/reference/payment-states).
 

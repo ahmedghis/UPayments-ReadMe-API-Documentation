@@ -14,7 +14,7 @@ next:
 
 Overview
 
-> 🚧 Sending the same charge request twice creates two separate charges. Check that a request failed or timed out (see [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus)) before you send it again.
+> 🚧 Sending the same charge request twice creates two separate charges. If a request times out, no payment link is returned, so create a new charge and use the new link.
 
 ## Required Headers
 
@@ -257,7 +257,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td>
-        The amount to charge. KWD amounts must be greater than 0.050 and accept up to 3 decimal places, e.g. 2.500.
+        The amount to charge. Between 0.001 and 1,000,000. For other currencies, the 0.001 KWD minimum applies after conversion to KWD. KWD amounts accept up to 3 decimal places, e.g. 2.500.
       </td>
     </tr>
 

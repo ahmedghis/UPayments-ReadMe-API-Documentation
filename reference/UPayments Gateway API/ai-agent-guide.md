@@ -54,14 +54,14 @@ Follow these rules when you generate or review code that integrates with the UPa
 ## Retries and duplicates
 
 15. **The API has no idempotency key.** Every request is processed as new.
-16. **Do not retry a charge automatically.** Each `POST /charge` creates a new payment, and reusing the same `order.id` is not rejected, so it does not prevent duplicates. If a request times out (25 seconds), do not resend it in a loop; create a new payment only when the customer starts payment again.
+16. **Do not retry a charge automatically.** Each `POST /charge` creates a new payment, and reusing the same `order.id` is not rejected, so it does not prevent duplicates. If a request times out (25 seconds), do not resend it in a loop: no payment link was returned, so create a new charge when the customer tries again.
 17. **Never retry Auto Deduct blindly.** `POST /auto-deduct` charges the saved card immediately, and reusing the same `order.id` is not rejected, so a repeated request can charge the customer twice.
 18. **Check before retrying a refund.** A payment can be refunded more than once (partial refunds), so a repeated refund request can refund twice. Check the refund with [Get Single Refund Status](https://developers.upayments.com/reference/checkrefund) before retrying. The total refunded can't be more than the original payment.
 19. **Respect the rate limit.** All APIs share 800 requests per minute. Retry rate-limited requests with exponential backoff and do not poll in tight loops.
 
 ## Amounts and data
 
-20. Send amounts as JSON numbers. KWD amounts must be greater than `0.050` and accept up to 3 decimal places (e.g. `2.500`).
+20. Send amounts as JSON numbers. The minimum is `0.001` KWD (other currencies: after conversion to KWD). KWD amounts accept up to 3 decimal places (e.g. `2.500`).
 21. Send `customerUniqueToken` as an integer of 8–18 digits.
 22. Follow the field lengths in the API reference; for example `order.id` max 50, `reference.id` max 35, `language` `en` or `ar`.
 23. For a multi-merchant payment, the `extraMerchantData[].amount` values must add up to `order.amount`.

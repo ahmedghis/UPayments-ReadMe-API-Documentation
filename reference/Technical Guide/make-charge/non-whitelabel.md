@@ -29,7 +29,7 @@ Using this API, you can generate payment links, define order and customer detail
 
 ## Good to know
 
-* The hosted page shows every payment method enabled for your account. Manage them in the UPayments Dashboard; see [Payment Methods Toggle](https://developers.upayments.com/reference/payment-methods).
+* The hosted page shows every payment method enabled for your account. Enable or disable them in the UPayments Dashboard, under **Account** → **Payment Methods** → **Payment Gateway**; see [Payment Methods Toggle](https://developers.upayments.com/reference/payment-methods).
 * No `paymentGateway` is needed in the request.
 * The `track_id` is created **only when the customer selects a payment method** on the hosted page. You receive it in the [webhook](https://developers.upayments.com/reference/webhook) and in the `returnUrl` / `cancelUrl` query string.
 * If the payment is interrupted (for example the browser is closed), you still receive a webhook with the result.

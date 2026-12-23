@@ -3,7 +3,7 @@
   "info": {
     "title": "UPayments API",
     "version": "2.0",
-    "description": "UPayments UInterface V2 API.\n\nEvery request must send these headers:\n\n| Header | Value |\n|---|---|\n| `Authorization` | `Bearer {API Key}` |\n| `X-Timestamp` | Unix timestamp in UTC seconds |\n| `X-Signature` | Base64(HMAC-SHA256(timestamp + METHOD + path after /api/v1/ + raw body, Secret Key (HMAC))) |\n| `Content-Type` | `application/json` |\n| `Accept` | `application/json` |\n\nHMAC headers are enforced from December 31, 2026 (Kuwait Time, KWT). Until then, production also accepts Bearer-token-only requests; a request with an invalid signature is always rejected with `401` `INVALID_SIGNATURE`.\n\nSee [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication).\n\n**Limits**\n\n- Rate limit: 800 requests per minute across all APIs.\n- Requests time out after 25 seconds.\n- KWD amounts must be greater than 0.050 and accept up to 3 decimal places.\n- Sending the same charge request twice creates two charges. A payment can be refunded more than once only with partial refunds, and the total refunded can't be more than the original amount."
+    "description": "UPayments UInterface V2 API.\n\nEvery request must send these headers:\n\n| Header | Value |\n|---|---|\n| `Authorization` | `Bearer {API Key}` |\n| `X-Timestamp` | Unix timestamp in UTC seconds |\n| `X-Signature` | Base64(HMAC-SHA256(timestamp + METHOD + path after /api/v1/ + raw body, Secret Key (HMAC))) |\n| `Content-Type` | `application/json` |\n| `Accept` | `application/json` |\n\nHMAC headers are enforced from December 31, 2026 (Kuwait Time, KWT). Until then, production also accepts Bearer-token-only requests; a request with an invalid signature is always rejected with `401` `INVALID_SIGNATURE`.\n\nSee [HMAC Authentication](https://developers.upayments.com/reference/hmac-authentication).\n\n**Limits**\n\n- Rate limit: 800 requests per minute across all APIs.\n- Requests time out after 25 seconds.\n- Amounts must be between 0.001 and 1,000,000. For other currencies, the 0.001 KWD minimum applies after conversion to KWD. KWD amounts accept up to 3 decimal places.\n- Sending the same charge request twice creates two charges. A payment can be refunded more than once only with partial refunds, and the total refunded can't be more than the original amount."
   },
   "servers": [
     {
@@ -314,7 +314,7 @@
           },
           "amount": {
             "type": "number",
-            "description": "The amount to charge. KWD amounts must be greater than 0.050 and accept up to 3 decimal places, e.g. 2.500."
+            "description": "The amount to charge. Between 0.001 and 1,000,000. For other currencies, the 0.001 KWD minimum applies after conversion to KWD. KWD amounts accept up to 3 decimal places, e.g. 2.500."
           }
         },
         "description": "Order details: your order ID (`order.id`), reference, description, currency and amount."
@@ -1893,7 +1893,7 @@
                   "orderId": {
                     "type": "string",
                     "default": "202210101255255144669",
-                    "description": "The refund order ID received in Get Payment Status.",
+                    "description": "The UPayments `order_id` or `refund_order_id` from Get Payment Status or the payment webhook (both have the same value). Not your own `order.id`.",
                     "maxLength": 255
                   },
                   "totalPrice": {
@@ -2045,7 +2045,7 @@
     "/delete-refund": {
       "post": {
         "summary": "Delete Refund",
-        "description": "Cancels a single-merchant refund by its order ID.",
+        "description": "Cancels a single-merchant refund that has not been refunded or deposited yet. A refund sent with `requireApproval: 1` can't be canceled while it waits for approval in the UPayments Dashboard.",
         "operationId": "delete-refund",
         "parameters": [
           {
@@ -2387,7 +2387,7 @@
                             "result": {
                               "type": "string",
                               "example": "CAPTURED",
-                              "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, Partially Captured, REFUND, Partially Refunded and REFUND CANCELLED. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
+                              "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, PARTIAL_CAPTURE, REFUND and REFUND CANCELLED. A partly refunded payment stays CAPTURED until the full amount is refunded. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
                             },
                             "payment_type": {
                               "type": "string",
@@ -2627,7 +2627,7 @@
                             "result": {
                               "type": "string",
                               "example": "CAPTURED",
-                              "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, Partially Captured, REFUND, Partially Refunded and REFUND CANCELLED. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
+                              "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, PARTIAL_CAPTURE, REFUND and REFUND CANCELLED. A partly refunded payment stays CAPTURED until the full amount is refunded. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
                             },
                             "payment_type": {
                               "type": [
@@ -4524,7 +4524,7 @@
     "paymentNotification": {
       "post": {
         "summary": "Payment webhook",
-        "description": "UPayments sends this `POST` to the `notificationUrl` you passed when a payment succeeds, fails or errors. Auto Deduct payments send the same webhook. The body is `key=value` pairs joined with `&`; values are not URL-encoded (split on `&` and the first `=`, without decoding). Not JSON. Capture and Void also send this webhook. Webhooks come from upayments.com subdomains.\n\nBefore you process it: reject it if `X-Timestamp` is more than 1 minute old, validate `X-Signature` (HMAC-SHA256 of `X-Timestamp` + `POST` + full notification URL + raw body, signed with your Secret Key (HMAC), Base64); store each event once under `track_id` + `result` + `isTerminalStatus` and skip duplicates; and only treat `isTerminalStatus` = `1` as final. Failed deliveries are not retried, so reconcile with Get Payment Status.\n\nOrdering is not guaranteed. UPayments waits 25 seconds for your response: respond quickly with HTTP 200 after storing the event, process it in the background, and never let a non-terminal event overwrite a terminal result.",
+        "description": "UPayments sends this `POST` to the `notificationUrl` you passed when a payment succeeds, fails or errors. Auto Deduct payments don't send a webhook; use Get Payment Status. The body is `key=value` pairs joined with `&`; values are not URL-encoded (split on `&` and the first `=`, without decoding). Not JSON. Capture and Void also send this webhook. Refund webhooks, sent to the refund request's `notifyUrl`, have the same format and signature. Webhooks come from upayments.com subdomains.\n\nBefore you process it: reject it if `X-Timestamp` is more than 1 minute old, validate `X-Signature` (HMAC-SHA256 of `X-Timestamp` + `POST` + full notification URL + raw body, signed with your Secret Key (HMAC), Base64); store each event once under `track_id` + `result` + `isTerminalStatus` and skip duplicates; and only treat `isTerminalStatus` = `1` as final. Failed deliveries are not retried, so reconcile with Get Payment Status.\n\nOrdering is not guaranteed. UPayments waits 25 seconds for your response: respond quickly with HTTP 200 after storing the event, process it in the background, and never let a non-terminal event overwrite a terminal result.",
         "parameters": [
           {
             "name": "X-Timestamp",
@@ -4613,7 +4613,7 @@
                   },
                   "result": {
                     "type": "string",
-                    "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, Partially Captured, REFUND, Partially Refunded and REFUND CANCELLED. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
+                    "description": "Known values include CAPTURED, AUTHORIZED, APPROVED, PENDING, AUTHENTICATION_INITIATED, NOT CAPTURED, CANCELED, FAILED, ERROR, VOIDED, PARTIAL_CAPTURE, REFUND and REFUND CANCELLED. A partly refunded payment stays CAPTURED until the full amount is refunded. See Payment State Reference. A result is final only when isTerminalStatus is true (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment)."
                   },
                   "track_id": {
                     "type": "string",

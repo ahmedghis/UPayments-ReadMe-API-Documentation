@@ -47,7 +47,7 @@ The `get-payment-status` API can be utilized in three different ways, depending 
 
 - **By&#x20;**`session_id`**&#x20;(Query Parameter)**
   The `session_id `is a system-generated identifier for the transaction session.
-  - **How to get the&#x20;**`session_id`**:** It can be fetched from the response of the charge request.
+  - **How to get the&#x20;**`session_id`**:** It is the `session_id` query parameter of the payment link (`data.link`) in the charge response. A link that opens the KNET page directly has no `session_id`.
   - **API Endpoint Format:** The merchant should pass the `session_id` as a Query Parameter. Try it on [Get Payment Status by Session or Invoice ID](https://developers.upayments.com/reference/checkpaymentstatusbyquery).
 
 | Method | Endpoint Format                                                                                                                                                            | Example                                                                                                                                                                                                                                             |

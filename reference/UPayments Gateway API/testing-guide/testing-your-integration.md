@@ -156,7 +156,8 @@ Run these against the sandbox on purpose and check that your code logs the error
 
 | Test | How | Expected response |
 | :--- | :-- | :---------------- |
-| Wrong API Key | Send any request with a changed API Key. | `401` |
+| Wrong API Key | Send any request with a changed API Key. | `403` (`Not a valid API request`) |
+| Missing API Key | Leave out the `Authorization` header. | `401` (`Unauthorized`) |
 | Wrong Secret Key (HMAC) | Sign with a different secret. | `401` (`INVALID_SIGNATURE`) |
 | Missing signature headers | Leave out `X-Timestamp` or `X-Signature`. | `401` (`INVALID_SIGNATURE`) |
 | Expired signature | Sign with a timestamp more than 1 minute old. | `401` (`INVALID_SIGNATURE`) |

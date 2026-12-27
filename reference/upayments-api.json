@@ -110,7 +110,7 @@
           "status": true,
           "message": "Payment link generated successfully",
           "data": {
-            "link": "https://www.kpay.com.kw/kpg/PaymentHTTP.htm?param=paymentInit&trandata=d7a5fbcd5cfa0fc30cd7eae91c05811658d155a9eab9561f5aec407f4a70ec54563761894e77aca68be3d9fff4ef6ec60beaa2b120e0581cf8f38e0b1778b32c6f5dc25cc1c46f8ad8286cb7b388f389ed23da27f85a9e0322fdd06f451a55a0996c069db8a3ced0ff434df22b73f8e300d1ae9591875e6f6779c2093bcdfec877cefd96be1c110b16a4dbb5d2d155f846d05bb84e71f750f53ee4549337d28e225d68b5c15958ea8867300abece84f10374dd53fa3e7de39775390afe8954cbd59ac9f1ea0f2f44a707ba42be465551ce6a4deac7b37f3a7f80ad93bf51f6f9e24f0eb323f49c3e15ee8709a64a894c44de990bc92f7cc7f29adcbd26f8e2730fc19bbf5b8634f1d30fddb5db92fb62ba30de77886dc1fc4b7c26be695e9fd6&tranportalId=151301&responseURL=http://localhost:8000/get-knet-success-response&errorURL=http://localhost:8000/get-knet-error-response"
+            "link": "https://www.kpay.com.kw/kpg/PaymentHTTP.htm?param=paymentInit&trandata=d7a5fbcd5cfa0fc30cd7eae91c05811658d155a9eab9561f5aec407f4a70ec54563761894e77aca68be3d9fff4ef6ec60beaa2b120e0581cf8f38e0b1778b32c6f5dc25cc1c46f8ad8286cb7b388f389ed23da27f85a9e0322fdd06f451a55a0996c069db8a3ced0ff434df22b73f8e300d1ae9591875e6f6779c2093bcdfec877cefd96be1c110b16a4dbb5d2d155f846d05bb84e71f750f53ee4549337d28e225d68b5c15958ea8867300abece84f10374dd53fa3e7de39775390afe8954cbd59ac9f1ea0f2f44a707ba42be465551ce6a4deac7b37f3a7f80ad93bf51f6f9e24f0eb323f49c3e15ee8709a64a894c44de990bc92f7cc7f29adcbd26f8e2730fc19bbf5b8634f1d30fddb5db92fb62ba30de77886dc1fc4b7c26be695e9fd6&tranportalId=151301"
           }
         }
       },
@@ -175,7 +175,7 @@
           "status": true,
           "message": "Payment link generated successfully",
           "data": {
-            "link": "https://kpaytest.com.kw/kpg/PaymentHTTP.htm?param=paymentInit&trandata=d7a5fbcd5cfa0fc30cd7eae91c05811658d155a9eab9561f5aec407f4a70ec54563761894e77aca68be3d9fff4ef6ec60beaa2b120e0581cf8f38e0b1778b32c6f5dc25cc1c46f8ad8286cb7b388f389ed23da27f85a9e0322fdd06f451a55a0996c069db8a3ced0ff434df22b73f8e300d1ae9591875e6f6779c2093bcdfec877cefd96be1c110b16a4dbb5d2d155f846d05bb84e71f750f53ee4549337d28e225d68b5c15958ea8867300abece84f10374dd53fa3e7de39775390afe8954cbc53235eb34820d58e1dcf80d844f903b247db12d06a5ec266b874377fb7b41882164d40c8fc06837cfe7ed4ea5b0d345a1e533cbda2984eccf8be6ee33bdf00e5967c47f463c817eed6200671630302c5ac68e44c0a89e917bc2abef33b8c3ce&tranportalId=151301&responseURL=http://localhost:8000/get-knet-success-response&errorURL=http://localhost:8000/get-knet-error-response"
+            "link": "https://kpaytest.com.kw/kpg/PaymentHTTP.htm?param=paymentInit&trandata=d7a5fbcd5cfa0fc30cd7eae91c05811658d155a9eab9561f5aec407f4a70ec54563761894e77aca68be3d9fff4ef6ec60beaa2b120e0581cf8f38e0b1778b32c6f5dc25cc1c46f8ad8286cb7b388f389ed23da27f85a9e0322fdd06f451a55a0996c069db8a3ced0ff434df22b73f8e300d1ae9591875e6f6779c2093bcdfec877cefd96be1c110b16a4dbb5d2d155f846d05bb84e71f750f53ee4549337d28e225d68b5c15958ea8867300abece84f10374dd53fa3e7de39775390afe8954cbc53235eb34820d58e1dcf80d844f903b247db12d06a5ec266b874377fb7b41882164d40c8fc06837cfe7ed4ea5b0d345a1e533cbda2984eccf8be6ee33bdf00e5967c47f463c817eed6200671630302c5ac68e44c0a89e917bc2abef33b8c3ce&tranportalId=151301"
           }
         }
       },
@@ -533,6 +533,41 @@
               "$ref": "#/components/schemas/ExtraMerchantData"
             },
             "description": "Mandatory for multi-merchant only."
+          },
+          "subMerchantIban": {
+            "type": "string",
+            "maxLength": 50,
+            "description": "Multi-merchant only. IBAN of the sub-merchant whose name and logo the payment page shows instead of the main merchant's."
+          },
+          "enabledPaymentMethods": {
+            "type": "object",
+            "description": "Multi-merchant, non-whitelabel payment links only. Payment methods to show the customer. If you leave it out, your UPayments Dashboard settings apply.",
+            "properties": {
+              "knet": {
+                "type": "boolean",
+                "description": "Show KNET."
+              },
+              "credit_card": {
+                "type": "boolean",
+                "description": "Show credit cards."
+              },
+              "samsung_pay": {
+                "type": "boolean",
+                "description": "Show Samsung Pay."
+              },
+              "apple_pay": {
+                "type": "boolean",
+                "description": "Show Apple Pay."
+              },
+              "apple_pay_knet": {
+                "type": "boolean",
+                "description": "Show Apple Pay KNET."
+              },
+              "google_pay": {
+                "type": "boolean",
+                "description": "Show Google Pay."
+              }
+            }
           },
           "plugin": {
             "type": "object",
@@ -1008,18 +1043,26 @@
                   "type": "object",
                   "properties": {
                     "status": {
-                      "type": "boolean"
+                      "type": "boolean",
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
                       "properties": {
                         "link": {
-                          "type": "string"
+                          "type": "string",
+                          "description": "Payment link. Redirect the customer to it."
+                        },
+                        "trackId": {
+                          "type": "string",
+                          "description": "UPayments track ID. In the sandbox, returned for whitelabel requests only; it is not returned for hosted payment page requests."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
                     }
                   }
                 },
@@ -1045,24 +1088,63 @@
             }
           },
           "401": {
-            "description": "Unauthenticated",
+            "description": "Missing API Key, or an invalid or expired signature.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
                 }
               }
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
+                    }
+                  }
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation error. `errors` lists the problems per field. Example from the sandbox.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Validation error": {
+                    "value": {
+                      "message": "The order.id must not be greater than 50 characters.",
+                      "errors": {
+                        "order.id": [
+                          "The order.id must not be greater than 50 characters."
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "parameters": [
@@ -1087,21 +1169,26 @@
                   "type": "object",
                   "properties": {
                     "status": {
-                      "type": "boolean"
+                      "type": "boolean",
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
                       "properties": {
                         "link": {
-                          "type": "string"
+                          "type": "string",
+                          "description": "Payment link. Redirect the customer to it to complete the authorization."
                         },
                         "trackId": {
-                          "type": "string"
+                          "type": "string",
+                          "description": "Track ID of the authorization."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
                     }
                   }
                 },
@@ -1121,6 +1208,65 @@
               }
             },
             "description": "Created"
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error. `errors` lists the problems per field. Example from the sandbox.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Validation error": {
+                    "value": {
+                      "message": "The return url field is required.",
+                      "errors": {
+                        "returnUrl": [
+                          "The return url field is required."
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "parameters": [
@@ -1164,10 +1310,12 @@
                   "type": "object",
                   "properties": {
                     "status": {
-                      "type": "boolean"
+                      "type": "boolean",
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
@@ -1176,28 +1324,35 @@
                           "type": "object",
                           "properties": {
                             "result": {
-                              "type": "string"
+                              "type": "string",
+                              "description": "Result of the action, e.g. `SUCCESS`."
                             },
                             "order": {
                               "type": "object",
                               "properties": {
                                 "status": {
-                                  "type": "string"
+                                  "type": "string",
+                                  "description": "New status of the order."
                                 }
-                              }
+                              },
+                              "description": "Order details from the gateway."
                             }
-                          }
+                          },
+                          "description": "Result from the payment gateway."
                         },
                         "updateSessionTokenMitData": {},
                         "transactionData": {
                           "type": "object",
                           "properties": {
                             "redirect_url": {
-                              "type": "string"
+                              "type": "string",
+                              "description": "URL with all transaction details in its query string."
                             }
-                          }
+                          },
+                          "description": "Transaction details."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
                     }
                   }
                 },
@@ -1226,6 +1381,23 @@
             },
             "description": "Created"
           },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "403": {
             "content": {
               "application/json": {
@@ -1240,11 +1412,38 @@
                       "message": "Total authorized amount already captured",
                       "data": []
                     }
+                  },
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
+                    }
                   }
                 }
               }
             },
-            "description": "Forbidden"
+            "description": "The authorization is in a state that does not allow this action, or the request is not allowed for this API Key."
+          },
+          "422": {
+            "description": "No authorization matches `order_id`, or a field is not valid. Example from the sandbox.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Not found": {
+                    "value": {
+                      "status": false,
+                      "message": "Transaction not found",
+                      "data": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "parameters": [
@@ -1296,10 +1495,12 @@
                   "type": "object",
                   "properties": {
                     "status": {
-                      "type": "boolean"
+                      "type": "boolean",
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
@@ -1308,28 +1509,35 @@
                           "type": "object",
                           "properties": {
                             "result": {
-                              "type": "string"
+                              "type": "string",
+                              "description": "Result of the action, e.g. `SUCCESS`."
                             },
                             "order": {
                               "type": "object",
                               "properties": {
                                 "status": {
-                                  "type": "string"
+                                  "type": "string",
+                                  "description": "New status of the order."
                                 }
-                              }
+                              },
+                              "description": "Order details from the gateway."
                             }
-                          }
+                          },
+                          "description": "Result from the payment gateway."
                         },
                         "updateSessionTokenMitData": {},
                         "transactionData": {
                           "type": "object",
                           "properties": {
                             "redirect_url": {
-                              "type": "string"
+                              "type": "string",
+                              "description": "URL with all transaction details in its query string."
                             }
-                          }
+                          },
+                          "description": "Transaction details."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
                     }
                   }
                 },
@@ -1358,6 +1566,23 @@
             },
             "description": "Created"
           },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "403": {
             "content": {
               "application/json": {
@@ -1372,11 +1597,38 @@
                       "message": "Transaction is partially captured. We can not proceed for VOID",
                       "data": []
                     }
+                  },
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
+                    }
                   }
                 }
               }
             },
-            "description": "Forbidden"
+            "description": "The authorization is in a state that does not allow this action, or the request is not allowed for this API Key."
+          },
+          "422": {
+            "description": "No authorization matches `order_id`, or a field is not valid. Example from the sandbox.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Not found": {
+                    "value": {
+                      "status": false,
+                      "message": "Transaction not found",
+                      "data": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "parameters": [
@@ -1475,7 +1727,7 @@
           "Auto Deduct"
         ],
         "summary": "Create Auto Deduct Request",
-        "description": "Charges a saved card without sending the customer to a checkout page. Requires the customer unique token (`customer.uniqueToken`) and the saved card token (`card.token`) from Retrieve Cards. The result is returned in the response (`data.transaction.result`), and the same payment webhook is also sent.",
+        "description": "Charges a saved card without sending the customer to a checkout page. Requires the customer unique token (`customer.uniqueToken`) and the saved card token (`card.token`) from Retrieve Cards. The result is returned in the response (`data.transaction.result`). Auto Deduct doesn't send a webhook: confirm the payment with Get Payment Status, using the `trackId` from the response.",
         "operationId": "AutoDeduct",
         "requestBody": {
           "content": {
@@ -1507,7 +1759,7 @@
             }
           },
           "401": {
-            "description": "Unauthorized",
+            "description": "Missing API Key, or an invalid or expired signature.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1516,6 +1768,28 @@
                 "examples": {
                   "UnauthorizedAutoDeductResponse": {
                     "$ref": "#/components/examples/UnauthorizedAutoDeductResponse"
+                  },
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
+                    }
                   }
                 }
               }
@@ -1535,6 +1809,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "parameters": [
@@ -1565,6 +1842,9 @@
             "application/json": {
               "schema": {
                 "type": "object",
+                "required": [
+                  "customerUniqueToken"
+                ],
                 "properties": {
                   "customerUniqueToken": {
                     "type": "integer",
@@ -1582,11 +1862,12 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "201": {
-            "description": "201",
+            "description": "Successful operation",
             "content": {
               "application/json": {
                 "examples": {
@@ -1600,11 +1881,13 @@
                     "status": {
                       "type": "boolean",
                       "example": true,
-                      "default": true
+                      "default": true,
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
                       "type": "string",
-                      "example": "Customer unique token created successfully"
+                      "example": "Customer unique token created successfully",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
@@ -1612,9 +1895,11 @@
                         "customerUniqueToken": {
                           "type": "integer",
                           "example": 9904917379121,
-                          "default": 0
+                          "default": 0,
+                          "description": "The customer unique token you registered."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
                     }
                   }
                 }
@@ -1622,12 +1907,17 @@
             }
           },
           "401": {
-            "description": "Unauthorized",
+            "description": "Missing API Key, or an invalid or expired signature.",
             "content": {
               "application/json": {
                 "examples": {
                   "Result": {
                     "value": "{\n  \"message\": \"Unauthorized\"\n}"
+                  },
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
                   }
                 },
                 "schema": {
@@ -1637,12 +1927,17 @@
             }
           },
           "403": {
-            "description": "Forbidden",
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
             "content": {
               "application/json": {
                 "examples": {
                   "Result": {
                     "value": "{\n  \"message\": \"Not a valid API request\"\n}"
+                  },
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
+                    }
                   }
                 },
                 "schema": {
@@ -1665,6 +1960,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "tags": [
@@ -1690,6 +1988,10 @@
             "application/json": {
               "schema": {
                 "type": "object",
+                "required": [
+                  "customerUniqueToken",
+                  "returnUrl"
+                ],
                 "properties": {
                   "customerUniqueToken": {
                     "type": "integer",
@@ -1699,8 +2001,9 @@
                   },
                   "returnUrl": {
                     "type": "string",
-                    "description": "Pass the redirect URL here",
-                    "default": "https://webhook.site/d7c6e1c8-b98b-4f77-8b51-b487540df336"
+                    "description": "URL the customer is sent to after saving the card.",
+                    "default": "https://webhook.site/d7c6e1c8-b98b-4f77-8b51-b487540df336",
+                    "maxLength": 250
                   },
                   "language": {
                     "type": "string",
@@ -1722,11 +2025,12 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "201": {
-            "description": "201",
+            "description": "Successful operation",
             "content": {
               "application/json": {
                 "examples": {
@@ -1746,25 +2050,91 @@
                     "status": {
                       "type": "boolean",
                       "example": true,
-                      "default": true
+                      "default": true,
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
                       "type": "string",
-                      "example": "Data received successfully"
+                      "example": "Data received successfully",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
                       "properties": {
                         "link": {
                           "type": "string",
-                          "example": "https://sandbox.upayments.com/my-cards?session_id=0667021n1210651V22U2FHj75672416644M754i1254kC2"
+                          "example": "https://sandbox.upayments.com/my-cards?session_id=0667021n1210651V22U2FHj75672416644M754i1254kC2",
+                          "description": "Page where the customer saves the card. Redirect the customer to it."
                         }
+                      },
+                      "description": "Result of the request."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error, for example an unknown `customerUniqueToken` or a missing `returnUrl`. Example from the sandbox.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Validation error": {
+                    "value": {
+                      "message": "The selected customer unique token is invalid. (and 1 more error)",
+                      "errors": {
+                        "customerUniqueToken": [
+                          "The selected customer unique token is invalid."
+                        ],
+                        "returnUrl": [
+                          "The return url field is required."
+                        ]
                       }
                     }
                   }
                 }
               }
             }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "tags": [
@@ -1790,6 +2160,9 @@
             "application/json": {
               "schema": {
                 "type": "object",
+                "required": [
+                  "customerUniqueToken"
+                ],
                 "properties": {
                   "customerUniqueToken": {
                     "type": "integer",
@@ -1807,11 +2180,12 @@
                 }
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
           "201": {
-            "description": "201",
+            "description": "Successful operation",
             "content": {
               "application/json": {
                 "examples": {
@@ -1825,11 +2199,13 @@
                     "status": {
                       "type": "boolean",
                       "example": true,
-                      "default": true
+                      "default": true,
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
                       "type": "string",
-                      "example": "Card received successfully"
+                      "example": "Card received successfully",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
@@ -1841,29 +2217,94 @@
                             "properties": {
                               "brand": {
                                 "type": "string",
-                                "example": "MASTERCARD"
+                                "example": "MASTERCARD",
+                                "description": "Card brand, e.g. `MASTERCARD`."
                               },
                               "number": {
                                 "type": "string",
-                                "example": "512345xxxxxx0008"
+                                "example": "512345xxxxxx0008",
+                                "description": "Masked card number."
                               },
                               "scheme": {
                                 "type": "string",
-                                "example": "MASTERCARD"
+                                "example": "MASTERCARD",
+                                "description": "Card scheme, e.g. `MASTERCARD`."
                               },
                               "token": {
                                 "type": "string",
-                                "example": "9707735648585576"
+                                "example": "9707735648585576",
+                                "description": "Token of the saved card. Pass it as `card.token` in Auto Deduct or `tokens.creditCard` in Make Charge."
                               }
                             }
-                          }
+                          },
+                          "description": "Cards saved for this customer."
                         }
+                      },
+                      "description": "Result of the request."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error, for example an unknown `customerUniqueToken`. Example from the sandbox.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Validation error": {
+                    "value": {
+                      "message": "The selected customer unique token is invalid.",
+                      "errors": {
+                        "customerUniqueToken": [
+                          "The selected customer unique token is invalid."
+                        ]
                       }
                     }
                   }
                 }
               }
             }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "tags": [
@@ -1972,7 +2413,7 @@
         },
         "responses": {
           "201": {
-            "description": "201",
+            "description": "Successful operation",
             "content": {
               "application/json": {
                 "examples": {
@@ -1998,28 +2439,33 @@
                     "status": {
                       "type": "boolean",
                       "example": true,
-                      "default": true
+                      "default": true,
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
                       "type": "string",
-                      "example": "Refund invoice generated successfully"
+                      "example": "Refund invoice generated successfully",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
                       "properties": {
                         "orderId": {
                           "type": "string",
-                          "example": "64Jw0r3REb9bf8387beea04c368be502649d3fcbc89bf8396c78ea404cbe376e3ec6c9c577"
+                          "example": "64Jw0r3REb9bf8387beea04c368be502649d3fcbc89bf8396c78ea404cbe376e3ec6c9c577",
+                          "description": "Order ID of the refund. Pass it as `orderId` in Delete Refund."
                         },
                         "refundOrderId": {
                           "type": "string",
-                          "example": "9bf8396c78ea404cbe376e3ec6c9c577"
+                          "example": "9bf8396c78ea404cbe376e3ec6c9c577",
+                          "description": "Refund order ID. Pass it as `refundOrderId` in Delete Refund."
                         },
                         "refundArn": {
                           "type": "string",
                           "example": "9bf8387bd32d45dda56f6c1c009eca4f"
                         }
-                      }
+                      },
+                      "description": "Result of the request."
                     }
                   }
                 }
@@ -2035,6 +2481,77 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error, or no payment matches `orderId`. Examples from the sandbox.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Validation error": {
+                    "value": {
+                      "message": "The order id field is required. (and 1 more error)",
+                      "errors": {
+                        "orderId": [
+                          "The order id field is required."
+                        ],
+                        "totalPrice": [
+                          "The total price field is required."
+                        ]
+                      }
+                    }
+                  },
+                  "Payment not found": {
+                    "value": {
+                      "status": false,
+                      "message": "No transaction found with given invoice id",
+                      "data": {
+                        "error_code": "no_transaction_found"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "tags": [
@@ -2092,7 +2609,7 @@
         },
         "responses": {
           "201": {
-            "description": "201",
+            "description": "Successful operation",
             "content": {
               "application/json": {
                 "examples": {
@@ -2106,24 +2623,29 @@
                     "status": {
                       "type": "boolean",
                       "example": true,
-                      "default": true
+                      "default": true,
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
                       "type": "string",
-                      "example": "Refund Invoice is deleted"
+                      "example": "Refund Invoice is deleted",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
                       "properties": {
                         "order_id": {
                           "type": "string",
-                          "example": "k4eJmnNR8pME3OdxVO6m202210101255255144669168767109617317875056497d138ae43fpQ7MVOgvFkaeLckgydR7zPdt6vNiVpNa"
+                          "example": "k4eJmnNR8pME3OdxVO6m202210101255255144669168767109617317875056497d138ae43fpQ7MVOgvFkaeLckgydR7zPdt6vNiVpNa",
+                          "description": "Order ID of the deleted refund."
                         },
                         "refund_order_id": {
                           "type": "string",
-                          "example": "pQ7MVOgvFkaeLckgydR7zPdt6vNiVpNa"
+                          "example": "pQ7MVOgvFkaeLckgydR7zPdt6vNiVpNa",
+                          "description": "Refund order ID of the deleted refund."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
                     }
                   }
                 }
@@ -2139,6 +2661,43 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "deprecated": false,
@@ -2213,7 +2772,7 @@
         },
         "responses": {
           "201": {
-            "description": "201",
+            "description": "Successful operation",
             "content": {
               "application/json": {
                 "examples": {
@@ -2227,29 +2786,71 @@
                     "status": {
                       "type": "boolean",
                       "example": true,
-                      "default": true
+                      "default": true,
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
                       "type": "string",
-                      "example": "Refund invoice delete successfully"
+                      "example": "Refund invoice delete successfully",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
                       "properties": {
                         "order_id": {
                           "type": "string",
-                          "example": "k4eJmnNR8pME3OdxVO6m20221010125525514466916880191941658236257649d20fa014b0HGHHDwCEVkIzdHmYmvbE1zg3SEytjmWS"
+                          "example": "k4eJmnNR8pME3OdxVO6m20221010125525514466916880191941658236257649d20fa014b0HGHHDwCEVkIzdHmYmvbE1zg3SEytjmWS",
+                          "description": "Order ID of the deleted refund."
                         },
                         "refund_order_id": {
                           "type": "string",
-                          "example": "HGHHDwCEVkIzdHmYmvbE1zg3SEytjmWS"
+                          "example": "HGHHDwCEVkIzdHmYmvbE1zg3SEytjmWS",
+                          "description": "Refund order ID of the deleted refund."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
                     }
                   }
                 }
               }
             }
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "deprecated": false,
@@ -2282,7 +2883,7 @@
         ],
         "responses": {
           "201": {
-            "description": "201",
+            "description": "Successful operation",
             "content": {
               "application/json": {
                 "examples": {
@@ -2360,11 +2961,13 @@
                     "status": {
                       "type": "boolean",
                       "example": true,
-                      "default": true
+                      "default": true,
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
                       "type": "string",
-                      "example": "Response received successfully"
+                      "example": "Response received successfully",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
@@ -2374,15 +2977,18 @@
                           "properties": {
                             "order_id": {
                               "type": "string",
-                              "example": "9bf8387beea04c368be502649d3fcbc8"
+                              "example": "9bf8387beea04c368be502649d3fcbc8",
+                              "description": "UPayments order ID. Pass it as `orderId` in Create Refund."
                             },
                             "refund_order_id": {
                               "type": "string",
-                              "example": "9bf8387beea04c368be502649d3fcbc8"
+                              "example": "9bf8387beea04c368be502649d3fcbc8",
+                              "description": "Same value as `order_id`. You can pass either in Create Refund."
                             },
                             "payment_id": {
                               "type": "string",
-                              "example": "100412610000005799"
+                              "example": "100412610000005799",
+                              "description": "Gateway payment ID."
                             },
                             "result": {
                               "type": "string",
@@ -2391,15 +2997,18 @@
                             },
                             "payment_type": {
                               "type": "string",
-                              "example": "knet"
+                              "example": "knet",
+                              "description": "Payment method, e.g. `knet`."
                             },
                             "track_id": {
                               "type": "string",
-                              "example": "9bf8387bd32d45dda56f6c1c009eca4f"
+                              "example": "9bf8387bd32d45dda56f6c1c009eca4f",
+                              "description": "UPayments track ID of the payment attempt."
                             },
                             "transaction_date": {
                               "type": "string",
-                              "example": "2024-05-05 13:14:01"
+                              "example": "2024-05-05 13:14:01",
+                              "description": "Date and time of the transaction."
                             },
                             "is_save_card": {
                               "type": "boolean",
@@ -2413,11 +3022,13 @@
                             },
                             "product_details": {
                               "type": "string",
-                              "example": "{\"title\":[\"Logitech K380\",\"Logitech M171 Wireless Optical Mouse\"],\"name\":[\"Logitech K380 \\/ Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\"],\"price\":[10,10],\"qty\":[1,1],\"more_details\":\"\"}"
+                              "example": "{\"title\":[\"Logitech K380\",\"Logitech M171 Wireless Optical Mouse\"],\"name\":[\"Logitech K380 \\/ Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\"],\"price\":[10,10],\"qty\":[1,1],\"more_details\":\"\"}",
+                              "description": "The products you sent, as a JSON string."
                             },
                             "reference": {
                               "type": "string",
-                              "example": "202210101202210101"
+                              "example": "202210101202210101",
+                              "description": "The `reference.id` you sent."
                             },
                             "total_paid_non_kwd": {
                               "type": "string",
@@ -2425,11 +3036,13 @@
                             },
                             "total_price": {
                               "type": "string",
-                              "example": "20.000"
+                              "example": "20.000",
+                              "description": "Payment amount. Compare it with your order before you fulfill it."
                             },
                             "currency_type": {
                               "type": "string",
-                              "example": "KWD"
+                              "example": "KWD",
+                              "description": "Currency of the payment, e.g. `KWD`."
                             },
                             "status": {
                               "type": "string",
@@ -2437,23 +3050,28 @@
                             },
                             "session_id": {
                               "type": "string",
-                              "example": "de561c446f23ff03884dde2c81707219"
+                              "example": "de561c446f23ff03884dde2c81707219",
+                              "description": "ID of the payment session."
                             },
                             "error_url": {
                               "type": "string",
-                              "example": "https://error.com"
+                              "example": "https://error.com",
+                              "description": "The `cancelUrl` you sent."
                             },
                             "success_url": {
                               "type": "string",
-                              "example": "https://upayments.com/en/"
+                              "example": "https://upayments.com/en/",
+                              "description": "The `returnUrl` you sent."
                             },
                             "redirect_url": {
                               "type": "string",
-                              "example": "https://upayments.com/en/?payment_id=100412610000005799&result=CAPTURED&post_date=&tran_id=&ref=&track_id=9bf8387bd32d45dda56f6c1c009eca4f&auth=&order_id=9bf8387beea04c368be502649d3fcbc8&requested_order_id=202210101255255144669&refund_order_id=9bf8387beea04c368be502649d3fcbc8&payment_type=knet&invoice_id=5973181&transaction_date=2024-05-05 01:05:14&receipt_id=9bf8387beea04c368be502649d3fcbc8&trn_udf=User define data"
+                              "example": "https://upayments.com/en/?payment_id=100412610000005799&result=CAPTURED&post_date=&tran_id=&ref=&track_id=9bf8387bd32d45dda56f6c1c009eca4f&auth=&order_id=9bf8387beea04c368be502649d3fcbc8&requested_order_id=202210101255255144669&refund_order_id=9bf8387beea04c368be502649d3fcbc8&payment_type=knet&invoice_id=5973181&transaction_date=2024-05-05 01:05:14&receipt_id=9bf8387beea04c368be502649d3fcbc8&trn_udf=User define data",
+                              "description": "URL the customer is redirected to, with the payment result in its query string."
                             },
                             "notify_url": {
                               "type": "string",
-                              "example": "https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216"
+                              "example": "https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216",
+                              "description": "The `notificationUrl` you sent."
                             },
                             "notify_url_called": {
                               "type": "boolean",
@@ -2462,12 +3080,14 @@
                             },
                             "notify_url_response": {
                               "type": "string",
-                              "example": "{\"success\":true,\"message\":\"Success\",\"data\":null}"
+                              "example": "{\"success\":true,\"message\":\"Success\",\"data\":null}",
+                              "description": "Your server's response to the webhook."
                             },
                             "whitelabled": {
                               "type": "boolean",
                               "example": true,
-                              "default": true
+                              "default": true,
+                              "description": "`true` if the payment was created with a whitelabel API Key."
                             },
                             "customer_id": {
                               "type": "integer",
@@ -2476,22 +3096,28 @@
                             },
                             "customer_unique_id": {
                               "type": "string",
-                              "example": "2129879kjbljg767881"
+                              "example": "2129879kjbljg767881",
+                              "description": "The `customer.uniqueId` you sent."
                             },
                             "merchant_requested_order_id": {
                               "type": "string",
-                              "example": "202210101255255144669"
+                              "example": "202210101255255144669",
+                              "description": "The `order.id` you sent."
                             },
-                            "extra_merchants_data": {},
+                            "extra_merchants_data": {
+                              "description": "Multi-merchant split details, or `null`."
+                            },
                             "is_paid_from_knet": {
                               "type": "boolean",
                               "example": true,
-                              "default": true
+                              "default": true,
+                              "description": "`true` for a KNET payment."
                             },
                             "is_paid_from_cc": {
                               "type": "boolean",
                               "example": false,
-                              "default": true
+                              "default": true,
+                              "description": "`true` for a card payment."
                             },
                             "is_from_nbk": {
                               "type": "boolean",
@@ -2500,15 +3126,212 @@
                             },
                             "customer_extra_data": {
                               "type": "string",
-                              "example": "User define data"
+                              "example": "User define data",
+                              "description": "The `customerExtraData` you sent."
                             },
                             "created_at": {
                               "type": "string",
-                              "example": "2024-05-05 13:14:01"
+                              "example": "2024-05-05 13:14:01",
+                              "description": "Date and time the record was created."
+                            },
+                            "invoice_id": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 6135636,
+                              "description": "UPayments invoice ID."
+                            },
+                            "encrypted_invoice_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "a8EYJYyd8n",
+                              "description": "Invoice ID to pass as the `invoice_id` query parameter of Get Payment Status."
+                            },
+                            "error_message": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Not Processed",
+                              "description": "Reason the payment was not completed, or `null`."
+                            },
+                            "payment_method": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "knet",
+                              "description": "Payment method, e.g. `knet`."
+                            },
+                            "tran_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "Gateway transaction ID."
+                            },
+                            "auth": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "Additional gateway reference."
+                            },
+                            "ref": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "Additional gateway reference."
+                            },
+                            "post_date": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "Additional gateway reference."
+                            },
+                            "payment_date": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "2026-12-18 02:26:48",
+                              "description": "Date and time of the payment."
+                            },
+                            "gateway_source": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "KNET",
+                              "description": "Gateway, e.g. `KNET`."
+                            },
+                            "gateway_response": {
+                              "type": [
+                                "object",
+                                "null"
+                              ],
+                              "properties": {
+                                "result": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Result from the gateway."
+                                },
+                                "responseCode": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Response code from the gateway."
+                                },
+                                "gatewayCode": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Result code from the gateway."
+                                },
+                                "acquirerCode": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Code from the acquiring bank."
+                                },
+                                "acquirerMessage": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Message from the acquiring bank."
+                                },
+                                "gatewayRecommendation": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "The gateway's recommendation, or `null`."
+                                }
+                              },
+                              "description": "The gateway's response."
+                            },
+                            "customer": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Customer name."
+                                },
+                                "email": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Customer email."
+                                },
+                                "mobile_number": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Customer mobile number."
+                                }
+                              },
+                              "description": "Customer details you sent."
+                            },
+                            "isTerminalStatus": {
+                              "type": "boolean",
+                              "example": true,
+                              "description": "`true` when the result is final (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment). `false` when it can still change."
                             }
-                          }
+                          },
+                          "description": "The payment."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
                     }
                   }
                 }
@@ -2529,6 +3352,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "x-readme": {
@@ -2550,7 +3376,7 @@
     "/get-payment-status": {
       "get": {
         "summary": "Get Payment Status by Session or Invoice ID",
-        "description": "Returns the current state of a payment by its `session_id` or, for payments created with the `create-invoice` Charge API, by its `encrypted_invoice_id`. Pass one of the two query parameters. `session_id` comes from the response of the charge request; you can query by it straight after creating the payment link, even before the customer opens it. Until the customer selects a payment method the API returns `201` with `result: \"NOT CAPTURED\"`, `status: \"PENDING\"` and `error_message: \"Not Processed\"`, and `track_id` is `null`: treat this as pending, not failed. To look a payment up by `track_id`, use Get Payment Status.",
+        "description": "Returns the current state of a payment by its `session_id` or, for payments created with the `create-invoice` Charge API, by its `encrypted_invoice_id`. Pass one of the two query parameters. `session_id` is a query parameter of the payment link (`data.link`) returned by the charge request; you can query by it straight after creating the payment link, even before the customer opens it. Until the customer selects a payment method the API returns `201` with `result: \"NOT CAPTURED\"`, `status: \"PENDING\"` and `error_message: \"Not Processed\"`, and `track_id` is `null`: treat this as pending, not failed. To look a payment up by `track_id`, use Get Payment Status.",
         "operationId": "checkpaymentstatusbyquery",
         "parameters": [
           {
@@ -2560,7 +3386,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "The `session_id` from the response of the charge request. Pass this or `invoice_id`."
+            "description": "The `session_id` query parameter of the payment link (`data.link`) returned by the charge request. Pass this or `invoice_id`."
           },
           {
             "name": "invoice_id",
@@ -2580,7 +3406,7 @@
         ],
         "responses": {
           "201": {
-            "description": "201",
+            "description": "Successful operation",
             "content": {
               "application/json": {
                 "examples": {
@@ -2594,11 +3420,13 @@
                     "status": {
                       "type": "boolean",
                       "example": true,
-                      "default": true
+                      "default": true,
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
                       "type": "string",
-                      "example": "Response received successfully"
+                      "example": "Response received successfully",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
@@ -2608,21 +3436,24 @@
                           "properties": {
                             "order_id": {
                               "type": "string",
-                              "example": "9bf8387beea04c368be502649d3fcbc8"
+                              "example": "9bf8387beea04c368be502649d3fcbc8",
+                              "description": "UPayments order ID. Pass it as `orderId` in Create Refund."
                             },
                             "refund_order_id": {
                               "type": [
                                 "string",
                                 "null"
                               ],
-                              "example": "9bf8387beea04c368be502649d3fcbc8"
+                              "example": "9bf8387beea04c368be502649d3fcbc8",
+                              "description": "Same value as `order_id`. You can pass either in Create Refund."
                             },
                             "payment_id": {
                               "type": [
                                 "string",
                                 "null"
                               ],
-                              "example": "100412610000005799"
+                              "example": "100412610000005799",
+                              "description": "Gateway payment ID."
                             },
                             "result": {
                               "type": "string",
@@ -2634,21 +3465,24 @@
                                 "string",
                                 "null"
                               ],
-                              "example": "knet"
+                              "example": "knet",
+                              "description": "Payment method, e.g. `knet`."
                             },
                             "track_id": {
                               "type": [
                                 "string",
                                 "null"
                               ],
-                              "example": "9bf8387bd32d45dda56f6c1c009eca4f"
+                              "example": "9bf8387bd32d45dda56f6c1c009eca4f",
+                              "description": "UPayments track ID of the payment attempt."
                             },
                             "transaction_date": {
                               "type": [
                                 "string",
                                 "null"
                               ],
-                              "example": "2024-05-05 13:14:01"
+                              "example": "2024-05-05 13:14:01",
+                              "description": "Date and time of the transaction."
                             },
                             "is_save_card": {
                               "type": "boolean",
@@ -2665,11 +3499,13 @@
                                 "string",
                                 "null"
                               ],
-                              "example": "{\"title\":[\"Logitech K380\",\"Logitech M171 Wireless Optical Mouse\"],\"name\":[\"Logitech K380 \\/ Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\"],\"price\":[10,10],\"qty\":[1,1],\"more_details\":\"\"}"
+                              "example": "{\"title\":[\"Logitech K380\",\"Logitech M171 Wireless Optical Mouse\"],\"name\":[\"Logitech K380 \\/ Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar\",\"Logitech M171 Wireless Optical Mouse  (2.4GHz Wireless, Blue Grey)\"],\"price\":[10,10],\"qty\":[1,1],\"more_details\":\"\"}",
+                              "description": "The products you sent, as a JSON string."
                             },
                             "reference": {
                               "type": "string",
-                              "example": "202210101202210101"
+                              "example": "202210101202210101",
+                              "description": "The `reference.id` you sent."
                             },
                             "total_paid_non_kwd": {
                               "type": "string",
@@ -2677,11 +3513,13 @@
                             },
                             "total_price": {
                               "type": "string",
-                              "example": "20.000"
+                              "example": "20.000",
+                              "description": "Payment amount. Compare it with your order before you fulfill it."
                             },
                             "currency_type": {
                               "type": "string",
-                              "example": "KWD"
+                              "example": "KWD",
+                              "description": "Currency of the payment, e.g. `KWD`."
                             },
                             "status": {
                               "type": "string",
@@ -2689,23 +3527,28 @@
                             },
                             "session_id": {
                               "type": "string",
-                              "example": "de561c446f23ff03884dde2c81707219"
+                              "example": "de561c446f23ff03884dde2c81707219",
+                              "description": "ID of the payment session."
                             },
                             "error_url": {
                               "type": "string",
-                              "example": "https://error.com"
+                              "example": "https://error.com",
+                              "description": "The `cancelUrl` you sent."
                             },
                             "success_url": {
                               "type": "string",
-                              "example": "https://upayments.com/en/"
+                              "example": "https://upayments.com/en/",
+                              "description": "The `returnUrl` you sent."
                             },
                             "redirect_url": {
                               "type": "string",
-                              "example": "https://upayments.com/en/?payment_id=100412610000005799&result=CAPTURED&post_date=&tran_id=&ref=&track_id=9bf8387bd32d45dda56f6c1c009eca4f&auth=&order_id=9bf8387beea04c368be502649d3fcbc8&requested_order_id=202210101255255144669&refund_order_id=9bf8387beea04c368be502649d3fcbc8&payment_type=knet&invoice_id=5973181&transaction_date=2024-05-05 01:05:14&receipt_id=9bf8387beea04c368be502649d3fcbc8&trn_udf=User define data"
+                              "example": "https://upayments.com/en/?payment_id=100412610000005799&result=CAPTURED&post_date=&tran_id=&ref=&track_id=9bf8387bd32d45dda56f6c1c009eca4f&auth=&order_id=9bf8387beea04c368be502649d3fcbc8&requested_order_id=202210101255255144669&refund_order_id=9bf8387beea04c368be502649d3fcbc8&payment_type=knet&invoice_id=5973181&transaction_date=2024-05-05 01:05:14&receipt_id=9bf8387beea04c368be502649d3fcbc8&trn_udf=User define data",
+                              "description": "URL the customer is redirected to, with the payment result in its query string."
                             },
                             "notify_url": {
                               "type": "string",
-                              "example": "https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216"
+                              "example": "https://webhook.site/2547b895-5899-4a21-a6f2-ed34c4228216",
+                              "description": "The `notificationUrl` you sent."
                             },
                             "notify_url_called": {
                               "type": [
@@ -2720,7 +3563,8 @@
                                 "string",
                                 "null"
                               ],
-                              "example": "{\"success\":true,\"message\":\"Success\",\"data\":null}"
+                              "example": "{\"success\":true,\"message\":\"Success\",\"data\":null}",
+                              "description": "Your server's response to the webhook."
                             },
                             "whitelabled": {
                               "type": [
@@ -2728,7 +3572,8 @@
                                 "null"
                               ],
                               "example": true,
-                              "default": true
+                              "default": true,
+                              "description": "`true` if the payment was created with a whitelabel API Key."
                             },
                             "customer_id": {
                               "type": [
@@ -2740,20 +3585,25 @@
                             },
                             "customer_unique_id": {
                               "type": "string",
-                              "example": "2129879kjbljg767881"
+                              "example": "2129879kjbljg767881",
+                              "description": "The `customer.uniqueId` you sent."
                             },
                             "merchant_requested_order_id": {
                               "type": "string",
-                              "example": "202210101255255144669"
+                              "example": "202210101255255144669",
+                              "description": "The `order.id` you sent."
                             },
-                            "extra_merchants_data": {},
+                            "extra_merchants_data": {
+                              "description": "Multi-merchant split details, or `null`."
+                            },
                             "is_paid_from_knet": {
                               "type": [
                                 "boolean",
                                 "null"
                               ],
                               "example": true,
-                              "default": true
+                              "default": true,
+                              "description": "`true` for a KNET payment."
                             },
                             "is_paid_from_cc": {
                               "type": [
@@ -2761,7 +3611,8 @@
                                 "null"
                               ],
                               "example": false,
-                              "default": true
+                              "default": true,
+                              "description": "`true` for a card payment."
                             },
                             "is_from_nbk": {
                               "type": [
@@ -2773,15 +3624,212 @@
                             },
                             "customer_extra_data": {
                               "type": "string",
-                              "example": "User define data"
+                              "example": "User define data",
+                              "description": "The `customerExtraData` you sent."
                             },
                             "created_at": {
                               "type": "string",
-                              "example": "2024-05-05 13:14:01"
+                              "example": "2024-05-05 13:14:01",
+                              "description": "Date and time the record was created."
+                            },
+                            "invoice_id": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "example": 6135636,
+                              "description": "UPayments invoice ID."
+                            },
+                            "encrypted_invoice_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "a8EYJYyd8n",
+                              "description": "Invoice ID to pass as the `invoice_id` query parameter of Get Payment Status."
+                            },
+                            "error_message": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "Not Processed",
+                              "description": "Reason the payment was not completed, or `null`."
+                            },
+                            "payment_method": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "knet",
+                              "description": "Payment method, e.g. `knet`."
+                            },
+                            "tran_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "Gateway transaction ID."
+                            },
+                            "auth": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "Additional gateway reference."
+                            },
+                            "ref": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "Additional gateway reference."
+                            },
+                            "post_date": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "Additional gateway reference."
+                            },
+                            "payment_date": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "2026-12-18 02:26:48",
+                              "description": "Date and time of the payment."
+                            },
+                            "gateway_source": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "example": "KNET",
+                              "description": "Gateway, e.g. `KNET`."
+                            },
+                            "gateway_response": {
+                              "type": [
+                                "object",
+                                "null"
+                              ],
+                              "properties": {
+                                "result": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Result from the gateway."
+                                },
+                                "responseCode": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Response code from the gateway."
+                                },
+                                "gatewayCode": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Result code from the gateway."
+                                },
+                                "acquirerCode": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Code from the acquiring bank."
+                                },
+                                "acquirerMessage": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Message from the acquiring bank."
+                                },
+                                "gatewayRecommendation": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "The gateway's recommendation, or `null`."
+                                }
+                              },
+                              "description": "The gateway's response."
+                            },
+                            "customer": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Customer name."
+                                },
+                                "email": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Customer email."
+                                },
+                                "mobile_number": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "description": "Customer mobile number."
+                                }
+                              },
+                              "description": "Customer details you sent."
+                            },
+                            "isTerminalStatus": {
+                              "type": "boolean",
+                              "example": true,
+                              "description": "`true` when the result is final (captured, refunded or expired payments, and every KNET result of a whitelabel KNET payment). `false` when it can still change."
                             }
-                          }
+                          },
+                          "description": "The payment."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
                     }
                   }
                 }
@@ -2802,6 +3850,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "x-readme": {
@@ -2850,7 +3901,7 @@
         ],
         "responses": {
           "201": {
-            "description": "201",
+            "description": "Successful operation",
             "content": {
               "application/json": {
                 "examples": {
@@ -2871,11 +3922,13 @@
                     "status": {
                       "type": "boolean",
                       "example": true,
-                      "default": true
+                      "default": true,
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
                       "type": "string",
-                      "example": "Response received successfully"
+                      "example": "Response received successfully",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
@@ -2883,7 +3936,8 @@
                         "is_refunded": {
                           "type": "boolean",
                           "example": true,
-                          "default": true
+                          "default": true,
+                          "description": "Whether the refund was processed."
                         },
                         "refunded_date": {
                           "type": [
@@ -2892,7 +3946,42 @@
                           ],
                           "description": "Refund date (YYYY-MM-DD HH:MM:SS), or null if not refunded yet."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
                     }
                   }
                 }
@@ -2913,6 +4002,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "deprecated": false,
@@ -2956,12 +4048,12 @@
         ],
         "responses": {
           "201": {
-            "description": "201",
+            "description": "Successful operation",
             "content": {
               "application/json": {
                 "examples": {
                   "Result": {
-                    "value": "{\n    \"status\": true,\n    \"message\": \"success\",\n    \"data\": {\n        \"orderId\": \"202309470620061311821887650932\",\n        \"isMultivendorRefund\": true,\n        \"refundPayload\": [\n            {\n                \"refundRequestId\": \"b2JxTEcyeDhEaw==\",\n                \"ibanNumber\": \"KW91KFHO0000000000051010173254\",\n                \"totalPaid\": \"10.000\",\n                \"refundedAmount\": 0,\n                \"remainingLimit\": 10,\n                \"amountToRefund\": 0,\n                \"merchantType\": \"vendor\"\n            },\n            {\n                \"refundRequestId\": \"TWw1THI1YjhLcQ==\",\n                \"ibanNumber\": \"KW31NBOK0000000000002010177457\",\n                \"totalPaid\": \"10.000\",\n                \"refundedAmount\": 0,\n                \"remainingLimit\": 10,\n                \"amountToRefund\": 0,\n                \"merchantType\": \"vendor\"\n            }\n        ],\n        \"multivendor_refund_end_point\": \"http://127.0.0.1:8000/api/v1/create-multivendor-refund\"\n    }\n}"
+                    "value": "{\n    \"status\": true,\n    \"message\": \"success\",\n    \"data\": {\n        \"orderId\": \"202309470620061311821887650932\",\n        \"isMultivendorRefund\": true,\n        \"refundPayload\": [\n            {\n                \"refundRequestId\": \"b2JxTEcyeDhEaw==\",\n                \"ibanNumber\": \"KW91KFHO0000000000051010173254\",\n                \"totalPaid\": \"10.000\",\n                \"refundedAmount\": 0,\n                \"remainingLimit\": 10,\n                \"amountToRefund\": 0,\n                \"merchantType\": \"vendor\"\n            },\n            {\n                \"refundRequestId\": \"TWw1THI1YjhLcQ==\",\n                \"ibanNumber\": \"KW31NBOK0000000000002010177457\",\n                \"totalPaid\": \"10.000\",\n                \"refundedAmount\": 0,\n                \"remainingLimit\": 10,\n                \"amountToRefund\": 0,\n                \"merchantType\": \"vendor\"\n            }\n        ],\n        \"multivendor_refund_end_point\": \"https://sandboxapi.upayments.com/api/v1/create-multivendor-refund\"\n    }\n}"
                   }
                 },
                 "schema": {
@@ -2970,11 +4062,13 @@
                     "status": {
                       "type": "boolean",
                       "example": true,
-                      "default": true
+                      "default": true,
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
                       "type": "string",
-                      "example": "success"
+                      "example": "success",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
@@ -2986,7 +4080,8 @@
                         "isMultivendorRefund": {
                           "type": "boolean",
                           "example": true,
-                          "default": true
+                          "default": true,
+                          "description": "`true` when the payment is multi-merchant: continue with Create Multi-merchant Refund."
                         },
                         "refundPayload": {
                           "type": "array",
@@ -2995,43 +4090,87 @@
                             "properties": {
                               "refundRequestId": {
                                 "type": "string",
-                                "example": "b2JxTEcyeDhEaw=="
+                                "example": "b2JxTEcyeDhEaw==",
+                                "description": "ID of this entry. Pass it back in Create Multi-merchant Refund."
                               },
                               "ibanNumber": {
                                 "type": "string",
-                                "example": "KW91KFHO0000000000051010173254"
+                                "example": "KW91KFHO0000000000051010173254",
+                                "description": "IBAN of the merchant."
                               },
                               "totalPaid": {
                                 "type": "string",
-                                "example": "10.000"
+                                "example": "10.000",
+                                "description": "Total paid for this merchant."
                               },
                               "refundedAmount": {
                                 "type": "integer",
                                 "example": 0,
-                                "default": 0
+                                "default": 0,
+                                "description": "Amount already refunded from this merchant."
                               },
                               "remainingLimit": {
                                 "type": "integer",
                                 "example": 10,
-                                "default": 0
+                                "default": 0,
+                                "description": "Amount that can still be refunded from this merchant."
                               },
                               "amountToRefund": {
                                 "type": "integer",
                                 "example": 0,
-                                "default": 0
+                                "default": 0,
+                                "description": "Amount to refund from this merchant."
                               },
                               "merchantType": {
                                 "type": "string",
-                                "example": "vendor"
+                                "example": "vendor",
+                                "description": "`vendor`, `main_vendor` or `sub_vendor`."
                               }
                             }
-                          }
+                          },
+                          "description": "One entry per merchant in the payment."
                         },
                         "multivendor_refund_end_point": {
                           "type": "string",
-                          "example": "http://127.0.0.1:8000/api/v1/create-multivendor-refund"
+                          "example": "https://sandboxapi.upayments.com/api/v1/create-multivendor-refund",
+                          "description": "URL of Create Multi-merchant Refund for the environment you are calling."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
                     }
                   }
                 }
@@ -3052,6 +4191,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "deprecated": false,
@@ -3086,7 +4228,7 @@
         ],
         "responses": {
           "201": {
-            "description": "201",
+            "description": "Successful operation",
             "content": {
               "application/json": {
                 "examples": {
@@ -3100,11 +4242,13 @@
                     "status": {
                       "type": "boolean",
                       "example": true,
-                      "default": true
+                      "default": true,
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
                       "type": "string",
-                      "example": "Data received successfully"
+                      "example": "Data received successfully",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
@@ -3115,51 +4259,98 @@
                             "knet": {
                               "type": "boolean",
                               "example": true,
-                              "default": true
+                              "default": true,
+                              "description": "KNET. Use `paymentGateway.src` = `knet`."
                             },
                             "credit_card": {
                               "type": "boolean",
                               "example": true,
-                              "default": true
+                              "default": true,
+                              "description": "Credit cards. Use `paymentGateway.src` = `cc`."
                             },
                             "samsung_pay": {
                               "type": "boolean",
                               "example": true,
-                              "default": true
+                              "default": true,
+                              "description": "Samsung Pay. Use `paymentGateway.src` = `samsung-pay`."
                             },
                             "apple_pay": {
                               "type": "boolean",
                               "example": true,
-                              "default": true
+                              "default": true,
+                              "description": "Apple Pay. Use `paymentGateway.src` = `apple-pay`."
                             },
                             "apple_pay_knet": {
                               "type": "boolean",
                               "example": true,
-                              "default": true
+                              "default": true,
+                              "description": "Apple Pay KNET. Use `paymentGateway.src` = `apple-pay-knet`."
                             },
                             "amex": {
                               "type": "boolean",
                               "example": false,
-                              "default": true
+                              "default": true,
+                              "description": "Amex. Use `paymentGateway.src` = `cc`."
                             },
                             "google_pay": {
                               "type": "boolean",
                               "example": true,
-                              "default": true
+                              "default": true,
+                              "description": "Google Pay. Use `paymentGateway.src` = `google-pay`."
                             }
-                          }
+                          },
+                          "description": "Payment methods and whether each one is available now."
                         },
                         "isWhiteLabel": {
                           "type": "boolean",
                           "example": true,
-                          "default": true
+                          "default": true,
+                          "description": "`true` if your API Key is a whitelabel key."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
                     }
                   }
                 }
               }
             }
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "deprecated": false,
@@ -3203,7 +4394,7 @@
         ],
         "responses": {
           "201": {
-            "description": "201",
+            "description": "Successful operation",
             "content": {
               "application/json": {
                 "examples": {
@@ -3217,11 +4408,13 @@
                     "status": {
                       "type": "boolean",
                       "example": true,
-                      "default": true
+                      "default": true,
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
                       "type": "string",
-                      "example": "Response received successfully"
+                      "example": "Response received successfully",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
@@ -3232,19 +4425,58 @@
                             "deposited": {
                               "type": "boolean",
                               "example": true,
-                              "default": true
+                              "default": true,
+                              "description": "`true` if the amount was deposited to your bank account."
                             },
                             "deposited_date": {
                               "type": "string",
-                              "example": "2022-03-29 13:25:22"
+                              "example": "2022-03-29 13:25:22",
+                              "description": "Date and time of the deposit."
                             },
                             "invoice_url": {
                               "type": "string",
-                              "example": "https://sandbox-uinvoice.upayments.com/gLOvgAjE8j"
+                              "example": "https://sandbox-uinvoice.upayments.com/gLOvgAjE8j",
+                              "description": "Link to the UPayments invoice."
                             }
-                          }
+                          },
+                          "description": "Deposit details of the payment."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
                     }
                   }
                 }
@@ -3265,6 +4497,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "deprecated": false,
@@ -3288,7 +4523,7 @@
         ],
         "responses": {
           "201": {
-            "description": "201",
+            "description": "Successful operation",
             "content": {
               "application/json": {
                 "examples": {
@@ -3302,11 +4537,13 @@
                     "status": {
                       "type": "boolean",
                       "example": true,
-                      "default": true
+                      "default": true,
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
                       "type": "string",
-                      "example": "Data received successfully"
+                      "example": "Data received successfully",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
@@ -3318,21 +4555,62 @@
                             "properties": {
                               "currency": {
                                 "type": "string",
-                                "example": "KWD"
+                                "example": "KWD",
+                                "description": "Currency code."
                               },
                               "kwd_rate": {
                                 "type": "string",
-                                "example": "1.000"
+                                "example": "1.000",
+                                "description": "Value of one unit of this currency in KWD."
                               }
                             }
-                          }
+                          },
+                          "description": "Supported currencies and their rates."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
                     }
                   }
                 }
               }
             }
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "deprecated": false,
@@ -3403,7 +4681,7 @@
         ],
         "responses": {
           "201": {
-            "description": "201",
+            "description": "Successful operation",
             "content": {
               "application/json": {
                 "examples": {
@@ -3715,11 +4993,13 @@
                     "status": {
                       "type": "boolean",
                       "example": true,
-                      "default": true
+                      "default": true,
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
                       "type": "string",
-                      "example": "Response received successfully"
+                      "example": "Response received successfully",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
@@ -3730,56 +5010,69 @@
                             "current_page": {
                               "type": "integer",
                               "example": 1,
-                              "default": 0
+                              "default": 0,
+                              "description": "Page returned."
                             },
                             "last_page": {
                               "type": "integer",
                               "example": 1,
-                              "default": 0
+                              "default": 0,
+                              "description": "Number of the last page."
                             },
                             "per_page": {
                               "type": "integer",
                               "example": 10,
-                              "default": 0
+                              "default": 0,
+                              "description": "Records per page."
                             },
                             "from": {
                               "type": "integer",
                               "example": 1,
-                              "default": 0
+                              "default": 0,
+                              "description": "Position of the first record on this page."
                             },
                             "to": {
                               "type": "integer",
                               "example": 5,
-                              "default": 0
+                              "default": 0,
+                              "description": "Position of the last record on this page."
                             },
                             "total": {
                               "type": "integer",
                               "example": 5,
-                              "default": 0
+                              "default": 0,
+                              "description": "Total number of records."
                             },
                             "path": {
                               "type": "string",
-                              "example": "https://sandboxapi.upayments.com/api/v1/reports/sales"
+                              "example": "https://sandboxapi.upayments.com/api/v1/reports/sales",
+                              "description": "URL of this endpoint without the page number."
                             },
                             "links": {
                               "type": "array",
                               "items": {
                                 "type": "object",
                                 "properties": {
-                                  "url": {},
+                                  "url": {
+                                    "description": "Link to the page, or `null` if there is none."
+                                  },
                                   "label": {
                                     "type": "string",
-                                    "example": "&laquo; Previous"
+                                    "example": "&laquo; Previous",
+                                    "description": "Text for the page link."
                                   },
                                   "active": {
                                     "type": "boolean",
                                     "example": false,
-                                    "default": true
+                                    "default": true,
+                                    "description": "`true` for the page returned."
                                   }
                                 }
-                              }
+                              },
+                              "description": "Links to the other pages."
                             }
-                          }
+                          },
+                          "description": "Paging details."
                         },
                         "report": {
                           "type": "array",
@@ -3788,11 +5081,13 @@
                             "properties": {
                               "order_id": {
                                 "type": "string",
-                                "example": "0198f00c2966e30a7c7f33edc6ec4370"
+                                "example": "0198f00c2966e30a7c7f33edc6ec4370",
+                                "description": "UPayments order ID."
                               },
                               "track_id": {
                                 "type": "string",
-                                "example": "0198f00c2966e30a7c7f33edc6ec436fv2"
+                                "example": "0198f00c2966e30a7c7f33edc6ec436fv2",
+                                "description": "UPayments track ID."
                               },
                               "transaction_id": {
                                 "type": "string",
@@ -3800,24 +5095,29 @@
                               },
                               "date": {
                                 "type": "string",
-                                "example": "2025-08-28T09:39:45.000000Z"
+                                "example": "2025-08-28T09:39:45.000000Z",
+                                "description": "Date and time of the sale."
                               },
                               "customer": {
                                 "type": "object",
                                 "properties": {
                                   "name": {
                                     "type": "string",
-                                    "example": "Prajna Rai "
+                                    "example": "Prajna Rai ",
+                                    "description": "Customer name."
                                   },
                                   "mobile": {
                                     "type": "string",
-                                    "example": "+96566336537"
+                                    "example": "+96566336537",
+                                    "description": "Customer mobile number."
                                   },
                                   "email": {
                                     "type": "string",
-                                    "example": "prajna.rai@upayments.com"
+                                    "example": "prajna.rai@upayments.com",
+                                    "description": "Customer email."
                                   }
-                                }
+                                },
+                                "description": "Customer details."
                               },
                               "products": {
                                 "type": "array",
@@ -3826,80 +5126,117 @@
                                   "properties": {
                                     "name": {
                                       "type": "string",
-                                      "example": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar"
+                                      "example": "Logitech K380 / Easy-Switch for Upto 3 Devices, Slim Bluetooth Tablet Keyboar",
+                                      "description": "Product name."
                                     },
                                     "sku": {
                                       "type": "string",
-                                      "example": ""
+                                      "example": "",
+                                      "description": "Product SKU."
                                     },
                                     "quantity": {
                                       "type": "integer",
                                       "example": 1,
-                                      "default": 0
+                                      "default": 0,
+                                      "description": "Number of units."
                                     },
                                     "price": {
                                       "type": "integer",
                                       "example": 10,
-                                      "default": 0
+                                      "default": 0,
+                                      "description": "Unit price."
                                     },
                                     "total": {
                                       "type": "string",
-                                      "example": "10.000"
+                                      "example": "10.000",
+                                      "description": "Total for this product."
                                     },
-                                    "variants": {},
+                                    "variants": {
+                                      "description": "Product variants, or `null`."
+                                    },
                                     "tags": {
                                       "type": "array",
                                       "items": {
                                         "type": "object",
                                         "properties": {}
-                                      }
+                                      },
+                                      "description": "Product tags."
                                     }
                                   }
-                                }
+                                },
+                                "description": "Products in the order."
                               },
                               "address": {
                                 "type": "object",
                                 "properties": {
-                                  "country": {},
-                                  "area": {},
-                                  "block": {},
-                                  "street": {},
-                                  "building": {},
-                                  "floor": {},
-                                  "apartment": {},
-                                  "notes": {}
-                                }
+                                  "country": {
+                                    "description": "Address: country."
+                                  },
+                                  "area": {
+                                    "description": "Address: area."
+                                  },
+                                  "block": {
+                                    "description": "Address: block."
+                                  },
+                                  "street": {
+                                    "description": "Address: street."
+                                  },
+                                  "building": {
+                                    "description": "Address: building."
+                                  },
+                                  "floor": {
+                                    "description": "Address: floor."
+                                  },
+                                  "apartment": {
+                                    "description": "Address: apartment."
+                                  },
+                                  "notes": {
+                                    "description": "Address notes."
+                                  }
+                                },
+                                "description": "Customer address."
                               },
                               "sub_total": {
                                 "type": "string",
-                                "example": "0.010"
+                                "example": "0.010",
+                                "description": "Order subtotal."
                               },
                               "delivery_charges": {
                                 "type": "string",
-                                "example": "0.000"
+                                "example": "0.000",
+                                "description": "Delivery charges."
                               },
                               "discount": {
                                 "type": "string",
-                                "example": "0.000"
+                                "example": "0.000",
+                                "description": "Discount amount."
                               },
-                              "discount_code": {},
+                              "discount_code": {
+                                "description": "Discount code used, or `null`."
+                              },
                               "discount_code_amount": {
                                 "type": "string",
-                                "example": "0.000"
+                                "example": "0.000",
+                                "description": "Amount of the discount code."
                               },
                               "grand_total": {
                                 "type": "string",
-                                "example": "0.010"
+                                "example": "0.010",
+                                "description": "Order total."
                               },
                               "currency": {
                                 "type": "string",
-                                "example": "KWD"
+                                "example": "KWD",
+                                "description": "Currency of the order."
                               },
                               "amount_paid": {
                                 "type": "string",
-                                "example": "0.010"
+                                "example": "0.010",
+                                "description": "Amount the customer paid."
                               },
-                              "refunded_amount": {},
+                              "refunded_amount": {
+                                "description": "Amount refunded, or `null`."
+                              },
                               "charges": {
                                 "type": "string",
                                 "example": "0.000"
@@ -3907,13 +5244,52 @@
                               "deposited": {
                                 "type": "integer",
                                 "example": 0,
-                                "default": 0
+                                "default": 0,
+                                "description": "Whether the sale was deposited to your bank account: `1` or `0`."
                               },
-                              "deposited_date": {}
+                              "deposited_date": {
+                                "description": "Date of the deposit, or `null`."
+                              }
                             }
-                          }
+                          },
+                          "description": "Sales records."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
                     }
                   }
                 }
@@ -3936,21 +5312,10 @@
             }
           },
           "405": {
-            "description": "405",
-            "content": {
-              "text/plain": {
-                "examples": {
-                  "Result": {
-                    "value": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"robots\" content=\"noindex,nofollow,noarchive\" />\n    <title>An Error Occurred: Method Not Allowed</title>\n    <link rel=\"icon\"\n        href=\"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>❌</text></svg>\" />\n    <style>\n        body {\n            background-color: #fff;\n            color: #222;\n            font: 16px/1.5 -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;\n            margin: 0;\n        }\n\n        .container {\n            margin: 30px;\n            max-width: 600px;\n        }\n\n        h1 {\n            color: #dc3545;\n            font-size: 24px;\n        }\n\n        h2 {\n            font-size: 18px;\n        }\n    </style>\n</head>\n\n<body>\n    <div class=\"container\">\n        <h1>Oops! An Error Occurred</h1>\n        <h2>The server returned a \"405 Method Not Allowed\".</h2>\n\n        <p>\n            Something is broken. Please let us know what you were doing when this error occurred.\n            We will fix it as soon as possible. Sorry for any inconvenience caused.\n        </p>\n    </div>\n</body>\n\n</html>"
-                  }
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
+            "description": "Method not allowed. Sales Report accepts `GET` only."
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         },
         "tags": [
@@ -4006,21 +5371,26 @@
                   "type": "object",
                   "properties": {
                     "status": {
-                      "type": "boolean"
+                      "type": "boolean",
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
                       "properties": {
                         "reference": {
-                          "type": "string"
+                          "type": "string",
+                          "description": "The reference you sent."
                         },
                         "totalRefunds": {
-                          "type": "integer"
+                          "type": "integer",
+                          "description": "Number of refunds created."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
                     }
                   }
                 },
@@ -4033,6 +5403,40 @@
                         "reference": "ORD_REF_892341",
                         "totalRefunds": 2
                       }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
                     }
                   }
                 }
@@ -4057,6 +5461,32 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation error. Example from the sandbox.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Validation error": {
+                    "value": {
+                      "status": false,
+                      "message": "The reference field is required.",
+                      "errors": {
+                        "reference": [
+                          "The reference field is required."
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         }
       }
@@ -4105,10 +5535,12 @@
                   "type": "object",
                   "properties": {
                     "status": {
-                      "type": "boolean"
+                      "type": "boolean",
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
@@ -4117,25 +5549,32 @@
                           "type": "object",
                           "properties": {
                             "current_page": {
-                              "type": "integer"
+                              "type": "integer",
+                              "description": "Page returned."
                             },
                             "last_page": {
-                              "type": "integer"
+                              "type": "integer",
+                              "description": "Number of the last page."
                             },
                             "per_page": {
-                              "type": "integer"
+                              "type": "integer",
+                              "description": "Records per page."
                             },
                             "from": {
-                              "type": "integer"
+                              "type": "integer",
+                              "description": "Position of the first record on this page."
                             },
                             "to": {
-                              "type": "integer"
+                              "type": "integer",
+                              "description": "Position of the last record on this page."
                             },
                             "total": {
-                              "type": "integer"
+                              "type": "integer",
+                              "description": "Total number of records."
                             },
                             "path": {
-                              "type": "string"
+                              "type": "string",
+                              "description": "URL of this endpoint without the page number."
                             },
                             "links": {
                               "type": "array",
@@ -4146,18 +5585,23 @@
                                     "type": [
                                       "null",
                                       "string"
-                                    ]
+                                    ],
+                                    "description": "Link to the page, or `null` if there is none."
                                   },
                                   "label": {
-                                    "type": "string"
+                                    "type": "string",
+                                    "description": "Text for the page link."
                                   },
                                   "active": {
-                                    "type": "boolean"
+                                    "type": "boolean",
+                                    "description": "`true` for the page returned."
                                   }
                                 }
-                              }
+                              },
+                              "description": "Links to the other pages."
                             }
-                          }
+                          },
+                          "description": "Paging details."
                         },
                         "refund": {
                           "type": "array",
@@ -4165,42 +5609,55 @@
                             "type": "object",
                             "properties": {
                               "id": {
-                                "type": "integer"
+                                "type": "integer",
+                                "description": "Unique transaction ID in the API gateway."
                               },
                               "orderId": {
-                                "type": "string"
+                                "type": "string",
+                                "description": "Unique refund order ID."
                               },
                               "invoiceId": {
-                                "type": "integer"
+                                "type": "integer",
+                                "description": "Refund invoice ID in the merchant portal."
                               },
                               "reference": {
-                                "type": "string"
+                                "type": "string",
+                                "description": "The merchant reference tied to this refund."
                               },
                               "amount": {
-                                "type": "number"
+                                "type": "number",
+                                "description": "Refunded amount for this transaction."
                               },
                               "totalPrice": {
-                                "type": "number"
+                                "type": "number",
+                                "description": "Total refund price (equal to `amount`)."
                               },
                               "currency": {
-                                "type": "string"
+                                "type": "string",
+                                "description": "Currency code, e.g. `KWD`."
                               },
                               "result": {
-                                "type": "string"
+                                "type": "string",
+                                "description": "Always `REFUND` for completed refunds."
                               },
                               "status": {
-                                "type": "string"
+                                "type": "string",
+                                "description": "Status of the refund invoice, e.g. `paid`."
                               },
                               "notifyUrl": {
-                                "type": "string"
+                                "type": "string",
+                                "description": "URL that receives the refund webhook."
                               },
                               "transactionDate": {
-                                "type": "string"
+                                "type": "string",
+                                "description": "Date and time the refund was created (`YYYY-MM-DD HH:MM:SS`)."
                               }
                             }
-                          }
+                          },
+                          "description": "Refund records."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
                     }
                   }
                 },
@@ -4270,6 +5727,85 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No refund records were found for the reference. Example from the sandbox.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Not found": {
+                    "value": {
+                      "status": false,
+                      "message": "Transaction not found",
+                      "data": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error. Example from the sandbox.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Validation error": {
+                    "value": {
+                      "status": false,
+                      "message": "The reference field is required.",
+                      "errors": {
+                        "reference": [
+                          "The reference field is required."
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         }
       }
@@ -4382,10 +5918,12 @@
                   "type": "object",
                   "properties": {
                     "status": {
-                      "type": "boolean"
+                      "type": "boolean",
+                      "description": "`true` if the request succeeded, `false` if it failed."
                     },
                     "message": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "Human-readable result of the request."
                     },
                     "data": {
                       "type": "object",
@@ -4399,22 +5937,27 @@
                                 "type": "object",
                                 "properties": {
                                   "generatedInvoiceId": {
-                                    "type": "string"
+                                    "type": "string",
+                                    "description": "Pass it as `generatedInvoiceId` in Delete Multi-merchant Refund."
                                   },
                                   "amount": {
-                                    "type": "integer"
+                                    "type": "integer",
+                                    "description": "Amount refunded from this merchant."
                                   },
                                   "orderId": {
-                                    "type": "string"
+                                    "type": "string",
+                                    "description": "Order ID of the refund. Pass it as `orderId` in Delete Multi-merchant Refund."
                                   },
                                   "refundOrderId": {
-                                    "type": "string"
+                                    "type": "string",
+                                    "description": "Refund order ID. Pass it as `refundOrderId` in Delete Multi-merchant Refund."
                                   },
                                   "refundArn": {
                                     "type": "string"
                                   }
                                 }
-                              }
+                              },
+                              "description": "Refunds created, one per merchant."
                             },
                             "dataTempered": {
                               "type": "array",
@@ -4428,9 +5971,11 @@
                               "type": "array",
                               "items": {}
                             }
-                          }
+                          },
+                          "description": "Result for each merchant."
                         }
-                      }
+                      },
+                      "description": "Result of the request."
                     }
                   }
                 },
@@ -4467,6 +6012,64 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Missing API Key, or an invalid or expired signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Missing API Key": {
+                    "value": {
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request is not allowed for this API Key. The sandbox also returns this for a wrong API Key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Invalid API Key": {
+                    "value": {
+                      "message": "Not a valid API request"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`refundPayload` is missing or empty. Example from the sandbox.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Payload missing": {
+                    "value": {
+                      "status": false,
+                      "message": "Multi-vendor refund payload not found.",
+                      "data": {
+                        "error_code": "refund_payload_missing"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests: more than 800 per minute across all APIs. Retry with exponential backoff."
           }
         }
       }

@@ -95,8 +95,8 @@ The request is a POST request with the following parameters:
 | :-------------- | :----------- | :--------- | :------------------------------------------------------------------------------------------------------- |
 | status          | Boolean      | 100        | `true `if the request was successfully processed (not necessarily authorized, but a link was generated). |
 | message         | String       | 100        | A descriptive message regarding the operation.                                                           |
-| data.link       | String (URL) | 100        | The payment URL to which the customer must be redirected to complete the authorization.                  |
-| data.trackId    | String       | 20         | A unique tracking ID for the authorization session.                                                      |
+| data.link       | String (URL) | \-         | The payment URL to which the customer must be redirected to complete the authorization.                  |
+| data.trackId    | String       | \-         | A unique tracking ID for the authorization session.                                                      |
 
 ```json Response
 {

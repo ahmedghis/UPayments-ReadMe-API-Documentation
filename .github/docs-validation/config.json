@@ -90,6 +90,10 @@
     [
       "is_refunded",
       "isRefunded"
+    ],
+    [
+      "creditCard",
+      "credit_card"
     ]
   ],
   "slow_or_partial_code_labels": [
@@ -110,11 +114,5 @@
       "operationId": "createMultiMerchantRefund"
     }
   ],
-  "known_gaps": [
-    {
-      "check": "error-docs",
-      "match": "POST /authorize no 4xx|/add-card|/retrieve-customer-cards|/delete-multivendor-refund|/check-payment-button-status|/get-currency-rate-list|/fetch-bulk-refund-by-reference|/create-multivendor-refund",
-      "reason": "error responses for this endpoint are not confirmed. Not confirmed by engineering yet; see the open engineering questions"
-    }
-  ]
+  "known_gaps": []
 }

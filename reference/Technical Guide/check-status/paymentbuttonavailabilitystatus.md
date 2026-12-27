@@ -34,4 +34,8 @@ The Check Payment Button Availability endpoint provides the current status of en
 >
 > This endpoint is rate-limited to 800 requests per minute, the same as the other APIs. Exceeding this limit will result in your API client being blocked.
 
-> 📘 Note: To enable or disable specific payment methods, users must configure these settings directly within their UPay web or mobile application; this API only provides their current status.
+## Enable or disable payment methods
+
+This API only returns the current status. You can always enable or disable the payment methods from the [UPayments Dashboard](https://my.upayments.com/account/payment-methods): go to **Account** → **Payment Methods** → **Payment Gateway**, switch each method on or off, then select **Save Settings**.
+
+![UPayments Dashboard: Account, then Payment Methods, then the Payment Gateway tab with a switch for each payment method](https://raw.githubusercontent.com/ahmedghis/UPayments-ReadMe-API-Documentation/v2.0/.github/assets/dashboard-payment-methods.png)

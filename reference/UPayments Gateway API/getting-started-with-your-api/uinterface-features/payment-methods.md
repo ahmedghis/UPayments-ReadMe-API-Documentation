@@ -43,8 +43,13 @@ UInterfaceV2 supports the following digital payment options:
 To toggle payment methods for your services:
 
 1. Log in to your [UPayments Merchant Dashboard](https://my.upayments.com)
-2. Navigate to the **Payment Methods** configuration section  
-3. Follow the [configuration guide](https://upayments.freshdesk.com/en/support/solutions/articles/150000198998-payment-methods) to enable/disable specific methods per service
+2. Go to **Account** → **Payment Methods**
+3. Open the tab of the service you want to change. For API payments, open **Payment Gateway**
+4. Switch each payment method on or off, then select **Save Settings**
+
+![UPayments Dashboard: Account, then Payment Methods, then the Payment Gateway tab with a switch for each payment method](https://raw.githubusercontent.com/ahmedghis/UPayments-ReadMe-API-Documentation/v2.0/.github/assets/dashboard-payment-methods.png)
+
+For more detail, see the [configuration guide](https://upayments.freshdesk.com/en/support/solutions/articles/150000198998-payment-methods).
 
 Changes take effect instantly—no code changes required.
 

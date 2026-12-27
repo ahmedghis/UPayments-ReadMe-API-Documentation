@@ -31,20 +31,20 @@ If a problem isn't listed, contact [support@upayments.com](mailto:support@upayme
 | :------ | :------------- | :-------- | :------- |
 | `403 Not a valid API request` | Request not allowed for this key or account (for example a feature that isn't enabled), or the environment doesn't match the key. | Check which key and base URL you use and which features are enabled on your account. | Use the right key for the environment; ask UPayments Support to enable the feature. |
 | `422` with an `errors` object | A field is missing, too long or invalid. | Read the field names in `errors`. | Fix the fields as described in the [API reference](https://developers.upayments.com/reference/addcharge). Field limits: `order.id` 50, `reference.id` 35, `language` `en` or `ar`. |
-| Charge rejected for its amount | Amount of 0.050 KWD or less, or more than 3 decimals. | Check `order.amount`. | Send a number greater than 0.050 KWD with up to 3 decimal places. |
+| Charge rejected for its amount | Amount below 0.001 KWD (after conversion for other currencies), above 1,000,000, or with more than 3 decimals in KWD. | Check `order.amount`. | Send a number from 0.001 to 1,000,000, with up to 3 decimal places for KWD. |
 | `422` / error when using `tokens.customerUniqueToken`: "not enabled as an aggregator" | Saved cards and tokenization are not enabled for your account. | Check whether saved cards are enabled on your account. | Complete the PCI-DSS verification (e.g. SAQ A or AOC) and ask UPayments to enable saved cards. |
 | `400` with `{"status": false, "message": "BLOCKED"}` | Gateway risk rules, velocity limits, unapproved tokenization, or missing recurring-payment permissions. | Note the time, order ID and endpoint. | Contact UPayments Support with the details. For Auto Deduct, ask for recurring-payment and tokenization approval. |
 | Whitelabel charge rejected | `paymentGateway.src` missing or invalid, or a non-whitelabel key used for whitelabel. | Check the key mode and `paymentGateway.src`. | Send one of `knet`, `cc`, `samsung-pay`, `apple-pay`, `apple-pay-knet`, `google-pay`, `create-invoice` with a whitelabel key. Amex uses `cc`. |
 | Two payments created for one order | The charge request was sent again after an error or timeout. | Look for two charges with the same `order.id` (it isn't rejected). | Never resend a charge automatically; create a new one only when the customer tries again. |
 | `429` responses | More than 800 requests per minute across all APIs. | Count your requests per minute, especially status polling. | Back off exponentially; rely on webhooks instead of tight polling. |
-| No response after 25 seconds | Network issue or UPayments timeout. | Check your client timeout and logs. | Don't resend a charge automatically; check status later if you have a `track_id`. |
+| No response after 25 seconds | Network issue or UPayments timeout. | Check your client timeout and logs. | Make Charge: no payment link was returned, so create a new charge. |
 
 ## Payment page and checkout
 
 | Problem | Possible cause | Diagnosis | Solution |
 | :------ | :------------- | :-------- | :------- |
 | KNET link fails with `duplicate merchant track ID` | The same KNET payment link was opened twice. | Check whether the customer refreshed or reused the link. | Create a new charge for every attempt. |
-| Payment method missing on the hosted page | The method isn't enabled for your account, or you use whitelabel and send a single method. | Check your key mode and the methods enabled in the Dashboard (Payment Methods Toggle). | Enable the method, or, for whitelabel, call [Check Payment Button Availability](https://developers.upayments.com/reference/paymentbuttonavailabilitystatus) and show only available methods. |
+| Payment method missing on the hosted page | The method isn't enabled for your account, or you use whitelabel and send a single method. | Check your key mode and the methods enabled in the Dashboard (Payment Methods Toggle). | Enable the method under **Account** → **Payment Methods** → **Payment Gateway**, or, for whitelabel, call [Check Payment Button Availability](https://developers.upayments.com/reference/paymentbuttonavailabilitystatus) and show only available methods. |
 | Customer pays in another currency but is charged in KWD | KNET and Apple Pay KNET charge in KWD only; all payments are converted to KWD. | Check `currency_type` and `total_price` in Get Payment Status. | Expected behavior; see [Multi-Currency](https://developers.upayments.com/reference/multi-currency). |
 | Payment link no longer works | The link expired (default 30 minutes; whitelabel KNET 7 minutes). | Check `paymentLinkExpiryInMinutes` and when the link was created. | Create a new charge. |
 
@@ -77,7 +77,7 @@ If a problem isn't listed, contact [support@upayments.com](mailto:support@upayme
 | :------ | :------------- | :-------- | :------- |
 | Refund rejected for balance | UPayments balance too low (for example after settlement). | Check your balance in the Dashboard. | Top up, then check the refund status before retrying. |
 | Refund request returns `201` but `status: false` | A business error, such as insufficient balance or an already refunded payment. | Read `message` and `data.error_code`. | Fix the cause; a `201` alone doesn't mean success. |
-| Refund can't be canceled | It is already **Refunded**. | Check Get Single Refund Status (`is_refunded`). | Only Initiated refunds can be canceled. |
+| Refund can't be canceled | It is already **Refunded** or deposited, or it was sent with `requireApproval: 1` and still waits for approval. | Check Get Single Refund Status (`is_refunded`) and the pending approvals in the Dashboard. | Only Initiated refunds can be canceled. A refund waiting for approval isn't created until it is approved. |
 | Refunded twice | Refund request repeated after a timeout. | List refunds for the payment. | Check the refund status before retrying; partial refunds are allowed, so a repeat is a second refund. |
 | KNET refund not possible | Payment older than 6 months. | Check the payment date. | KNET payments can be refunded for 6 months. |
 | Customer hasn't received the refund | Processing time. | Check `refunded_date`. | KNET: within 4 hours; cards: up to 14 days. |

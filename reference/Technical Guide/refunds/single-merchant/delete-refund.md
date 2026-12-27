@@ -28,7 +28,10 @@ Send these headers with every request. See [HMAC Authentication](https://develop
 
 > ❗️ Refunds can be deleted (canceled) if they are 'initiated' and not "refunded".
 >
-> Once the refund request is refunded, it cannot be deleted (canceled).
+> Once the refund request is refunded or deposited, it cannot be deleted (canceled).
+>
+> * **`requireApproval: 0`:** you can delete the refund until it is refunded or deposited.
+> * **`requireApproval: 1`:** you can't delete it while it waits for approval. The refund is created only after someone approves it in the UPayments Dashboard.
 
 The request is a POST request with the following parameters:
 

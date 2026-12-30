@@ -217,7 +217,7 @@ The request is a POST request with the following parameters:
       </td>
 
       <td style={{ textAlign: "left" }}>
-        Your own ID for this request, for example your order number. UPayments stores it and returns it as `reference` in Get Payment Status, so you can match the result to your order.
+        Your own ID for this request, for example your order number. UPayments stores it and returns it as `reference` in Get Payment Status, so you can match the result to your order. In the sandbox, it must be at least 15 characters.
       </td>
     </tr>
 

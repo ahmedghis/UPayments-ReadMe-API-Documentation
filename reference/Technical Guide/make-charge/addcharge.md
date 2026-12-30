@@ -12,7 +12,7 @@ next:
 ---
 ## Overview
 
-Overview
+Make Charge (`POST /charge`) creates a payment and returns a payment link in `data.link`. Redirect the customer to it, then confirm the result with the [webhook](https://developers.upayments.com/reference/webhook) or [Get Payment Status](https://developers.upayments.com/reference/checkpaymentstatus).
 
 > 🚧 Sending the same charge request twice creates two separate charges. If a request times out, no payment link is returned, so create a new charge and use the new link.
 

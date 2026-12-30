@@ -63,7 +63,7 @@ To process a multi-merchant refund, initiate a [single refund](https://developer
 }
 ```
 
-The response will return a `refundPayload `object containing the IBANs for each sub-merchant. To refund one or more sub-merchants, pass this same `refundPayload `object into your subsequent request and update the `totalPaid `values to reflect the desired refund amounts.
+The response will return a `refundPayload `object containing the IBANs for each sub-merchant. To refund one or more sub-merchants, pass this same `refundPayload `object into your subsequent request and set `amountToRefund` for each merchant to the amount you want to refund.
 
 #### Response Model
 

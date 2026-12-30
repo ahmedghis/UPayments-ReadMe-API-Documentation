@@ -28,7 +28,7 @@ Use this endpoint when you don't have the `track_id` yet. Pass **one** of the tw
 
 | Query parameter | Where it comes from | Example |
 | :-------------- | :------------------ | :------ |
-| `session_id` | The response of the charge request | `https://sandboxapi.upayments.com/api/v1/get-payment-status?session_id=2025133235031228373483523989923251714885916179872` |
+| `session_id` | The `session_id` query parameter of the payment link (`data.link`) in the charge response | `https://sandboxapi.upayments.com/api/v1/get-payment-status?session_id=2025133235031228373483523989923251714885916179872` |
 | `invoice_id` | The `encrypted_invoice_id` in the response of the `create-invoice` Charge API. Use it only for payments created that way. | `https://sandboxapi.upayments.com/api/v1/get-payment-status?invoice_id=R9kA7oMzL4` |
 
 ## Before the customer pays
